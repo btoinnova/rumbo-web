@@ -1504,7 +1504,7 @@
     body.cond-pantalla:not(.modo-admin) #panelPedidos .hoja-asa span { width: 44px; height: 5px; background: #D9DFE3; border-radius: 3px; }
     body.cond-pantalla:not(.modo-admin) .kpi-card { background: #F2F4F5; border: 1px solid #D9DFE3; border-radius: 20px; padding: 14px 16px; box-shadow: none; }
     body.cond-pantalla:not(.modo-admin) .kpi-etiqueta { font-size: 15px; font-weight: 600; color: #4E5A6C; }
-    body.cond-pantalla:not(.modo-admin) .kpi-valor { font-size: 36px; font-weight: 700; letter-spacing: -.03em; color: #0A2236; }
+    body.cond-pantalla:not(.modo-admin) .kpi-valor { font-size: 30px; font-weight: 700; letter-spacing: -.03em; color: #0A2236; }
     body.cond-pantalla:not(.modo-admin) .btn-conexion { background: #14B8C4; color: #07182A; min-height: 60px; border-radius: 8px; font-size: 18px; font-weight: 600; box-shadow: 0 10px 30px -8px rgba(20, 184, 196, .55); }
     body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar { background: var(--danger); color: #fff; box-shadow: none; }
   }
@@ -1746,17 +1746,54 @@
   /* Estilo plantilla (menús y pantallas internas) (12-nov-2026, aprobado por Alberto): conductor y administrador. Tarjetas blancas de 1 px, subítems con filete turquesa alineados al ancho de las tarjetas,
      cabeceras de 56 px, lista de viajes y billetera en tarjetas. Solo estilos: ids, handlers y textos intactos. Va antes de «Rediseño etapa 2», que sigue siendo el último bloque. */
   @media (max-width: 899px) {
-    body.cond-pantalla .menu-lateral-cab { padding: 12px 16px; margin: 0 0 12px; border-bottom: 1px dashed #BCCAD5; }
-    body.cond-pantalla .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item), body.cond-pantalla .menu-grupo { box-sizing: border-box; min-height: 52px; margin: 0 0 8px; padding: 0 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; font-weight: 600; color: #11304A; }
-    body.cond-pantalla .menu-sub-item { box-sizing: border-box; width: calc(100% - 12px); margin: 0 0 8px 12px; min-height: 48px; padding: 0 16px; background: #fff; border: 1px solid #D5DEE5; border-left: 3px solid #14B8C4; border-radius: 8px; box-shadow: none; font-size: 16px; font-weight: 600; color: #11304A; }
-    body.cond-pantalla .menu-pie-item { min-height: 48px; background: none; border: 0; box-shadow: none; color: #08626A; }
-    body.cond-pantalla .menu-lateral-cerrar { border-radius: 8px; }
-    body.cond-pantalla .ajustes-cab { padding: 8px 16px; min-height: 56px; background: #fff; border-bottom: 1px solid #D5DEE5; }
-    body.cond-pantalla .ajustes-cab h2 { font-size: 18px; font-weight: 700; color: #11304A; }
-    body.cond-pantalla .ajustes-cab button { border-radius: 8px; }
-    body.cond-pantalla .mv-item, body.cond-pantalla .gan-bloque { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); margin-bottom: 12px; padding: 12px 16px; }
-    body.cond-pantalla .mv-fila strong, body.cond-pantalla .mv-fila span { color: #11304A; }
+    body:not(.sin-estilo) .menu-lateral-cab { padding: 12px 16px; margin: 0 0 12px; border-bottom: 1px dashed #BCCAD5; }
+    body:not(.sin-estilo) .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item), body:not(.sin-estilo) .menu-grupo { box-sizing: border-box; min-height: 52px; margin: 0 0 8px; padding: 0 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; font-weight: 600; color: #11304A; }
+    body:not(.sin-estilo) .menu-sub-item { box-sizing: border-box; width: calc(100% - 12px); margin: 0 0 8px 12px; min-height: 48px; padding: 0 16px; background: #fff; border: 1px solid #D5DEE5; border-left: 3px solid #14B8C4; border-radius: 8px; box-shadow: none; font-size: 16px; font-weight: 600; color: #11304A; }
+    body:not(.sin-estilo) .menu-pie-item { min-height: 48px; background: none; border: 0; box-shadow: none; color: #08626A; }
+    body:not(.sin-estilo) .menu-lateral-cerrar { border-radius: 8px; }
+    body:not(.sin-estilo) .ajustes-cab { padding: 8px 16px; min-height: 56px; background: transparent; border-bottom: 0; }
+    body:not(.sin-estilo) .ajustes-cab h2 { font-size: 18px; font-weight: 700; color: #11304A; }
+    body:not(.sin-estilo) .ajustes-cab button { border-radius: 8px; background: #fff; border: 1px solid #D5DEE5; }
+    body:not(.sin-estilo) .mv-item, body:not(.sin-estilo) .gan-bloque { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); margin-bottom: 12px; padding: 12px 16px; }
+    body:not(.sin-estilo) .mv-fila strong, body:not(.sin-estilo) .mv-fila span { color: #11304A; }
+    body:not(.sin-estilo):not(.modo-admin) #panelAjustes .card, body:not(.sin-estilo):not(.modo-admin) #panelAjustes details.aj-solo-item { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; margin-bottom: 12px; }
+    body:not(.sin-estilo):not(.modo-admin) #panelAjustes details.aj-solo-item .card { background: transparent; border: 0; box-shadow: none; padding: 0; }
+    body:not(.sin-estilo):not(.modo-admin) .adm-pantalla { background: #F3F7FA; }
+    body:not(.sin-estilo) #panelAjustes { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    body:not(.sin-estilo) .mem-fila { gap: 12px; padding: 10px 0; border-bottom: 1px dashed #D5DEE5; font-size: 16px; color: #5B6B7A; }
+    body:not(.sin-estilo) .mem-fila span:last-child { white-space: nowrap; font-weight: 700; color: #11304A; }
+    body:not(.sin-estilo) .mem-saldo { padding: 12px 16px; background: #F3F7FA; border: 1px solid #D5DEE5; border-radius: 8px; box-sizing: border-box; }
+    body:not(.sin-estilo) .mem-saldo.debe { background: var(--warn-soft); }
+    body:not(.sin-estilo) #memBonoTexto strong { color: #11304A; font-size: 16px; }
+    body:not(.sin-estilo) #memUltimas .flota-titulo { font-size: 15px; font-weight: 700; color: #11304A; margin: 12px 0 4px; }
   }
+  /* Capturas del 13-nov-2026: monto del tablero sin cortarse («$6.420» arriba, «pesos» abajo), sin franja vacía ni nota «Hoy» repetida, e itinerario del viaje con el monto
+     y el botón primero (ya no queda cortado por la hoja). Solo estilos; ids, handlers y textos intactos. Va antes de «Rediseño etapa 2», que sigue siendo el último bloque. */
+  .kpi-un { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+  .tablero-estado:not(:has(> button:not([hidden]))) { display: none; }
+  .tablero .kpi-nota { display: none; }
+  #itinerarioViaje .pedido-card { display: flex; flex-direction: column; }
+  #itinerarioViaje .pedido-tope { order: -1; margin-bottom: 8px; }
+  #itinerarioViaje .pedido-card > .ayuda { display: none; }
+  /* El aviso del bono vive bajo el encabezado (antes se dibujaba encima del logo) y su texto no se sale. */
+  .chip-bono { top: calc(var(--topbar-h, 60px) + 8px); }
+  .chip-bono span { overflow-wrap: anywhere; }
+  /* Barra del bono de la membresía: progreso animado, puntos tocables por hito (44 px), marcador del monto actual y chip de lo que falta. */
+  .mem-pista { position: relative; padding: 14px 10px; }
+  .mem-relleno { transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+  .mem-punto { position: absolute; top: 50%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+  .mem-punto i { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #11304A; box-sizing: border-box; }
+  .mem-punto.logrado i { background: #14B8C4; border-color: #0E7C86; }
+  .mem-punto:focus-visible i { outline: 3px solid #14B8C4; outline-offset: 2px; }
+  .mem-actual { position: absolute; top: 2px; width: 0; height: 0; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #EF6D19; }
+  .mem-chip { display: inline-block; margin: 4px 0 0; padding: 4px 12px; border-radius: 99px; background: #E3F6F8; color: #08626A; font-size: 15px; font-weight: 600; }
+  .mem-detalle { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; padding: 10px 12px; border: 1px solid #D5DEE5; border-radius: 8px; background: #F2F4F5; font-size: 15px; color: #5B6B7A; }
+  .mem-detalle strong { font-weight: 600; color: #11304A; }
+  .mem-detalle[hidden], .mem-chip[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .mem-relleno { transition: none; } }
+  /* Aviso tranquilo al cerrar el viaje (en vez de «Error»): flota sobre la barra de acción. */
+  .aviso-cerrando { position: fixed; left: 16px; right: 16px; bottom: calc(112px + env(safe-area-inset-bottom)); z-index: 90; padding: 12px 16px; border-radius: 8px; background: #11304A; color: #fff; font-size: 15px; font-weight: 500; text-align: center; }
+  .aviso-cerrando[hidden] { display: none; }
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro y pastillas con punto. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. La hoja y «Iniciar» del conductor van en la etapa 5. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -2256,13 +2293,12 @@
     <details class="acordeon simple" id="acordeonMembresia"><summary>Mi membresía y pagos</summary><div class="acordeon-cuerpo">
     <section class="card" id="cardMembresia">
       <div class="card-head"><span class="card-title">Membresía Rumbo</span></div>
-      <p class="ayuda" style="margin:0 0 8px;">Pagas el 10 % de lo que ganas en cada viaje.</p>
-      <p class="ayuda" style="margin:0 0 12px;">Al sumar <strong>$200.000</strong> de membresía en el mes, el resto del mes pagas 0 %.</p>
       <div id="memResumen" style="margin:0 0 12px;"></div>
       <p class="ayuda" id="memBonoTexto" style="margin:0 0 12px;"></p>
-      <div class="mem-hitos arriba" id="memHitosArriba" aria-hidden="true"></div>
-      <div class="mem-barra" id="memBarra" role="progressbar" aria-valuemin="0"><div class="mem-relleno" id="memRelleno"></div></div>
-      <div class="mem-hitos abajo" id="memHitosAbajo" aria-hidden="true"></div>
+      <div class="mem-pista" id="memPista"><div class="mem-barra" id="memBarra" role="progressbar" aria-valuemin="0"><div class="mem-relleno" id="memRelleno"></div></div></div>
+      <span class="mem-chip" id="memChip" hidden></span>
+      <div class="mem-detalle" id="memDetalle" role="status" aria-live="polite" hidden></div>
+      <div id="memTramos" style="margin:8px 0 0;"></div>
       <p class="msg" id="memAcumulado" style="margin:8px 0 12px;">Revisando...</p>
       <div class="mem-saldo" id="memSaldo"></div>
       <div id="memUltimas" style="margin-top:10px;"></div>
@@ -2720,7 +2756,7 @@
   <div class="tv-acciones" id="tvAcciones" hidden>
     <button type="button" class="tv-act" id="tvActChat" aria-label="Abrir el chat con el pasajero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span><i class="tv-act-punto" id="tvActPunto" hidden>0</i></button>
     <button type="button" class="tv-act" id="tvActEditar" aria-label="Editar el viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>Editar</span></button>
-    <button type="button" class="tv-act" id="tvActMas" aria-label="Más opciones del viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Más</span></button>
+    <button type="button" class="tv-act" id="tvActMas" aria-label="Más opciones del viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Opciones</span></button>
   </div>
   <div class="espera-panel tv-crono" id="tvCrono" hidden>
     <div class="espera-titulo">Tiempo de espera</div>
@@ -2729,6 +2765,7 @@
     <div class="espera-texto" data-texto></div>
   </div>
 </div>
+<div class="aviso-cerrando" id="avisoCerrando" role="status" aria-live="polite" hidden>Cerrando el viaje… esto puede tardar unos segundos</div>
 <div class="accion-viaje solo-conductor" id="accionViaje" hidden>
   <div id="tvNav"></div>
   <div class="tv-info" id="tvInfo" hidden><strong id="tvInfoEta"></strong><span id="tvInfoQuien"></span></div>
@@ -3037,7 +3074,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 94;
+  var APP_VERSION = 95;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -3590,6 +3627,8 @@
   }
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && obtenerSesion()) sincronizar();
+    // Volvió de Waze/Maps: la ruta se revisa desde la posición de ahora sin esperar el temporizador (la posición nueva llega con el GPS en ~1 s).
+    if (!document.hidden) setTimeout(function () { viajeMapa.desvioEn = 0; revisarDesvioDeRuta(); }, 1200);
   });
 
   /* Mi QR: link propio del conductor (?c=<id>) hacia la landing pública,
@@ -4891,6 +4930,8 @@
         '<i style="height:' + Math.max(2, Math.round(x.ganado / max * 64)) + 'px"></i><span>' + escapar(dd(x.desde)) + '</span></button>';
     }).join("") + '</div></div>';
   }
+  // Letra del día bajo cada barra: la que manda el servidor; si falta, se calcula de la fecha (nunca «undefined»).
+  function letraDia(d) { if (d && d.letra) return escapar(d.letra); var f = new Date(String((d && d.dia) || "") + "T12:00:00"); return isNaN(f.getTime()) ? "" : "LMMJVSD".charAt((f.getDay() + 6) % 7); }
   function cargarResumenSemanal(offset) {
     var cont = document.getElementById("mv-semana");
     if (!cont) return;
@@ -4930,7 +4971,7 @@
           '<span class="gan-sub">' + escapar(plural(h.viajes)) + "" + '</span></div>' +
         '<div class="gan-bloque"><span class="gan-etiqueta">Esta semana</span><span class="gan-medio">' + escapar(fmt(s.ganancia)) + '</span>' +
           '<div class="gan-barras" role="group" aria-label="Ganado por día">' + s.dias.map(function (d) {
-            return '<button type="button" class="gan-barra' + (d.dia === hoyTxt ? " hoy" : "") + '" data-dia="' + escapar(d.dia) + '" data-ganado="' + d.ganancia + '" data-viajes="' + d.viajes + '"><i style="height:' + Math.max(2, Math.round(d.ganancia / max * 64)) + 'px"></i><span>' + d.letra + '</span></button>';
+            return '<button type="button" class="gan-barra' + (d.dia === hoyTxt ? " hoy" : "") + '" data-dia="' + escapar(d.dia) + '" data-ganado="' + d.ganancia + '" data-viajes="' + d.viajes + '"><i style="height:' + Math.max(2, Math.round(d.ganancia / max * 64)) + 'px"></i><span>' + letraDia(d) + '</span></button>';
           }).join("") + '</div>' +
           '<span class="gan-dia" id="ganDiaSel" aria-live="polite">Toca una barra para ver ese día.</span>' +
           '<span class="gan-sub">' + escapar(plural(s.viajes)) + '</span></div>' +
@@ -5455,6 +5496,20 @@
     if (res.en_espera > 0) html += "<br>Esperando pago con tarjeta: " + fmt(res.en_espera) + ".";
     return html;
   }
+  // Hitos del bono (primeros 3 meses) con su estado: monto de membresía pagada, bono que da, cuánto falta y si ya se logró. Mismas cifras que antes.
+  function estadoHitos(res) {
+    var escala = Number(res.tope_real) || Number(res.tope) || 0, ac = Number(res.acumulado) || 0;
+    var conBono = !!res.con_devolucion && Number(res.bono_desde_membresia) > 0;
+    var montos = conBono ? [Number(res.bono_desde_membresia), Math.round(escala / 2), escala] : [escala];
+    var ratio = res.tope ? (Number(res.bono_maximo) || 0) / Number(res.tope) : 0;
+    return montos.map(function (h) { return { monto: h, bono: Math.round(h * ratio), logrado: ac >= h, falta: Math.max(0, h - ac), pct: escala ? Math.min(100, Math.round(h / escala * 100)) : 0 }; });
+  }
+  function pintarDetalleHito(h) {
+    var d = document.getElementById("memDetalle");
+    d.hidden = false;
+    d.innerHTML = "<strong>" + (h.logrado ? "Logrado" : "Pendiente") + " · " + fmt(h.monto) + " pagados</strong><span>Bono " + fmt(h.bono) + "</span><span>" +
+      (h.logrado ? "Ya llegaste a este hito." : "Faltan " + fmt(h.falta) + " de membresía pagada.") + "</span>";
+  }
   function cargarMembresia() {
     var acum = document.getElementById("memAcumulado"), saldo = document.getElementById("memSaldo");
     api({ accion: "mi_membresia" }).then(function (res) {
@@ -5462,25 +5517,31 @@
       var rel = document.getElementById("memRelleno");
       // La barra siempre dibuja el tope real ($200.000) y marca el umbral del bono de los primeros 3 meses.
       var escala = Number(res.tope_real) || res.tope;
-      rel.style.width = Math.min(100, Math.round(res.acumulado / escala * 100)) + "%";
+      var pctActual = Math.min(100, Math.round(res.acumulado / escala * 100));
+      rel.style.width = "0%"; requestAnimationFrame(function () { rel.style.width = pctActual + "%"; });   // progreso animado
       // Hitos del bono (primeros 3 meses): marca naranja en la barra, el bono arriba y la membresía pagada que lo alcanza abajo.
-      var conBono = !!res.con_devolucion, barra = rel.parentNode, arriba = document.getElementById("memHitosArriba"), abajo = document.getElementById("memHitosAbajo");
+      var conBono = !!res.con_devolucion, barra = rel.parentNode, tramos = document.getElementById("memTramos");
       [].forEach.call(barra.querySelectorAll(".mem-marca"), function (x) { x.remove(); });
-      arriba.textContent = ""; abajo.textContent = "";
-      var ratioBono = res.tope ? (Number(res.bono_maximo) || 0) / Number(res.tope) : 0;
-      var hitos = conBono && res.bono_desde_membresia ? [res.bono_desde_membresia, Math.round(escala / 2), escala] : [escala];
-      function etiqueta(cont, valor, texto, ultimo) {
-        var sp = document.createElement("span"); sp.textContent = texto; sp.style.left = Math.round(valor / escala * 100) + "%";
-        if (ultimo) sp.className = "fin";
-        cont.appendChild(sp);
-      }
-      var cero = document.createElement("span"); cero.className = "ini"; cero.style.left = "0"; cero.textContent = fmt(0); abajo.appendChild(cero);
-      hitos.forEach(function (h, i) {
-        var ultimo = i === hitos.length - 1;
-        if (conBono && !ultimo) { var mk = document.createElement("div"); mk.className = "mem-marca"; mk.style.left = Math.round(h / escala * 100) + "%"; barra.appendChild(mk); }
-        if (conBono) etiqueta(arriba, h, fmt(Math.round(h * ratioBono)), ultimo);
-        etiqueta(abajo, h, fmt(h), ultimo);
+      tramos.textContent = "";
+      // Hitos del bono: puntos tocables sobre la barra (abren un detalle breve), marcador del monto actual y chip «Faltan $X pesos»; abajo, cada hito en una fila.
+      function fila(etq, valor) { var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); d.className = "mem-fila"; a.textContent = etq; b.textContent = valor; d.appendChild(a); d.appendChild(b); tramos.appendChild(d); }
+      var hs = estadoHitos(res), pista = document.getElementById("memPista"), chip = document.getElementById("memChip"), det = document.getElementById("memDetalle");
+      [].forEach.call(pista.querySelectorAll(".mem-punto, .mem-actual"), function (x) { x.remove(); });
+      det.hidden = true;
+      hs.forEach(function (h) {
+        if (conBono) {
+          var bt = document.createElement("button"); bt.type = "button"; bt.className = "mem-punto" + (h.logrado ? " logrado" : "");
+          bt.style.left = "calc(10px + (100% - 20px) * " + (h.pct / 100) + ")";
+          bt.setAttribute("aria-label", "Hito de " + fmt(h.monto) + ": " + (h.logrado ? "logrado" : "pendiente"));
+          bt.appendChild(document.createElement("i"));
+          bt.addEventListener("click", function () { pintarDetalleHito(h); });
+          pista.appendChild(bt);
+          fila("Con " + fmt(h.monto) + " pagados", "Bono " + fmt(h.bono));
+        } else fila("Tope de membresía", fmt(h.monto));
       });
+      var mk = document.createElement("div"); mk.className = "mem-actual"; mk.style.left = "calc(10px + (100% - 20px) * " + (pctActual / 100) + ")"; pista.appendChild(mk);
+      var prox = hs.filter(function (x) { return !x.logrado; })[0];
+      chip.hidden = !conBono; chip.textContent = prox ? "Faltan " + fmt(prox.falta) : "Bono al máximo";
       barra.setAttribute("aria-valuemax", String(escala)); barra.setAttribute("aria-valuenow", String(Math.min(escala, res.acumulado || 0)));
       barra.setAttribute("aria-valuetext", "Llevas pagados " + fmt(res.acumulado || 0) + " de " + fmt(escala) + " de membresía" + (conBono ? ", bono de " + fmt(res.bono || 0) : ""));
       // Lo del mes, en hechos (pesos): ganado, membresía pagada y bono. Cada dato vive aquí; la barra y la meta van debajo.
@@ -5488,11 +5549,10 @@
         '<div class="mem-fila"><span>Membresía pagada</span><span>' + fmt(res.acumulado || 0) + '</span></div>' +
         (res.con_devolucion ? '<div class="mem-fila"><span>Bono por objetivo</span><span>' + fmt(res.bono || 0) + '</span></div>' : "");
       document.getElementById("memBonoTexto").innerHTML = conBono
-        ? "<strong>Bono por objetivo" + (res.bono_hasta ? " (hasta el " + fechaCorta(res.bono_hasta) + ")" : "") + "</strong><br>" + escapar(textoBonoObjetivo(res))
-        : (res.bono_desde ? "Tu bono por objetivo empieza el " + fechaCorta(res.bono_desde) + " y dura 3 meses." : "");
+        ? "<strong>Bono por objetivo" + (res.bono_hasta ? " (hasta el " + fechaCorta(res.bono_hasta) + ")" : "") + "</strong>"
+        : (res.bono_desde ? "Tu bono por objetivo empieza el " + fechaCorta(res.bono_desde) + "." : "");
       rel.classList.toggle("lleno", !!res.liberado);
-      acum.textContent = res.liberado ? "Llegaste al tope de " + fmt(res.tope) + ": el resto del mes pagas 0 %."
-        : "Este mes llevas " + fmt(res.acumulado) + " de " + fmt(res.tope) + ". Suma " + fmt(res.falta) + " más y el resto del mes pagas 0 %.";
+      acum.textContent = res.liberado ? "Pagas 0 % el resto del mes." : "Faltan " + fmt(res.falta) + " para pagar 0 % el resto del mes.";
       saldo.innerHTML = textoSaldoMembresia(res);
       saldo.classList.toggle("debe", res.saldo < 0);
       document.getElementById("memUltimas").innerHTML = (res.ultimas || []).length ? '<div class="flota-titulo">Últimas transferencias</div>' +
@@ -6822,6 +6882,27 @@
   /* ---------- Editar el viaje ----------
      Si el viaje cambió (destino o paradas), el avance guardado en el teléfono se vuelve a ubicar: se cuentan las
      paradas ya pasadas que siguen en la ruta nueva, así la tarjeta no apunta a otro lugar. */
+  /* Ruta nueva o destino editado: tras «Editar viaje» la ruta de navegación guardada y el tramo dibujado
+     ya no valen. Se descartan y se vuelve a pedir hacia el punto de ahora; el mapa se redibuja con el camino nuevo. */
+  var firmasRuta = {};
+  function firmaRutaPedido(p) {
+    return [p.destino || "", p.destino_regreso || "", p.paradas || "", typeof p.puntos_ruta === "string" ? p.puntos_ruta : JSON.stringify(p.puntos_ruta || "")].join("|");   // sin polilinea_actual: la publica el propio conductor y el servidor la recalcula por GPS; incluirla causaba un bucle de pedidos de ruta
+  }
+  function revisarCambioDeRuta(pedidos) {
+    (pedidos || []).forEach(function (p) {
+      var f = firmaRutaPedido(p), prev = firmasRuta[p.pedido_id];
+      firmasRuta[p.pedido_id] = f;
+      if (prev === undefined || prev === f) return;
+      viajeMapa.tramoPts = null; viajeMapa.tramoPara = ""; viajeMapa.tramoClave = ""; viajeMapa.clave = ""; viajeMapa.desvioEn = 0;
+      if (viajeMapa.linea) { try { viajeMapa.linea.setMap(null); } catch (e) {} viajeMapa.linea = null; }
+      if (nav) {
+        var m = modeloTarjeta(p), pt = m && m.punto;
+        if (pt) nav.dest = pt;
+        nav.ultimaConsulta = 0; nav.pidiendo = false;
+        pedirRutaNav();
+      }
+    });
+  }
   function reubicarTramoSiCambio(p) {
     if (!p.inicio_viaje_en) return;
     var dirs = puntosDelViaje(p).map(function (x) { return x.dir; }), clave = "rumbo_puntos_" + p.pedido_id, prev = null;
@@ -7495,14 +7576,18 @@
   /* Línea de información sobre el botón (patrón de referentes de mercado): "3 min · 1,2 km" y "Llegar por Judith". El tiempo y la distancia salen de eta_a_pedido
      (hasta la recogida); en las demás etapas solo se dice con quién va. Se pide cada 60 s o si el auto se movió más de 200 m. */
   var etaInfo = {};
+  // La barra de abajo no repite lo que la tarjeta de arriba ya dice («Con Natalia» aparecía dos veces).
+  function infoRedundante(texto, sub) { texto = String(texto || "").toLowerCase(); return !!texto && String(sub || "").toLowerCase().indexOf(texto) !== -1; }
   function actualizarInfoViaje(p, m) {
     var info = document.getElementById("tvInfo"), quien = nomP(p.nombre || "el pasajero");
     var enRecogida = m.etapa === "recoger";
-    document.getElementById("tvInfoQuien").textContent = enRecogida ? "Llegar por " + quien : m.etapa === "recogida" ? "Esperando a " + quien : m.etapa === "pago" ? "Viaje terminado" : "Con " + quien;
+    var quienTxt = enRecogida ? "Llegar por " + quien : m.etapa === "recogida" ? "Esperando a " + quien : m.etapa === "pago" ? "Viaje terminado" : "Con " + quien;
     var e = etaInfo[p.pedido_id] || (etaInfo[p.pedido_id] = {});
-    document.getElementById("tvInfoEta").textContent = enRecogida && e.texto ? e.texto : "";
-    document.getElementById("tvInfoEta").hidden = !(enRecogida && e.texto);
-    info.hidden = m.etapa === "pago";   // en el cobro la tarjeta de arriba ya dice «Viaje terminado»: sin la barra repetida de abajo
+    var hayEta = !!(enRecogida && e.texto), redun = enRecogida || infoRedundante(quienTxt, m.sub);
+    document.getElementById("tvInfoQuien").textContent = redun ? "" : quienTxt;
+    document.getElementById("tvInfoEta").textContent = hayEta ? e.texto : "";
+    document.getElementById("tvInfoEta").hidden = !hayEta;
+    info.hidden = m.etapa === "pago" || (redun && !hayEta);   // en el cobro la tarjeta de arriba ya dice «Viaje terminado»: sin la barra repetida de abajo
     var nav = document.getElementById("tvNavegar"), ir = document.getElementById("tvIr");
     nav.hidden = !m.nav || m.etapa === "pago";
     document.getElementById("tvNavegarTx").textContent = "Navegar";
@@ -8214,12 +8299,24 @@
     setTimeout(mostrarChipBono, 800);   // terminó un viaje: se ve si el bono subió
     if (id) abrirCalificarPasajero(id);
   });
-  function finalizarViaje(pedidoId, forma, boton) {
+  // «Sistema ocupado» o tiempo agotado al finalizar: el servidor suele estar cerrando el viaje. Se reintenta solo 2 veces cada 5 s con un aviso tranquilo
+  // (nunca «Error»); si el servidor contesta ya_finalizado, va directo al resumen de cobro.
+  function esErrorOcupado(e) { return /ocupado|tiempo|timeout|reintenta/i.test(String(e || "")); }
+  function avisoCerrando(ver) { var a = document.getElementById("avisoCerrando"); if (a) a.hidden = !ver; }
+  function finalizarViaje(pedidoId, forma, boton, intento) {
+    intento = intento || 0;
     boton.disabled = true;
     var cuerpo = { accion: "finalizar_pedido", pedido_id: pedidoId };
     if (forma) cuerpo.forma_pago = forma;
+    var reintentar = function () { avisoCerrando(true); setTimeout(function () { finalizarViaje(pedidoId, forma, boton, intento + 1); }, 5000); };
     apiPost(cuerpo).then(function (res) {
-      if (!res.ok) { rbAlerta("Error: " + res.error); boton.disabled = false; return; }
+      if (!res.ok) {
+        if (esErrorOcupado(res.error) && intento < 2) { reintentar(); return; }
+        avisoCerrando(false); boton.disabled = false;
+        rbAlerta(esErrorOcupado(res.error) ? "Estamos cerrando el viaje. Si no ves el cobro en unos segundos, toca «Finalizar viaje» de nuevo." : "Error: " + res.error);
+        return;
+      }
+      avisoCerrando(false);   // res.ya_finalizado: el servidor ya lo había cerrado; llega el mismo resumen y se muestra directo, sin reintentos
       cerrarCierre();
       // Qué hacer ahora según cómo pagará el pasajero (la eligió él al pedir). Con el precio cerrado en ciudad el monto es lo cotizado.
       var aCobrar = res.total_cobrar || res.total_final;   // lo que paga el pasajero: lo que el conductor cobra en efectivo o recibe por transferencia
@@ -8231,7 +8328,10 @@
       mostrarCobro(pedidoId, ped && ped.nombre ? String(ped.nombre).split(" ")[0] : "El pasajero", fp, aCobrar, queHacer, "", nota);
       document.getElementById("listaEnCurso").dataset.ids = ""; // fuerza redibujo
       cargarViajesEnCurso();
-    }).catch(function (err) { rbAlerta(TEXTO_SIN_CONEXION); boton.disabled = false; });
+    }).catch(function (err) {
+      if (intento < 2) { reintentar(); return; }
+      avisoCerrando(false); rbAlerta(TEXTO_SIN_CONEXION); boton.disabled = false;
+    });
   }
 
   function pedidoCard(p) {
@@ -8602,9 +8702,11 @@
         mapasPorPedido = {};
       }
       res.pedidos.forEach(function (p) {
-        if (p.polilinea) rutasPorPedido[p.pedido_id] = p.polilinea; else delete rutasPorPedido[p.pedido_id];
-        if (p.estado === "CONFIRMADO") dibujarRutaPedido(p.pedido_id);
+        var codRuta = p.polilinea_actual || p.polilinea;   // la ruta actual del servidor (si el conductor cambió de camino) manda sobre la cotizada
+        if (codRuta) rutasPorPedido[p.pedido_id] = codRuta; else delete rutasPorPedido[p.pedido_id];
       });
+      revisarCambioDeRuta(res.pedidos);
+      res.pedidos.forEach(function (p) { if (p.estado === "CONFIRMADO") dibujarRutaPedido(p.pedido_id); });
       pedirEtas();
       pintarTarjetaViaje();
       atenderCambiosDeViaje(res.pedidos);
@@ -8730,7 +8832,7 @@
     var m = mapasPorPedido[pedidoId];
     if (!m) {
       cont.classList.add("activo");
-      var mapa = new google.maps.Map(cont, { zoom: 14, center: centro, disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual() });
+      var mapa = new google.maps.Map(cont, { zoom: 14, center: centro, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() });
       m = { mapa: mapa, marcador: null, linea: null };
       mapasPorPedido[pedidoId] = m;
     }
@@ -9469,7 +9571,7 @@
       if (!r || !r.ok || !r.resumen || !r.resumen.hoy) { ultimoResumenMes = 0; return; }
       pintarResumenMenu(r.resumen);
       var d0 = new Date(), hoyTxt = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2);
-      document.getElementById("tabFacturado").textContent = fmt(r.resumen.hoy.ganancia);
+      kpiMonto(document.getElementById("tabFacturado"), fmt(r.resumen.hoy.ganancia));
       document.getElementById("tabViajes").textContent = String(r.resumen.hoy.viajes);
       viajesHoyCant = r.resumen.hoy.viajes || 0;
       var hoyViajes = (r.historial || []).filter(function (v) { var f = new Date(v.fecha); return !isNaN(f.getTime()) && f.getFullYear() + "-" + ("0" + (f.getMonth() + 1)).slice(-2) + "-" + ("0" + f.getDate()).slice(-2) === hoyTxt; });
@@ -9478,6 +9580,11 @@
         return '<div class="mv-item"><div class="mv-fila"><strong>' + escapar(hora) + '</strong><span>' + escapar(fmt(v.monto)) + '</span></div><div class="mv-ruta">' + escapar(v.origen) + ' → ' + escapar(v.destino) + '</div></div>';
       }).join("") : "";
     }).catch(function () { ultimoResumenMes = 0; });
+  }
+  // Monto de una tarjeta: «$6.420» grande y «pesos» debajo (la palabra completa no cabía y se cortaba como «$6.420 pe…»).
+  function kpiMonto(el, texto) {
+    var m = /^(.*\S)\s+pesos$/.exec(String(texto));
+    if (m) el.innerHTML = m[1] + '<small class="kpi-un">pesos</small>'; else el.textContent = texto;
   }
   // «Buscando viajes» con movimiento mientras está conectado y disponible; quieto y sin ruido cuando está desconectado. Los textos rotan para dar expectativa.
   var buscTimer = null, buscIdx = 0;
@@ -9619,7 +9726,7 @@
         else texto.textContent = "No se pudo cargar el mapa. Revisa tu conexión.";
         return;
       }
-      mapaEspera = new google.maps.Map(lienzo, { zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual() });
+      mapaEspera = new google.maps.Map(lienzo, { zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() });
       aviso.classList.add("oculto");
       if (MODO === "admin") { pintarFlota(); return; }   // el administrador ve la flota, no su propio auto
       pintarMiPosicionEspera();   // si ya hay posición, se ve de inmediato

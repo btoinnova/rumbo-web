@@ -4,72 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Seguimiento de viaje — Rumbo</title>
-<link rel="icon" type="image/png" href="img/favicon-pasajero-192.png?v=65">
-<link rel="apple-touch-icon" href="img/favicon-pasajero-192.png?v=65">
+<link rel="icon" type="image/png" href="img/favicon-pasajero-192.png?v=70">
+<link rel="apple-touch-icon" href="img/favicon-pasajero-192.png?v=70">
 <!-- Página pública, SIN login: la comparte un pasajero de Rumbo para que
      alguien sin la app (o sin cuenta) vea el auto en vivo. No vive dentro
      de la app compilada — se hostea junto al resto del mirror público en
      GitHub Pages (rumbo-web). Nunca expone datos del pasajero, solo lo
      necesario para seguir el viaje: ver seguimientoPublico() en el backend. -->
 <style>
+  @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/IBMPlexSans-latin.woff2") format("woff2"); }
+  /* Mismo formato que las apps (13-nov-2026): tarjetas de 8 px con borde de 1 px, filas etiqueta-valor, paleta petróleo + turquesa, sombras nulas. */
   :root {
-    --bg: #F2F4F5; --surface: #FFFFFF; --surface-2: #F4F8F9;
-    --border: #DCE6E9; --text: #101A20; --text-2: #55666D; --text-3: #859097;
-    --primary: #11304A; --primary-ink: #FFFFFF;
+    --bg: #F2F4F5; --surface: #FFFFFF; --surface-2: #F2F4F5;
+    --border: #D9DFE3; --text: #0A2236; --text-2: #4A5462; --text-3: #66717D;
+    --primary: #11304A; --primary-ink: #FFFFFF; --turq: #14B8C4;
     --accent: #0B7A4B; --accent-soft: #E6F4ED;
-    --warn: #9A6B00; --warn-soft: #FBF1DC;
-    --danger: #B3392B; --danger-soft: #FBEDEB;
+    --warn: #7A4B00; --warn-soft: #FFF1D0;
+    --danger: #8A2C20; --danger-soft: #FBE6E3;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.4;
   }
   header {
-    background: var(--primary); color: var(--primary-ink);
-    padding: 18px 16px; font-size: 17px; font-weight: 700;
-    border-bottom: 2px solid #0EA5B0; /* turquesa de la marca */
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px;
+    background: var(--primary); color: var(--primary-ink); border-bottom: 2px solid var(--turq);
   }
+  header img { height: 24px; width: auto; display: block; }
+  header span { font-size: 15px; font-weight: 500; color: #B7C6D2; }
   main { max-width: 480px; margin: 0 auto; padding: 16px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px; margin-bottom: 14px;
-  }
-  #mapa { width: 100%; height: 320px; border-radius: 12px; background: var(--surface-2); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  #mapa { width: 100%; height: 320px; border-radius: 8px; background: var(--surface-2); }
+  #cardMapa { padding: 0; overflow: hidden; }
   .estado {
-    display: inline-block; padding: 5px 12px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; margin-bottom: 10px;
+    display: inline-block; padding: 4px 12px; border-radius: 99px;
+    font-size: 15px; font-weight: 600; margin-bottom: 8px;
   }
   .estado.pendiente { background: var(--warn-soft); color: var(--warn); }
   .estado.confirmado { background: var(--accent-soft); color: var(--accent); }
   .estado.completado { background: var(--surface-2); color: var(--text-2); }
   .estado.error { background: var(--danger-soft); color: var(--danger); }
-  .ruta-linea { font-size: 14.5px; margin: 4px 0; }
-  .ruta-linea b { color: var(--text-3); font-weight: 600; }
-  .conductor { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-  .conductor-nombre { font-weight: 700; font-size: 15px; }
-  .conductor-auto { font-size: 13.5px; color: var(--text-2); }
-  .nota { font-size: 13px; color: var(--text-3); text-align: center; padding: 24px 8px; }
+  .fila { display: flex; gap: 16px; padding: 10px 0; border-top: 1px dashed var(--border); }
+  .fila:first-of-type { border-top: 0; }
+  .et { flex: none; width: 88px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); padding-top: 3px; }
+  .val { flex: 1; min-width: 0; font-size: 16px; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+  .conductor { flex-direction: column; }
+  .etapas { display: grid; gap: 4px; margin: 4px 0 8px; }
+  .etapas i { display: block; height: 2px; background: var(--border); }
+  .etapas i.on { background: var(--turq); }
+  .etapas span { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--text-3); }
+  .etapas span.act { color: var(--text); font-weight: 600; }
+  .leyenda { display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 16px 14px; font-size: 14px; color: var(--text-2); }
+  .leyenda b { display: inline-block; width: 22px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 4px solid var(--turq); }
+  .etapas[hidden], .leyenda[hidden] { display: none; }
+  .leyenda b.vuelta { border-top: 4px dotted var(--primary); }
+  .nota { font-size: 15px; color: var(--text-3); text-align: center; padding: 24px 8px; }
+  .by { margin: 8px 0 24px; text-align: center; font-size: 14px; color: #4E5A6C; }
 </style>
 </head>
 <body>
-  <header>Rumbo — Seguimiento de viaje</header>
+  <header><img src="img/rumbo-palabra-minuscula-blanco.png" alt="Rumbo"><span>Seguimiento</span></header>
   <main>
     <div class="card">
       <span class="estado pendiente" id="estado">Cargando...</span>
-      <div class="ruta-linea"><b>Desde:</b> <span id="origen">—</span></div>
-      <div class="ruta-linea"><b>Hasta:</b> <span id="destino">—</span></div>
+      <div class="etapas" id="etapas" hidden></div>
+      <div class="fila" id="filaEta" style="display:none;"><span class="et">Llegada</span><span class="val" id="eta"></span></div>
+      <div class="fila"><span class="et">Salida</span><span class="val" id="origen">—</span></div>
+      <div class="fila"><span class="et">Destino</span><span class="val" id="destino">—</span></div>
       <div class="conductor" id="conductorInfo" style="display:none;">
-        <div>
-          <div class="conductor-nombre" id="conductorNombre"></div>
-          <div class="conductor-auto" id="conductorAuto"></div>
-        </div>
+        <div class="fila"><span class="et">Conductor</span><span class="val" id="conductorNombre"></span></div>
+        <div class="fila"><span class="et">Vehículo</span><span class="val" id="conductorAuto"></span></div>
       </div>
     </div>
     <div class="card" id="cardMapa" style="display:none;">
       <div id="mapa"></div>
+      <div class="leyenda" id="leyenda" hidden><span><b></b>Ida</span><span><b class="vuelta"></b>Vuelta</span></div>
     </div>
     <p class="nota" id="notaVacia" style="display:none;">Este link de seguimiento ya no está disponible (el viaje terminó hace tiempo o el link es incorrecto).</p>
+    <p class="by">by BTo Innova soluciones</p>
   </main>
 
 <script>
@@ -149,19 +162,65 @@
   window.alGoogleMapsListo = function () {
     googleListo = true;
     mapa = new google.maps.Map(document.getElementById("mapa"), {
-      zoom: 13, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
+      zoom: 13, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual()
     });
   };
 
-  function dibujarRuta(polilinea) {
-    if (!mapa || linea || !polilinea || !google.maps.geometry) return;
+  // Al pasajero solo se le muestra el primer nombre del conductor (sin apellido).
+  function primerNombre(n) { return String(n == null ? "" : n).trim().split(/\s+/)[0] || ""; }
+  var lineasRuta = [], polilineaPintada = "", cortePintado = -1;
+  // Ruta de ida: lo recorrido atenuado y lo que falta resaltado desde el auto; si el conductor cambia de camino (otra polilínea) se redibuja entera.
+  function dibujarRuta(polilinea, pos) {
+    if (!mapa || !polilinea || !google.maps.geometry) return;
     var puntos = google.maps.geometry.encoding.decodePath(polilinea);
     if (!puntos.length) return;
-    new google.maps.Polyline({ map: mapa, path: puntos, strokeColor: "#9A3412", strokeOpacity: 0.45, strokeWeight: 10, zIndex: 1 });
-    linea = new google.maps.Polyline({ map: mapa, path: puntos, strokeColor: "#F97316", strokeOpacity: 1, strokeWeight: 6, zIndex: 2 });
-    var limites = new google.maps.LatLngBounds();
-    puntos.forEach(function (p) { limites.extend(p); });
-    mapa.fitBounds(limites, 30);
+    var corte = 0;
+    if (pos) {   // punto de la ruta más cercano al auto
+      var mejor = Infinity, auto = new google.maps.LatLng(pos.lat, pos.lng);
+      puntos.forEach(function (p, i) { var d = google.maps.geometry.spherical.computeDistanceBetween(p, auto); if (d < mejor) { mejor = d; corte = i; } });
+    }
+    var cambio = polilinea !== polilineaPintada;
+    if (!cambio && corte === cortePintado) return;
+    lineasRuta.forEach(function (l) { l.setMap(null); }); lineasRuta = [];
+    polilineaPintada = polilinea; cortePintado = corte;
+    if (corte > 0) lineasRuta.push(new google.maps.Polyline({ map: mapa, path: puntos.slice(0, corte + 1), strokeColor: "#9FB8C2", strokeOpacity: 0.7, strokeWeight: 5, zIndex: 1 }));   // recorrido, atenuado
+    var resto = puntos.slice(corte);
+    lineasRuta.push(new google.maps.Polyline({ map: mapa, path: resto, strokeColor: "#0E7C86", strokeOpacity: 0.35, strokeWeight: 10, zIndex: 1 }));
+    linea = new google.maps.Polyline({ map: mapa, path: resto, strokeColor: "#14B8C4", strokeOpacity: 1, strokeWeight: 6, zIndex: 2 });
+    lineasRuta.push(linea);
+    if (cambio) {
+      var limites = new google.maps.LatLngBounds();
+      puntos.forEach(function (p) { limites.extend(p); });
+      mapa.fitBounds(limites, 44);
+    }
+  }
+  // Vuelta (solo viajes de ida y vuelta, si el servidor manda la ruta): punteada y en petróleo para no confundirla con la ida.
+  var lineaVuelta = null;
+  function dibujarVuelta(polilinea) {
+    if (!mapa || lineaVuelta || !polilinea || !google.maps.geometry) return;
+    var puntos = google.maps.geometry.encoding.decodePath(polilinea);
+    if (!puntos.length) return;
+    lineaVuelta = new google.maps.Polyline({ map: mapa, path: puntos, strokeColor: "#11304A", strokeOpacity: 0, zIndex: 2,
+      icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 1, strokeColor: "#11304A", scale: 3 }, offset: "0", repeat: "12px" }] });
+    document.getElementById("leyenda").hidden = false;
+  }
+  // Etapas del viaje: Recoger → En viaje → (Vuelta) → Llegada. Con ida y vuelta se agrega «Vuelta».
+  function pintarEtapas(res) {
+    var el = document.getElementById("etapas");
+    if (res.estado === "PENDIENTE" || res.estado === "SIN_CONDUCTOR" || res.estado === "CANCELADO") { el.hidden = true; return; }
+    var nombres = res.ida_vuelta ? ["Recoger", "En viaje", "Vuelta", "Llegada"] : ["Recoger", "En viaje", "Llegada"];
+    var act = res.estado === "COMPLETADO" ? nombres.length - 1 : !res.viaje_iniciado ? 0 : (res.ida_vuelta && res.etapa === "REGRESO") ? 2 : 1;
+    var a = "", b = "";
+    nombres.forEach(function (n, i) { a += '<i class="' + (i <= act ? "on" : "") + '"></i>'; b += '<span class="' + (i === act ? "act" : "") + '">' + n + '</span>'; });
+    el.style.gridTemplateColumns = "repeat(" + nombres.length + ", 1fr)";
+    el.innerHTML = a + b; el.hidden = false;
+  }
+  function pintarEta(res) {
+    var fila = document.getElementById("filaEta"), min = Number(res.eta_min);
+    if (res.estado !== "CONFIRMADO" || !(min >= 0) || res.eta_min === null || res.eta_min === undefined) { fila.style.display = "none"; return; }
+    var txt = min >= 60 ? Math.floor(min / 60) + " h " + (min % 60) + " min" : min + " min";
+    if (Number(res.km_restantes) > 0) txt += " · " + String(res.km_restantes).replace(".", ",") + " km";
+    document.getElementById("eta").textContent = txt; fila.style.display = "flex";
   }
 
   // Origen (verde), paradas numeradas (ámbar) y destino (oscuro).
@@ -179,7 +238,7 @@
         map: mapa, position: { lat: pt.lat, lng: pt.lng }, zIndex: 0,
         title: esOrigen ? "Salida" : esDestino ? "Destino" : "Parada " + i,
         icon: { path: google.maps.SymbolPath.CIRCLE, scale: esOrigen || esDestino ? 8 : 11,
-          fillColor: esOrigen ? "#16A34A" : esDestino ? "#16333F" : "#B45309", fillOpacity: 1, strokeColor: "#FFFFFF", strokeWeight: 2.5 }
+          fillColor: esOrigen ? "#FFFFFF" : esDestino ? "#EF6D19" : "#11304A", fillOpacity: 1, strokeColor: esOrigen ? "#11304A" : "#FFFFFF", strokeWeight: esOrigen ? 3 : 2.5 }
       };
       if (!esOrigen && !esDestino) op.label = { text: String(i), color: "#FFFFFF", fontWeight: "700", fontSize: "12px" };
       marcadoresPuntos.push(new google.maps.Marker(op));
@@ -213,10 +272,11 @@
     }
     estadoEl.textContent = e[0];
     estadoEl.className = "estado " + e[1];
+    pintarEtapas(res); pintarEta(res);
 
     if (res.conductor) {
       document.getElementById("conductorInfo").style.display = "flex";
-      document.getElementById("conductorNombre").textContent = "Conductor: " + res.conductor.nombre;
+      document.getElementById("conductorNombre").textContent = primerNombre(res.conductor.nombre);
       var auto = [res.conductor.vehiculo_marca, res.conductor.vehiculo_modelo, res.conductor.vehiculo_color].filter(Boolean).join(" · ");
       if (res.conductor.vehiculo_patente) auto += (auto ? " — " : "") + res.conductor.vehiculo_patente;
       document.getElementById("conductorAuto").textContent = auto;
@@ -227,10 +287,11 @@
       cargarGoogleMaps();
       var intento = function () {
         if (!googleListo) { setTimeout(intento, 400); return; }
-        dibujarRuta(res.polilinea);
+        var pos = res.ubicacion ? { lat: Number(res.ubicacion.lat), lng: Number(res.ubicacion.lng) } : null;
+        dibujarRuta(res.polilinea, pos);
+        dibujarVuelta(res.polilinea_regreso);
         dibujarPuntos(res.puntos);
         if (res.ubicacion) {
-          var pos = { lat: Number(res.ubicacion.lat), lng: Number(res.ubicacion.lng) };
           if (!marcadorAuto) marcadorAuto = new google.maps.Marker({ map: mapa, icon: iconoAuto(0), zIndex: 3 });
           moverAuto(marcadorAuto, pos);
           if (!linea) mapa.setCenter(pos);

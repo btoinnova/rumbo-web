@@ -1592,10 +1592,10 @@
     .viaje-monto { flex: none; font-size: 17px; font-weight: 700; color: #11304A; white-space: nowrap; }
     /* En viaje (pasajero): conductor, vehículo y patente en filas; avance en tarjeta; acciones en chips uniformes; «Cancelar viaje» al final */
     body.pas-pantalla #segHoja .pasos { margin: 0 0 16px; padding: 12px 8px 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
-    body.pas-pantalla .conductor-banner { display: block; padding: 4px 16px; margin: 0 0 12px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
+    body.pas-pantalla .conductor-banner { display: block; flex-direction: column; align-items: stretch; gap: 0; box-sizing: border-box; min-width: 0; padding: 4px 16px; margin: 0 0 12px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
     body.pas-pantalla .conductor-banner .cond-av { display: none; }
-    body.pas-pantalla .conductor-banner img { display: block; width: 100%; max-height: 120px; object-fit: cover; border-radius: 8px; margin: 12px 0 4px; }
-    body.pas-pantalla .conductor-banner > div:last-child { display: flex; flex-direction: column; }
+    body.pas-pantalla .conductor-banner img { display: block; flex: none; align-self: stretch; box-sizing: border-box; width: 100%; height: 96px; max-height: 120px; object-fit: contain; border-radius: 8px; margin: 12px 0 4px; }
+    body.pas-pantalla .conductor-banner > div:last-child { display: flex; flex-direction: column; min-width: 0; align-self: stretch; }
     body.pas-pantalla .conductor-banner .nombre, body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond), body.pas-pantalla .conductor-banner .patente { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 10px 0; font-size: 16px; color: #11304A; background: transparent; border-radius: 0; letter-spacing: 0; }
     body.pas-pantalla .conductor-banner .nombre::before { content: "Conductor"; font-weight: 400; color: #5B6B7A; }
     body.pas-pantalla .conductor-banner .nombre span { margin: 0 0 0 auto !important; color: #11304A !important; font-size: 15px !important; font-weight: 600 !important; }
@@ -1608,6 +1608,15 @@
     #accionesSeg .btn, #btnEditarViaje, #btnTerminarViaje, #btnCambiarConductor { min-height: 48px; padding: 0 12px; font-size: 15px; font-weight: 600; border-radius: 8px; border: 1px solid #D5DEE5; background: #fff; color: #11304A; box-shadow: none; margin: 0 0 8px; }
     #btnCancelarViaje { min-height: 48px; border-radius: 8px; background: #fff; color: #B3261E; border: 1px solid #E7B9B5; box-shadow: none; font-size: 15px; margin-top: 12px; }
     #cardRecorrido { padding: 4px 16px; }
+    /* Editar viaje (pasajero): mismo lenguaje (campos con borde de 1 px, botones de 52 px radio 8, valor en fila corta) */
+    #modalEditarViaje .modal-opc-hoja { padding: 16px; }
+    #modalEditarViaje input { border: 1px solid #D5DEE5; border-radius: 8px; min-height: 52px; background: #fff; }
+    #modalEditarViaje .btn { min-height: 52px; border-radius: 8px; width: 100%; font-size: 16px; }
+    #modalEditarViaje #edAgregarParada { background: #fff; border: 1px solid #D5DEE5; color: #11304A; }
+    #modalEditarViaje .btn-secundario { background: #fff; border: 1px solid #D5DEE5; color: #11304A; }
+    .ed-precio { margin: 8px 0; padding: 4px 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
+    .ed-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; font-size: 16px; color: #5B6B7A; }
+    .ed-fila b { color: #11304A; font-weight: 700; white-space: nowrap; }
     #viajeDetalleLista { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 4px 16px; margin: 0 0 12px; }
     #viajeDetalleLista > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; font-size: 16px; }
     #viajeDetalleLista > div + div { border-top: 1px dashed #D5DEE5; }
@@ -1618,17 +1627,42 @@
     .menu-lateral-item:not(.menu-pie-item) { min-height: 52px; margin: 0 0 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; font-weight: 600; color: #11304A; }
     .menu-pie-item { min-height: 48px; background: none; border: 0; box-shadow: none; color: #08626A; }
     .menu-lateral-cerrar { border-radius: 8px; }
-    .pagina-cab, .cuenta-cab { padding: 8px 16px; min-height: 56px; background: #fff; border-bottom: 1px solid #D5DEE5; }
+    .pagina-cab, .cuenta-cab { padding: 8px 16px; min-height: 56px; background: transparent; border-bottom: 0; }
     .pagina-cab h3, .cuenta-cab h2 { font-size: 18px; font-weight: 700; color: #11304A; }
-    .pagina-cab button, .cuenta-cab button { border-radius: 8px; }
+    .pagina-cab button, .cuenta-cab button { border-radius: 8px; background: #fff; border: 1px solid #D5DEE5; }
     .modal-opc.pagina, .modal-opc.pagina .modal-opc-hoja, body.cta-solo { background: #F3F7FA; }
     .viaje-fila, .msg-fila, .pago-opcion, .lugar-item { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); margin-bottom: 12px; padding: 12px 16px; }
     .viaje-fila { display: flex; align-items: center; gap: 12px; }
     .viaje-fila > div:first-child { flex: 1; min-width: 0; }
     .viaje-ruta, .viaje-detalle { font-size: 15px; }
     #vistaCuenta .card, .cta-solo .card { background: transparent; border: 0; box-shadow: none; padding: 0; }
+    #vistaCuenta .card:not(:has(.viaje-fila, .msg-fila)) { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; margin-bottom: 12px; }
     .modal-opc.pagina .btn, #vistaCuenta .btn { border-radius: 8px; min-height: 52px; }
   }
+  /* Ruta del viaje, todos los anchos */
+  .ruta-card { margin: 0 0 12px; padding: 4px 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; }
+  .ruta-card:empty { display: none; }
+  .ruta-punto { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: #11304A; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .ruta-punto + .ruta-punto { border-top: 1px dashed #D5DEE5; }
+  .ruta-punto > div { min-width: 0; }
+  .ruta-punto small { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 400; color: #5B6B7A; }
+  .ruta-punto i { flex: none; width: 14px; height: 14px; border-radius: 50%; }
+  .ruta-punto i.sal { background: #14B8C4; box-shadow: 0 0 0 4px #E3F6F8; }
+  .ruta-punto i.des { background: #EF6D19; box-shadow: 0 0 0 4px #FDEADD; }
+  /* Pantalla de pago del pasajero en el formato del menú (13-nov-2026): tarjeta blanca de 8 px, texto a la izquierda, sin mensajes repetidos. Solo estilos. */
+  body.pas-pantalla .fin-viaje { text-align: left; margin: 0 0 12px; padding: 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; }
+  body.pas-pantalla .fin-icono { display: none; }
+  body.pas-pantalla .fin-titulo { margin: 0 0 8px; font-size: 20px; }
+  body.pas-pantalla .fin-viaje .fin-sub { font-size: 15px; color: #5B6B7A; }
+  body.pas-pantalla .fin-total { margin: 2px 0 8px; font-size: 30px; letter-spacing: -.02em; }
+  .fin-viaje:has(~ #cardPago:not([style*="display: none"])) #finSub { display: none; }
+  body.viaje-terminado #segHoja .estado-box { display: none; }
+  body.pas-pantalla .pago-card { padding: 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: none; }
+  body.pas-pantalla .pago-titulo { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #5B6B7A; }
+  body.pas-pantalla .pago-op { min-height: 56px; border-radius: 8px; border-width: 1.5px; }
+  body.pas-pantalla .pago-conf { border-radius: 8px; border-left-width: 3px; }
+  body.pas-pantalla .conductor-banner img { background: #fff; }
+  body.pas-pantalla .wiz-hoja .hoja-asa { margin: 0; }   /* sin márgenes negativos: el asa se pasaba 4 px del borde (a 360 px el relleno es menor que el margen) y daba scroll lateral */
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro, pastillas con punto y hoja del pasajero. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -2008,7 +2042,6 @@
    <div class="modal-opc" id="modalEditarViaje" hidden role="dialog" aria-labelledby="modalEditarTit">
      <div class="modal-opc-hoja">
        <h3 id="modalEditarTit">Editar viaje</h3>
-       <p class="nota" style="margin:0 0 10px;">Cambia el destino o agrega paradas. Para seguir más allá, agrega tu destino actual como parada.</p>
        <div class="campo ruta-input-wrap"><label class="campo-label" for="edOrigen">Salida</label><input type="text" id="edOrigen" autocomplete="off"></div>
        <div id="edParadas"></div>
        <button type="button" class="btn btn-chico" id="edAgregarParada" style="margin:0 0 10px;">+ Agregar parada</button>
@@ -2803,7 +2836,7 @@
   function crearMapaCotizar() {
     var cont = document.getElementById("mapaCotizar");
     if (!cont || mapaCotizar) return;
-    mapaCotizar = new google.maps.Map(cont, {
+    mapaCotizar = new google.maps.Map(cont, { clickableIcons: false,
       zoom: 12, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
     });
     mostrarMiUbicacionCotizar();
@@ -3192,7 +3225,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 98;
+  var APP_VERSION = 99;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -3872,7 +3905,7 @@
       ["Forma de pago", FORMA_TXT[v.forma] || v.forma || ""],
       ["Duración", minTxt(v.minutos_viaje)],
       ["Distancia", kmTxt(v.km_viaje, v.km_medidos === false ? false : true)],
-      ["Conductor", v.conductor || "—"],
+      ["Conductor", primerNombre(v.conductor) || "—"],
       ["Día", ok ? d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "—"],
       ["Hora de inicio", ok ? d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "—"],
       ["Hora de término", horaDe(v.fin)],
@@ -4481,11 +4514,10 @@
     // El peaje de la ruta elegida (la más corta) YA está sumado al valor: se anuncia debajo de la cifra, sin cuentas ni porcentajes. NO se ofrece ninguna alternativa de peaje
     // al pasajero (decisión de Alberto, 31-oct-2026); si no se usa, se descuenta del valor final.
     var inc = document.getElementById("precioIncluye"), desc = document.getElementById("precioDescuento"), pie = document.getElementById("pedirPeaje");
-    var fraseInc = peaje > 0 ? "Incluye " + fmt(peaje) + " de peaje de autopista (ruta más corta" + (idaYVuelta ? ", ida y vuelta" : "") + ")" : "";
-    var fraseDesc = "Si no se usa, se descuenta del valor final.";
+    var fraseInc = peaje > 0 ? "Incluye " + fmt(peaje) + " de peaje. Se descuenta si no se usa." : "";
     inc.hidden = !(peaje > 0); inc.textContent = fraseInc;
-    desc.hidden = !(peaje > 0); desc.textContent = peaje > 0 ? fraseDesc : "";
-    pie.hidden = !(peaje > 0); pie.textContent = peaje > 0 ? fraseInc + ". " + fraseDesc : "";
+    desc.hidden = true; desc.textContent = "";   // una sola nota (antes salía dos veces: en la tarjeta y repetida abajo)
+    pie.hidden = true; pie.textContent = "";
     var partesResumen = [rutaActual.km.toFixed(1) + " km", rutaActual.minutos + " min"];
     document.getElementById("precioResumen").textContent = partesResumen.join(" · ") + (idaYVuelta ? " · ida y vuelta" : "");
 
@@ -5881,6 +5913,8 @@
   function puedeCancelarViaje(res) {
     return res.estado === "PENDIENTE" || (res.estado === "CONFIRMADO" && !res.viaje_iniciado);
   }
+  // Cifra compacta para filas cortas y recuadros: «$6.758» (sin la palabra «pesos»; en frases y filas de detalle va «$6.758 pesos»).
+  function pesosCorto(n) { return "$" + Math.round(Number(n) || 0).toLocaleString("es-CL"); }
   function pesosCancelacion(n) { return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " pesos"; }
   // ahoraMs = reloj del teléfono; se corrige con el desfase medido contra el servidor (r.desfaseMs). Sin la hora de asignación del servidor no se promete «sin costo»: se dice la regla completa.
   // Saldo pendiente por una cancelación (abogado + Alberto, 11-nov-2026): se informa ANTES de pedir, sin sumarlo al valor mostrado; se suma al terminar el viaje. Sin intereses.
@@ -5914,6 +5948,7 @@
   var tycServidor = "", tycVerPendiente = false;
   function clavePolitica() { var s = obtenerSesionPasajero(); return "rumbo_tyc_ok_" + ((s && s.pasajero && s.pasajero.pasajero_id) || ""); }
   function tycPasajeroAlDia() { return tycAlDia(leerLocalSeguro(clavePolitica()), tycServidor, VERSION_POLITICA); }
+  ["modalTyc", "modalMensajeLeer", "modalMensajes", "modalReclamos"].forEach(function (id) { var e = document.getElementById(id); if (e) document.body.appendChild(e); });   // fuera de #vistaCotizar (se oculta con viaje en curso o en Mi cuenta): Ayuda, Términos y Mensajes se abren desde cualquier vista
   document.body.appendChild(document.getElementById("tycNuevo"));   // fuera de la vista de cotizar: se ve desde cualquier pantalla
   document.getElementById("tycNuevoVer").addEventListener("click", function () { tycVerPendiente = true; document.getElementById("tycNuevo").hidden = true; abrirModalOpc("modalTyc"); });
   new MutationObserver(function () { if (document.getElementById("modalTyc").hidden && tycVerPendiente) { tycVerPendiente = false; if (!tycPasajeroAlDia()) document.getElementById("tycNuevo").hidden = false; } }).observe(document.getElementById("modalTyc"), { attributes: true, attributeFilter: ["hidden"] });
@@ -5974,7 +6009,8 @@
       if (!r.ok) { msg.textContent = r.error || "No se pudo calcular."; msg.className = "nota error"; return; }
       msg.textContent = ""; msg.className = "nota";
       var dif = r.diferencia, pr = document.getElementById("edPrecio");
-      pr.innerHTML = "Valor actual " + fmt(r.total_actual) + " → <strong>nuevo " + fmt(r.total_nuevo) + "</strong>" + (dif === 0 ? " (sin cambio)" : dif > 0 ? " (+" + fmt(dif) + ")" : " (−" + fmt(-dif) + ")");
+      pr.innerHTML = '<div class="ed-fila"><span>Valor</span><b id="edValor"></b></div>';   // fila corta «Valor $6.758 → $6.758» (con la diferencia solo si cambia)
+      document.getElementById("edValor").textContent = pesosCorto(r.total_actual) + " → " + pesosCorto(r.total_nuevo) + (dif === 0 ? "" : dif > 0 ? " (+" + pesosCorto(dif) + ")" : " (−" + pesosCorto(-dif) + ")");
       pr.style.display = "block";
       document.getElementById("edEnviar").disabled = false;
     }).catch(function (err) { btn.disabled = false; msg.textContent = TEXTO_SIN_CONEXION; msg.className = "nota error"; });
@@ -6127,6 +6163,8 @@
     if (!(p > 0)) return "";
     return "★ " + p.toFixed(1).replace(".0", "").replace(".", ",") + (n > 0 ? " (" + n + ")" : "");
   }
+  // Al pasajero solo se le muestra el primer nombre del conductor (sin apellido).
+  function primerNombre(n) { return String(n == null ? "" : n).trim().split(/\s+/)[0] || ""; }
   function pintarConductorAsignado(c) {
     aplicarVehiculoConductor(c);   // el auto del mapa = el del conductor asignado
     var clave = [c.conductor_id, c.vehiculo_patente, c.vehiculo_foto_url].join("|");
@@ -6151,7 +6189,7 @@
     textos.appendChild(cabecera);
     var titulo = document.createElement("div");
     titulo.className = "nombre";
-    titulo.textContent = c.nombre;
+    titulo.textContent = primerNombre(c.nombre);
     if (c.calificacion_promedio) {
       var estrella = document.createElement("span");
       estrella.style.cssText = "color:var(--text-3);font-weight:400;font-size:14px;margin-left:6px;";
@@ -6171,7 +6209,7 @@
     tarjeta.style.display = "flex";
     document.getElementById("accionesSeg").style.display = "grid";   // Mensaje · Compartir, con el conductor ya confirmado
     // La ventana del chat muestra con quién se habla y en qué auto viene.
-    document.getElementById("ventanaChatTitulo").textContent = c.nombre || "Tu conductor";
+    document.getElementById("ventanaChatTitulo").textContent = primerNombre(c.nombre) || "Tu conductor";
     document.getElementById("ventanaChatSub").textContent =
       [auto, c.vehiculo_patente ? "Patente " + c.vehiculo_patente : ""].filter(Boolean).join(" · ") || "Chat del viaje";
   }
@@ -7205,7 +7243,7 @@ function svgAuto(rumbo, color, tipo) {
   }
 
   function crearMapaConductor() {
-    mapa = new google.maps.Map(document.getElementById("mapaConductor"), {
+    mapa = new google.maps.Map(document.getElementById("mapaConductor"), { clickableIcons: false,
       zoom: 13, center: { lat: -33.45, lng: -70.66 },
       disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
     });
@@ -7268,16 +7306,23 @@ function svgAuto(rumbo, color, tipo) {
   // vea el auto en el mapa — útil cuando el viaje es "para otra persona"
   // y quiere seguirlo, o para avisar a un familiar. No expone datos del
   // pasajero: ver seguimientoPublico() en el backend.
-  document.getElementById("btnCompartirViaje").addEventListener("click", function () {
-    if (!tokenSeguimientoActual) return;
-    var link = "https://btoinnova.github.io/rumbo-web/seguimiento.html?t=" + encodeURIComponent(tokenSeguimientoActual);
+  // Compartir el seguimiento: selector del teléfono si existe (navigator.share); en el WebView de la app no existe y el link se copiaba a mano:
+  // ahora abre WhatsApp directo con el link ya escrito (wa.me). Solo si eso falla se copia.
+  function compartirLinkViaje(link) {
+    var msg = "Sigue mi viaje en vivo con Rumbo:";
     if (navigator.share) {
-      navigator.share({ title: "Mi viaje en Rumbo", text: "Podés seguir mi viaje en vivo:", url: link }).catch(function () {});
+      navigator.share({ title: "Mi viaje en Rumbo", text: msg, url: link }).catch(function () {});
       return;
     }
+    try { window.open("https://wa.me/?text=" + encodeURIComponent(msg + " " + link), "_system"); return; } catch (e) {}
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () {
       rbAlerta("Link copiado: " + link);
     }).catch(function () { rbPedir("Copia este link para compartir tu viaje:", { valor: link, soloLectura: true, si: "Cerrar" }); });
+  }
+  document.getElementById("btnCompartirViaje").addEventListener("click", function () {
+    if (!tokenSeguimientoActual) return;
+    var link = "https://btoinnova.github.io/rumbo-web/seguimiento.html?t=" + encodeURIComponent(tokenSeguimientoActual);
+    compartirLinkViaje(link);
   });
 
   document.getElementById("btnNuevoPedido").addEventListener("click", function () {
@@ -7449,7 +7494,7 @@ function svgAuto(rumbo, color, tipo) {
     // Con la hoja desplegada, top + bottom podían superar el alto del mapa: Google alejaba el zoom hasta mostrar medio continente.
     // Se deja siempre libre al menos el 25 % del alto para la ruta.
     var libre = window.innerHeight * 0.75 - top - 24;
-    return { top: top + 24, bottom: Math.max(24, Math.min(vis + 24, libre)), left: ESCRITORIO.matches ? PANEL_ESC + 28 : 28, right: 28 };
+    return { top: top + 32, bottom: Math.max(32, Math.min(vis + 32, libre)), left: ESCRITORIO.matches ? PANEL_ESC + 44 : 44, right: 44 };
   }
   function centrarMapaVisible(m, pos, suave) {
     if (!m || !window.google) return;
