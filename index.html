@@ -266,7 +266,7 @@
   .parada-mango .mg-flecha { display: flex; align-items: center; justify-content: center; width: 18px; height: 10px; color: var(--text-3); }
   .parada-mango .mg-flecha svg { width: 12px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .parada-mango .mg-flecha.oculta { visibility: hidden; }
-  .fila-arrastrando .mango-mano { background: #0EA5B0; color: #fff; cursor: grabbing; box-shadow: 0 3px 8px rgba(17,48,74,.30); }
+  .fila-arrastrando .mango-mano { background: #0EA5B0; color: #07182A; cursor: grabbing; box-shadow: 0 3px 8px rgba(17,48,74,.30); }
   .fila-arrastrando .mg-flecha { color: var(--text); }
   .parada-input-wrap.con-mango input { padding-right: 40px; }
   .parada-input-wrap.con-mango .btn-quitar-parada { right: 8px; }
@@ -707,10 +707,10 @@
      El MAPA ocupa toda la pantalla de fondo y la información va en una ventana inferior que
      se arrastra (baja del todo / media / alta). Las medidas las fija aplicarHojaP():
      --nav-h (barra de abajo, 0 si no hay), --topbar-h y --hoja-vis (alto visible de la ventana). */
-  .menu-punto.contador { display: inline-block; margin-left: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; color: #fff; background: var(--acento, #ef6d19); }
+  .menu-punto.contador { display: inline-block; margin-left: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; color: #07182A; background: var(--acento, #ef6d19); }
   .menu-punto[hidden] { display: none; }
   #btnMenuP.con-mensajes { position: relative; }
-  #btnMenuP.con-mensajes::after { content: attr(data-n); position: absolute; top: 2px; right: 2px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; font-size: 12px; font-weight: 700; line-height: 14px; text-align: center; color: #fff; background: var(--acento, #ef6d19); border: 2px solid var(--surface, #fff); }
+  #btnMenuP.con-mensajes::after { content: attr(data-n); position: absolute; top: 2px; right: 2px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; font-size: 12px; font-weight: 700; line-height: 14px; text-align: center; color: #07182A; background: var(--acento, #ef6d19); border: 2px solid var(--surface, #fff); }
   .modal-opc.pagina#modalMensajeLeer { z-index: 71; }
   .msg-fila { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 56px; padding: 12px 14px; margin-bottom: 10px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
   .msg-fila:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
@@ -1593,8 +1593,8 @@
     /* En viaje (pasajero): conductor, vehículo y patente en filas; avance en tarjeta; acciones en chips uniformes; «Cancelar viaje» al final */
     body.pas-pantalla #segHoja .pasos { margin: 0 0 16px; padding: 12px 8px 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
     body.pas-pantalla .conductor-banner { display: block; flex-direction: column; align-items: stretch; gap: 0; box-sizing: border-box; min-width: 0; padding: 4px 16px; margin: 0 0 12px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
-    body.pas-pantalla .conductor-banner .cond-av { display: none; }
-    body.pas-pantalla .conductor-banner img { display: block; flex: none; align-self: stretch; box-sizing: border-box; width: 100%; height: 96px; max-height: 120px; object-fit: contain; border-radius: 8px; margin: 12px 0 4px; }
+    body.pas-pantalla .conductor-banner img { display: block; flex: none; align-self: stretch; box-sizing: border-box; min-width: 0; width: 100%; height: auto; max-height: 120px; object-fit: contain; object-position: center; border-radius: 8px; margin: 12px 0 4px; }
+    body.pas-pantalla .conductor-banner img.foto-apaisada { object-fit: cover; }   /* v98: la foto apaisada llena el marco; el resto queda completa */
     body.pas-pantalla .conductor-banner > div:last-child { display: flex; flex-direction: column; min-width: 0; align-self: stretch; }
     body.pas-pantalla .conductor-banner .nombre, body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond), body.pas-pantalla .conductor-banner .patente { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 10px 0; font-size: 16px; color: #11304A; background: transparent; border-radius: 0; letter-spacing: 0; }
     body.pas-pantalla .conductor-banner .nombre::before { content: "Conductor"; font-weight: 400; color: #5B6B7A; }
@@ -1663,6 +1663,21 @@
   body.pas-pantalla .pago-conf { border-radius: 8px; border-left-width: 3px; }
   body.pas-pantalla .conductor-banner img { background: #fff; }
   body.pas-pantalla .wiz-hoja .hoja-asa { margin: 0; }   /* sin márgenes negativos: el asa se pasaba 4 px del borde (a 360 px el relleno es menor que el margen) y daba scroll lateral */
+  /* Tarjeta del conductor asignado: vuelve el círculo del conductor (inicial del primer nombre, aro turquesa) a la izquierda de la fila «Conductor». La tarjeta pasa a cuadrícula
+     de 2 columnas (círculo + texto); la foto del auto ocupa las 2 y Vehículo/Patente van de lado a lado. El círculo admite luego una foto circular adentro (img) sin cambiar el markup. */
+  body.pas-pantalla .conductor-banner { display: grid !important; grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  body.pas-pantalla .conductor-banner > img { grid-column: 1 / -1; }
+  body.pas-pantalla .conductor-banner .cond-av { display: grid; grid-column: 1; grid-row: 2; overflow: hidden; }
+  body.pas-pantalla .conductor-banner .cond-av img { display: block; width: 100%; height: 100%; max-height: none; margin: 0; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+  body.pas-pantalla .conductor-banner > div:last-child { display: contents; }
+  body.pas-pantalla .conductor-banner .nombre { grid-column: 2; grid-row: 2; min-width: 0; }
+  body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond), body.pas-pantalla .conductor-banner .patente { grid-column: 1 / -1; }
+  /* Editar viaje, fila de parada (16-nov-2026): «#modalEditarViaje .btn { width: 100% }» le ganaba a «.ed-fila .btn»: «Quitar» ocupaba todo el ancho, aplastaba el campo a un cuadro chico y se salía por la derecha. */
+  #modalEditarViaje .ed-fila.parada-input-wrap { display: flex; align-items: center; gap: 8px; padding: 0; }
+  #modalEditarViaje .ed-fila.parada-input-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
+  #modalEditarViaje .ed-fila.parada-input-wrap .btn { flex: none; width: auto; min-height: 52px; padding: 0 14px; }
+  /* Con una hoja modal abierta (p. ej. «Editar viaje») la burbuja del chat queda bajo el velo y no tapa los campos. */
+  body:has(.modal-opc:not([hidden])) .burbuja-chat { z-index: 59; }
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro, pastillas con punto y hoja del pasajero. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -1921,7 +1936,7 @@
    <!-- Nueva versión de los T&C (12-nov-2026, abogado): sin aceptarla no se piden viajes. -->
    <div class="rb-pop tyc-nuevo" id="tycNuevo" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoTx">
      <div class="rb-pop-caja">
-       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-11-12-tyc7.1). Cambios principales: si cancelas pasados 3 minutos desde que se asigna tu conductor, se cobra un cargo y su monto se te informa al cancelar; registro de cotizaciones por 90 días; verificación de identidad; datos de contacto. Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
+       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-11-17-tyc7.2). Cambio principal: el recorrido del vehículo durante el viaje puede conservarse hasta doce meses como respaldo del cobro y ante reclamos (cláusula 9.2 bis); tu ubicación en vivo se sigue borrando al terminar el viaje. Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
        <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoAcepto">Acepto</button></div>
      </div>
    </div>
@@ -1931,7 +1946,7 @@
        <div class="tyc-cuerpo" id="tycCuerpo" tabindex="0">
 <!--TYC-PASAJERO-INICIO-->
 <p>Plataforma: <strong>Rumbo Móvil</strong>, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a la plataforma. En adelante, "Rumbo".</p>
-<p>Versión: 2026-11-12-tyc7.1 · 12 de noviembre de 2026.</p>
+<p>Versión: 2026-11-17-tyc7.2 · 17 de noviembre de 2026.</p>
 <p>Al crear su cuenta y marcar la casilla "Acepto", el Pasajero declara haber leído y aceptado íntegramente los presentes Términos y Condiciones. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado a través de la aplicación antes de su entrada en vigencia.</p>
 <h4>1. Naturaleza del servicio</h4>
 <p>1.1. Rumbo es una plataforma tecnológica de intermediación que vincula a los pasajeros con conductores independientes. Rumbo no es una empresa de transportes, no presta el servicio de conducción, no es propietaria de los vehículos ni empleadora de los conductores.</p>
@@ -1966,7 +1981,8 @@
 <p>8.2. En las reservas (viajes para una hora posterior), si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo podrá reasignar la reserva a otro Conductor que sí llegue, e informará al Pasajero. La reasignación no cambia el precio.</p>
 <h4>9. Comunicaciones y protección de datos personales</h4>
 <p>9.1. El Conductor no tiene acceso al teléfono ni al correo electrónico del Pasajero. La comunicación se realiza a través del chat de Rumbo. Se prohíbe acordar viajes o pagos al margen de la aplicación; toda propuesta en tal sentido deberá ser reportada.</p>
-<p>9.2. La ubicación del Pasajero se comparte en tiempo real con el Conductor solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el viaje finaliza y el Pasajero desciende del vehículo. Se utiliza únicamente para la localización, el seguimiento y la medición del recorrido del cap. 3, y se elimina al término o cancelación del viaje, conservándose solo los kilómetros y minutos medidos. El Pasajero puede denegar el permiso de ubicación sin que ello impida el funcionamiento del servicio.</p>
+<p>9.2. La ubicación del Pasajero se comparte en tiempo real con el Conductor solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el viaje finaliza y el Pasajero desciende del vehículo. Se utiliza solo para el encuentro y el seguimiento del viaje en curso, y se apaga y elimina al término o cancelación del viaje. El Pasajero no necesita mantener su ubicación activa después del viaje y puede denegar el permiso de ubicación sin que ello impida el funcionamiento del servicio.</p>
+<p>9.2 bis. Recorrido del vehículo. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo con el GPS del teléfono del Conductor: puntos de posición con su hora, asociados al número del viaje. Es necesario para ejecutar el contrato, pues con él se miden los kilómetros, el tiempo y los peajes que forman el precio (cap. 3), y es el respaldo de ese cobro; también se usa para atender reclamos, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Rumbo puede conservarlo hasta doce meses desde el término del viaje, o hasta que termine un reclamo, un accidente, una denuncia o un requerimiento de autoridad relacionado con el viaje, y luego lo elimina o anonimiza; si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin datos de contacto. Solo accede personal autorizado de Rumbo, con registro de cada acceso; no se vende ni se cede con fines comerciales, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público, limitado a lo indispensable. El Pasajero puede pedir el recorrido de sus viajes desde "Ayuda y reclamos".</p>
 <p>9.3. Los datos personales se tratan para administrar la cuenta y los viajes, procesar los pagos, remitir avisos, brindar seguridad y soporte, y cumplir la normativa vigente. La aplicación registra además un identificador anónimo de la instalación con fines estadísticos. Los datos de la tarjeta son procesados por un proveedor externo y Rumbo no los almacena. El tratamiento se funda en la ejecución del contrato de intermediación, en el consentimiento del Pasajero y en el cumplimiento de obligaciones legales. Los datos no se comercializan ni se transfieren a terceros ajenos a la prestación del servicio, salvo mandato legal o requerimiento de autoridad competente. El Pasajero puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, en los términos de la ley de protección de datos personales aplicable, desde "Mi cuenta" o por el canal de soporte de la aplicación.</p>
 <p>9.4. <strong>Registro de cotizaciones.</strong> Cada vez que el Pasajero calcula un viaje, Rumbo registra la consulta, aunque no solicite el viaje: las direcciones y coordenadas de origen y destino, la ruta, la distancia y el tiempo estimados, el precio calculado y un identificador de la instalación, sin nombre ni teléfono. Se usa para calcular y verificar precios, detectar errores de direcciones o de rutas, mejorar la precisión del servicio y atender reclamos. Se conserva por 90 días y luego se elimina automáticamente; si el Pasajero elimina su cuenta, las cotizaciones registradas desde su instalación se eliminan a más tardar a los 90 días de registradas.</p>
 <p>9.5. <strong>Verificación de identidad.</strong> Para habilitar ciertas funciones, la aplicación puede solicitar la cédula de identidad (frente y reverso, con su fecha de vencimiento) y fotografías del rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no podrá usar las funciones que dependan de la verificación.</p>
@@ -1975,7 +1991,7 @@
 <h4>11. Propiedad intelectual</h4>
 <p>Los derechos de propiedad intelectual e industrial sobre Rumbo Móvil (código fuente, diseños, marcas, logotipos y textos) pertenecen a BTo Innova SpA o se encuentran licenciados a su favor. El Pasajero dispone únicamente de una licencia de uso personal, revocable, no exclusiva e intransferible para utilizar la aplicación conforme a estos Términos. Se prohíbe su reproducción, modificación, descompilación o cualquier explotación no autorizada.</p>
 <h4>12. Modificaciones, reclamos y legislación aplicable</h4>
-<p>Estos Términos y las condiciones comerciales (precios, franjas, cargos, porcentajes, plazos y beneficios) pueden cambiar más adelante. Las modificaciones serán informadas en la aplicación antes de su entrada en vigencia; se aplicarán únicamente a los viajes solicitados con posterioridad al aviso, nunca a los ya solicitados.</p>
+<p>Estos Términos y las condiciones comerciales (precios, franjas, cargos, porcentajes y plazos) pueden cambiar más adelante. Las modificaciones serán informadas en la aplicación antes de su entrada en vigencia; se aplicarán únicamente a los viajes solicitados con posterioridad al aviso, nunca a los ya solicitados.</p>
 <p>Identificación y reclamos: BTo Innova SpA, RUT 78.533.592-9, domicilio en la comuna de Ñuñoa, Región Metropolitana; correo contacto@rumbomovil.cl; teléfono y WhatsApp +56 9 2397 1471. La atención es telefónica, por mensajería y dentro de la aplicación; Rumbo no atiende en oficina abierta al público. Los reclamos podrán presentarse a través de la sección "Ayuda y reclamos" de la aplicación, por esos medios o a ese correo.</p>
 <p>Estos Términos se rigen por la ley chilena. Las controversias podrán someterse previamente a los canales de atención de Rumbo, sin que ello restrinja el derecho del Pasajero, en su calidad de consumidor, a recurrir ante el juzgado de policía local de su domicilio o del domicilio de Rumbo, conforme a la Ley N° 19.496. Si la Ley N° 21.553 resultare aplicable a la plataforma, estos Términos se entenderán adaptados a sus disposiciones. Si alguna disposición de estos Términos fuere declarada nula o inaplicable, las restantes mantendrán plena vigencia.</p>
 <!--TYC-PASAJERO-FIN-->
@@ -2370,9 +2386,9 @@
         <span class="card-title">Mis viajes</span>
       </div>
       <div id="bloqueReservas" hidden>
-        <h4 class="lugares-sub" style="margin-top:0;">Reservas</h4>
+        <h3 class="lugares-sub" style="margin-top:0;">Reservas</h3>
         <div id="listaReservas"></div>
-        <h4 class="lugares-sub">Historial</h4>
+        <h3 class="lugares-sub">Historial</h3>
       </div>
       <div id="listaViajes"><p class="nota" style="margin:0;">Aquí verás tus viajes terminados.</p></div>
     </section>
@@ -3001,7 +3017,7 @@
   // Versión del texto que se le muestra al pasajero al marcar el
   // checkbox — si el texto cambia, subir este número: así, ante un
   // reclamo, se puede probar QUÉ decía el texto que aceptó (Ley 21.719).
-  var VERSION_POLITICA = "2026-11-12-tyc7.1";   // versión de los T&C y la política que se aceptan al registrarse
+  var VERSION_POLITICA = "2026-11-17-tyc7.2";   // versión de los T&C y la política que se aceptan al registrarse
 
   // El QR/link de cada conductor trae ?c=<conductor_id>. Se guarda en
   // localStorage para que, si el pasajero cierra y vuelve a abrir sin el
@@ -3225,7 +3241,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 99;
+  var APP_VERSION = 100;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -5829,7 +5845,7 @@
     o.value = viajeActualInfo.origen || ""; o.disabled = !puedeSalida;
     d.value = viajeActualInfo.destino || "";
     document.getElementById("edParadas").innerHTML = "";
-    (viajeActualInfo.paradas || []).forEach(filaEditar);
+    (viajeActualInfo.paradas || []).filter(function (p) { return String(p || "").trim(); }).forEach(filaEditar);   // una parada vacía no cuenta
     document.getElementById("edMsg").textContent = puedeSalida ? "" : "Tu conductor ya llegó: la salida queda fija.";
     edInvalidarPrecio();
     if (googleMapsListo) [o, d].forEach(function (i) { if (!edAutocompletado[i.id]) { edAutocompletado[i.id] = true; configurarAutocompleteInput(i, null); } });
@@ -6165,6 +6181,13 @@
   }
   // Al pasajero solo se le muestra el primer nombre del conductor (sin apellido).
   function primerNombre(n) { return String(n == null ? "" : n).trim().split(/\s+/)[0] || ""; }
+  // Foto del vehículo: apaisada (≥ 2:1, como las que sirve el servidor) llena el marco (cover, como en v98); una más cuadrada o vertical queda completa (contain).
+  // Se decide al cargar con las medidas reales de la imagen.
+  function ajustarFotoVehiculo(img) {
+    var f = function () { img.classList.toggle("foto-apaisada", !!img.naturalHeight && img.naturalWidth / img.naturalHeight >= 2); };
+    img.addEventListener("load", f);
+    if (img.complete) f();
+  }
   function pintarConductorAsignado(c) {
     aplicarVehiculoConductor(c);   // el auto del mapa = el del conductor asignado
     var clave = [c.conductor_id, c.vehiculo_patente, c.vehiculo_foto_url].join("|");
@@ -6175,6 +6198,7 @@
     if (c.vehiculo_foto_url) {
       var img = document.createElement("img");
       img.alt = "Foto del vehículo";
+      ajustarFotoVehiculo(img);
       ponerFotoVehiculo(img, c.vehiculo_foto_url, c.conductor_id);
       tarjeta.appendChild(img);
     }
@@ -6434,7 +6458,7 @@
   }
   // Si el peaje que venía en el valor no se usó y se descontó, el comprobante solo dice el motivo (sin cifras). Lo guarda el servidor en motivo_recalculo.
   function notaPeajeDescontado(res) {
-    return String((res && res.motivo_recalculo) || "").split(",").map(function (x) { return x.trim(); }).indexOf("PEAJE_NO_TOMADO") >= 0 ? "Se descontó el peaje porque no se usó." : "";
+    return String((res && res.motivo_recalculo) || "").split(",").map(function (x) { return x.trim(); }).indexOf("PEAJE_NO_TOMADO") >= 0 ? "No se cobró el peaje porque no se utilizó." : "";
   }
   function mostrarFinDeViaje(res) {
     document.body.classList.add("viaje-terminado");
