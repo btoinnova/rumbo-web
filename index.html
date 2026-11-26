@@ -469,6 +469,8 @@
   .cam-visor { position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: #000; }
   .cam-visor video { width: 100%; height: 100%; object-fit: cover; }
   .cam-marco { position: absolute; left: 8%; right: 8%; top: 50%; transform: translateY(-50%); aspect-ratio: 1.59 / 1; border: 3px solid #fff; border-radius: 10px; box-shadow: 0 0 0 999px rgba(0,0,0,.5); }
+  .cam-marco.cuadrado { left: 16%; right: 16%; aspect-ratio: 1 / 1; }
+  .cf-nombre { margin: 0 0 4px; font-size: 18px; font-weight: 600; color: #11304A; }
   .cam-marco.rostro { left: 20%; right: 20%; aspect-ratio: 3 / 4; border-radius: 50%; }
   .cam-marco.rostro::before { content: ""; position: absolute; left: 12%; right: 12%; top: 38%; border-top: 2px dashed rgba(255,255,255,.7); }   /* línea de los ojos, horizontal */
   .cam-marco.rostro::after { content: ""; position: absolute; left: 50%; top: 12%; bottom: 12%; border-left: 2px dashed rgba(255,255,255,.7); }   /* eje del rostro */
@@ -877,7 +879,7 @@
   }
   .menu-lateral-item:active { background: var(--surface-2); }
   /* Ayuda y Términos: aparte, abajo y más quietos que lo que se usa a diario (mismo criterio que el menú del conductor). */
-  .menu-pie { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .menu-pie { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
   .menu-pie-item { min-height: 44px; font-size: 14px; color: var(--text-2); }
   .menu-lateral-seccion { margin: 14px 8px 2px; padding: 0 0 6px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
   .menu-lateral-item .ico { color: var(--primary); width: 24px; height: 24px; }
@@ -1678,6 +1680,36 @@
   #modalEditarViaje .ed-fila.parada-input-wrap .btn { flex: none; width: auto; min-height: 52px; padding: 0 14px; }
   /* Con una hoja modal abierta (p. ej. «Editar viaje») la burbuja del chat queda bajo el velo y no tapa los campos. */
   body:has(.modal-opc:not([hidden])) .burbuja-chat { z-index: 59; }
+  /* Menús 26-nov (maqueta diseno/menu-25nov, aprobada por Alberto el 26-nov): cabecera petróleo, ítems en tarjetas blancas con ícono de trazo 1,5
+     y una tarjeta petróleo protagonista (.menu-hero) arriba de cada pantalla. Solo estilo: ids, datos y funciones intactos. */
+  #menuLateral { background: #F5F8FA; }
+  #menuLateral .menu-lateral-cab { margin: calc(-18px - env(safe-area-inset-top)) -16px 12px; padding: calc(20px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); border: 0; }
+  #menuLateral .menu-lateral-avatar { background: rgba(20, 184, 196, .22); color: #fff; }
+  #menuLateral .menu-lateral-quien strong { color: #fff; }
+  #menuLateral .menu-lateral-quien span { color: rgba(255, 255, 255, .85); }
+  #menuLateral .menu-lateral-cerrar { background: transparent; border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+  #menuLateral .menu-lateral-item:not(.menu-pie-item) { gap: 12px; min-height: 52px; margin-bottom: 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; color: #11304A; }
+  #menuLateral .menu-lateral-item:not(.menu-pie-item)::before { content: ""; flex: none; width: 20px; height: 20px; background: #08626A; -webkit-mask: var(--ico-menu) center / contain no-repeat; mask: var(--ico-menu) center / contain no-repeat; }
+  #menuLateral [data-menu=viajes] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M8 11l1.5-4h5L16 11'/%3E%3C/svg%3E"); }
+  #menuLateral [data-menu=mensajes] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H8l-4 4z'/%3E%3C/svg%3E"); }
+  #menuLateral [data-menu=lugares] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.4'/%3E%3C/svg%3E"); }
+  #menuLateral [data-menu=pagos] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 10h18'/%3E%3C/svg%3E"); }
+  #menuLateral [data-menu=cuenta] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E"); }
+  #menuLateral .menu-pie-item { color: #08626A; }
+  #sesionTexto.nota { color: #fff; }
+  #sesionTexto { margin: 0 0 14px !important; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .estado-box.eta-cambia { animation: etaCambia .35s ease-out; }
+  @keyframes etaCambia { from { opacity: .35; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .estado-box.eta-cambia { animation: none; } }
+  .menu-hero { margin: 0 0 12px; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
+  .menu-hero .mh-pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid rgba(20, 184, 196, .5); border-radius: 8px; background: rgba(20, 184, 196, .18); color: #7FE3EA; font-size: 15px; font-weight: 600; }
+  .menu-hero .mh-pastilla i { width: 8px; height: 8px; border-radius: 50%; background: #14B8C4; }
+  .menu-hero .mh-cifra { margin: 8px 0 0; font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: #fff; }
+  .menu-hero .mh-cifra small { margin-left: 6px; font-size: 16px; font-weight: 600; color: #7FE3EA; letter-spacing: 0; }
+  .menu-hero .mh-sub { margin: 4px 0 0; font-size: 15px; color: rgba(255, 255, 255, .88); }
+  .menu-hero .mh-filas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .menu-hero .mh-filas div { font-size: 15px; color: rgba(255, 255, 255, .82); }
+  .menu-hero .mh-filas b { display: block; font-size: 17px; color: #fff; }
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro, pastillas con punto y hoja del pasajero. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -1945,7 +1977,7 @@
        <div class="pagina-cab"><button type="button" data-cierra="modalTyc" aria-label="Volver">&#8249;</button><h3 id="modalTycTit">Términos y condiciones</h3></div>
        <div class="tyc-cuerpo" id="tycCuerpo" tabindex="0">
 <!--TYC-PASAJERO-INICIO-->
-<p>Plataforma: <strong>Rumbo Móvil</strong>, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a la plataforma. En adelante, "Rumbo".</p>
+<p>Plataforma: Rumbo Móvil, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a la plataforma. En adelante, "Rumbo".</p>
 <p>Versión: 2026-11-17-tyc7.2 · 17 de noviembre de 2026.</p>
 <p>Al crear su cuenta y marcar la casilla "Acepto", el Pasajero declara haber leído y aceptado íntegramente los presentes Términos y Condiciones. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado a través de la aplicación antes de su entrada en vigencia.</p>
 <h4>1. Naturaleza del servicio</h4>
@@ -1955,12 +1987,12 @@
 <h4>2. Cuenta del Pasajero</h4>
 <p>El Pasajero debe ser mayor de 18 años y proporcionar información veraz, completa y actualizada. Es responsable de la confidencialidad de su clave y de toda actividad realizada con su cuenta. Desde la sección "Mi cuenta" podrá solicitar una copia de sus datos o eliminar su cuenta.</p>
 <h4>3. Precio</h4>
-<p>3.1. Antes de solicitar el viaje, el Pasajero conoce su valor <strong>estimado</strong> en pesos chilenos, calculado con la distancia y el tiempo estimados del trayecto, el valor por hora de la franja horaria del viaje (valle, media, punta o fuerte, según el día y la hora; las franjas y los valores vigentes se informan en la aplicación) y, cuando el trayecto contemple autopistas, el valor <strong>aproximado</strong> de los peajes, que se destaca en la cotización ("Incluye $X de peaje de autopista"). El trayecto y la ruta efectivos, incluido si se usa o no una autopista, dependen de las condiciones del viaje y se acuerdan entre el Pasajero y el Conductor a bordo del vehículo; la aplicación no los impone. Los viajes desde o hacia el aeropuerto consideran el regreso del vehículo, según se informa en la cotización.</p>
+<p>3.1. Antes de solicitar el viaje, el Pasajero conoce su valor estimado en pesos chilenos, calculado con la distancia y el tiempo estimados del trayecto, el valor por hora de la franja horaria del viaje (valle, media, punta o fuerte, según el día y la hora; las franjas y los valores vigentes se informan en la aplicación) y, cuando el trayecto contemple autopistas, el valor aproximado de los peajes, que se destaca en la cotización ("Incluye $X de peaje de autopista"). El trayecto y la ruta efectivos, incluido si se usa o no una autopista, dependen de las condiciones del viaje y se acuerdan entre el Pasajero y el Conductor a bordo del vehículo; la aplicación no los impone. Los viajes desde o hacia el aeropuerto consideran el regreso del vehículo, según se informa en la cotización.</p>
 <p>3.2. Dentro de la ciudad, el valor informado antes de solicitar el viaje es un precio estimativo y es el que se cobra, sin reajuste por tráfico ni por mayor duración del trayecto, salvo que el Pasajero cambie el destino, el punto de recogida o las paradas, que exceda el tiempo de espera contratado o el tiempo de espera sin costo en la recogida, o que el vehículo utilice efectivamente autopistas con peaje no incluidas en el valor informado, caso en que se agrega el valor de los peajes utilizados, conforme a la tarifa vigente y verificado con la ubicación del viaje. Fuera de la ciudad, mientras la diferencia entre el viaje efectivamente realizado y el cotizado se mantenga dentro de la tolerancia informada en la aplicación, se cobrará el valor cotizado; fuera de ella, el valor final podrá reajustarse a la conclusión del viaje, en función del tiempo y la distancia efectivamente recorridos, únicamente por las siguientes causas: cambio del destino o del punto de recogida, paradas agregadas o suprimidas, un recorrido sustancialmente más largo o lento que el estimado, o tráfico extraordinario. El reajuste no podrá exceder el límite máximo informado previamente en la aplicación. Si el Pasajero modifica el destino o agrega paradas, se le informará el nuevo valor y, cuando el aumento sea relevante, el cambio requerirá su aceptación expresa.</p>
 <p>3.3. La espera en el punto de recogida dispone de un tiempo sin costo; excedido este, se cobrará conforme a la tarifa vigente informada en la aplicación.</p>
 <p>3.4. Si el Pasajero estima que el valor final no corresponde al trayecto realizado, podrá reclamarlo a través de la sección "Ayuda y reclamos" de la aplicación. Rumbo evaluará el caso y, si corresponde, ajustará el cobro.</p>
-<p>3.5. <strong>Peajes.</strong> El valor de los peajes de autopista que se informa en la cotización es aproximado. Puede actualizarse, al alza o a la baja, si la concesionaria cobra un valor real distinto o si el peaje no se utiliza. El valor real se contrasta con la factura o estado de cuenta oficial que la autopista entrega al Conductor una vez que informa oficialmente el monto, y la diferencia se ajusta en el valor del viaje. Cuando la diferencia se conoce después del viaje, se cobra o devuelve a la tarjeta con que el Pasajero pagó; si pagó en efectivo o por transferencia, no se le cobra esa diferencia y, si fuera a su favor, puede solicitar su devolución en "Ayuda y reclamos".</p>
-<p>3.6. <strong>Alta demanda.</strong> En los horarios de mayor demanda que la aplicación informa, el valor por hora que se usa para el componente de <strong>tiempo</strong> del viaje puede aumentar, con un máximo de 30 %; el aumento no se aplica a los combustibles ni a los peajes. Los días, los tramos horarios y el porcentaje vigentes se informan siempre en la aplicación y pueden variar. El valor informado antes de solicitar el viaje ya incluye el aumento y, una vez solicitado, el valor informado no cambia por este motivo. Rumbo puede desactivarlo cuando no corresponda.</p>
+<p>3.5. Peajes. El valor de los peajes de autopista que se informa en la cotización es aproximado. Puede actualizarse, al alza o a la baja, si la concesionaria cobra un valor real distinto o si el peaje no se utiliza. El valor real se contrasta con la factura o estado de cuenta oficial que la autopista entrega al Conductor una vez que informa oficialmente el monto, y la diferencia se ajusta en el valor del viaje. Cuando la diferencia se conoce después del viaje, se cobra o devuelve a la tarjeta con que el Pasajero pagó; si pagó en efectivo o por transferencia, no se le cobra esa diferencia y, si fuera a su favor, puede solicitar su devolución en "Ayuda y reclamos".</p>
+<p>3.6. Alta demanda. En los horarios de mayor demanda que la aplicación informa, el valor por hora que se usa para el componente de tiempo del viaje puede aumentar, con un máximo de 30 %; el aumento no se aplica a los combustibles ni a los peajes. Los días, los tramos horarios y el porcentaje vigentes se informan siempre en la aplicación y pueden variar. El valor informado antes de solicitar el viaje ya incluye el aumento y, una vez solicitado, el valor informado no cambia por este motivo. Rumbo puede desactivarlo cuando no corresponda.</p>
 <h4>4. Cargo por uso de la aplicación</h4>
 <p>Cada viaje comprende un cargo por el uso de la aplicación, incorporado en el precio total informado al Pasajero, sin que procedan cobros adicionales posteriores por este concepto. Dicho cargo financia el procesamiento de los pagos, la seguridad, el soporte y el funcionamiento del software. Su monto podrá ser modificado mediante notificación previa a través de la aplicación, aplicándose exclusivamente a los viajes solicitados con posterioridad a ella. En todo caso, el Pasajero conocerá el precio final estimado antes de confirmar el viaje.</p>
 <h4>5. Formas de pago</h4>
@@ -1975,7 +2007,7 @@
 <p>7.2. Si todavía no hay un conductor asignado, cancelar no tiene costo, sin importar cuánto tiempo haya pasado.</p>
 <p>7.3. Con un conductor asignado, cancelar no tiene costo durante los primeros 3 minutos contados desde que se asigna el vehículo. Pasado ese plazo, se cobra un cargo fijo por cancelación, cuyo monto vigente se informa en la aplicación antes de confirmar la cancelación (hoy, $1.200 pesos). El cargo compensa al Conductor por el tiempo y el combustible ya destinados al viaje, y cubre el costo de la transacción electrónica de Rumbo; $900 pesos se abonan al Conductor. El cargo se cobra con la tarjeta registrada; por ahora no se cobra cuando el Pasajero eligió efectivo o transferencia. El monto exacto se informa en la aplicación al cancelar, antes de confirmar la cancelación.</p>
 <p>7.4. En las reservas rige la misma regla del 7.3: sin costo si aún no hay Conductor asignado o dentro de los 3 minutos desde la asignación; pasado ese plazo, cargo fijo de $1.200 pesos, aunque falte tiempo para la hora de la reserva. El monto exacto se informa en la aplicación al cancelar, antes de confirmar la cancelación.</p>
-<p>7.5. En lugar de cancelar, el Pasajero puede solicitar el <strong>cambio de conductor o de vehículo</strong> (por ejemplo, porque el vehículo no corresponde, el conductor está lejos o demora, o prefiere otro). El cambio <strong>no tiene costo</strong> y mantiene el precio y la hora de solicitud. Con cada nueva asignación comienzan nuevamente los 3 minutos del 7.3. El conductor reemplazado no recibe sanción.</p>
+<p>7.5. En lugar de cancelar, el Pasajero puede solicitar el cambio de conductor o de vehículo (por ejemplo, porque el vehículo no corresponde, el conductor está lejos o demora, o prefiere otro). El cambio no tiene costo y mantiene el precio y la hora de solicitud. Con cada nueva asignación comienzan nuevamente los 3 minutos del 7.3. El conductor reemplazado no recibe sanción.</p>
 <h4>8. Conductor habitual, asignación y reservas</h4>
 <p>8.1. Si el Pasajero ingresa mediante el código QR de un Conductor, su solicitud se ofrecerá en primer lugar a este. Si no se encontrare disponible o no respondiere, se ofrecerá a otro Conductor disponible, con el fin de evitar esperas prolongadas. Al término del viaje, el Pasajero podrá calificar al Conductor.</p>
 <p>8.2. En las reservas (viajes para una hora posterior), si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo podrá reasignar la reserva a otro Conductor que sí llegue, e informará al Pasajero. La reasignación no cambia el precio.</p>
@@ -1984,8 +2016,8 @@
 <p>9.2. La ubicación del Pasajero se comparte en tiempo real con el Conductor solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el viaje finaliza y el Pasajero desciende del vehículo. Se utiliza solo para el encuentro y el seguimiento del viaje en curso, y se apaga y elimina al término o cancelación del viaje. El Pasajero no necesita mantener su ubicación activa después del viaje y puede denegar el permiso de ubicación sin que ello impida el funcionamiento del servicio.</p>
 <p>9.2 bis. Recorrido del vehículo. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo con el GPS del teléfono del Conductor: puntos de posición con su hora, asociados al número del viaje. Es necesario para ejecutar el contrato, pues con él se miden los kilómetros, el tiempo y los peajes que forman el precio (cap. 3), y es el respaldo de ese cobro; también se usa para atender reclamos, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Rumbo puede conservarlo hasta doce meses desde el término del viaje, o hasta que termine un reclamo, un accidente, una denuncia o un requerimiento de autoridad relacionado con el viaje, y luego lo elimina o anonimiza; si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin datos de contacto. Solo accede personal autorizado de Rumbo, con registro de cada acceso; no se vende ni se cede con fines comerciales, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público, limitado a lo indispensable. El Pasajero puede pedir el recorrido de sus viajes desde "Ayuda y reclamos".</p>
 <p>9.3. Los datos personales se tratan para administrar la cuenta y los viajes, procesar los pagos, remitir avisos, brindar seguridad y soporte, y cumplir la normativa vigente. La aplicación registra además un identificador anónimo de la instalación con fines estadísticos. Los datos de la tarjeta son procesados por un proveedor externo y Rumbo no los almacena. El tratamiento se funda en la ejecución del contrato de intermediación, en el consentimiento del Pasajero y en el cumplimiento de obligaciones legales. Los datos no se comercializan ni se transfieren a terceros ajenos a la prestación del servicio, salvo mandato legal o requerimiento de autoridad competente. El Pasajero puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, en los términos de la ley de protección de datos personales aplicable, desde "Mi cuenta" o por el canal de soporte de la aplicación.</p>
-<p>9.4. <strong>Registro de cotizaciones.</strong> Cada vez que el Pasajero calcula un viaje, Rumbo registra la consulta, aunque no solicite el viaje: las direcciones y coordenadas de origen y destino, la ruta, la distancia y el tiempo estimados, el precio calculado y un identificador de la instalación, sin nombre ni teléfono. Se usa para calcular y verificar precios, detectar errores de direcciones o de rutas, mejorar la precisión del servicio y atender reclamos. Se conserva por 90 días y luego se elimina automáticamente; si el Pasajero elimina su cuenta, las cotizaciones registradas desde su instalación se eliminan a más tardar a los 90 días de registradas.</p>
-<p>9.5. <strong>Verificación de identidad.</strong> Para habilitar ciertas funciones, la aplicación puede solicitar la cédula de identidad (frente y reverso, con su fecha de vencimiento) y fotografías del rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no podrá usar las funciones que dependan de la verificación.</p>
+<p>9.4. Registro de cotizaciones. Cada vez que el Pasajero calcula un viaje, Rumbo registra la consulta, aunque no solicite el viaje: las direcciones y coordenadas de origen y destino, la ruta, la distancia y el tiempo estimados, el precio calculado y un identificador de la instalación, sin nombre ni teléfono. Se usa para calcular y verificar precios, detectar errores de direcciones o de rutas, mejorar la precisión del servicio y atender reclamos. Se conserva por 90 días y luego se elimina automáticamente; si el Pasajero elimina su cuenta, las cotizaciones registradas desde su instalación se eliminan a más tardar a los 90 días de registradas.</p>
+<p>9.5. Verificación de identidad. Para habilitar ciertas funciones, la aplicación puede solicitar la cédula de identidad (frente y reverso, con su fecha de vencimiento) y fotografías del rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no podrá usar las funciones que dependan de la verificación.</p>
 <h4>10. Responsabilidad</h4>
 <p>El Conductor es responsable del estado y mantenimiento del vehículo, de la vigencia de su documentación, de la contratación de los seguros exigidos por la normativa vigente (entre ellos el Seguro Obligatorio de Accidentes Personales, que cubre por muerte y lesiones a los ocupantes del vehículo en un accidente) y del cumplimiento de las normas de tránsito durante la conducción. Rumbo responde por el funcionamiento de la plataforma y por el proceso de cobro, así como por aquello que la ley no permita excluir. Nada de lo dispuesto en estos Términos limita los derechos que la ley reconoce al Pasajero en su calidad de consumidor. El Pasajero es responsable de los daños que cause al vehículo.</p>
 <h4>11. Propiedad intelectual</h4>
@@ -2010,6 +2042,7 @@
    <div class="modal-opc pagina" id="modalMensajes" hidden role="dialog" aria-labelledby="modalMensajesTit">
      <div class="modal-opc-hoja">
        <div class="pagina-cab"><button type="button" data-cierra="modalMensajes" aria-label="Volver">&#8249;</button><h3 id="modalMensajesTit">Mensajes</h3></div>
+       <div class="menu-hero"><span class="mh-pastilla"><i></i>Novedades de Rumbo</span><p class="mh-sub">Avisos y noticias para ti.</p></div>
        <div id="listaMensajesP"><p class="tyc-p">Cargando…</p></div>
      </div>
    </div>
@@ -2017,7 +2050,7 @@
    <div class="modal-opc pagina" id="modalReclamos" hidden role="dialog" aria-labelledby="modalReclamosTit">
      <div class="modal-opc-hoja">
        <div class="pagina-cab"><button type="button" data-cierra="modalReclamos" aria-label="Volver">&#8249;</button><h3 id="modalReclamosTit">Ayuda</h3></div>
-       <p class="tyc-p">Escríbenos. Te respondemos aquí.</p>
+       <div class="menu-hero"><span class="mh-pastilla"><i></i>Te respondemos aquí</span><p class="mh-sub">Escríbenos por un viaje, un pago o tu cuenta.</p></div>
        <div class="campo" style="margin-bottom:10px;">
          <label class="campo-label" for="reclamoTipoP">Tema</label>
          <select id="reclamoTipoP" style="width:100%;min-height:48px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;background:var(--surface);color:var(--text);font:inherit;">
@@ -2379,12 +2412,24 @@
       <p class="nota" id="cuentaEditMsg" role="status" style="margin:10px 2px 0;"></p>
     </section>
 
+    <!-- Conductor frecuente (24-nov-2026): lo manda el servidor; se cambia solo escaneando el QR de otro conductor. -->
+    <section class="card plegable" id="cardConductorFrecuente" style="display:none;">
+      <div class="card-head" role="button" tabindex="0">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-persona"/></svg>
+        <span class="card-title">Tu conductor frecuente</span>
+      </div>
+      <p class="cf-nombre" id="cfNombre">Cargando…</p>
+      <p class="nota" id="cfNota" style="margin:0 0 12px;"></p>
+      <button class="btn btn-medio" id="btnEscanearConductor" type="button" style="width:100%;">Cambiar conductor</button>
+    </section>
+
     <div class="ajustes-grupo solo-sesion" style="display:none;">Actividad</div>
     <section class="card plegable" id="cardViajes" style="display:none;">
       <div class="card-head" role="button" tabindex="0">
         <svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg>
         <span class="card-title">Mis viajes</span>
       </div>
+      <div id="heroMisViajes"></div>
       <div id="bloqueReservas" hidden>
         <h3 class="lugares-sub" style="margin-top:0;">Reservas</h3>
         <div id="listaReservas"></div>
@@ -2453,6 +2498,7 @@
 <div class="modal-opc pagina" id="modalLugares" hidden role="dialog" aria-labelledby="modalLugaresTit">
   <div class="modal-opc-hoja">
     <div class="pagina-cab"><button type="button" data-cierra="modalLugares" aria-label="Volver">&#8249;</button><h3 id="modalLugaresTit">Mis lugares frecuentes</h3></div>
+    <div class="menu-hero"><span class="mh-pastilla"><i></i>Un toque y listo</span><p class="mh-sub">Pide a casa o al trabajo sin escribir la dirección.</p></div>
     <div class="lugar-item lugar-tarjeta" data-fila="casa" data-cual="casa">
       <div class="lugar-info"><strong>Casa</strong><span id="lugarCasaDir">Sin guardar</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="casa">Agregar</button>
     </div>
@@ -2531,7 +2577,7 @@
 <div class="modal-opc pagina" id="modalMediosPago" hidden role="dialog" aria-labelledby="modalMediosPagoTit">
   <div class="modal-opc-hoja">
     <div class="pagina-cab"><button type="button" data-cierra="modalMediosPago" aria-label="Volver">&#8249;</button><h3 id="modalMediosPagoTit">Medios de pago</h3></div>
-    <p class="nota" style="margin:0 0 12px;">Elige tu pago preferido. Puedes cambiarlo en cada viaje.</p>
+    <div class="menu-hero"><span class="mh-pastilla"><i></i>Tu pago preferido</span><p class="mh-sub">Elige tu pago preferido. Puedes cambiarlo en cada viaje.</p></div>
     <div class="fp-lista" id="mediosPagoLista">
       <button type="button" class="pago-opcion" data-forma="MERCADOPAGO"><svg class="ico" aria-hidden="true"><use href="#i-tarjeta"/></svg><span class="pago-op-txt"><strong>Tarjeta</strong><small>Crédito o débito</small></span><span class="pago-check" aria-hidden="true"></span></button>
       <button type="button" class="pago-opcion" data-forma="EFECTIVO"><svg class="ico" aria-hidden="true"><use href="#i-billete"/></svg><span class="pago-op-txt"><strong>Efectivo</strong><small>Le pagas al conductor al llegar</small></span><span class="pago-check" aria-hidden="true"></span></button>
@@ -2715,7 +2761,7 @@
   // solo la calle y el servidor no reconocía el aeropuerto. Una dirección de calle ya empieza con su nombre: queda igual.
   // Solo calle, número y comuna: sin el código postal, la región ni el país (las coordenadas del lugar viajan aparte).
   function direccionCorta(d) {
-    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/, "").trim();
+    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
   }
   function direccionConNombre(lugar) {
     var dir = direccionCorta(lugar.formatted_address || "");
@@ -2742,6 +2788,8 @@
     }
     [].forEach.call(document.querySelectorAll(".pac-container"), function (c) {
       if (c.style.display === "none" || !c.querySelector(".pac-item")) return;
+      // Cada campo tiene SU lista: la de otro campo (p. ej. la de la parada, aún abierta) no se pega bajo este; si no, tocarla elegía en el campo equivocado.
+      if (inp._pac && c !== inp._pac) { c.style.display = "none"; return; }
       c.style.setProperty("position", "fixed", "important");
       c.style.setProperty("left", Math.round(r.left) + "px", "important");
       c.style.setProperty("top", Math.round(yPac) + "px", "important");
@@ -2758,7 +2806,9 @@
 
   function configurarAutocompleteInput(input, marcador) {
     var opciones = { componentRestrictions: { country: "cl" }, fields: ["formatted_address", "geometry", "name"] };
+    var listasAntes = [].slice.call(document.querySelectorAll(".pac-container"));
     var auto = new google.maps.places.Autocomplete(input, opciones);
+    input._pac = [].slice.call(document.querySelectorAll(".pac-container")).filter(function (x) { return listasAntes.indexOf(x) < 0; })[0] || null;   // la lista de sugerencias de ESTE campo
     // Sube el campo al borde de arriba cuando aparece el teclado, así quedan
     // visibles lo que se escribe y las sugerencias que Google despliega debajo.
     // El teclado tarda unos 300 ms en subir: se reintenta una vez más después.
@@ -3095,20 +3145,128 @@
     var params = new URLSearchParams(window.location.search);
     var deLaUrl = params.get("c");
     var guardado = leerLocalSeguro(CONDUCTOR_KEY);
-    if (deLaUrl && (!guardado || guardado === deLaUrl)) { guardarLocalSeguro(CONDUCTOR_KEY, deLaUrl); return deLaUrl; }
+    if (deLaUrl && (!guardado || guardado === deLaUrl)) { guardarLocalSeguro(CONDUCTOR_KEY, deLaUrl); avisarConductorAlServidor(deLaUrl); return deLaUrl; }
     if (deLaUrl) proponerConductor(deLaUrl);
     return guardado;
   }
+  // Conductor frecuente en el SERVIDOR (24-nov-2026): el teléfono avisa cada vez que guarda o cambia su conductor (el saliente no puede oponerse),
+  // y con un teléfono nuevo (sin conductor guardado) lo recupera de su cuenta. Sin sesión no se avisa: al ingresar se sincroniza.
+  // Escaneo EXPLÍCITO (el pasajero eligió ese conductor): se avisa al servidor. Si ese conductor ya no atiende a la cuenta, se olvida (mensaje neutro).
+  function avisarConductorAlServidor(id) {
+    try {
+      var s = obtenerSesionPasajero();
+      if (!id || !s || !s.token) return;
+      apiPost({ accion: "vincular_conductor", pasajero_token: s.token, conductor_id: id }).then(function (r) {
+        if (r && r.no_disponible) { borrarLocalSeguro(CONDUCTOR_KEY); rbAlerta("Este conductor no está disponible."); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  // Sincronización AUTOMÁTICA: el servidor manda (auditoría 24-nov). Si la cuenta ya tiene conductor, el teléfono lo adopta; solo sin vínculo
+  // en la cuenta se sube el del teléfono (migración), y si ese conductor ya no está disponible se olvida en silencio.
+  function sincronizarConductorConServidor() {
+    try {
+      var s = obtenerSesionPasajero();
+      if (!s || !s.token) return;
+      apiPost({ accion: "mi_conductor", pasajero_token: s.token }).then(function (r) {
+        if (!r || !r.ok) return;
+        var local = leerLocalSeguro(CONDUCTOR_KEY);
+        if (r.conductor_id) {
+          if (r.conductor_id !== local) { guardarLocalSeguro(CONDUCTOR_KEY, r.conductor_id); try { cargarTarifas(); } catch (e) {} }
+          return;
+        }
+        if (!local) return;
+        apiPost({ accion: "vincular_conductor", pasajero_token: s.token, conductor_id: local }).then(function (v) {
+          if (v && v.no_disponible) borrarLocalSeguro(CONDUCTOR_KEY);
+        }).catch(function () {});
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  // «Tu conductor frecuente» en Mi cuenta (24-nov-2026): el nombre sale del servidor; cambiarlo es escanear el QR de otro conductor.
+  function cargarConductorFrecuente() {
+    var s = obtenerSesionPasajero(), nom = document.getElementById("cfNombre"), nota = document.getElementById("cfNota"), btn = document.getElementById("btnEscanearConductor");
+    if (!s || !s.token || !nom) return Promise.resolve();
+    return apiPost({ accion: "mi_conductor", pasajero_token: s.token }).then(function (r) {
+      if (!r || !r.ok) { nom.textContent = ""; nota.textContent = ""; return; }
+      nom.textContent = r.nombre || "Aún no tienes uno";
+      nota.textContent = r.nombre ? "Tus próximos viajes se le ofrecen primero a " + r.nombre + "." : "Escanea el QR de un conductor para elegirlo.";
+      btn.textContent = r.nombre ? "Cambiar conductor" : "Escanear QR del conductor";
+    }).catch(function () { nom.textContent = ""; nota.textContent = ""; });
+  }
+  // Id del conductor dentro de lo que lee el QR: el link con ?c=<id> o el «rumbo-c:<id>» de la app. null si no es de Rumbo.
+  function idConductorDeQr(texto) {
+    var t = String(texto || "").trim(), m = /^rumbo-c:([A-Za-z0-9_\-]{1,64})$/.exec(t);
+    if (m) return m[1];
+    try { var c = new URL(t).searchParams.get("c"); if (c && /^[A-Za-z0-9_\-]{1,64}$/.test(c)) return c; } catch (e) {}
+    return null;
+  }
+  // Cámara que busca un QR (BarcodeDetector del teléfono). Devuelve el texto leído, "" si no se pudo leer o null si cancela.
+  function escanearQrConductor() {
+    return new Promise(function (listo) {
+      var raiz = document.createElement("div"), flujo = null, reloj = null, cerrado = false;
+      raiz.className = "cam-doc"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true");
+      raiz.innerHTML = '<p class="cam-texto">Escanea el QR del conductor que quieres elegir</p><div class="cam-visor"><video playsinline muted autoplay></video><div class="cam-marco cuadrado"></div></div>' +
+        '<div class="cam-botones"><button type="button" class="btn btn-secundario" data-cam="no">Cancelar</button></div>';
+      function cerrar(v) {
+        if (cerrado) return; cerrado = true; clearInterval(reloj);
+        if (flujo) flujo.getTracks().forEach(function (t) { t.stop(); });
+        raiz.remove(); listo(v);
+      }
+      raiz.querySelector('[data-cam="no"]').addEventListener("click", function () { cerrar(null); });
+      document.body.appendChild(raiz);
+      if (typeof BarcodeDetector === "undefined" || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { raiz.querySelector(".cam-visor").hidden = true; raiz.querySelector(".cam-texto").textContent = "Tu teléfono no puede leer QR dentro de la app. Cancela y pide al conductor el link de su QR."; return; }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then(function (f) {
+        if (cerrado) { f.getTracks().forEach(function (t) { t.stop(); }); return; }
+        flujo = f;
+        var video = raiz.querySelector("video"), det = new BarcodeDetector({ formats: ["qr_code"] }), leyendo = false;
+        video.srcObject = f;
+        reloj = setInterval(function () {
+          if (leyendo || !video.videoWidth) return;
+          leyendo = true;
+          det.detect(video).then(function (r) { leyendo = false; if (r && r.length && r[0].rawValue) cerrar(r[0].rawValue); }).catch(function () { leyendo = false; });
+        }, 400);
+      }).catch(function () { raiz.querySelector(".cam-visor").hidden = true; raiz.querySelector(".cam-texto").textContent = "No pudimos abrir la cámara. Permite el acceso a la cámara para escanear."; });
+    });
+  }
+  function cambiarConductorPorQr() {
+    var s = obtenerSesionPasajero();
+    if (!s || !s.token) return;
+    escanearQrConductor().then(function (texto) {
+      if (texto === null) return;
+      var id = idConductorDeQr(texto);
+      if (!id) { rbConfirmar("No pudimos leer este QR\n\nPide al conductor que te muestre su QR de Rumbo e inténtalo de nuevo.", { si: "Reintentar", no: "Cancelar" }).then(function (otra) { if (otra) cambiarConductorPorQr(); }); return; }
+      // Primero se consulta quién es (nombre y auto, sin patente ni teléfono); esa consulta NO vincula.
+      apiPost({ accion: "conductor_del_qr", pasajero_token: s.token, conductor_id: id }).then(function (q) {
+        if (!q || !q.ok) { rbAlerta((q && q.error) || "No pudimos leer este QR. Inténtalo de nuevo.", q && q.no_disponible ? "info" : "error"); return; }
+        var v = q.vehiculo || {}, auto = [v.marca, v.modelo, v.color].filter(Boolean).join(" · "), nom = q.nombre || "este conductor";
+        return rbConfirmar("¿Elegir a " + nom + "?" + (auto ? "\n\n" + auto : "") + "\n\n" + nom + " pasará a ser tu conductor frecuente y tus próximos viajes se le ofrecerán primero.", { si: "Elegir a " + nom, no: "Cancelar" }).then(function (si) {
+          if (!si) return;
+          return vincularTrasConfirmar(s, id);
+        });
+      }).catch(function () { rbAlerta("No pudimos cambiar tu conductor. Revisa tu conexión e inténtalo de nuevo.", "error"); });
+    });
+  }
+  function vincularTrasConfirmar(s, id) {
+    return apiPost({ accion: "vincular_conductor", pasajero_token: s.token, conductor_id: id }).then(function (r) {
+      if (!r || !r.ok) { rbAlerta((r && r.error) || "No pudimos cambiar tu conductor. Inténtalo de nuevo.", r && r.no_disponible ? "info" : "error"); return; }
+      guardarLocalSeguro(CONDUCTOR_KEY, id);
+      try { cargarTarifas(); } catch (e) {}
+      return cargarConductorFrecuente().then(function () {
+        var n = document.getElementById("cfNombre").textContent;
+        rbAlerta(n ? "Listo, tu conductor es " + n + ".\n\nTus próximos viajes se le ofrecerán primero a él." : "Listo, cambiamos tu conductor.", "ok");
+      });
+    }).catch(function () { rbAlerta("No pudimos cambiar tu conductor. Revisa tu conexión e inténtalo de nuevo.", "error"); });   // sin red el cambio explícito no se pierde en silencio (auditoría 25-nov)
+  }
+  document.getElementById("btnEscanearConductor").addEventListener("click", cambiarConductorPorQr);
   // Un QR de OTRO conductor no cambia el vínculo en silencio: se pregunta y solo cambia si el pasajero acepta.
   var conductorPropuesto = "";
   function proponerConductor(id) {
     var guardado = leerLocalSeguro(CONDUCTOR_KEY);
     if (!id || id === guardado || id === conductorPropuesto) return;
-    if (!guardado) { guardarLocalSeguro(CONDUCTOR_KEY, id); return; }
+    if (!guardado) { guardarLocalSeguro(CONDUCTOR_KEY, id); avisarConductorAlServidor(id); return; }
     conductorPropuesto = id;
     setTimeout(function () {
       rbConfirmar("Escaneaste el QR de otro conductor.\n\n¿Pedir tus próximos viajes con él?", { si: "Aceptar", no: "Cancelar" }).then(function (acepta) {
-        if (acepta) { guardarLocalSeguro(CONDUCTOR_KEY, id); try { cargarTarifas(); } catch (e) {} }
+        if (acepta) { guardarLocalSeguro(CONDUCTOR_KEY, id); avisarConductorAlServidor(id); try { cargarTarifas(); } catch (e) {} }
       });
     }, 1500);
   }
@@ -3116,6 +3274,7 @@
   window.rumboConductorNativo = function (id) {
     if (!leerLocalSeguro(CONDUCTOR_KEY)) {
       guardarLocalSeguro(CONDUCTOR_KEY, id);
+      avisarConductorAlServidor(id);
       try { cargarTarifas(); } catch (e) {}
     }
     return true;
@@ -3241,7 +3400,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 100;
+  var APP_VERSION = 101;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -3285,7 +3444,7 @@
   function obtenerSesionPasajero() {
     try { return JSON.parse(leerLocalSeguro(PERFIL_KEY) || "null"); } catch (e) { return null; }
   }
-  function guardarSesionPasajero(s) { guardarLocalSeguro(PERFIL_KEY, JSON.stringify(s)); setTimeout(registrarDispositivo, 800); }   // quien inicia sesión deja de contar como "sin cuenta"
+  function guardarSesionPasajero(s) { guardarLocalSeguro(PERFIL_KEY, JSON.stringify(s)); setTimeout(registrarDispositivo, 800); setTimeout(sincronizarConductorConServidor, 1200); }   // quien inicia sesión deja de contar como "sin cuenta"
 
   /* Avisos con la app CERRADA (Firebase Cloud Messaging): viaje confirmado y
      mensajes del conductor. Se pide el permiso nativo recién con la cuenta
@@ -3321,11 +3480,11 @@
     var sesion = obtenerSesionPasajero();
     var hayCuenta = !!(sesion && sesion.token);
     document.getElementById("cardCuenta").style.display = hayCuenta ? "none" : "block";
-    ["cardSesion", "cardViajes", "cardClavePasajero", "cardPrivacidad", "cardIdentidad"].forEach(function (id) {
+    ["cardSesion", "cardConductorFrecuente", "cardViajes", "cardClavePasajero", "cardPrivacidad", "cardIdentidad"].forEach(function (id) {
       document.getElementById(id).style.display = hayCuenta ? "block" : "none";
     });
     [].forEach.call(document.querySelectorAll(".ajustes-grupo.solo-sesion"), function (el) { el.style.display = hayCuenta ? "block" : "none"; });
-    if (hayCuenta) { cargarMisViajes(); cargarIdentidad(); iniciarPush(); restaurarViajeActivo(); }
+    if (hayCuenta) { cargarMisViajes(); cargarIdentidad(); iniciarPush(); restaurarViajeActivo(); cargarConductorFrecuente(); }
     var brandSub = document.getElementById("brandSubPasajero");
     // Junto al logo: la plataforma y el saludo (cabe en una línea, también con el encabezado compacto).
     brandSub.textContent = hayCuenta
@@ -3834,6 +3993,23 @@
     if (b) abrirPantallaDoc(b.dataset.docAbrir);
   });
 
+  // Menús 26-nov (maqueta diseno/menu-25nov, aprobada por Alberto): tarjeta petróleo protagonista arriba de cada pantalla, con el dato que la pantalla ya trae.
+  function htmlHeroMenu(d) {
+    return '<div class="menu-hero"><span class="mh-pastilla"><i></i>' + escapar(d.etiqueta) + '</span>' +
+      (d.cifra !== undefined && d.cifra !== "" ? '<p class="mh-cifra">' + escapar(d.cifra) + (d.unidad ? '<small>' + escapar(d.unidad) + '</small>' : "") + '</p>' : "") +
+      (d.sub ? '<p class="mh-sub">' + escapar(d.sub) + '</p>' : "") +
+      (d.filas && d.filas.length ? '<div class="mh-filas">' + d.filas.map(function (f) { return '<div>' + escapar(f[0]) + '<b>' + escapar(f[1]) + '</b></div>'; }).join("") + '</div>' : "") + '</div>';
+  }
+  // Mis viajes: la próxima reserva (cuándo, destino, valor y estado) o, sin reservas, cuántos viajes lleva.
+  function heroMisViajesPas(reservas, viajes) {
+    if (reservas.length) {
+      var r = reservas.slice().sort(function (a, b) { return String(a.fecha_viaje) + String(a.hora_viaje) < String(b.fecha_viaje) + String(b.hora_viaje) ? -1 : 1; })[0];
+      var q = String(r.fecha_viaje || "").split("-"), d = q.length === 3 ? new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10)) : null;
+      var cuando = d && !isNaN(d.getTime()) ? d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }) + (r.hora_viaje ? " · " + r.hora_viaje : "") : "";
+      return htmlHeroMenu({ etiqueta: r.estado === "CONFIRMADO" ? "Reserva · conductor confirmado" : "Reserva · esperando conductor", cifra: cuando, filas: [["Hasta", direccionCorta(r.destino)], ["Valor", fmt(r.monto)]] });
+    }
+    return viajes.length ? htmlHeroMenu({ etiqueta: "Tus viajes", cifra: viajes.length, unidad: viajes.length === 1 ? "viaje" : "viajes" }) : "";
+  }
   function cargarMisViajes() {
     var sesion = obtenerSesionPasajero();
     var cont = document.getElementById("listaViajes");
@@ -3844,6 +4020,7 @@
     // ajenos) hasta que esa segunda cuenta tuviera algún viaje propio.
     cont.innerHTML = '<p class="nota" style="margin:0;">Aquí verás tus viajes terminados.</p>';
     document.getElementById("bloqueReservas").hidden = true;
+    document.getElementById("heroMisViajes").innerHTML = "";
     api({ accion: "mis_viajes_pasajero", pasajero_token: sesion.token }).then(function (res) {
       // Sesión cerrada en otro teléfono (el servidor guarda 5 por cuenta): antes la lista quedaba vacía sin avisar y parecía que se habían borrado los viajes.
       if (res && res.requiere_login) { salirDeCuentaPasajero(); rbAlerta("Tu sesión se cerró. Ingresa de nuevo."); return; }
@@ -3863,6 +4040,7 @@
         });
         document.getElementById("bloqueReservas").hidden = false;
       }
+      if (res.ok) document.getElementById("heroMisViajes").innerHTML = heroMisViajesPas(res.reservas || [], res.viajes || []);
       if (!res.ok || !res.viajes.length) return;
       cont.innerHTML = "";
       res.viajes.forEach(function (v) {
@@ -4534,7 +4712,7 @@
     inc.hidden = !(peaje > 0); inc.textContent = fraseInc;
     desc.hidden = true; desc.textContent = "";   // una sola nota (antes salía dos veces: en la tarjeta y repetida abajo)
     pie.hidden = true; pie.textContent = "";
-    var partesResumen = [rutaActual.km.toFixed(1) + " km", rutaActual.minutos + " min"];
+    var partesResumen = [textoKm(rutaActual.km), rutaActual.minutos + " min"];
     document.getElementById("precioResumen").textContent = partesResumen.join(" · ") + (idaYVuelta ? " · ida y vuelta" : "");
 
     return d;
@@ -5541,7 +5719,7 @@
     // una hora, que daría la impresión de un mínimo de espera.
     if (viajeActualInfo && Math.abs(new Date(viajeActualInfo.fecha + "T" + viajeActualInfo.hora + ":00").getTime() - Date.now()) <= 25 * 60 * 1000) cuando = "ahora";
     document.getElementById("estadoDetalle").textContent = "Total " + fmt(totalConfirmado) +
-      (cuando ? (cuando === "ahora" ? " · Viaje para ahora" : " · Viaje para " + cuando) : "") + " · Código " + pedidoActualId;
+      (cuando ? (cuando === "ahora" ? " · Viaje para ahora" : " · Viaje para " + cuando) : "");
     pintarRecorrido();
   }
 
@@ -6084,6 +6262,14 @@
   }
   setInterval(pintarEsperaRecogida, 1000);
 
+  // Titular de «Tu vehículo está en camino» (Alberto eligió la opción B, 26-nov): el tiempo de llegada. ETA real por calles (etaReal, llega con la
+  // sincronización) o la misma estimación en línea recta del bloque de abajo; bajo 150 m, «Llegando · < 1 min». Sin llamadas nuevas al servidor.
+  function textoTitularEta() {
+    if (ultimosMetros !== null && ultimosMetros < 150) return "Llegando · < 1 min";
+    if (etaReal && etaReal.minutos > 0) return "Llega en " + (etaReal.minutos >= 60 ? Math.floor(etaReal.minutos / 60) + " h " + (etaReal.minutos % 60) + " min" : etaReal.minutos + " min");
+    if (ultimosMetros !== null) return "Llega en ≈ " + Math.max(1, Math.round(ultimosMetros * 1.4 / 450)) + " min";
+    return "Tu vehículo está en camino";
+  }
   // Texto del recuadro de estado y pasos según en qué va el viaje.
   function actualizarEtapaViaje() {
     var caja = document.getElementById("estadoBox");
@@ -6096,7 +6282,9 @@
       caja.textContent = "Viaje confirmado";
       pintarPasos(1);
     } else {
-      caja.textContent = conductorLlegoActual ? "Tu vehículo llegó y te está esperando" : (ultimosMetros !== null && ultimosMetros < 150) ? "Tu vehículo está llegando" : "Tu vehículo está en camino";
+      var titular = conductorLlegoActual ? "Tu vehículo llegó y te está esperando" : textoTitularEta();
+      if (caja.textContent !== titular) { caja.classList.remove("eta-cambia"); void caja.offsetWidth; caja.classList.add("eta-cambia"); }   // cambio suave del número (opción B, 26-nov)
+      caja.textContent = titular;
       pintarPasos(2);
     }
     pintarEta();
@@ -7907,7 +8095,7 @@ function svgAuto(rumbo, color, tipo) {
     var nParadas = obtenerParadas().length;
     var rc = document.getElementById("rutaCard");
     rc.textContent = "";
-    [["sal", "Salida", document.getElementById("origen").value.trim()], ["des", "Destino", document.getElementById("destino").value.trim() + (nParadas ? " (" + nParadas + (nParadas === 1 ? " parada)" : " paradas)") : "")]].forEach(function (pt) {
+    [["sal", "Salida", direccionCorta(document.getElementById("origen").value)], ["des", "Destino", direccionCorta(document.getElementById("destino").value) + (nParadas ? " (" + nParadas + (nParadas === 1 ? " parada)" : " paradas)") : "")]].forEach(function (pt) {
       var d = document.createElement("div"), ic = document.createElement("i"), sp = document.createElement("div"), sm = document.createElement("small"), ad = document.createElement("span");
       d.className = "ruta-punto"; ic.className = pt[0]; sm.textContent = pt[1]; ad.textContent = pt[2];
       sp.appendChild(sm); sp.appendChild(ad); d.appendChild(ic); d.appendChild(sp); rc.appendChild(d);
@@ -8005,6 +8193,7 @@ function svgAuto(rumbo, color, tipo) {
   if (bioActivada() && !obtenerSesionPasajero()) { modoCuenta = "ingresar"; pintarModoCuenta(); }
   restaurarDesdeCache();   // con un viaje activo guardado, el seguimiento aparece directo (nunca la pantalla de cotizar)
   pintarSesionPasajero();
+  setTimeout(sincronizarConductorConServidor, 2500);   // conductor frecuente: el servidor manda (después de lo urgente del arranque)
 
   // Si llegaste sin la app (navegador) con el link/QR de un conductor, no
   // hay forma de pedir el viaje sin instalarla — se avisa antes de que

@@ -945,7 +945,7 @@
   .menu-sub[hidden] { display: none; }
   .menu-sub-item { padding-left: 36px; font-weight: 500; }
   /* Ayuda y Términos: aparte, abajo y más quietos que los grupos (se usan poco, pero siempre se encuentran). */
-  .menu-pie { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .menu-pie { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
   .menu-pie-item { min-height: 44px; font-size: 14px; font-weight: 500; color: var(--text-2); }
   .menu-grupo .menu-punto { position: static; display: inline-block; width: 10px; height: 10px; margin-left: 2px; border-color: var(--surface); }
   #menuStats, #menuTiempo { display: block; font-size: 12px; color: var(--text-2); }
@@ -1082,6 +1082,10 @@
   .tarjeta-viaje[hidden], .accion-viaje[hidden], .tv-crono[hidden], .tv-sec[hidden], .tv-otros[hidden] { display: none !important; }
   .tv-fila { display: flex; align-items: flex-start; gap: 8px; }
   .tv-textos { flex: 1; min-width: 0; }
+  /* Foto del pasajero (24-nov-2026): miniatura borrosa de 16 px que entrega el servidor hasta la llegada, nítida después; sin foto, iniciales. Nunca blur por CSS. */
+  .tv-avatar { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #11304A; color: #fff; font: 700 20px/1 "IBM Plex Sans", system-ui, sans-serif; }
+  .tv-avatar[hidden] { display: none; }
+  .tv-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tv-et { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
   .tv-dir { margin-top: 2px; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--text); overflow-wrap: anywhere; }
   .tv-sub { margin-top: 2px; font-size: 14px; color: var(--text-2); overflow-wrap: anywhere; }
@@ -1129,7 +1133,7 @@
   .tv-navegar { position: fixed; right: 16px; bottom: calc(var(--tv-h, 120px) + 12px); z-index: 31; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: none; border-radius: 24px; background: var(--primary); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .tv-navegar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   body:not(.con-tarjeta) .tv-navegar { display: none !important; }
-  .comp-lienzo { flex: 1 1 auto; min-height: 120px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+  .comp-lienzo { flex: 1 1 auto; min-height: 120px; overflow: auto; box-sizing: border-box; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
   .comp-lienzo canvas { display: block; width: 100%; height: auto; }
   .tv-acciones { display: flex; gap: 8px; margin-top: 12px; }
   .tv-acciones[hidden], .tv-act[hidden] { display: none; }
@@ -1811,6 +1815,92 @@
   .cobro-nota { margin: 0 0 12px; font-size: 15px; color: #5B6B7A; white-space: pre-line; }
   .cobro-neto { margin: 4px 0 14px; padding-top: 12px; border-top: 1px dashed #A9BAC7; font-size: 15px; color: #5B6B7A; white-space: pre-line; }
   .cobro-listo { width: 100%; min-height: 52px; border-radius: 8px; font-size: 17px; font-weight: 600; }
+  /* Menús 26-nov (maqueta diseno/menu-25nov, aprobada por Alberto el 26-nov): cabecera petróleo, ítems en tarjetas blancas con ícono de trazo 1,5,
+     subítems con filete turquesa y una tarjeta petróleo protagonista (.menu-hero) arriba de cada pantalla. Solo estilo: ids, datos y funciones intactos. Conductor (no admin). */
+  body:not(.modo-admin) #menuLateral { background: #F5F8FA; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-cab { margin: calc(-18px - env(safe-area-inset-top)) -16px 12px; padding: calc(20px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); border: 0; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-avatar { background: rgba(20, 184, 196, .22); color: #fff; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-quien strong { color: #fff; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-quien span { color: rgba(255, 255, 255, .85); }
+  body:not(.modo-admin) #menuLateral .menu-lateral-cerrar { background: transparent; border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item), body:not(.modo-admin) #menuLateral .menu-grupo { gap: 12px; min-height: 52px; margin-bottom: 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; color: #11304A; }
+  body:not(.modo-admin) #menuLateral .menu-grupo[aria-expanded="true"] { border-color: #14B8C4; }
+  body:not(.modo-admin) #menuLateral .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item)::before, body:not(.modo-admin) #menuLateral .menu-grupo::before { content: ""; flex: none; width: 20px; height: 20px; background: #08626A; -webkit-mask: var(--ico-menu) center / contain no-repeat; mask: var(--ico-menu) center / contain no-repeat; }
+  #menuLateral { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=notificaciones] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H8l-4 4z'/%3E%3C/svg%3E"); }
+  #menuLateral [data-ajuste=acordeonQr] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z'/%3E%3C/svg%3E"); }
+  #menuLateral [data-grupo=viajes] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M8 11l1.5-4h5L16 11'/%3E%3C/svg%3E"); }
+  #menuLateral [data-grupo=billetera] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16v12H4zM4 7l2-3h12l2 3M16 13h2'/%3E%3C/svg%3E"); }
+  #menuLateral [data-grupo=config] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1'/%3E%3C/svg%3E"); }
+  body:not(.modo-admin) #menuLateral .menu-sub { margin: -2px 0 8px 14px; padding: 0; border-left: 2px solid #14B8C4; background: transparent; }
+  body:not(.modo-admin) #menuLateral .menu-sub-item { min-height: 44px; margin: 0; padding: 0 14px; background: transparent; border: 0; border-left: 2px solid #14B8C4; border-radius: 0; box-shadow: none; font-size: 16px; font-weight: 500; color: #11304A; }
+  body:not(.modo-admin) #menuLateral .menu-pie-item { color: #08626A; }
+  body:not(.modo-admin) .adm-pantalla { background: #F5F8FA; }
+  .menu-hero { margin: 4px 16px 12px; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
+  #panelAjustes .menu-hero { margin: 0 0 14px; }
+  .menu-hero .mh-pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid rgba(20, 184, 196, .5); border-radius: 8px; background: rgba(20, 184, 196, .18); color: #7FE3EA; font-size: 15px; font-weight: 600; }
+  .menu-hero .mh-pastilla i { width: 8px; height: 8px; border-radius: 50%; background: #14B8C4; }
+  .menu-hero .mh-cifra { margin: 8px 0 0; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: #fff; }
+  .menu-hero .mh-cifra small { margin-left: 6px; font-size: 16px; font-weight: 600; color: #7FE3EA; letter-spacing: 0; }
+  .menu-hero .mh-sub { margin: 4px 0 0; font-size: 15px; color: rgba(255, 255, 255, .88); }
+  .menu-hero .mh-filas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .menu-hero .mh-filas div { font-size: 15px; color: rgba(255, 255, 255, .82); }
+  .menu-hero .mh-filas b { display: block; font-size: 17px; color: #fff; }
+  /* Pantallas que ya traen su resumen: «Hoy» de Mis ganancias y el avance de Documentos pasan a ser la tarjeta protagonista. */
+  body:not(.modo-admin) #adm-ganancias .gan-bloque:first-child, body:not(.modo-admin) #docsAvance { background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border: 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
+  body:not(.modo-admin) #adm-ganancias .gan-bloque:first-child :is(.gan-etiqueta, .gan-sub) { color: rgba(255, 255, 255, .85); }
+  body:not(.modo-admin) #adm-ganancias .gan-bloque:first-child .gan-grande { color: #fff; }
+  body:not(.modo-admin) #docsAvance { margin: 4px 16px 12px; padding: 16px; }
+  body:not(.modo-admin) #docsAvance:empty { display: none; }
+  #cardMembresia #memPista, #cardMembresia .card-head { display: none; }
+  #memHero:empty { display: none; }
+  .mem-hero { margin: 0 0 14px; }
+  .mem-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mem-hero .mh-pastilla { white-space: nowrap; }
+  .mem-hero-lado { font-size: 15px; color: rgba(255, 255, 255, .82); text-transform: capitalize; }
+  .mem-hero.alerta .mh-pastilla { background: rgba(239, 109, 25, .18); border-color: rgba(239, 109, 25, .7); color: #FFB27F; }
+  .mem-hero.alerta .mh-pastilla i { background: #EF6D19; }
+  .mem-arco { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto 0; }
+  .mem-arco .ma-eti { font: 500 15px "IBM Plex Sans", Arial, sans-serif; fill: rgba(255, 255, 255, .82); }
+  .mem-arco .ma-cifra { font: 700 34px "IBM Plex Sans", Arial, sans-serif; fill: #fff; }
+  .mem-arco .ma-uni { font: 600 15px "IBM Plex Sans", Arial, sans-serif; fill: #7FE3EA; }
+  .mem-hero-lim { display: flex; justify-content: space-between; padding: 0 6px; font-size: 15px; color: rgba(255, 255, 255, .82); }
+  .mem-hero-logro { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 15px; color: #fff; }
+  body:not(.modo-admin) #docsAvance .docs-avance-texto, body:not(.modo-admin) #docsAvance .docs-avance-texto strong { color: #fff; }
+  body:not(.modo-admin) #docsAvance .docs-avance-texto strong { font-size: 26px; letter-spacing: -.02em; }
+  body:not(.modo-admin) #docsAvance .mem-barra { background: rgba(255, 255, 255, .2); }
+  /* Menús 26-nov · admin (maqueta diseno/admin-26nov, Alberto: «Acepto menu admin»): mismo formato que conductor y pasajero. Solo estilo. */
+  body.modo-admin #menuLateral { background: #F5F8FA; }
+  body.modo-admin #menuLateral .menu-lateral-cab { margin: calc(-18px - env(safe-area-inset-top)) -16px 12px; padding: calc(20px + env(safe-area-inset-top)) 16px 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); border: 0; }
+  body.modo-admin #menuLateral .menu-lateral-avatar { background: rgba(20, 184, 196, .22); color: #fff; }
+  body.modo-admin #menuLateral .menu-lateral-quien strong { color: #fff; }
+  body.modo-admin #menuLateral .menu-lateral-quien span { color: rgba(255, 255, 255, .85); }
+  body.modo-admin #menuLateral .menu-lateral-cerrar { background: transparent; border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+  body.modo-admin #menuLateral .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item) { gap: 12px; min-height: 52px; margin-bottom: 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); font-size: 16px; color: #11304A; }
+  body.modo-admin #menuLateral .menu-lateral-item:not(.menu-sub-item):not(.menu-pie-item)::before { content: ""; flex: none; width: 20px; height: 20px; background: #08626A; -webkit-mask: var(--ico-menu) center / contain no-repeat; mask: var(--ico-menu) center / contain no-repeat; }
+  body.modo-admin #menuLateral .menu-lateral-seccion { margin: 14px 4px 8px; font-size: 15px; font-weight: 700; letter-spacing: .04em; color: #4E5A6C; }
+  #menuLateral [data-adm=conductores] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=documentos] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=reclamos] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=pedidos] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=rutas] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19c3-6 5-2 7-7s4-3 7-8'/%3E%3Ccircle cx='5' cy='19' r='1.6'/%3E%3Ccircle cx='19' cy='4' r='1.6'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=bajas] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='3.5'/%3E%3Cpath d='M3.5 20c1-3.5 3.5-5 6.5-5 1.7 0 3.2.5 4.3 1.4M16 17h6'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=liquidaciones] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16v12H4zM4 7l2-3h12l2 3M16 13h2'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=pagos] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 10h18'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=mp] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18M12 3l9 5H3z'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=tarifas] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M18 18h2'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='16' cy='18' r='2'/%3E%3C/svg%3E"); }
+  #menuLateral [data-adm=cuenta] { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E"); }
+  body.modo-admin .adm-pantalla { background: #F5F8FA; }
+  body.modo-admin .adm-pantalla .menu-hero { margin: 4px 0 12px; }   /* la pantalla del admin ya trae su relleno: la tarjeta va al ancho de las demás */
+  body.modo-admin .ap-grid { padding: 16px; gap: 10px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
+  body.modo-admin .ap-grid .ap-k { border-radius: 8px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.modo-admin .ap-grid .ap-k span { font-size: 15px; color: rgba(255, 255, 255, .85); }
+  body.modo-admin #docsAvance, body.modo-admin #regResumen:not(:empty) { margin: 4px 0 12px; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border: 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); font-size: 17px; font-weight: 600; }
+  body.modo-admin #docsAvance .docs-avance-texto, body.modo-admin #docsAvance .docs-avance-texto strong { color: #fff; }
+  body.modo-admin #docsAvance .docs-avance-texto strong { font-size: 24px; }
+  body.modo-admin #docsAvance:empty { display: none; }
+  /* Conductores: la tarjeta petróleo ya dice cuántos hay y cuántos falta activar; se oculta la fila de esos 2 indicadores repetidos (los mismos nodos; «Total facturado» vive en Historial de pagos). */
+  body.modo-admin #adm-conductores .adm-kpis { display: none; }
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro y pastillas con punto. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. La hoja y «Iniciar» del conductor van en la etapa 5. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -1822,6 +1912,25 @@
   .badge-ambar { background: var(--ambar-tinte); color: var(--ambar-texto); }
   .badge-azul { background: var(--turq-tinte); color: var(--turq-texto); }
   .badge-rojo { background: var(--alerta-tinte); color: var(--alerta); }
+  /* 24-nov-2026: modalidad de membresía, mis clientes, bajas de cartera y rutas (maquetas en diseno/pantallas-24nov). */
+  .mem-modalidad { margin-top: 16px; }
+  .mem-sub { margin: 0 0 8px; font-size: 16px; color: var(--primary); }
+  .mem-op { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; margin: 0 0 10px; }
+  .mem-op b { display: block; font-size: 16px; color: var(--text); }
+  .mem-op span { display: block; margin-top: 2px; font-size: 15px; color: var(--text-2); }
+  .cl-item { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .cl-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; font-size: 16px; color: var(--text-2); }
+  .cl-fila b { color: var(--text); text-align: right; font-weight: 600; }
+  .cl-acc { display: flex; gap: 10px; margin-top: 10px; }
+  .cl-acc .btn { flex: 1; min-height: 48px; }
+  .cl-vacio { text-align: center; padding: 48px 16px; }
+  .cl-vacio h3 { margin: 0 0 6px; font-size: 18px; color: var(--primary); }
+  .ruta-svg { width: calc(100% - 32px); height: 220px; margin: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+  .ruta-svg svg { display: block; width: 100%; height: 100%; }
+  .ruta-leyenda { margin: 0 16px 8px; font-size: 15px; color: var(--text-2); }
+  .pago-mb-caja { width: 100%; }
+  .pago-mb-caja .cl-acc { flex-direction: column; }
+  .pago-mb { width: 100%; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2279,6 +2388,7 @@
     </div>
     </div></details>
     <details class="acordeon simple" id="acordeonGps"><summary>Navegación GPS</summary><div class="acordeon-cuerpo">
+    <div class="menu-hero"><span class="mh-pastilla"><i></i>Al iniciar un viaje</span><p class="mh-sub">Se abre sola, con la ruta lista.</p></div>
     <div class="campo">
       <span class="campo-label">Con qué app navegar al iniciar un viaje</span>
       <div class="gps-switch" role="group" aria-label="App de navegación" id="grupoGps">
@@ -2289,7 +2399,6 @@
         </label>
         <span class="gps-lado" data-gps="GOOGLE_MAPS">Google Maps</span>
       </div>
-      <p class="msg" style="margin:8px 2px 0;font-size:12.5px;">Se abre sola al iniciar el viaje, con la ruta lista.</p>
     </div>
     </div></details>
     <details class="acordeon simple" id="acordeonCobroTarjeta"><summary>Cobro con tarjeta</summary><div class="acordeon-cuerpo">
@@ -2310,8 +2419,9 @@
     <details class="acordeon simple" id="acordeonMembresia"><summary>Mi membresía y pagos</summary><div class="acordeon-cuerpo">
     <section class="card" id="cardMembresia">
       <div class="card-head"><span class="card-title">Membresía Rumbo</span></div>
+      <div id="memHero"></div>
       <div id="memResumen" style="margin:0 0 12px;"></div>
-      <p class="ayuda" id="memBonoTexto" style="margin:0 0 12px;"></p>
+      <p class="ayuda" id="memBonoTexto" style="margin:0 0 12px;" hidden></p>
       <div class="mem-pista" id="memPista"><div class="mem-barra" id="memBarra" role="progressbar" aria-valuemin="0"><div class="mem-relleno" id="memRelleno"></div></div></div>
       <span class="mem-chip" id="memChip" hidden></span>
       <div class="mem-detalle" id="memDetalle" role="status" aria-live="polite" hidden></div>
@@ -2319,15 +2429,19 @@
       <p class="msg" id="memAcumulado" style="margin:8px 0 12px;">Revisando...</p>
       <div class="mem-saldo" id="memSaldo"></div>
       <div id="memUltimas" style="margin-top:10px;"></div>
+      <!-- Modalidad (24-nov-2026): descuento por viaje o pago único; el cambio se confirma en un pop-up. -->
+      <div id="memModalidad" class="mem-modalidad" hidden>
+        <h3 class="mem-sub">Cambiar de modalidad</h3>
+        <div class="mem-op" id="memOpTexto"></div>
+        <button class="btn btn-chico" id="btnMemCambiar" type="button" style="width:100%;"></button>
+      </div>
       <button class="btn btn-chico" id="btnMemActualizar" type="button" style="margin-top:10px;">Actualizar</button>
     </section>
     </div></details>
     <details class="acordeon simple" id="acordeonRecibo"><summary>Recibo de pagos</summary><div class="acordeon-cuerpo">
     <section class="card" id="cardTransferencia">
       <div class="card-head"><span class="card-title">Tu cuenta bancaria</span></div>
-      <p class="ayuda" style="margin:0 0 12px;">
-        Aquí te transferimos tus cobros con tarjeta, menos la membresía. Si el pasajero paga por transferencia, también ve esta cuenta. Sin cuenta, no hay transferencias.
-      </p>
+      <div class="menu-hero"><span class="mh-pastilla"><i></i>Aquí te transferimos</span><p class="mh-sub">Tus cobros con tarjeta, menos la membresía. Si el pasajero paga por transferencia, también ve esta cuenta. Sin cuenta, no hay transferencias.</p></div>
       <div class="campo"><label class="campo-label" for="trTitular">Nombre del titular</label><input type="text" id="trTitular" autocomplete="off" maxlength="80"></div>
       <div class="campo"><label class="campo-label" for="trRut">RUT</label><input type="text" id="trRut" placeholder="12.345.678-9" autocomplete="off" maxlength="14"></div>
       <div class="campo"><label class="campo-label" for="trBanco">Banco</label>
@@ -2353,15 +2467,13 @@
     <details class="acordeon simple" id="acordeonQr"><summary>QR para pasajeros</summary><div class="acordeon-cuerpo">
     <section class="card" id="cardMiQr">
       <div class="card-head"><span class="card-title">QR para pasajeros</span></div>
-      <p class="ayuda" style="margin:0 0 14px;">
-        Tus pasajeros lo escanean con la cámara o les envías el link: quien lo use queda como tu cliente. Imprímelo y déjalo detrás de tu asiento.
-      </p>
+      <div class="menu-hero"><span class="mh-pastilla"><i></i>QR para pasajeros</span><p class="mh-sub">Tus pasajeros lo escanean con la cámara o les envías el link: quien lo use queda como tu cliente. Imprímelo y déjalo detrás de tu asiento.</p></div>
       <div style="text-align:center;">
         <img id="miQrImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Código QR de tu link" style="width:min(300px,68vw);height:min(300px,68vw);border:1px solid var(--border);border-radius:12px;background:#fff;">
         <p class="msg" id="miQrLink" style="word-break:break-all;font-size:13px;margin:10px 0 14px;"></p>
       </div>
       <div class="btn-row">
-        <button class="btn btn-chico" id="btnCompartirQr" type="button">Compartir</button>
+        <button class="btn btn-medio" id="btnCompartirQr" type="button" style="width:100%;">Compartir</button>
         <button class="btn btn-chico" id="btnCopiarQr" type="button">Copiar link</button>
       </div>
       <button class="btn btn-chico" id="btnImprimirQr" type="button" style="width:100%;margin-top:8px;">Imprimir / guardar QR</button>
@@ -2511,7 +2623,7 @@
     </div></details>
 
     <details class="acordeon simple" id="acordeonReclamos"><summary>Ayuda</summary><div class="acordeon-cuerpo">
-      <p class="ayuda" style="margin:0 0 12px;">Escríbenos por pagos, viajes, calificaciones o tu cuenta. Respondemos aquí.</p>
+      <div class="menu-hero"><span class="mh-pastilla"><i></i>Te respondemos aquí</span><p class="mh-sub">Escríbenos por pagos, viajes, calificaciones o tu cuenta.</p></div>
       <div class="campo"><label class="campo-label" for="reclamoTipo">Tema</label>
         <select id="reclamoTipo"><option value="PAGO">Un pago</option><option value="VIAJE">Un viaje</option><option value="CUENTA">Mi cuenta</option><option value="OTRO">Otro</option></select></div>
       <div class="campo"><label class="campo-label" for="reclamoTexto">Tu mensaje</label>
@@ -2526,9 +2638,7 @@
     <details class="acordeon simple" id="acordeonVehiculo"><summary>Mi vehículo</summary><div class="acordeon-cuerpo">
     <section class="card">
       <div class="card-head"><span class="card-title">Mi vehículo</span></div>
-      <p class="ayuda" style="margin:0 0 14px;">
-        El pasajero lo ve para reconocer tu auto.
-      </p>
+      <div class="menu-hero"><span class="mh-pastilla"><i></i>Lo ve tu pasajero</span><p class="mh-sub">Para reconocer tu auto.</p></div>
       <div class="veh-foto-fila">
         <img id="vehFotoPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="veh-foto-preview">
         <div>
@@ -2566,7 +2676,7 @@
     <section class="card"><div class="tyc-cuerpo" tabindex="0">
 <!--TYC-CONDUCTOR-INICIO-->
 <p>Plataforma: Rumbo, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a Rumbo. En adelante, "Rumbo".</p>
-<p>Versión: 2026-11-17-tyc6.3 · 17 de noviembre de 2026.</p>
+<p>Versión: 2026-11-26-tyc6.4 · 26 de noviembre de 2026.</p>
 <p>Al registrarse y marcar la casilla "Acepto", el Conductor declara haber leído y aceptado íntegramente los presentes Términos y Condiciones, que constituyen el contrato de prestación de servicios de trabajador independiente de plataformas digitales entre Rumbo y el Conductor. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado oportunamente a través de la aplicación.</p>
 <h4>1. Partes y domicilio</h4>
 <p>1.1. Las partes son Rumbo, individualizada arriba, y el Conductor, persona natural cuyos datos de identificación (nombre completo, RUT, teléfono y correo electrónico) constan en su registro en la aplicación.</p>
@@ -2601,7 +2711,7 @@
 <p>8.1. Los ingresos del Conductor corresponden a lo cobrado por los viajes que realiza, según el tiempo y la distancia recorridos, en concepto de arriendo del vehículo con conductor, y se le pagan como honorarios. Conforme a la Resolución Exenta SII N° 132 de 2023, Rumbo emite cada mes, hasta el día 5, una boleta de prestación de servicios de terceros electrónica a nombre del Conductor por los honorarios del mes anterior, con la leyenda "Servicio según Ley N° 21.431"; retiene el impuesto según la tasa vigente del artículo 74 N° 2 de la Ley sobre Impuesto a la Renta (15,25 % en 2026), lo declara y lo entera al Servicio de Impuestos Internos, y paga al Conductor el monto líquido. La boleta y el detalle de la retención quedan disponibles para el Conductor. Lo retenido se imputa a sus impuestos y cotizaciones en la Operación Renta.</p>
 <p>8.2. El monto que percibe por cada viaje, expresado en pesos chilenos, se le informa en la aplicación.</p>
 <h4>9. Membresía</h4>
-<p>El Conductor paga una membresía por el uso de Rumbo, equivalente al 15 % de lo que el Conductor recibe por cada viaje (peajes incluidos), con un tope de $200.000 pesos por mes calendario: alcanzado el tope, no se cobra membresía por el resto del mes. Si no se alcanza el tope, se paga únicamente lo acumulado, sin generarse deuda por inactividad. La membresía se calcula una sola vez por cada viaje y se descuenta de los cobros con tarjeta o se adeuda según la cláusula 11. Los peajes se rectifican contra comprobante: el Conductor presentará al menos una vez al mes el estado de cuenta de su dispositivo de peaje para cruzarlo con sus viajes, y las diferencias se ajustan a su favor o en su contra. El acumulado y el saldo pueden consultarse en la aplicación, en la sección "Mi dinero". El porcentaje y el tope pueden modificarse previo aviso y nueva aceptación del Conductor, y solo se aplican a los viajes posteriores.</p>
+<p>El Conductor paga una membresía por el uso de Rumbo, equivalente al 15 % de lo que el Conductor recibe por cada viaje (peajes incluidos), con un tope de $238.000 pesos por mes calendario, IVA incluido ($200.000 pesos netos más $38.000 pesos de IVA): alcanzado el tope, no se cobra membresía por el resto del mes. Si no se alcanza el tope, se paga únicamente lo acumulado, sin generarse deuda por inactividad. La membresía se calcula una sola vez por cada viaje y se descuenta de los cobros con tarjeta o se adeuda según la cláusula 11. Los peajes se rectifican contra comprobante: el Conductor presentará al menos una vez al mes el estado de cuenta de su dispositivo de peaje para cruzarlo con sus viajes, y las diferencias se ajustan a su favor o en su contra. El acumulado y el saldo pueden consultarse en la aplicación, en la sección "Mi dinero". El porcentaje y el tope pueden modificarse previo aviso y nueva aceptación del Conductor, y solo se aplican a los viajes posteriores.</p>
 <p>9.1. Bonos, promociones e incentivos. Rumbo podrá, a su sola discreción y en cualquier momento, ofrecer, modificar, suspender o poner término a bonos, promociones, incentivos u otros beneficios para los Conductores, en forma general o para grupos determinados. Cada uno se informa en la aplicación con su monto, sus condiciones y su vigencia, rige solo desde su publicación y para el período indicado, y no forma parte de la retribución pactada ni genera derecho adquirido ni expectativa de continuidad. Lo ya devengado conforme a las condiciones informadas se paga. Estos beneficios no alteran la membresía de la cláusula 9.</p>
 <h4>10. Cargo por uso de la aplicación</h4>
 <p>El precio informado al Pasajero incluye un cargo por uso de la aplicación, que no forma parte del ingreso del Conductor y pertenece a Rumbo. Cuando el Pasajero paga en efectivo o por transferencia, el Conductor percibe el monto íntegro y adeuda a Rumbo la membresía y dicho cargo; cuando paga con tarjeta, el Conductor no se ve afectado.</p>
@@ -2634,6 +2744,7 @@
     </div></section>
     </div></details>
     <details class="acordeon simple" id="acordeonCuenta"><summary>Mi cuenta</summary><div class="acordeon-cuerpo">
+    <div class="menu-hero"><span class="mh-pastilla"><i></i>Conectado</span><p class="mh-cifra" id="cuentaHeroNombre"></p></div>
     <!-- Cerrar sesión solo desde acá, a propósito: la sesión queda abierta
          (hasta 5 dispositivos) y no debe cerrarse por un toque accidental. -->
     <button class="btn btn-danger" id="btnCerrarSesion" type="button" style="width:100%;margin:0 0 6px;">Cerrar sesión en este dispositivo</button>
@@ -2726,6 +2837,8 @@
   <button type="button" class="menu-lateral-item solo-red" data-adm="documentos">Documentos<span class="menu-punto" id="puntoItemDocsAdm" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="reclamos">Reclamos<span class="menu-punto" id="puntoItemReclamos" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="pedidos">Registro de pedidos</button>
+  <button type="button" class="menu-lateral-item solo-red" data-adm="rutas">Rutas de viajes</button>
+  <button type="button" class="menu-lateral-item solo-red" data-adm="bajas">Bajas de cartera</button>
   <div class="menu-lateral-seccion solo-red">Dinero</div>
   <button type="button" class="menu-lateral-item solo-red" data-adm="liquidaciones">Liquidaciones</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="pagos">Historial de pagos</button>
@@ -2741,6 +2854,7 @@
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="solicitudes">Solicitudes de reserva</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="reservas">Reservas</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="viajes">Historial de viajes</button>
+    <button type="button" class="menu-lateral-item menu-sub-item" data-adm="clientes">Mis clientes</button>
   </div>
   <button type="button" class="menu-grupo solo-conductor" data-grupo="billetera" aria-expanded="false">Mi billetera<svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="menu-sub solo-conductor" data-sub="billetera" hidden>
@@ -2771,6 +2885,7 @@
      que sube con todo el itinerario. El mapa de fondo queda libre. -->
 <div class="tarjeta-viaje solo-conductor" id="tarjetaViaje" hidden>
   <div class="tv-fila">
+    <span class="tv-avatar" id="tvAvatar" role="img" aria-label="Tu pasajero" hidden></span>
     <div class="tv-textos"><div class="tv-et" id="tvEt"></div><div class="tv-dir" id="tvDir"></div><div class="tv-sub" id="tvSub"></div></div>
     <button type="button" class="tv-mas" id="tvMas" aria-label="Ver u ocultar el itinerario completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
   </div>
@@ -2901,7 +3016,7 @@
 <!-- Nueva versión de los T&C del conductor (12-nov-2026, abogado): sin aceptarla no se conecta. -->
 <div class="rb-pop tyc-nuevo solo-conductor" id="tycNuevoCond" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoCondTx">
   <div class="rb-pop-caja">
-    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-11-17-tyc6.3). Cambios principales: ya no emites boleta de honorarios; Rumbo emite cada mes tu boleta de prestación de servicios de terceros y retiene el impuesto (cláusulas 4.3 y 8.1); el recorrido de cada viaje puede conservarse hasta doce meses (cláusula 13.4). Para seguir conectándote debes leerlos y aceptarlos.</p>
+    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-11-26-tyc6.4). Cambio principal: el tope mensual de la membresía es de $238.000 pesos, IVA incluido ($200.000 pesos netos más $38.000 pesos de IVA) (cláusula 9). Para seguir conectándote debes leerlos y aceptarlos.</p>
     <div class="tyc-nuevo-texto" id="tycNuevoCondTexto" hidden></div>
     <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoCondVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoCondAcepto">Acepto</button></div>
   </div>
@@ -3097,7 +3212,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 96;
+  var APP_VERSION = 97;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -3579,6 +3694,7 @@
       // Cuenta nueva sin activar: solo Documentos (y cerrar sesión). Rumbo Admin decide la activación.
       document.body.classList.add("alta-pendiente");
       document.getElementById("menuNombre").textContent = sesion.conductor.nombre || "Conductor";
+      var chn = document.getElementById("cuentaHeroNombre"); if (chn) chn.textContent = String(sesion.conductor.nombre || "").trim().split(/\s+/)[0];
       document.getElementById("menuAvatar").textContent = String(sesion.conductor.nombre || "C").trim().charAt(0).toUpperCase() || "C";
       pedirPermisoNotificaciones();
       abrirPantallaAdmin("documentos");
@@ -3600,6 +3716,7 @@
     document.getElementById("tabAjustes").style.display = "none";
     document.getElementById("navConductor").style.gridTemplateColumns = "1fr 1fr";
     document.getElementById("menuNombre").textContent = sesion.conductor.nombre || "Conductor";
+      var chn = document.getElementById("cuentaHeroNombre"); if (chn) chn.textContent = String(sesion.conductor.nombre || "").trim().split(/\s+/)[0];
     document.getElementById("menuAvatar").textContent = String(sesion.conductor.nombre || "C").trim().charAt(0).toUpperCase() || "C";
     mostrarPestana("pedidos");   // pantalla de inicio del conductor: mapa grande + hoja
     ultimoResumenMes = 0;
@@ -3673,7 +3790,7 @@
   document.getElementById("btnVolverIngreso").addEventListener("click", function () { mostrarRegistro(false); });
 
   // Versión de los T&C del conductor que se aceptan al registrarse (ver legal/tyc-conductor.md).
-  var VERSION_TYC_CONDUCTOR = "2026-11-17-tyc6.3";
+  var VERSION_TYC_CONDUCTOR = "2026-11-26-tyc6.4";
   // Nueva aceptación (abogado, 12-nov-2026): sin aceptar la versión vigente el conductor no se conecta. Se guarda en el teléfono (por cuenta, con try/catch) y se manda al servidor al conectar.
   function tycConductorAlDia(aceptada, version) { return !!version && aceptada === version; }
   function claveTycConductor() { var s = obtenerSesion(); return "rumbo_tyc_cond_ok_" + ((s && s.conductor && s.conductor.conductor_id) || ""); }
@@ -3682,10 +3799,17 @@
     if (!caja.innerHTML) caja.innerHTML = document.querySelector("#acordeonTycConductor .tyc-cuerpo").innerHTML;
     caja.hidden = !caja.hidden;
   });
+  // La aceptación queda registrada en el servidor (aceptar_tyc_conductor); el teléfono la guarda solo con su ok.
   document.getElementById("tycNuevoCondAcepto").addEventListener("click", function () {
-    guardarLocalSeguro(claveTycConductor(), VERSION_TYC_CONDUCTOR);
-    document.getElementById("tycNuevoCond").hidden = true;
-    alternarConexion();   // sigue con lo que quería hacer: conectarse
+    var boton = this;
+    boton.disabled = true;
+    apiPost({ accion: "aceptar_tyc_conductor", version: VERSION_TYC_CONDUCTOR }).then(function (r) {
+      boton.disabled = false;
+      if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo registrar tu aceptación. Inténtalo de nuevo."); return; }
+      guardarLocalSeguro(claveTycConductor(), VERSION_TYC_CONDUCTOR);
+      document.getElementById("tycNuevoCond").hidden = true;
+      alternarConexion();   // sigue con lo que quería hacer: conectarse
+    }).catch(function () { boton.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
   // Muestra los T&C debajo de la casilla, sin salir del registro (el texto es el mismo de Ajustes).
   document.getElementById("verTycConductor").addEventListener("click", function () {
@@ -3742,10 +3866,15 @@
         kpiConductoresNota.textContent = (noAdmin.length - pendientes) + " activos";
         kpiPendientes.textContent = pendientes;
       }
-      lista.innerHTML = res.conductores.map(function (c) {
+      var red = res.conductores.filter(function (c) { return !c.solo_admin; }), porActivar = red.filter(function (c) { return !c.activo; }).length;
+      lista.innerHTML = htmlHeroMenu({ etiqueta: "Red Rumbo", cifra: red.length, unidad: red.length === 1 ? "conductor" : "conductores", filas: [["Activos", String(red.length - porActivar)], ["Por activar", String(porActivar)]] }) + res.conductores.map(function (c) {
         var etiqueta = c.solo_admin ? '<span class="badge badge-gris">Administrador</span>'
           : !c.activo ? '<span class="badge badge-ambar">' + (c.correo_pendiente ? "Correo sin confirmar" : "Sin habilitar") + '</span>' : '<span class="badge badge-verde">Habilitado</span>';
         var botones = "";
+        // Pago único de membresía: el admin lo registra cuando el conductor lo eligió (el servidor lo valida).
+        if (!c.solo_admin && c.activo && c.conductor_id !== yo && c.modalidad === "PAGO_UNICO") botones = '<div class="pago-mb-caja"><p class="msg" style="margin:0 0 8px;font-size:15px;">' + (c.pago_unico_hasta ? "Pago único vigente hasta el " + escapar(fechaMem(c.pago_unico_hasta)) + "." : "Eligió pago único: falta registrar su pago.") + '</p><div class="cl-acc">' +
+          '<button type="button" class="btn btn-chico pago-mb" data-pagomb="' + escapar(c.conductor_id) + '" data-forma="EXTERNO" data-nombre="' + escapar(c.nombre) + '">' + (c.pago_unico_hasta ? "Renovar: pagó a BTo Innova" : "Pago único: pagó a BTo Innova") + '</button>' +
+          '<button type="button" class="btn btn-chico pago-mb" data-pagomb="' + escapar(c.conductor_id) + '" data-forma="SALDO" data-nombre="' + escapar(c.nombre) + '">' + (c.pago_unico_hasta ? "Renovar: descontar de su saldo" : "Pago único: descontar de su saldo") + '</button></div></div>';
         // Un interruptor por cosa, con su estado escrito al lado: así se ve de un vistazo qué tiene activo
         // cada conductor (antes se mezclaba todo en una etiqueta y botones que cambiaban de texto).
         function interruptor(dato, encendido, titulo, textoSi, textoNo, extra, apagado) {
@@ -3878,7 +4007,7 @@
      (antes era una lista larga de acordeones). Se arman moviendo los bloques que ya existen en
      Ajustes (mismos id y mismos manejadores: no se duplica nada); el conductor sigue igual.
      --------------------------------------------------------------- */
-  var PANTALLAS_ADMIN = { ganancias: "Mis ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta" };
+  var PANTALLAS_ADMIN = { ganancias: "Mis ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
   function crearPantallaAdmin(id) {
     var p = document.createElement("section");
     p.className = "adm-pantalla"; p.id = "adm-" + id; p.hidden = true;
@@ -4652,6 +4781,7 @@
   function abrirPantallaAdmin(id) {
     if (id === "documentos") armarPantallaDocs();
     if ((id === "solicitudes" || id === "reservas" || id === "viajes") && !document.getElementById("adm-" + id)) crearPantallaMisViajes(id);
+    if ((id === "clientes" || id === "bajas" || id === "rutas" || id === "rutadet") && !document.getElementById("adm-" + id)) armarPantallaCartera(id);
     if (id === "notificaciones" && !document.getElementById("adm-" + id)) armarPantallaNotificaciones();
     if (id === "publicar" && MODO === "admin" && !document.getElementById("adm-" + id)) armarPantallaPublicar();
     if (id === "ganancias" && !document.getElementById("adm-" + id)) {
@@ -4703,6 +4833,9 @@
     else if (id === "semana") cargarResumenSemanal(semanaPedida);
     else if (id === "notificaciones") cargarNotificaciones(true);
     else if (id === "publicar") cargarEnviadas();
+    else if (id === "clientes") cargarMisClientes();
+    else if (id === "bajas") cargarBajasAdmin();
+    else if (id === "rutas") cargarRutasAdmin();
   }
 
   /* Bandeja de mensajes: bienvenida, documentos y noticias del admin. Cada mensaje se abre en su propia pantalla; lo leído se guarda
@@ -4830,6 +4963,24 @@
 
   /* Mis viajes del conductor: solicitudes de reserva, reservas e historial. Datos de mis_viajes_conductor (solo lectura,
      salvo aceptar/rechazar una solicitud, que usa las mismas acciones de siempre). */
+  // Menús 26-nov (maqueta diseno/menu-25nov, aprobada por Alberto): tarjeta petróleo protagonista arriba de cada pantalla, con el dato que la pantalla ya trae.
+  function htmlHeroMenu(d) {
+    return '<div class="menu-hero"><span class="mh-pastilla"><i></i>' + escapar(d.etiqueta) + '</span>' +
+      (d.cifra !== undefined && d.cifra !== "" ? '<p class="mh-cifra">' + escapar(d.cifra) + (d.unidad ? '<small>' + escapar(d.unidad) + '</small>' : "") + '</p>' : "") +
+      (d.sub ? '<p class="mh-sub">' + escapar(d.sub) + '</p>' : "") +
+      (d.filas && d.filas.length ? '<div class="mh-filas">' + d.filas.map(function (f) { return '<div>' + escapar(f[0]) + '<b>' + escapar(f[1]) + '</b></div>'; }).join("") + '</div>' : "") + '</div>';
+  }
+  // Solicitudes: cuántas esperan respuesta. Reservas: la próxima (fecha, destino y valor). Historial: cuántos viajes y cuántos pasajeros falta calificar.
+  function heroMisViajes(id, lista) {
+    var n = lista.length;
+    if (id === "solicitudes") return htmlHeroMenu({ etiqueta: "Esperando tu respuesta", cifra: n, unidad: n === 1 ? "solicitud" : "solicitudes", sub: "Responde para que tu cliente sepa que vas." });
+    if (id === "reservas") {
+      var p = lista.slice().sort(function (a, b) { return String(a.fecha_viaje) + String(a.hora_viaje) < String(b.fecha_viaje) + String(b.hora_viaje) ? -1 : 1; })[0];
+      return htmlHeroMenu({ etiqueta: "Próxima reserva", cifra: textoFechaMv(p.fecha_viaje, p.hora_viaje, ""), filas: [["Hasta", dirCorta(p.destino)], ["Valor", fmt(p.monto)]] });
+    }
+    var porCalificar = lista.filter(function (v) { return !v.calificado; }).length;
+    return htmlHeroMenu({ etiqueta: "Tus viajes", cifra: n, unidad: n === 1 ? "viaje" : "viajes", filas: porCalificar ? [["Por calificar", porCalificar + (porCalificar === 1 ? " pasajero" : " pasajeros")]] : [] });
+  }
   var MV_VACIO = { solicitudes: "Aquí verás tus solicitudes de reserva.", reservas: "Aquí verás tus reservas.", viajes: "Aquí verás tus viajes terminados." };
   function crearPantallaMisViajes(id) {
     var p = crearPantallaAdmin(id);
@@ -4909,6 +5060,204 @@
     cuerpo.scrollTop = 0;
     abrirPantallaAdmin("viaje");
   }
+  /* ---------------------------------------------------------------
+     Cartera de clientes frecuentes, bajas y rutas (24-nov-2026; maquetas en diseno/pantallas-24nov).
+     Conductor: ve a sus clientes (solo primer nombre) y pide la baja con motivo. Admin: aprueba o rechaza la baja (el cliente no recibe aviso)
+     y consulta la ruta cotizada y el recorrido real de cada viaje (se conservan 12 meses).
+     --------------------------------------------------------------- */
+  var rutasCache = {};
+  function armarPantallaCartera(id) {
+    var p = crearPantallaAdmin(id);
+    if (id === "rutas") {
+      var hoy = new Date(), mes = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0");
+      var fijo = document.createElement("div");
+      fijo.className = "adm-fijo";
+      fijo.innerHTML = '<div class="campo"><label class="campo-label" for="rutasMes">Mes</label><input type="month" id="rutasMes" value="' + mes + '"></div>' +
+        '<div class="campo"><label class="campo-label" for="rutasConductor">Conductor</label><select id="rutasConductor"><option value="">Todos</option></select></div>';
+      p.appendChild(fijo);
+      document.getElementById("rutasMes").addEventListener("change", cargarRutasAdmin);
+      document.getElementById("rutasConductor").addEventListener("change", pintarRutasAdmin);
+    }
+    var c = document.createElement("div");
+    c.className = "adm-scroll"; c.id = { clientes: "lst-clientes", bajas: "lst-bajas", rutas: "lst-rutas", rutadet: "lst-rutadet" }[id];
+    p.appendChild(c);
+    c.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-baja-cliente]");
+      if (b) { pedirBajaCliente(b.getAttribute("data-baja-cliente"), b.getAttribute("data-nombre")); return; }
+      var r = ev.target.closest("[data-resolver]");
+      if (r) { resolverBaja(r.getAttribute("data-resolver"), r.getAttribute("data-aprobar") === "SI", r.getAttribute("data-quien")); return; }
+      var v = ev.target.closest("[data-ruta]");
+      if (v) abrirRutaViaje(v.getAttribute("data-ruta"));
+    });
+  }
+  function listaVacia(c, titulo, texto) { c.innerHTML = '<div class="cl-vacio"><h3>' + escapar(titulo) + '</h3><p class="nota">' + escapar(texto) + '</p></div>'; }
+  function listaMensaje(c, texto, error) { c.innerHTML = '<p class="' + (error ? "msg error" : "nota") + '" style="margin:16px;">' + escapar(texto) + '</p>'; }
+  function filaCl(a, b) { return '<div class="cl-fila"><span>' + escapar(a) + '</span><b>' + escapar(b) + '</b></div>'; }
+
+  // Conductor: sus clientes frecuentes.
+  function cargarMisClientes() {
+    var c = document.getElementById("lst-clientes");
+    listaMensaje(c, "Cargando…");
+    api({ accion: "mis_clientes_frecuentes" }).then(function (r) {
+      if (!r || !r.ok) { listaMensaje(c, (r && r.error) || "No se pudo cargar", true); return; }
+      if (!r.clientes.length) { listaVacia(c, "Aún no tienes clientes frecuentes", "Quienes escaneen tu QR aparecerán aquí."); return; }
+      c.innerHTML = htmlHeroMenu({ etiqueta: "Conductor frecuente", cifra: r.clientes.length, unidad: r.clientes.length === 1 ? "cliente" : "clientes", sub: "Recibes primero sus solicitudes." }) + r.clientes.map(function (x) {
+        return '<div class="cl-item"><div class="cl-fila"><b>' + escapar(x.nombre) + '</b>' + (x.baja_pendiente ? '<span class="badge badge-ambar">Baja en revisión</span>' : "") + '</div>' +
+          (x.desde ? filaCl("Cliente desde", fechaMem(x.desde)) : "") +
+          (x.baja_pendiente ? "" : '<div class="cl-acc"><button type="button" class="btn btn-chico" data-baja-cliente="' + escapar(x.pasajero_id) + '" data-nombre="' + escapar(x.nombre) + '">Pedir baja</button></div>') + '</div>';
+      }).join("");
+    }).catch(function () { listaMensaje(c, TEXTO_SIN_CONEXION, true); });
+  }
+  function pedirBajaCliente(id, nombre) {
+    rbPedir("Motivo de la baja de " + nombre + "\n\nLa revisa el administrador.", { si: "Enviar", no: "Cancelar" }).then(function (motivo) {
+      motivo = String(motivo || "").trim();
+      if (!motivo) return;
+      apiPost({ accion: "solicitar_baja_cliente", pasajero_id: id, motivo: motivo }).then(function (r) {
+        if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo enviar. Inténtalo de nuevo.", "error"); return; }
+        rbAlerta("Solicitud enviada. La revisa el administrador.", "ok");
+        cargarMisClientes();
+      }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  }
+
+  // Admin: bajas por revisar.
+  function cargarBajasAdmin() {
+    var c = document.getElementById("lst-bajas");
+    listaMensaje(c, "Cargando…");
+    apiPost({ accion: "bajas_clientes_admin" }).then(function (r) {
+      if (!r || !r.ok) { listaMensaje(c, (r && r.error) || "No se pudo cargar", true); return; }
+      var hist = (r.historial || []).length ? '<h3 class="mem-sub" style="margin:20px 16px 4px;">Resueltas</h3>' + r.historial.map(function (h) {
+        return '<div class="cl-item"><div class="cl-fila"><b>' + escapar(h.pasajero) + '</b><span class="badge ' + (h.estado === "APROBADA" ? "badge-verde" : "badge-gris") + '">' + (h.estado === "APROBADA" ? "Aprobada" : "Rechazada") + '</span></div>' +
+          filaCl("Motivo", h.motivo) + (h.respuesta ? filaCl("Respuesta", h.respuesta) : "") + filaCl("Resuelta", fechaMem(h.resuelta_en)) + '</div>';
+      }).join("") : "";
+      if (!r.bajas.length) { c.innerHTML = '<div class="cl-vacio"><h3>No hay bajas por revisar</h3><p class="nota">Las nuevas solicitudes aparecerán aquí.</p></div>' + hist; return; }
+      c.innerHTML = '<p class="nota" style="margin:16px 16px 0;">' + r.bajas.length + (r.bajas.length === 1 ? " solicitud por revisar." : " solicitudes por revisar.") + '</p>' + r.bajas.map(function (x) {
+        var quien = escapar(x.pasajero_id);
+        return '<div class="cl-item">' + filaCl("Conductor", x.conductor) + filaCl("Cliente", x.pasajero) + filaCl("Motivo", x.motivo) + filaCl("Solicitada", fechaMem(x.solicitada_en)) +
+          '<div class="cl-acc"><button type="button" class="btn btn-ok" data-resolver="' + quien + '" data-aprobar="SI" data-quien="' + escapar(x.pasajero) + '">Aprobar</button>' +
+          '<button type="button" class="btn btn-chico" data-resolver="' + quien + '" data-aprobar="NO" data-quien="' + escapar(x.pasajero) + '">Rechazar</button></div></div>';
+      }).join("") + hist;
+    }).catch(function () { listaMensaje(c, TEXTO_SIN_CONEXION, true); });
+  }
+  function resolverBaja(pasajeroId, aprobar, quien) {
+    function enviar(motivo) {
+      var body = { accion: "resolver_baja_cliente", pasajero_id: pasajeroId, aprobar: aprobar };
+      if (!aprobar) body.motivo = motivo;
+      apiPost(body).then(function (r) {
+        if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo resolver. Inténtalo de nuevo.", "error"); return; }
+        cargarBajasAdmin();
+      }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+    }
+    if (aprobar) {
+      rbConfirmar("¿Aprobar la baja de " + quien + "?\n\nDeja de ser cliente frecuente de ese conductor. No se le avisa al cliente.", { si: "Aprobar baja", no: "Cancelar" }).then(function (si) { if (si) enviar(""); });
+      return;
+    }
+    // Rechazar exige el motivo (mínimo 3 caracteres): lo ve el conductor; el cliente no recibe aviso.
+    rbPedir("Motivo del rechazo de la baja de " + quien + "\n\nLo verá el conductor. El cliente no recibe aviso.", { si: "Rechazar baja", no: "Cancelar" }).then(function (motivo) {
+      motivo = String(motivo || "").trim();
+      if (motivo === "" ) return;
+      if (motivo.length < 3) { rbAlerta("Escribe el motivo del rechazo (al menos 3 letras).", "error"); return; }
+      enviar(motivo);
+    });
+  }
+
+  // Admin: rutas de viajes (lista del mes y detalle con ruta cotizada y recorrido real).
+  var rutasLista = [];
+  function cargarRutasAdmin() {
+    var c = document.getElementById("lst-rutas"), mes = document.getElementById("rutasMes").value;
+    if (!mes) return;
+    listaMensaje(c, "Cargando…");
+    apiPost({ accion: "registro_pedidos", mes: mes }).then(function (r) {
+      if (!r || !r.ok) { listaMensaje(c, (r && r.error) || "No se pudo cargar", true); return; }
+      rutasLista = r.pedidos.filter(function (p) { return p.estado === "Aceptado" && p.conductor_asignado; });
+      rutasLista.forEach(function (p) { rutasCache[p.pedido_id] = p; });
+      var sel = document.getElementById("rutasConductor"), actual = sel.value, nombres = [];
+      rutasLista.forEach(function (p) { if (nombres.indexOf(p.conductor_asignado) === -1) nombres.push(p.conductor_asignado); });
+      sel.innerHTML = '<option value="">Todos</option>' + nombres.sort().map(function (n) { return '<option>' + escapar(n) + '</option>'; }).join("");
+      sel.value = nombres.indexOf(actual) !== -1 ? actual : "";
+      pintarRutasAdmin();
+    }).catch(function () { listaMensaje(c, TEXTO_SIN_CONEXION, true); });
+  }
+  function pintarRutasAdmin() {
+    var c = document.getElementById("lst-rutas"), quien = document.getElementById("rutasConductor").value;
+    var lista = rutasLista.filter(function (p) { return !quien || p.conductor_asignado === quien; });
+    if (!lista.length) { listaVacia(c, "Sin viajes para esta búsqueda", "Cambia el conductor o el mes. Se conservan los últimos 12 meses."); return; }
+    c.innerHTML = lista.map(function (p) {
+      return '<div class="mv-item" data-ruta="' + escapar(p.pedido_id) + '" role="button" tabindex="0"><div class="mv-fila"><strong>' + escapar(fechaMem(p.creado_en)) + '</strong><span>' + escapar(fmt(p.total)) + '</span></div>' +
+        '<div class="mv-ruta"><div class="mv-pto"><small>Conductor · pasajero</small><span>' + escapar(p.conductor_asignado + " · " + (p.nombre || "")) + '</span></div></div></div>';
+    }).join("");
+  }
+  function decodificarPolilinea(s) {
+    var pts = [], i = 0, lat = 0, lng = 0, b, sh, r;
+    s = String(s || "");
+    while (i < s.length) {
+      sh = 0; r = 0;
+      do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < s.length);
+      lat += (r & 1) ? ~(r >> 1) : (r >> 1);
+      sh = 0; r = 0;
+      do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < s.length);
+      lng += (r & 1) ? ~(r >> 1) : (r >> 1);
+      pts.push([lat / 1e5, lng / 1e5]);
+    }
+    return pts;
+  }
+  // Dibuja las dos rutas (cotizada punteada, real continua) en un SVG sin depender del mapa.
+  function svgRutas(cot, real) {
+    var todos = cot.concat(real);
+    if (todos.length < 2) return "";
+    var minLa = Infinity, maxLa = -Infinity, minLo = Infinity, maxLo = -Infinity;
+    todos.forEach(function (q) { minLa = Math.min(minLa, q[0]); maxLa = Math.max(maxLa, q[0]); minLo = Math.min(minLo, q[1]); maxLo = Math.max(maxLo, q[1]); });
+    var k = Math.cos(((minLa + maxLa) / 2) * Math.PI / 180), W = 358, H = 210, pad = 20;
+    var sx = Math.max(1e-9, (maxLo - minLo) * k), sy = Math.max(1e-9, maxLa - minLa), esc = Math.min((W - 2 * pad) / sx, (H - 2 * pad) / sy);
+    var ox = (W - sx * esc) / 2, oy = (H - sy * esc) / 2;
+    function xy(q) { return [ox + (q[1] - minLo) * k * esc, H - oy - (q[0] - minLa) * esc]; }
+    function trazo(pts, atr) {
+      if (pts.length < 2) return "";
+      var paso = Math.ceil(pts.length / 300), d = "";
+      for (var i = 0; i < pts.length; i += paso) { var p = xy(pts[i]); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+      var u = xy(pts[pts.length - 1]); d += "L" + u[0].toFixed(1) + " " + u[1].toFixed(1);
+      return '<path d="' + d + '" fill="none" stroke-linecap="round" stroke-linejoin="round" ' + atr + '/>';
+    }
+    var base = real.length > 1 ? real : cot, a = xy(base[0]), z = xy(base[base.length - 1]);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ruta cotizada y recorrido real">' + trazo(cot, 'stroke="#14B8C4" stroke-width="4" stroke-dasharray="9 7"') + trazo(real, 'stroke="#11304A" stroke-width="4"') +
+      '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="8" fill="#14B8C4"/><circle cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="8" fill="#EF6D19"/></svg>';
+  }
+  function abrirRutaViaje(pedidoId) {
+    abrirPantallaAdmin("rutadet");
+    var c = document.getElementById("lst-rutadet"), ped = rutasCache[pedidoId] || {};
+    listaMensaje(c, "Cargando…");
+    apiPost({ accion: "ruta_viaje_admin", pedido_id: pedidoId }).then(function (r) {
+      if (!r || !r.ok) { listaMensaje(c, (r && r.error) || "No se pudo cargar la ruta", true); return; }
+      var cot = decodificarPolilinea(r.cotizada && r.cotizada.polilinea), real = [], re = r.real || {};
+      if (re.fuente === "RESPALDO") real = decodificarPolilinea(re.recorrido); else if (re.fuente === "RASTRO") real = re.puntos || [];
+      var km = function (v) { var n = Number(v); return n > 0 ? String(Math.round(n * 10) / 10).replace(".", ",") + " km" : ""; };
+      var mn = function (v) { var n = Number(v); return n > 0 ? Math.round(n) + " min" : ""; };
+      var junto = function (a, b) { return [a, b].filter(Boolean).join(" · ") || "Sin dato"; };
+      var hasta = new Date(ped.creado_en); if (!isNaN(hasta.getTime())) hasta.setFullYear(hasta.getFullYear() + 1);
+      var dib = svgRutas(cot, real);
+      c.innerHTML = (dib ? '<div class="ruta-svg">' + dib + '</div><p class="ruta-leyenda">Línea punteada: ruta cotizada. Línea continua: recorrido real.</p>' : '<p class="nota" style="margin:16px;">Este viaje no tiene ruta guardada.</p>') +
+        '<div class="cl-item">' + filaCl("Ruta cotizada", junto(km(r.cotizada && r.cotizada.km), mn(r.cotizada && r.cotizada.minutos))) +
+        filaCl("Recorrido real", real.length ? junto(km(re.km), mn(re.minutos)) : "Sin registro") + filaCl("Conductor", ped.conductor_asignado || "") + filaCl("Pasajero", ped.nombre || "") +
+        (isNaN(hasta.getTime()) ? "" : filaCl("Se conserva hasta", fechaMem(hasta))) + '</div>';
+    }).catch(function () { listaMensaje(c, TEXTO_SIN_CONEXION, true); });
+  }
+
+  // Admin: registrar el pago único de membresía de un conductor (la acción del servidor exige que él haya elegido esa modalidad).
+  document.getElementById("listaConductores").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-pagomb]");
+    if (!b) return;
+    var forma = b.getAttribute("data-forma"), id = b.getAttribute("data-pagomb"), nombre = b.getAttribute("data-nombre");
+    rbConfirmar("¿Registrar el pago único de membresía de " + nombre + "?\n\n" + (forma === "SALDO" ? "Se descuenta de su saldo." : "Pagó directo a BTo Innova.") + " Vigencia de 30 días.", { si: "Registrar pago", no: "Cancelar" }).then(function (si) {
+      if (!si) return;
+      b.disabled = true;
+      apiPost({ accion: "registrar_pago_membresia", conductor_id: id, forma: forma }).then(function (r) {
+        b.disabled = false;
+        if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo registrar el pago.", "error"); return; }
+        rbAlerta("Pago registrado. Vigente hasta el " + fechaMem(r.hasta) + ".", "ok");
+      }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  });
+
   function cargarMisViajes(id) {
     var cont = document.getElementById("mv-" + id);
     if (!cont) return;
@@ -4918,7 +5267,7 @@
       pintarResumenMenu(r.resumen);
       var lista = id === "solicitudes" ? r.solicitudes : id === "reservas" ? r.reservas : r.historial;
       if (!lista || !lista.length) { cont.innerHTML = '<p class="nota" style="margin:16px;">' + MV_VACIO[id] + '</p>'; return; }
-      cont.innerHTML = lista.map(function (v) {
+      cont.innerHTML = heroMisViajes(id, lista) + lista.map(function (v) {
         var cuando = textoFechaMv(id === "viajes" ? "" : v.fecha_viaje, id === "viajes" ? "" : v.hora_viaje, id === "viajes" ? v.fecha : "");
         mvCache[v.pedido_id] = v;
         var nParadas = v.paradas ? String(v.paradas).split("|").filter(Boolean).length : 0;
@@ -4970,6 +5319,7 @@
         '<div class="sem-sel"><button type="button" class="sem-flecha" data-semana-mover="-1" aria-label="Semana anterior"' + (offset <= -52 ? " disabled" : "") + '>‹</button>' +
           '<strong>' + escapar(dd(w.desde) + " – " + dd(w.hasta)) + '</strong>' +
           '<button type="button" class="sem-flecha" data-semana-mover="1" aria-label="Semana siguiente"' + (semanaVista < 0 ? "" : " disabled") + '>›</button></div>' +
+        (w.viajes ? htmlHeroMenu({ etiqueta: "Te queda", cifra: fmt(w.queda), sub: w.viajes + (w.viajes === 1 ? " viaje" : " viajes") }) : "") +
         graficoSemanas(r.semanas_grafico, w.desde) +
         (w.viajes ? '<div class="liq" style="margin:0 16px 18px;"><div class="liq-cab"><small>' + escapar(w.viajes + (w.viajes === 1 ? " viaje" : " viajes")) + '</small><b>Liquidación de la semana</b></div>' +
           lf("Ganaste", w.ganado) + inc("Incluye peajes", w.peaje) + inc("Incluye espera", w.espera) +
@@ -5028,7 +5378,7 @@
     if (ev.target.closest("[data-adm-volver]")) volverAdmin();
   });
   // «Publicar noticia» vuelve a Mensajes; las demás pantallas vuelven al inicio.
-  function volverAdmin() { if (admAbierta === "publicar" || admAbierta === "leer") abrirPantallaAdmin("notificaciones"); else if (admAbierta === "viaje") abrirPantallaAdmin(mvOrigen); else cerrarPantallasAdmin(); }
+  function volverAdmin() { if (admAbierta === "rutadet") abrirPantallaAdmin("rutas"); else if (admAbierta === "publicar" || admAbierta === "leer") abrirPantallaAdmin("notificaciones"); else if (admAbierta === "viaje") abrirPantallaAdmin(mvOrigen); else cerrarPantallasAdmin(); }
 
   /* ---------------------------------------------------------------
      Historial de pagos por mes (solo monto, estado y forma de pago).
@@ -5050,7 +5400,9 @@
     if (esAdmin) params.conductor_id = document.getElementById("histConductor").value;
     api(params).then(function (res) {
       if (!res.ok) { resumen.textContent = res.error; filas.innerHTML = ""; return; }
-      resumen.innerHTML = res.viajes.length
+      resumen.innerHTML = res.viajes.length && MODO !== "admin"
+        ? htmlHeroMenu({ etiqueta: "Este mes", cifra: fmt(res.total), sub: res.viajes.length + (res.viajes.length === 1 ? " viaje" : " viajes"), filas: [["Cobrado", fmt(res.cobrado)], ["Pendiente", fmt(res.pendiente || 0)]] })
+        : res.viajes.length
         ? res.viajes.length + " viaje" + (res.viajes.length === 1 ? "" : "s") + " · Total " + fmt(res.total) +
           " · Cobrado " + fmt(res.cobrado) + (res.pendiente ? " · Pendiente " + fmt(res.pendiente) : "")
         : "Sin viajes finalizados en este mes.";
@@ -5080,7 +5432,7 @@
         var colspan = esAdmin ? 4 : 3;
         return '<tr class="hist-fila" data-detalle="' + i + '"' + (hayDetalle ? "" : ' style="cursor:default;"') + '>' +
             "<td>" + escapar(fecha) + "</td>" +
-            (esAdmin ? "<td>" + escapar(v.conductor || "") + "</td>" : "") +
+            (esAdmin ? "<td>" + escapar(nombreConductorVisible(v.conductor || "")) + "</td>" : "") +
             '<td class="monto">' + fmt(v.monto) + "</td>" +
             "<td>" + escapar(v.forma) + " " +
               (v.pagado ? '<span class="badge badge-verde">Cobrado</span>' : '<span class="badge badge-ambar">Sin cobrar</span>') +
@@ -5137,7 +5489,7 @@
         var d = new Date(p.creado_en);
         var fecha = isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "2-digit", month: "2-digit" }) + " " +
           d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
-        var conductorTexto = p.conductor_asignado || p.conductor_prioritario || "";
+        var conductorTexto = nombreConductorVisible(p.conductor_asignado || p.conductor_prioritario || "");
         var detalle = (p.rechazado_por && p.rechazado_por.length)
           ? '<br><span class="msg" style="font-size:12px;">Rechazó: ' + escapar(p.rechazado_por.join(", ")) + "</span>" : "";
         return "<tr>" +
@@ -5484,24 +5836,23 @@
   function fechaCorta(v) { var d = new Date(v); return isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "2-digit", month: "short" }); }
   // Mensaje del bono por objetivo (decisión de Alberto, 28-oct-2026): en pesos, lo logrado primero, sin porcentajes ni «te falta».
   // El bono es el 30 % de la membresía del mes, crece sin acumularse; la ganancia del mes es la membresía pagada / tasa.
-  function textoBonoObjetivo(res) {
-    var tasa = Number(res.tasa) || 0.1, ganado = Math.round((Number(res.acumulado) || 0) / tasa), desde = Number(res.bono_desde_membresia) || 0, max = Number(res.bono_maximo) || 0;
-    var bono = Number(res.bono) || 0;
-    if (res.liberado) return "Tu bono está en su nivel más alto este mes: " + fmt(bono || max) + ". Todo lo que ganes desde acá es para ti.";
-    if (!bono) {
-      var meta = Math.round(desde / tasa), primero = Math.round(desde * 0.3);
-      return "Llevas " + fmt(ganado) + " este mes. Con " + fmt(Math.max(0, meta - ganado)) + " más logras tu bono de " + fmt(primero) + ".";
-    }
-    var faltaGanar = Math.max(0, Math.round((Number(res.tope) - Number(res.acumulado)) / tasa));
-    return "Tu bono de este mes va en " + fmt(bono) + ". Si sigues avanzando, tu bono sube: se mejora, no se suma. Con " + fmt(faltaGanar) + " más de ganancia llegas a tu bono máximo de " + fmt(max) + ".";
+  // Bono por escalones (Alberto, 26-nov): 30 % de la membresía PAGADA al llegar a cada hito, no acumulativo. La tabla y el bono los manda el
+  // servidor en mi_membresia (bono_hitos, bono, bono_siguiente; con BONO_VISIBLE=SI): aquí solo se da formato. Nunca un monto que no sea un hito.
+  function textosBono(res) {
+    var sig = res && res.bono_siguiente;
+    return { logrado: Number(res && res.bono) > 0 ? "Bono logrado: " + fmt(res.bono) : "",
+             proximo: sig && Number(sig.bono) > 0 ? "Próximo bono: " + fmt(sig.bono) + " al llegar a " + fmt(sig.pago) + " pagados" : "" };
   }
-  // Chip del bono sobre el mapa: versión corta del mensaje, en pesos y sin porcentajes.
+  function textoBonoObjetivo(res) {
+    if (!res || !Array.isArray(res.bono_hitos) || !res.bono_hitos.length) return "";
+    var b = textosBono(res);
+    return [b.logrado, b.proximo].filter(Boolean).map(function (x) { return x + "."; }).join(" ");
+  }
+  // Chip del bono sobre el mapa: los mismos dos textos, en una línea.
   function textoChipBono(res) {
-    if (!res || !res.con_devolucion) return "";
-    var tasa = Number(res.tasa) || 0.1, ganado = Math.round((Number(res.acumulado) || 0) / tasa), desde = Number(res.bono_desde_membresia) || 0, max = Number(res.bono_maximo) || 0, bono = Number(res.bono) || 0;
-    if (res.liberado) return "Tu bono está al máximo este mes: " + fmt(bono || max);
-    if (!bono) return "Con " + fmt(Math.max(0, Math.round(desde / tasa) - ganado)) + " más logras tu bono de " + fmt(Math.round(desde * 0.3));
-    return "Tu bono va en " + fmt(bono) + ". Con " + fmt(Math.max(0, Math.round((Number(res.tope) - Number(res.acumulado)) / tasa))) + " más llegas a " + fmt(max);
+    if (!res || !Array.isArray(res.bono_hitos) || !res.bono_hitos.length) return "";
+    var b = textosBono(res);
+    return [b.logrado, b.proximo].filter(Boolean).join(" · ");
   }
   function chipBonoVisible(conBono, enViaje) { return !!conBono && !enViaje; }
   var chipBonoReloj = null;
@@ -5511,6 +5862,7 @@
     if (!chipBonoVisible(true, pedidosEnCursoActuales.length > 0)) return;
     api({ accion: "mi_membresia" }).then(function (res) {
       if (!res || !res.ok || pedidosEnCursoActuales.length > 0) return;
+      avisoVencimientoPagoUnico(res);
       var txt = textoChipBono(res);
       if (!txt) return;
       document.getElementById("chipBonoTexto").textContent = txt;
@@ -5542,55 +5894,96 @@
     d.innerHTML = "<strong>" + (h.logrado ? "Logrado" : "Pendiente") + " · " + fmt(h.monto) + " pagados</strong><span>Bono " + fmt(h.bono) + "</span><span>" +
       (h.logrado ? "Ya llegaste a este hito." : "Faltan " + fmt(h.falta) + " de membresía pagada.") + "</span>";
   }
+  // Membresía (24-nov-2026): dos modalidades, sin bono a la vista. Descuento por viaje (tasa con tope mensual) o pago único (30 días).
+  function fechaMem(v) { var d = new Date(v); return isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, ""); }
+  function diasHastaMem(v) { var t = new Date(v).getTime(); return isNaN(t) ? null : Math.ceil((t - Date.now()) / 86400000); }
+  var memAvisoDia = "", memUltimaRes = null;
+  // Aviso a 3 días y a 1 día del vencimiento del pago único: pop-up, una vez al día.
+  function avisoVencimientoPagoUnico(res) {
+    if (!res || res.modalidad !== "PAGO_UNICO" || !res.pago_unico_hasta) return;
+    var d = diasHastaMem(res.pago_unico_hasta), hoy = new Date().toDateString();
+    if (d === null || d < 0 || d > 3 || memAvisoDia === hoy) return;
+    memAvisoDia = hoy;
+    rbAlerta(d <= 1 ? "Tu pago único vence mañana (" + fechaMem(res.pago_unico_hasta) + ")." : "Tu pago único vence en " + d + " días (" + fechaMem(res.pago_unico_hasta) + ").");
+  }
+  // Membresía 25-nov (maqueta diseno/membresia-25nov, aprobada): arco protagonista en tarjeta petróleo. frac 0..1 = avance al tope o días que quedan.
+  function htmlArcoMembresia(d) {
+    var f = Math.max(0, Math.min(1, Number(d.frac) || 0)), ang = Math.PI * (1 - f), x = Math.round((150 + 110 * Math.cos(ang)) * 10) / 10, y = Math.round((140 - 110 * Math.sin(ang)) * 10) / 10;
+    var pct = Math.round(f * 1000) / 10;
+    return '<div class="menu-hero mem-hero' + (d.alerta ? " alerta" : "") + '"><div class="mem-hero-top"><span class="mh-pastilla"><i></i>' + escapar(d.pastilla) + '</span><span class="mem-hero-lado">' + escapar(d.lado || "") + '</span></div>' +
+      '<svg class="mem-arco" viewBox="0 0 300 164" role="img" aria-label="' + escapar(d.eti + ": " + d.cifra + " " + (d.unidad || "") + ". " + d.der) + '">' +
+      '<path d="M40 140 A110 110 0 0 1 260 140" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="14" stroke-linecap="round"/>' +
+      '<path d="M40 140 A110 110 0 0 1 260 140" fill="none" stroke="#14B8C4" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#fff" stroke="#11304A" stroke-width="3"/>' +
+      '<text x="150" y="86" text-anchor="middle" class="ma-eti">' + escapar(d.eti) + '</text><text x="150" y="124" text-anchor="middle" class="ma-cifra">' + escapar(d.cifra) + '</text>' +
+      '<text x="150" y="148" text-anchor="middle" class="ma-uni">' + escapar(d.unidad || "") + '</text></svg>' +
+      '<div class="mem-hero-lim"><span>' + escapar(d.izq) + '</span><span>' + escapar(d.der) + '</span></div>' +
+      (d.logro ? '<p class="mem-hero-logro">' + escapar(d.logro) + '</p>' : "") + '</div>';
+  }
   function cargarMembresia() {
     var acum = document.getElementById("memAcumulado"), saldo = document.getElementById("memSaldo");
     api({ accion: "mi_membresia" }).then(function (res) {
       if (!res.ok) { acum.textContent = "No se pudo revisar: " + res.error; return; }
-      var rel = document.getElementById("memRelleno");
-      // La barra siempre dibuja el tope real ($200.000) y marca el umbral del bono de los primeros 3 meses.
-      var escala = Number(res.tope_real) || res.tope;
-      var pctActual = Math.min(100, Math.round(res.acumulado / escala * 100));
-      rel.style.width = "0%"; requestAnimationFrame(function () { rel.style.width = pctActual + "%"; });   // progreso animado
-      // Hitos del bono (primeros 3 meses): marca naranja en la barra, el bono arriba y la membresía pagada que lo alcanza abajo.
-      var conBono = !!res.con_devolucion, barra = rel.parentNode, tramos = document.getElementById("memTramos");
-      [].forEach.call(barra.querySelectorAll(".mem-marca"), function (x) { x.remove(); });
-      tramos.textContent = "";
-      // Hitos del bono: puntos tocables sobre la barra (abren un detalle breve), marcador del monto actual y chip «Faltan $X pesos»; abajo, cada hito en una fila.
-      function fila(etq, valor) { var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); d.className = "mem-fila"; a.textContent = etq; b.textContent = valor; d.appendChild(a); d.appendChild(b); tramos.appendChild(d); }
-      var hs = estadoHitos(res), pista = document.getElementById("memPista"), chip = document.getElementById("memChip"), det = document.getElementById("memDetalle");
+      memUltimaRes = res;
+      var unico = res.modalidad === "PAGO_UNICO", vigente = unico && !!res.pago_unico_hasta, dias = vigente ? diasHastaMem(res.pago_unico_hasta) : null;
+      var rel = document.getElementById("memRelleno"), barra = rel.parentNode, pista = document.getElementById("memPista");
+      var escala = Number(res.tope_real) || res.tope, pct = 0;
+      if (vigente) { var d0 = new Date(res.pago_unico_desde).getTime(), d1 = new Date(res.pago_unico_hasta).getTime(); pct = d1 > d0 ? Math.max(0, Math.min(100, Math.round((Date.now() - d0) / (d1 - d0) * 100))) : 0; }
+      else if (!unico) pct = Math.min(100, Math.round(res.acumulado / escala * 100));
+      pista.hidden = unico && !vigente;
+      rel.style.width = "0%"; requestAnimationFrame(function () { rel.style.width = pct + "%"; });
+      rel.classList.toggle("lleno", !unico && !!res.liberado);
       [].forEach.call(pista.querySelectorAll(".mem-punto, .mem-actual"), function (x) { x.remove(); });
-      det.hidden = true;
-      hs.forEach(function (h) {
-        if (conBono) {
-          var bt = document.createElement("button"); bt.type = "button"; bt.className = "mem-punto" + (h.logrado ? " logrado" : "");
-          bt.style.left = "calc(10px + (100% - 20px) * " + (h.pct / 100) + ")";
-          bt.setAttribute("aria-label", "Hito de " + fmt(h.monto) + ": " + (h.logrado ? "logrado" : "pendiente"));
-          bt.appendChild(document.createElement("i"));
-          bt.addEventListener("click", function () { pintarDetalleHito(h); });
-          pista.appendChild(bt);
-          fila("Con " + fmt(h.monto) + " pagados", "Bono " + fmt(h.bono));
-        } else fila("Tope de membresía", fmt(h.monto));
-      });
-      var mk = document.createElement("div"); mk.className = "mem-actual"; mk.style.left = "calc(10px + (100% - 20px) * " + (pctActual / 100) + ")"; pista.appendChild(mk);
-      var prox = hs.filter(function (x) { return !x.logrado; })[0];
-      chip.hidden = !conBono; chip.textContent = prox ? "Faltan " + fmt(prox.falta) : "Bono al máximo";
-      barra.setAttribute("aria-valuemax", String(escala)); barra.setAttribute("aria-valuenow", String(Math.min(escala, res.acumulado || 0)));
-      barra.setAttribute("aria-valuetext", "Llevas pagados " + fmt(res.acumulado || 0) + " de " + fmt(escala) + " de membresía" + (conBono ? ", bono de " + fmt(res.bono || 0) : ""));
-      // Lo del mes, en hechos (pesos): ganado, membresía pagada y bono. Cada dato vive aquí; la barra y la meta van debajo.
-      document.getElementById("memResumen").innerHTML = '<div class="mem-fila"><span>Ganado este mes</span><span>' + fmt(res.ganado_mes || 0) + '</span></div>' +
-        '<div class="mem-fila"><span>Membresía pagada</span><span>' + fmt(res.acumulado || 0) + '</span></div>' +
-        (res.con_devolucion ? '<div class="mem-fila"><span>Bono por objetivo</span><span>' + fmt(res.bono || 0) + '</span></div>' : "");
-      document.getElementById("memBonoTexto").innerHTML = conBono
-        ? "<strong>Bono por objetivo" + (res.bono_hasta ? " (hasta el " + fechaCorta(res.bono_hasta) + ")" : "") + "</strong>"
-        : (res.bono_desde ? "Tu bono por objetivo empieza el " + fechaCorta(res.bono_desde) + "." : "");
-      rel.classList.toggle("lleno", !!res.liberado);
-      acum.textContent = res.liberado ? "Pagas 0 % el resto del mes." : "Faltan " + fmt(res.falta) + " para pagar 0 % el resto del mes.";
+      document.getElementById("memChip").hidden = true; document.getElementById("memDetalle").hidden = true; document.getElementById("memTramos").textContent = "";
+      if (unico) { barra.setAttribute("aria-valuemax", "30"); barra.setAttribute("aria-valuenow", String(Math.round(pct * 30 / 100))); barra.setAttribute("aria-valuetext", vigente ? "Quedan " + Math.max(0, dias) + " días de vigencia" : "Sin pago registrado"); }
+      else { barra.setAttribute("aria-valuemax", String(escala)); barra.setAttribute("aria-valuenow", String(Math.min(escala, res.acumulado || 0))); barra.setAttribute("aria-valuetext", "Llevas pagados " + fmt(res.acumulado || 0) + " de " + fmt(escala) + " de membresía"); }
+      function f(a, b) { return '<div class="mem-fila"><span>' + a + '</span><span>' + b + '</span></div>'; }
+      var filas = unico ? f("Modalidad", "Pago único") : "";
+      if (unico && vigente) filas += f("Pagado el", escapar(fechaMem(res.pago_unico_desde))) + f("Vigente hasta", escapar(fechaMem(res.pago_unico_hasta))) +
+        f("Vigencia", '<span class="badge ' + (dias <= 3 ? "badge-ambar" : "badge-verde") + '">Quedan ' + Math.max(0, dias) + (dias === 1 ? " día" : " días") + '</span>');
+      else if (unico) filas += f("Pago", "Por registrar");
+      else filas += f("Ganado este mes", fmt(res.ganado_mes || 0));
+      if (res.modalidad_prox) filas += f("Cambia a " + (res.modalidad_prox === "PAGO_UNICO" ? "pago único" : "descuento por viaje"), escapar(fechaMem(res.modalidad_prox_desde)));
+      if (Number(res.credito_membresia) > 0) filas += f("Saldo a favor", fmt(res.credito_membresia));
+      document.getElementById("memResumen").innerHTML = filas;
+      var sinPesos = function (n) { return fmt(n).replace(/\s*pesos$/, ""); };
+      document.getElementById("memHero").innerHTML = !unico
+        ? htmlArcoMembresia({ pastilla: "Descuento por viaje", lado: new Date().toLocaleDateString("es-CL", { month: "long" }), frac: escala ? (res.acumulado || 0) / escala : 0, eti: "Membresía del mes", cifra: sinPesos(res.acumulado || 0), unidad: "pesos", izq: "$0", der: "Tope " + fmt(escala),
+            logro: res.liberado ? "Llegaste al tope: el resto del mes viajas sin descuento." : "Al llegar al tope, el resto del mes viajas sin descuento." })
+        : vigente ? htmlArcoMembresia({ pastilla: dias <= 3 ? "Vence pronto" : "Pago único", alerta: dias <= 3, lado: "30 días", frac: Math.max(0, dias) / 30, eti: "Vigencia", cifra: Math.max(0, dias) + (dias === 1 ? " día" : " días"), unidad: "de 30", izq: fechaMem(res.pago_unico_desde), der: fechaMem(res.pago_unico_hasta),
+            logro: "Hasta el " + fechaMem(res.pago_unico_hasta) + " recibes cada viaje completo." }) : "";
+      document.getElementById("memBonoTexto").hidden = true;
+      acum.textContent = unico ? (vigente ? "Durante la vigencia no se descuenta membresía por viaje." : "") : (res.liberado ? "Pagas 0 % el resto del mes." : "");
       saldo.innerHTML = textoSaldoMembresia(res);
       saldo.classList.toggle("debe", res.saldo < 0);
       document.getElementById("memUltimas").innerHTML = (res.ultimas || []).length ? '<div class="flota-titulo">Últimas transferencias</div>' +
         res.ultimas.map(function (u) { return '<div class="mem-fila"><span>' + escapar(fechaCorta(u.fecha)) + '</span><span>' + fmt(u.monto) + '</span></div>'; }).join("") : "";
+      // Cambiar de modalidad: lo pagado no se devuelve; si ya hay un cambio pedido, se ofrece mantener la actual.
+      var otra = unico ? "PORCENTAJE" : "PAGO_UNICO", bloque = document.getElementById("memModalidad"), btn = document.getElementById("btnMemCambiar"), txt = document.getElementById("memOpTexto");
+      bloque.hidden = false;
+      if (res.modalidad_prox) { txt.innerHTML = "<b>Tienes un cambio pedido</b><span>Rige desde el " + escapar(fechaMem(res.modalidad_prox_desde)) + ".</span>"; btn.textContent = "Mantener " + (unico ? "pago único" : "descuento por viaje"); btn.dataset.modalidad = res.modalidad; }
+      else if (otra === "PAGO_UNICO") { txt.innerHTML = "<b>Pago único · " + fmt(res.pago_unico_monto) + "</b><span>IVA incluido. Vigencia de 30 días desde el pago.</span>"; btn.textContent = "Cambiar a pago único"; btn.dataset.modalidad = otra; }
+      else { txt.innerHTML = "<b>Descuento por viaje</b><span>" + (vigente ? "Rige al vencer tu vigencia, el " + escapar(fechaMem(res.pago_unico_hasta)) + ". Lo pagado no se devuelve." : "Rige desde ahora.") + "</span>"; btn.textContent = "Cambiar a descuento por viaje"; btn.dataset.modalidad = otra; }
+      avisoVencimientoPagoUnico(res);
     }).catch(function (err) { acum.textContent = TEXTO_SIN_CONEXION; });
   }
+  document.getElementById("btnMemCambiar").addEventListener("click", function () {
+    var btn = this, nueva = btn.dataset.modalidad, res = memUltimaRes || {};
+    var mantener = !!res.modalidad_prox;
+    var texto = mantener ? "¿Mantener tu modalidad actual?\n\nSe cancela el cambio pedido."
+      : nueva === "PAGO_UNICO" ? "Cambiar a pago único\n\nPagarás " + fmt(res.pago_unico_monto) + " con IVA incluido. Tu pago se registra con Rumbo y la vigencia de 30 días corre desde ese pago. El pago no se devuelve."
+      : "Cambiar a descuento por viaje\n\nSe descuenta " + Math.round((Number(res.tasa) > 0 ? Number(res.tasa) : 0.15) * 100) + " % de lo que recibes en cada viaje, con tope mensual de " + fmt(res.tope) + ". Lo ya pagado no se devuelve.";
+    rbConfirmar(texto, { si: mantener ? "Mantener" : nueva === "PAGO_UNICO" ? "Elegir pago único" : "Cambiar", no: "Cancelar" }).then(function (si) {
+      if (!si) return;
+      btn.disabled = true;
+      apiPost({ accion: "elegir_modalidad_membresia", modalidad: nueva }).then(function (r) {
+        btn.disabled = false;
+        if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo cambiar. Inténtalo de nuevo.", "error"); return; }
+        rbAlerta(mantener ? "Listo, sigues con tu modalidad actual." : r.modalidad_prox ? "Listo. El cambio rige desde el " + fechaMem(r.modalidad_prox_desde) + "." : nueva === "PAGO_UNICO" ? "Listo. Rumbo registrará tu pago y desde ahí corren tus 30 días." : "Listo, ahora pagas por viaje.", "ok");
+        cargarMembresia();
+      }).catch(function () { btn.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  });
   document.getElementById("acordeonMembresia").addEventListener("toggle", function () { if (this.open) cargarMembresia(); });
   document.getElementById("btnMemActualizar").addEventListener("click", cargarMembresia);
 
@@ -5618,6 +6011,8 @@
       txt.value = ""; rbAlerta("Recibido. Te respondemos en esta sección."); cargarMisReclamos();
     }).catch(function (e) { btn.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
+  // Admin: nombres, nunca códigos (Alberto, 26-nov). Si el servidor no encuentra el nombre y manda el id (C-…), no se muestra el código.
+  function nombreConductorVisible(n) { var t = String(n || "").trim(); return /^C-[\w-]+$/.test(t) ? "Conductor no encontrado" : t; }
   function cargarReclamosAdmin() {
     var lista = document.getElementById("listaReclamosAdmin");
     lista.innerHTML = '<p class="vacio">Cargando...</p>';
@@ -5625,10 +6020,10 @@
       if (!res.ok) { lista.innerHTML = '<p class="vacio">' + escapar(res.error) + '</p>'; return; }
       var punto = document.getElementById("puntoItemReclamos"); if (punto) punto.hidden = !res.abiertos;
       if (!res.reclamos.length) { lista.innerHTML = '<p class="vacio">No hay reclamos.</p>'; return; }
-      lista.innerHTML = res.reclamos.map(function (r) {
+      lista.innerHTML = htmlHeroMenu({ etiqueta: "Abiertos", cifra: res.abiertos || 0, unidad: res.abiertos === 1 ? "reclamo" : "reclamos" }) + res.reclamos.map(function (r) {
         var quien = (r.quien === "PASAJERO" ? "Pasajero" : "Conductor") + " · " + escapar(r.nombre || "");
         return '<div class="cond-card"><div class="cond-cab"><div class="cond-datos"><div class="cond-nombre">' + quien + '</div>' +
-          '<div class="cond-sub">' + escapar(r.tipo) + (r.pedido_id ? " · viaje " + escapar(r.pedido_id) : "") + " · " + escapar(fechaCorta(r.creado_en)) + " · " + (r.estado === "RESUELTO" ? "Respondido" : "Abierto") + '</div></div></div>' +
+          '<div class="cond-sub">' + escapar(r.tipo) + (r.pedido_id ? (r.conductor_nombre ? " · viaje con " + escapar(nombreConductorVisible(r.conductor_nombre)) : " · sobre un viaje") : "") + " · " + escapar(fechaCorta(r.creado_en)) + " · " + (r.estado === "RESUELTO" ? "Respondido" : "Abierto") + '</div></div></div>' +
           '<div style="margin:6px 0;">' + escapar(r.texto) + '</div>' +
           (r.respuesta ? '<div class="liq-aviso">Respuesta: ' + escapar(r.respuesta) + '</div>' :
             '<textarea data-rec-resp="' + escapar(r.reclamo_id) + '" rows="2" maxlength="1000" placeholder="Escribe la respuesta" style="width:100%;border:1.5px solid var(--border);border-radius:12px;padding:10px;background:var(--surface);color:var(--text);font:inherit;"></textarea>' +
@@ -5654,7 +6049,8 @@
     apiPost({ accion: "liquidaciones_admin" }).then(function (res) {
       if (!res.ok) { lista.innerHTML = '<p class="vacio">' + escapar(res.error) + '</p>'; return; }
       if (!res.conductores.length) { lista.innerHTML = '<p class="vacio">Nadie tiene saldo pendiente.</p>'; return; }
-      lista.innerHTML = res.conductores.map(function (c) {
+      var aFavor = res.conductores.filter(function (c) { return c.saldo > 0; }), porTransferir = aFavor.reduce(function (a, c) { return a + c.saldo; }, 0);
+      lista.innerHTML = htmlHeroMenu({ etiqueta: "Por transferir", cifra: fmt(porTransferir), sub: aFavor.length + (aFavor.length === 1 ? " conductor con saldo a favor." : " conductores con saldo a favor.") }) + res.conductores.map(function (c) {
         var cu = c.cuenta;
         var iniciales = String(c.nombre || "?").trim().split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join("");
         var clase = c.saldo > 0 ? "a-favor" : c.saldo < 0 ? "debe" : "";
@@ -7749,6 +8145,64 @@
     if (!t.hidden) { var rt = t.getBoundingClientRect(), r2 = b.getBoundingClientRect(); if (r2.top < rt.bottom && r2.bottom > rt.top) b.style.top = (rt.bottom + 8) + "px"; }
   }
 
+  /* Foto del pasajero en la tarjeta del viaje. Solo con viaje confirmado y sin cobro; se pide al servidor (foto_pasajero) una vez por viaje y de nuevo
+     solo cuando cambia el estado (llegada, inicio): nada de sondeo en bucle. BORROSA = miniatura de 16 px ampliada; NITIDA = imagen; si no hay
+     foto o falla algo, las iniciales: nunca un hueco ni un error. */
+  var fotoPasajeroPorPedido = {}, fotoPasTimer = null, fotoPasTimerId = "", fotoPasEnVuelo = false;
+  function iniciaPasajero(p) { var n = nomP(p.nombre).trim(); return (n.charAt(0) || "?").toUpperCase(); }
+  function dibujarAvatarPasajero(p, x) {
+    var av = document.getElementById("tvAvatar");
+    if (!av || av.hidden) return;
+    var nivel = x && x.data_url && (x.nivel === "BORROSA" || x.nivel === "NITIDA") ? x.nivel : "NINGUNA";
+    av.textContent = "";
+    av.setAttribute("aria-label", nivel === "NITIDA" ? "Foto de " + nomP(p.nombre) : nivel === "BORROSA" ? "Foto de tu pasajero, se verá nítida cuando llegue" : "Tu pasajero: " + nomP(p.nombre));
+    if (nivel === "NINGUNA") { av.textContent = iniciaPasajero(p); return; }
+    var img = document.createElement("img");
+    img.alt = ""; img.src = x.data_url;
+    img.addEventListener("error", function () { av.textContent = iniciaPasajero(p); });
+    av.appendChild(img);
+  }
+  // Pide la foto al servidor. En el repaso de cada 20 s («soloSiCambia») la imagen se reemplaza únicamente si el nivel cambió.
+  function pedirFotoPasajero(p, clave, soloSiCambia) {
+    var id = p.pedido_id, previo = fotoPasajeroPorPedido[id] || {};
+    fotoPasajeroPorPedido[id] = { clave: previo.clave, nivel: previo.nivel, data_url: previo.data_url, pidiendo: clave };
+    fotoPasEnVuelo = true;
+    api({ accion: "foto_pasajero", pedido_id: id }).then(function (r) {
+      fotoPasEnVuelo = false;
+      var ok = r && r.ok && (r.nivel === "BORROSA" || r.nivel === "NITIDA") && r.data_url, nivel = ok ? r.nivel : "NINGUNA";
+      if (soloSiCambia && previo.nivel === nivel) { fotoPasajeroPorPedido[id] = { clave: clave, nivel: previo.nivel, data_url: previo.data_url }; return; }
+      fotoPasajeroPorPedido[id] = { clave: clave, nivel: nivel, data_url: ok ? r.data_url : "" };
+      var foco = pedidosEnCursoActuales.filter(function (x) { return x.pedido_id === id; })[0];
+      if (foco) dibujarAvatarPasajero(foco, fotoPasajeroPorPedido[id]);
+    }).catch(function () { fotoPasEnVuelo = false; var c = fotoPasajeroPorPedido[id] || {}; fotoPasajeroPorPedido[id] = { clave: clave, nivel: c.nivel || "NINGUNA", data_url: c.data_url || "" }; });
+  }
+  function detenerRefrescoFotoPasajero() { if (fotoPasTimer) clearInterval(fotoPasTimer); fotoPasTimer = null; fotoPasTimerId = ""; }
+  // Nítida por PROXIMIDAD (la decide el servidor y no cambia etapa ni llegada): con el viaje confirmado y sin iniciar se repasa cada 20 s.
+  // Un solo temporizador a la vez; se detiene al iniciar, terminar, cobrar o salir de la tarjeta del viaje.
+  function asegurarRefrescoFotoPasajero(p, activo) {
+    if (!activo) { detenerRefrescoFotoPasajero(); return; }
+    if (fotoPasTimer && fotoPasTimerId === p.pedido_id) return;
+    detenerRefrescoFotoPasajero();
+    fotoPasTimerId = p.pedido_id;
+    fotoPasTimer = setInterval(function () {
+      var tv = document.getElementById("tarjetaViaje"), foco = pedidosEnCursoActuales.filter(function (x) { return x.pedido_id === fotoPasTimerId; })[0];
+      if (!tv || tv.hidden || !foco || foco.estado !== "CONFIRMADO" || foco.inicio_viaje_en) { detenerRefrescoFotoPasajero(); return; }
+      if (document.hidden || fotoPasEnVuelo) return;
+      pedirFotoPasajero(foco, (fotoPasajeroPorPedido[foco.pedido_id] || {}).clave || "", true);
+    }, 20000);
+  }
+  function pintarAvatarPasajero(p, m) {
+    var av = document.getElementById("tvAvatar");
+    if (!av) return;
+    var confirmado = p.estado === "CONFIRMADO" && m.etapa !== "pago";
+    av.hidden = !confirmado;
+    asegurarRefrescoFotoPasajero(p, confirmado && !p.inicio_viaje_en);
+    if (!confirmado) return;
+    var clave = [m.etapa, p.llegada_gps_en || "", p.inicio_viaje_en || ""].join("|"), f = fotoPasajeroPorPedido[p.pedido_id];
+    dibujarAvatarPasajero(p, f);
+    if (f && (f.clave === clave || f.pidiendo === clave)) return;
+    pedirFotoPasajero(p, clave, false);
+  }
   function pintarTarjetaViaje() {
     var tv = document.getElementById("tarjetaViaje"), ac = document.getElementById("accionViaje");
     if (!tv) return;
@@ -7758,6 +8212,7 @@
     var enTab = hay && document.body.classList.contains("cond-pantalla") && document.getElementById("tabEnCurso").classList.contains("activo");
     var p = enTab ? elegirFoco(pedidosEnCursoActuales, focoManualId) : null;
     if (!p) {
+      detenerRefrescoFotoPasajero();
       tv.hidden = true; ac.hidden = true;
       document.body.classList.remove("con-tarjeta");
       cerrarDetalleViaje();
@@ -7765,6 +8220,7 @@
       return;
     }
     var m = modeloTarjeta(p);
+    pintarAvatarPasajero(p, m);
     document.getElementById("tvEt").textContent = m.etiqueta;
     document.getElementById("tvDir").textContent = m.titulo;
     document.getElementById("tvSub").textContent = m.sub;
@@ -9764,7 +10220,10 @@
           if (res && res.jornada) jornadaActual = res.jornada;
           if (!res || !res.ok) {
             conectadoManual = !deseado; pintarEstadoTablero();
-            if (res && res.documentos) avisarDocsPendientes(res.error); else rbAlerta((res && res.error) || "Reintenta cambiar tu estado de conexión.");
+            // El servidor no tiene registrada la aceptación de los T&C vigentes (EXIGIR_TYC_SERVIDOR): se borra la marca local y se abre «nuevos términos»;
+            // su «Acepto» la registra en el servidor (aceptar_tyc_conductor) y vuelve a conectar.
+            if (res && res.requiere_tyc) { borrarLocalSeguro(claveTycConductor()); document.getElementById("tycNuevoCond").hidden = false; }
+            else if (res && res.documentos) avisarDocsPendientes(res.error); else rbAlerta((res && res.error) || "Reintenta cambiar tu estado de conexión.");
           }
         }).catch(function () { conectadoManual = !deseado; pintarEstadoTablero(); rbAlerta(TEXTO_SIN_CONEXION); });
       });
