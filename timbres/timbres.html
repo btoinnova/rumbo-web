@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timbres de oferta · Rumbo</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--marca:#11304A;--gris:#4E5A6C;--borde:#D5DEE5;--turq:#14B8C4;--turq-s:#E3F6F8}
+*{box-sizing:border-box}
+body{margin:0;background:#F5F8FA;font:16px/1.4 "IBM Plex Sans",Arial,sans-serif;color:var(--marca)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 32px}
+.hero{background:linear-gradient(165deg,#11304A 0%,#163F60 100%);color:#fff;border-radius:8px;padding:16px;box-shadow:0 2px 4px rgba(17,48,74,.18);margin:0 0 16px}
+.hero h1{margin:6px 0 4px;font-size:22px}.hero p{margin:0;font-size:15px;color:rgba(255,255,255,.88)}
+.pastilla{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(20,184,196,.5);background:rgba(20,184,196,.18);color:#7FE3EA;border-radius:8px;padding:3px 10px;font-size:15px;font-weight:600}
+.pastilla i{width:8px;height:8px;border-radius:50%;background:var(--turq)}
+.op{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--borde);border-radius:8px;box-shadow:0 1px 3px rgba(17,48,74,.12);padding:14px 16px;margin:0 0 10px}
+.op.sonando{border:2px solid var(--turq);padding:13px 15px}
+.op .tx{flex:1;min-width:0}.op b{display:block;font-size:17px}.op span{font-size:15px;color:var(--gris)}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--turq-s);display:flex;align-items:center;justify-content:center;font-weight:700}
+button{font:700 16px "IBM Plex Sans",Arial,sans-serif;border-radius:8px;min-height:48px;padding:0 16px;cursor:pointer}
+.probar{background:linear-gradient(180deg,#127088,#11304A);color:#fff;border:0}
+.detener{display:block;width:100%;min-height:56px;margin:16px 0 8px;background:#fff;color:#B3261E;border:2px solid #B3261E;font-size:18px}
+button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.nota{font-size:15px;color:var(--gris);margin:8px 0 0}
+.by{text-align:center;font-size:15px;color:var(--gris);margin-top:24px}
+</style></head><body><main>
+<div class="hero"><span class="pastilla"><i></i>Oferta de viaje</span><h1>Elige el timbre</h1><p>Sube el volumen del teléfono. Cada timbre se repite hasta que toques «Detener», como cuando llega una oferta.</p></div>
+<div id="lista"></div>
+<button type="button" class="detener" id="detener">Detener</button>
+<p class="nota">Sonidos creados por Rumbo (sin derechos de terceros). El elegido irá en la app como sonido de notificación.</p>
+<p class="by">by BTo Innova soluciones</p>
+</main>
+<script>
+(function () {
+  var TIMBRES = [
+    ["1-doble-timbre", "Doble timbre", "Dos tonos agudos alternados. Es el de la app hoy, más lleno."],
+    ["2-campana-alta", "Campana alta", "Dos golpes de campana, claros y brillantes."],
+    ["3-pulso-urgente", "Pulso urgente", "Seis pitidos rápidos y muy agudos."],
+    ["4-ascendente", "Ascendente", "Cuatro notas que suben, dos veces."],
+    ["5-sirena-suave", "Sirena suave", "Un barrido que sube y baja, sin cortes."]
+  ];
+  var lista = document.getElementById("lista"), actual = null, fila = null;
+  function detener() { if (actual) { actual.pause(); actual.currentTime = 0; actual = null; } if (fila) fila.classList.remove("sonando"); fila = null; }
+  TIMBRES.forEach(function (t, i) {
+    var d = document.createElement("div"); d.className = "op";
+    d.innerHTML = '<span class="n">' + (i + 1) + '</span><div class="tx"><b></b><span></span></div><button type="button" class="probar">Probar</button>';
+    d.querySelector("b").textContent = t[1]; d.querySelector(".tx span").textContent = t[2];
+    var audio = new Audio(t[0] + ".wav"); audio.loop = true; audio.volume = 1;
+    d.querySelector("button").addEventListener("click", function () {
+      detener(); actual = audio; fila = d; d.classList.add("sonando");
+      audio.play().catch(function () {});
+      if (navigator.vibrate) try { navigator.vibrate([400, 150, 400]); } catch (e) {}
+    });
+    lista.appendChild(d);
+  });
+  document.getElementById("detener").addEventListener("click", detener);
+})();
+</script>
+</body></html>
