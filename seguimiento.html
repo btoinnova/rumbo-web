@@ -245,6 +245,10 @@
     });
   }
 
+  // Igual que en la app del pasajero: sin «, Chile», región ni código postal.
+  function direccionCorta(d) {
+    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
+  }
   function pintar(res) {
     if (!res.ok) {
       document.getElementById("estado").className = "estado error";
@@ -253,8 +257,8 @@
       document.querySelector(".card").style.display = "none";
       return;
     }
-    document.getElementById("origen").textContent = res.origen || "—";
-    document.getElementById("destino").textContent = res.destino || "—";
+    document.getElementById("origen").textContent = direccionCorta(res.origen) || "—";
+    document.getElementById("destino").textContent = direccionCorta(res.destino) || "—";
     var estadoEl = document.getElementById("estado");
     var etiquetas = { PENDIENTE: ["Buscando conductor", "pendiente"], CONFIRMADO: ["Viaje en curso", "confirmado"], COMPLETADO: ["Viaje terminado", "completado"], SIN_CONDUCTOR: ["No se pudo asignar un conductor", "error"], CANCELADO: ["Viaje cancelado", "error"] };
     var e = etiquetas[res.estado] || [res.estado, "pendiente"];

@@ -1838,6 +1838,14 @@
   body:not(.modo-admin) .adm-pantalla { background: #F5F8FA; }
   .menu-hero { margin: 4px 16px 12px; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
   #panelAjustes .menu-hero { margin: 0 0 14px; }
+  /* Mi cuenta · Foto de perfil (28-nov): círculo de 64 px, texto al lado y el botón de cambio a todo el ancho debajo. */
+  .foto-perfil { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 12px; align-items: center; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; margin: 0 0 12px; }
+  .foto-perfil[hidden], .foto-perfil .btn[hidden] { display: none; }
+  .fp-circulo { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #E3F6F8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311304A' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4'/%3E%3C/svg%3E") center / 36px no-repeat; box-shadow: 0 0 0 2px #14B8C4; }
+  .fp-circulo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fp-tx strong { display: block; font-size: 16px; color: #11304A; }
+  .fp-tx span { display: block; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
+  .foto-perfil .btn { grid-column: 1 / -1; width: 100%; margin: 0; }
   .menu-hero .mh-pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid rgba(20, 184, 196, .5); border-radius: 8px; background: rgba(20, 184, 196, .18); color: #7FE3EA; font-size: 15px; font-weight: 600; }
   .menu-hero .mh-pastilla i { width: 8px; height: 8px; border-radius: 50%; background: #14B8C4; }
   .menu-hero .mh-cifra { margin: 8px 0 0; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: #fff; }
@@ -2676,7 +2684,7 @@
     <section class="card"><div class="tyc-cuerpo" tabindex="0">
 <!--TYC-CONDUCTOR-INICIO-->
 <p>Plataforma: Rumbo, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a Rumbo. En adelante, "Rumbo".</p>
-<p>Versión: 2026-11-26-tyc6.4 · 26 de noviembre de 2026.</p>
+<p>Versión: 2026-11-27-tyc6.5 · 27 de noviembre de 2026.</p>
 <p>Al registrarse y marcar la casilla "Acepto", el Conductor declara haber leído y aceptado íntegramente los presentes Términos y Condiciones, que constituyen el contrato de prestación de servicios de trabajador independiente de plataformas digitales entre Rumbo y el Conductor. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado oportunamente a través de la aplicación.</p>
 <h4>1. Partes y domicilio</h4>
 <p>1.1. Las partes son Rumbo, individualizada arriba, y el Conductor, persona natural cuyos datos de identificación (nombre completo, RUT, teléfono y correo electrónico) constan en su registro en la aplicación.</p>
@@ -2725,7 +2733,9 @@
 <p>13.1. Rumbo trata los datos del Conductor (identidad, cédula, imagen facial, licencia, certificado de antecedentes, documentos del vehículo, cuenta bancaria y ubicación mientras permanece conectado o con un viaje en curso) para operar Rumbo, asignar y pagar los viajes, brindar seguridad y cumplir la normativa vigente. Antes de solicitar cualquier dato se informa su finalidad. La ubicación del Conductor se comparte en tiempo real con el Pasajero del viaje activo; a su vez, el Pasajero comparte la suya solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor está a cinco minutos o menos del punto de recogida, y el Conductor solo podrá utilizarla para llegar a ese punto.</p>
 <p>13.2. El Conductor puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, en los términos de la ley de protección de datos personales aplicable, escribiendo a Rumbo. Las solicitudes se atienden desde la sección "Ayuda y reclamos" de la aplicación.</p>
 <p>13.3. Las imágenes de la cédula de identidad y la fotografía del rostro son datos personales sensibles. Solo se tratan con la autorización expresa del Conductor, otorgada en forma separada de estos Términos, con la finalidad exclusiva de verificar que es el titular de la cuenta, mediante comparación visual efectuada por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan cifradas y con acceso restringido, no se comparten con los pasajeros y se conservan, junto con las de la licencia y el certificado de antecedentes, mientras la cuenta esté activa y hasta cinco años desde el término de la relación, con el solo fin de acreditar que Rumbo verificó la identidad y la habilitación de quien condujo, ante un reclamo, un accidente, una denuncia o un requerimiento de autoridad; luego se eliminan. Terminada la relación, solo se accede a ellas por esos motivos y con registro de cada acceso. El Conductor puede revocar esta autorización por la sección "Ayuda y reclamos"; sin ella no es posible habilitar la cuenta, y la revocación no impide conservar las imágenes ya entregadas por el plazo indicado, cuando sean necesarias para la defensa de derechos ante tribunales u organismos administrativos.</p>
-<p>13.4. Recorrido de los viajes. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo: posición y hora obtenidas del GPS del teléfono del Conductor, asociadas al número del viaje. Lo usa para medir y calcular el valor del viaje, resolver reclamos de pasajeros o del propio Conductor, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Puede conservarlo hasta doce meses desde el término del viaje, o hasta que termine un reclamo, una denuncia o un requerimiento de autoridad iniciado dentro de ese plazo, y luego lo elimina o anonimiza. No se registra el trayecto previo a la recogida. El recorrido no se usa para evaluar, sancionar ni asignar viajes al Conductor. Solo accede personal autorizado, con registro de cada acceso, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público. El Conductor puede acceder a los recorridos de sus viajes en los términos de la cláusula 13.2.</p>
+<p>13.3 bis. Foto de perfil. Con la autorización expresa del Conductor, otorgada por separado, una fotografía de su rostro se usa como foto de perfil, visible para el Pasajero desde la asignación del viaje hasta su término, para que pueda identificarlo. No se usa reconocimiento facial automatizado ni otra finalidad. Se conserva mientras exista la cuenta. Cada cambio de foto queda registrado con la foto anterior, la nueva, su fecha y su motivo, y ese registro se conserva hasta cinco años desde el término de la relación. Rumbo puede rechazar una foto que no muestre con claridad el rostro del titular. El Conductor ve la foto de perfil del Pasajero solo después de aceptar el viaje. Se prohíbe guardar, copiar o difundir la foto de la contraparte o usarla para otro fin. Sin esta autorización no es posible habilitar la cuenta, porque el Pasajero debe poder identificar al Conductor.</p>
+<p>13.4. Recorrido de los viajes. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo: posición y hora obtenidas del GPS del teléfono del Conductor, asociadas al número del viaje. Lo usa para medir y calcular el valor del viaje, resolver reclamos de pasajeros o del propio Conductor, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Puede conservarlo hasta cinco años desde el término del viaje, o hasta que termine un reclamo, una denuncia o un requerimiento de autoridad iniciado dentro de ese plazo, y luego lo elimina o anonimiza. No se registra el trayecto previo a la recogida. El recorrido no se usa para evaluar, sancionar ni asignar viajes al Conductor. Solo accede personal autorizado, con registro de cada acceso, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público. El Conductor puede acceder a los recorridos de sus viajes en los términos de la cláusula 13.2.</p>
+<p>13.4 bis. Expediente del viaje. Por cada viaje, Rumbo conserva un expediente con el pedido, sus horas, el precio y los cobros, las cancelaciones y no presentaciones, el recorrido del vehículo, los mensajes intercambiados en el chat del viaje, las calificaciones con sus motivos y los reclamos. Se conserva hasta cinco años desde el viaje, o hasta que termine un reclamo, una denuncia o un requerimiento de autoridad iniciado en ese plazo, y luego se elimina o se anonimiza. Se protege contra alteraciones y cada acceso queda registrado. Si termina la relación con el Conductor, el expediente se conserva por el mismo plazo, sin sus datos de contacto. Solo accede personal autorizado de Rumbo; se entrega a terceros únicamente por orden de un tribunal o requerimiento escrito del Ministerio Público, y el contenido del chat, solo por orden judicial.</p>
 <h4>14. Suspensión y término</h4>
 <p>14.1. La relación tiene vigencia indefinida. El Conductor puede ponerle término en cualquier momento, sin expresar causa, previo pago de lo que adeude.</p>
 <p>14.2. Rumbo podrá dar de baja la cuenta, con aviso en la aplicación, por documentación vencida o falsa, fraude o alteración de registros, acuerdos al margen de la aplicación, incumplimiento grave de las reglas de uso, conductas violentas o de acoso, o riesgo para los pasajeros.</p>
@@ -2745,6 +2755,7 @@
     </div></details>
     <details class="acordeon simple" id="acordeonCuenta"><summary>Mi cuenta</summary><div class="acordeon-cuerpo">
     <div class="menu-hero"><span class="mh-pastilla"><i></i>Conectado</span><p class="mh-cifra" id="cuentaHeroNombre"></p></div>
+    <div class="foto-perfil" id="fotoPerfil" hidden><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="fp-tx"><strong>Foto de perfil</strong><span id="fotoPerfilEstado"></span></div><button type="button" class="btn btn-chico" id="btnCambioFoto" hidden>Solicitar cambio de foto</button></div>
     <!-- Cerrar sesión solo desde acá, a propósito: la sesión queda abierta
          (hasta 5 dispositivos) y no debe cerrarse por un toque accidental. -->
     <button class="btn btn-danger" id="btnCerrarSesion" type="button" style="width:100%;margin:0 0 6px;">Cerrar sesión en este dispositivo</button>
@@ -3016,7 +3027,7 @@
 <!-- Nueva versión de los T&C del conductor (12-nov-2026, abogado): sin aceptarla no se conecta. -->
 <div class="rb-pop tyc-nuevo solo-conductor" id="tycNuevoCond" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoCondTx">
   <div class="rb-pop-caja">
-    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-11-26-tyc6.4). Cambio principal: el tope mensual de la membresía es de $238.000 pesos, IVA incluido ($200.000 pesos netos más $38.000 pesos de IVA) (cláusula 9). Para seguir conectándote debes leerlos y aceptarlos.</p>
+    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-11-27-tyc6.5). Cambios principales: tu foto de perfil la ve el pasajero desde que se le asigna el viaje, y tú ves la del pasajero solo después de aceptarlo; cada cambio de foto queda registrado (cláusula 13.3 bis); el recorrido y el expediente de cada viaje, incluido el chat, se conservan hasta cinco años (cláusulas 13.4 y 13.4 bis). Para seguir conectándote debes leerlos y aceptarlos.</p>
     <div class="tyc-nuevo-texto" id="tycNuevoCondTexto" hidden></div>
     <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoCondVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoCondAcepto">Acepto</button></div>
   </div>
@@ -3212,7 +3223,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 97;
+  var APP_VERSION = 98;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -3790,7 +3801,7 @@
   document.getElementById("btnVolverIngreso").addEventListener("click", function () { mostrarRegistro(false); });
 
   // Versión de los T&C del conductor que se aceptan al registrarse (ver legal/tyc-conductor.md).
-  var VERSION_TYC_CONDUCTOR = "2026-11-26-tyc6.4";
+  var VERSION_TYC_CONDUCTOR = "2026-11-27-tyc6.5";
   // Nueva aceptación (abogado, 12-nov-2026): sin aceptar la versión vigente el conductor no se conecta. Se guarda en el teléfono (por cuenta, con try/catch) y se manda al servidor al conectar.
   function tycConductorAlDia(aceptada, version) { return !!version && aceptada === version; }
   function claveTycConductor() { var s = obtenerSesion(); return "rumbo_tyc_cond_ok_" + ((s && s.conductor && s.conductor.conductor_id) || ""); }
@@ -4116,8 +4127,44 @@
      --------------------------------------------------------------- */
   var DOCS_TEXTO_ESTADO = { FALTA: "Falta", EN_REVISION: "En revisión", VALIDADO: "Validado", POR_VENCER: "Por vencer", VENCIDO: "Vencido", RECHAZADO: "Rechazado" };
   var DOCS_BADGE = { FALTA: "badge-gris", EN_REVISION: "badge-azul", VALIDADO: "badge-verde", POR_VENCER: "badge-ambar", VENCIDO: "badge-rojo", RECHAZADO: "badge-rojo" };
-  var DOCS_CONSENTIMIENTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a tratar las imágenes de mi cédula de identidad y fotografías de mi rostro, datos personales sensibles, solo para verificar que soy el titular de la cuenta en el servicio Rumbo, sin usarlas para otros fines. Las revisa personal autorizado de Rumbo; no se usa reconocimiento facial automático. Las imágenes se eliminan dentro de los 30 días siguientes a su revisión y se conserva solo el resultado y su fecha. Puedo pedir que las eliminen antes escribiendo por Ayuda y reclamos.";
+  var DOCS_CONSENTIMIENTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a tratar las imágenes de mi cédula de identidad y fotografías de mi rostro, datos personales sensibles, para verificar que soy el titular de la cuenta y para acreditar, ante un reclamo, un accidente, una denuncia o un requerimiento de autoridad, quién realizó cada viaje. Las revisa personal autorizado de Rumbo; no se usa reconocimiento facial automático. Se conservan cifradas mientras mi cuenta esté activa y hasta cinco años desde el término de mi relación con Rumbo; luego se eliminan. Puedo revocar esta autorización por Ayuda y reclamos; sin ella no es posible habilitar la cuenta.";
   var DOCS_CONSENTIMIENTO_ANTECEDENTES = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a revisar el certificado de antecedentes que yo mismo obtengo y entrego, solo para habilitarme y mantenerme habilitado como conductor. Se conserva solo el resultado de la revisión, su folio y su fecha; el archivo se elimina dentro de los 7 días siguientes a su verificación. Se me pedirá uno actualizado cada seis meses. Puedo revocar esta autorización por Ayuda y reclamos; sin ella no es posible habilitar la cuenta.";
+  // Foto de perfil (§2.1 de legal/FOTO-PERFIL-2026-11-27.md): autorización SEPARADA de la de verificación, con su casilla y su botón.
+  var FOTO_PERFIL_TEXTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a usar una fotografía de mi rostro como foto de perfil, para que el pasajero de cada viaje que acepto pueda reconocerme. El pasajero la ve desde que se le asigna el viaje hasta su término. No se usa reconocimiento facial automático ni otra finalidad. Se conserva mientras exista mi cuenta. Si la cambio, Rumbo guarda la anterior y la nueva, con su fecha y el motivo, hasta cinco años desde el término de mi relación con Rumbo, para acreditar quién realizó cada viaje. Puedo revocar esta autorización por Ayuda y reclamos; sin ella no es posible habilitarme como conductor, porque el pasajero debe poder identificarme.";
+  /* Mi cuenta · Foto de perfil (27/28-nov): la propia, su estado y «Solicitar cambio de foto» (motivo, foto de frente guiada, autorización de perfil;
+     sin volver a pedir la cédula). La vigente sigue hasta que Rumbo apruebe el cambio. */
+  var ESTADO_FOTO_PERFIL = { VALIDADO: "Es la que ve el pasajero de cada viaje que aceptas.", EN_REVISION: "En revisión por Rumbo.", SIN: "Se agrega al verificar tu identidad, en Documentos." };
+  function cargarMiFotoPerfil() {
+    if (MODO !== "conductor") return Promise.resolve();
+    return apiPost({ accion: "mi_foto_perfil" }).then(function (res) { if (res && res.ok) pintarFotoPerfil(res); }).catch(function () {});
+  }
+  function pintarFotoPerfil(res) {
+    var circ = document.getElementById("fotoPerfilCirculo");
+    circ.textContent = "";
+    if (res.data_url) { var img = document.createElement("img"); img.alt = "Tu foto de perfil"; img.src = res.data_url; circ.appendChild(img); }
+    document.getElementById("fotoPerfilEstado").textContent = res.cambio_pendiente ? "Tu nueva foto está en revisión. Sigue la actual hasta que Rumbo la apruebe." : (ESTADO_FOTO_PERFIL[res.estado] || ESTADO_FOTO_PERFIL.SIN);
+    document.getElementById("btnCambioFoto").hidden = res.estado !== "VALIDADO" || !!res.cambio_pendiente;
+    document.getElementById("fotoPerfil").hidden = false;
+  }
+  function solicitarCambioFoto() {
+    var motivo = "";
+    return rbPedir("¿Por qué quieres cambiar tu foto de perfil?", { si: "Continuar", no: "Cancelar" }).then(function (m) {
+      if (m === null || m === undefined) return null;
+      motivo = String(m).trim();
+      if (motivo.length < 3) { rbAlerta("Cuéntanos el motivo del cambio de foto."); return null; }
+      return tomarRostrosGuiado(["SELFIE"]);
+    }).then(function (fotos) {
+      if (!fotos || !fotos.SELFIE) return null;
+      return pedirAutorizacion(FOTO_PERFIL_TEXTO).then(function (si) { return si ? achicarFoto(fotos.SELFIE) : null; });
+    }).then(function (dataUrl) {
+      if (!dataUrl) return;
+      return apiPost({ accion: "subir_documento", tipo: "SELFIE", archivo_data_url: dataUrl, motivo_cambio: motivo, consentimiento_perfil: true, consentimiento: true }).then(function (res) {
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo enviar tu foto."); return; }
+        rbAlerta("Recibimos tu nueva foto. Tu foto actual sigue vigente hasta que Rumbo la revise.", "ok");
+        cargarMiFotoPerfil();
+      });
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
   var docsDatos = null;
   var docsPorConductor = {};   // conductor_id → documentos al día (lo llena la lista de conductores del admin)
 
@@ -4402,7 +4449,10 @@
     if (falta) { rbAlerta(falta); return; }
     var sensible = grupo.caras.some(function (c) { return pd.fotos[c.tipo] && c.doc.sensible; });
     var texto = sensible ? DOCS_CONSENTIMIENTO : (grupo.def.id === "ANTECEDENTES" ? DOCS_CONSENTIMIENTO_ANTECEDENTES : "");
+    var conPerfil = grupo.def.id === "ROSTRO" && !!pd.fotos.SELFIE;   // la foto de frente es la de perfil: pide además su autorización (§2.1)
     (texto ? pedirAutorizacion(texto) : Promise.resolve(true)).then(function (autoriza) {
+      return autoriza && conPerfil ? pedirAutorizacion(FOTO_PERFIL_TEXTO) : autoriza;
+    }).then(function (autoriza) {
       if (!autoriza) return;
       var tipos = grupo.def.tipos.filter(function (t) { return pd.fotos[t]; }), total = tipos.length, enviadas = 0, errores = [];
       boton.disabled = true; boton.textContent = "Enviando...";
@@ -4412,6 +4462,7 @@
           var c = grupo.caras.filter(function (x) { return x.tipo === t; })[0];
           return (c.doc.pdf ? leerPdf(pd.fotos[t]) : achicarFoto(pd.fotos[t])).then(function (dataUrl) {
             var cuerpo = { accion: "subir_documento", tipo: t, archivo_data_url: dataUrl, consentimiento: c.doc.consentimiento ? true : undefined };
+            if (t === "SELFIE" && conPerfil) cuerpo.consentimiento_perfil = true;
             if (c.doc.vence === "FECHA") cuerpo.vence_en = pd.valores[t];
             if (t === "LICENCIA_FRENTE") { cuerpo.clase = pd.valores.clase; cuerpo.lentes = pd.valores.lentes === "SI" ? true : undefined; }
             if (c.doc.vence === "EMISION_6M") { cuerpo.emitido_en = pd.valores.emision; cuerpo.folio = pd.valores.folio; cuerpo.codigo = pd.valores.codigo; }
@@ -4460,6 +4511,14 @@
   }
 
   // Cámara con marco. Devuelve la foto (Blob) o null si la cancela; si el teléfono no da la cámara, rechaza y se usa el selector de archivos.
+  // Recuadro guía (px de pantalla dentro del visor) → px del video. El video se ve con object-fit: cover: se escala para llenar el visor y
+  // se recorta el sobrante centrado. Devuelve el rectángulo a copiar del video, siempre dentro de él.
+  function recorteMarco(vw, vh, visorW, visorH, m) {
+    var esc = Math.max(visorW / vw, visorH / vh), ox = (vw * esc - visorW) / 2, oy = (vh * esc - visorH) / 2;
+    var sx = Math.max(0, Math.round((m.x + ox) / esc)), sy = Math.max(0, Math.round((m.y + oy) / esc));
+    var sw = Math.min(vw - sx, Math.round(m.w / esc)), sh = Math.min(vh - sy, Math.round(m.h / esc));
+    return { sx: sx, sy: sy, sw: Math.max(1, sw), sh: Math.max(1, sh) };
+  }
   function tomarFotoConMarco(d) {
     return new Promise(function (listo, fallo) {
       if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { fallo(new Error("sin cámara")); return; }
@@ -4478,8 +4537,11 @@
           if (b.dataset.cam === "no") { cerrar(null); return; }
           if (!video.videoWidth) { raiz.querySelector(".cam-texto").textContent = "La cámara se está preparando, espera un segundo…"; return; }
           var c = document.createElement("canvas");
-          c.width = video.videoWidth; c.height = video.videoHeight;
-          c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+          // Solo lo que está dentro del recuadro guía (Alberto, 27-nov): sin el fondo.
+          var vr = raiz.querySelector(".cam-visor").getBoundingClientRect(), mr = raiz.querySelector(".cam-marco").getBoundingClientRect();
+          var rc = recorteMarco(video.videoWidth, video.videoHeight, vr.width, vr.height, { x: mr.left - vr.left, y: mr.top - vr.top, w: mr.width, h: mr.height });
+          c.width = rc.sw; c.height = rc.sh;
+          c.getContext("2d").drawImage(video, rc.sx, rc.sy, rc.sw, rc.sh, 0, 0, c.width, c.height);
           c.toBlob(function (blob) { cerrar(blob); }, "image/jpeg", 0.9);
         });
         document.body.appendChild(raiz);
@@ -4640,7 +4702,54 @@
     if (!res.conductores.length && !pasajeros.length) { document.getElementById("docsCuerpo").innerHTML = '<p class="vacio">No hay conductores todavía.</p>'; return; }
     var cuerpoDocs = res.conductores.map(function (c) { return tarjetaDocsAdmin(c, total); }).join("");
     if (pasajeros.length) cuerpoDocs += '<h3 class="docs-grupo">Pasajeros<small>Verifican su identidad: cédula y fotos del rostro.</small></h3>' + pasajeros.map(function (c) { return tarjetaDocsAdmin(Object.assign({ es_pasajero: true, habilitado: true }, c), res.total_pasajero); }).join("");
-    document.getElementById("docsCuerpo").innerHTML = cuerpoDocs;
+    document.getElementById("docsCuerpo").innerHTML = '<div id="cambiosFotoAdm"></div>' + cuerpoDocs;
+    cargarCambiosFotoAdmin();
+  }
+  /* Cambios de foto de perfil por revisar (admin, 28-nov): la foto anterior, la nueva y la cédula (si aún existe), lado a lado; Aprobar o Rechazar
+     con motivo. La vigente no cambia hasta decidir. Acciones de Algoritmo: cambios_foto_admin y revisar_cambio_foto. */
+  function cargarCambiosFotoAdmin() {
+    var caja = document.getElementById("cambiosFotoAdm");
+    if (!caja) return Promise.resolve();
+    return apiPost({ accion: "cambios_foto_admin" }).then(function (res) {
+      var lista = res && res.ok ? res.cambios || [] : [];
+      caja.innerHTML = htmlCambiosFotoAdmin(lista);
+      var st = document.querySelector("#docsAvance strong"), punto = document.getElementById("puntoItemDocsAdm");
+      if (st && st.dataset.base === undefined) st.dataset.base = st.textContent;
+      if (st) st.textContent = textoAvanceConCambios(st.dataset.base, lista.length);
+      if (punto && lista.length) punto.hidden = false;
+    }).catch(function () {});
+  }
+  // La tarjeta de arriba cuenta también los cambios de foto (no puede decir «Nada por revisar» con cambios esperando).
+  function textoAvanceConCambios(base, n) {
+    if (!n) return base;
+    var cambios = n + (n === 1 ? " cambio de foto" : " cambios de foto");
+    return /^Nada/.test(base) ? cambios + " por revisar" : base + " · " + cambios;
+  }
+  function htmlCambiosFotoAdmin(cambios) {
+    if (!cambios.length) return "";
+    return '<h3 class="docs-grupo">Cambios de foto de perfil<small>La foto vigente sigue hasta que decidas.</small></h3>' + cambios.map(function (c) {
+      var sinCed = c.cedula_disponible === false || c.cedula_disponible === "NO" || !c.doc_cedula_id;
+      return '<div class="cond-card"><div class="cond-cab"><div class="cond-avatar">' + escapar(String(c.nombre || "?").trim().charAt(0).toUpperCase()) + '</div><div class="cond-datos"><div class="cond-nombre">' + escapar(c.nombre) + '</div>' +
+        '<div class="cond-sub">' + (c.tipo_persona === "PASAJERO" ? "Pasajero" : "Conductor") + (c.solicitado_en ? " · " + fechaLarga(c.solicitado_en) : "") + '</div></div></div>' +
+        '<p class="docs-nota">Motivo: ' + escapar(c.motivo) + '</p>' +
+        (sinCed ? '<p class="docs-nota">La cédula ya se borró: compara con la foto anterior.</p>' : "") +
+        '<div class="docs-adm-acciones"><button class="btn btn-chico" type="button" data-cf-ver="' + escapar(c.cambio_id) + '" data-cf-ant="' + escapar(c.doc_anterior_id) + '" data-cf-nue="' + escapar(c.doc_nuevo_id) + '"' + (sinCed ? "" : ' data-cf-ced="' + escapar(c.doc_cedula_id) + '"') + '>Comparar</button>' +
+        '<button class="btn btn-chico" type="button" data-cf-aprobar="' + escapar(c.cambio_id) + '">Aprobar</button><button class="btn btn-chico" type="button" data-cf-rechazar="' + escapar(c.cambio_id) + '">Rechazar</button></div></div>';
+    }).join("");
+  }
+  // Visor de comparación (ids = [[rótulo, documento_id], …]): mismas reglas que la comparación de rostro de Documentos.
+  function mostrarComparacion(ids, b) {
+    b.disabled = true;
+    return Promise.all(ids.map(function (x) { return apiPost({ accion: "ver_documento", documento_id: x[1] }); })).then(function (rs) {
+      b.disabled = false;
+      var malo = rs.filter(function (r) { return !r.ok; })[0];
+      if (malo) { rbAlerta(malo.error); return; }
+      var comp = document.getElementById("docsVisorComp");
+      comp.innerHTML = rs.map(function (r, i) { return '<figure><img alt="' + ids[i][0] + '" src="' + r.data_url + '"><figcaption>' + ids[i][0] + '</figcaption></figure>'; }).join("");
+      comp.hidden = false;
+      document.getElementById("docsVisorImg").removeAttribute("src");
+      document.getElementById("docsVisor").hidden = false;
+    }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   }
   // Una tarjeta por persona (conductor o pasajero) con sus documentos y los botones de revisión.
   function tarjetaDocsAdmin(c, total) {
@@ -4760,6 +4869,25 @@
           });
         };
         document.getElementById("docsVisor").hidden = false;
+      }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+      return;
+    }
+    if (b.dataset.cfVer) {
+      var idsCf = [["Foto anterior", b.dataset.cfAnt], ["Foto nueva", b.dataset.cfNue]];
+      if (b.dataset.cfCed) idsCf.push(["Cédula", b.dataset.cfCed]);
+      mostrarComparacion(idsCf, b);
+      return;
+    }
+    if (b.dataset.cfAprobar || b.dataset.cfRechazar) {
+      var aprueba = !!b.dataset.cfAprobar, cid = b.dataset.cfAprobar || b.dataset.cfRechazar;
+      (aprueba ? Promise.resolve("") : pedirMotivoObjecion("SELFIE")).then(function (motivo) {
+        if (motivo === null) return;
+        b.disabled = true;
+        return apiPost({ accion: "revisar_cambio_foto", cambio_id: cid, aprobado: aprueba, motivo: motivo }).then(function (res) {
+          b.disabled = false;
+          if (!res.ok) { rbAlerta(res.error); return; }
+          cargarCambiosFotoAdmin();
+        });
       }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
       return;
     }
@@ -6344,6 +6472,8 @@
     }).catch(function (err) { msg.textContent = TEXTO_SIN_CONEXION; msg.className = "msg error"; });
   });
 
+  document.getElementById("acordeonCuenta").addEventListener("toggle", function () { if (this.open) cargarMiFotoPerfil(); });
+  document.getElementById("btnCambioFoto").addEventListener("click", solicitarCambioFoto);
   document.getElementById("btnCerrarSesion").addEventListener("click", async function () {
     if (!(await rbConfirmar("¿Cerrar sesión? Volverás a ingresar con tu usuario y clave."))) return;
     apiPost({ accion: "cerrar_sesion" }).catch(function () {});
@@ -8954,7 +9084,7 @@
     var sesion = obtenerSesion();
     if (!pushTokenActual || !sesion || !sesion.token || pushEnviadoA === sesion.token + pushTokenActual) return;
     pushEnviadoA = sesion.token + pushTokenActual;
-    apiPost({ accion: "registrar_push", push_token: pushTokenActual }).catch(function () { pushEnviadoA = ""; });
+    apiPost({ accion: "registrar_push", push_token: pushTokenActual, canales: "2" }).catch(function () { pushEnviadoA = ""; });
   }
   function iniciarPush() {
     if (pushIniciado) { enviarTokenPush(); return; }
@@ -8964,13 +9094,22 @@
     pushIniciado = true;
     try {
       PN.addListener("registration", function (t) { pushTokenActual = t.value; enviarTokenPush(); });
+      // Tocar el aviso «Nuevo pedido» (el plugin guarda el toque aunque la app estuviera cerrada): abre la oferta si sigue disponible.
+      PN.addListener("pushNotificationActionPerformed", function (a) {
+        var d = (a && a.notification && a.notification.data) || {};
+        if (d.tipo === "pedido" && d.pedido_id && MODO === "conductor") abrirOfertaPush(d.pedido_id);
+      });
       PN.checkPermissions()
         .then(function (p) { return p.receive === "granted" ? p : PN.requestPermissions(); })
         .then(function (p) {
           if (p.receive !== "granted") return;
           return Promise.all([
             PN.createChannel({ id: "pedidos", name: "Pedidos nuevos", description: "Aviso de pedido nuevo", importance: 5, visibility: 1, vibration: true }),
-            PN.createChannel({ id: "chat", name: "Mensajes del chat", importance: 5, visibility: 1, vibration: true })
+            PN.createChannel({ id: "chat", name: "Mensajes del chat", importance: 5, visibility: 1, vibration: true }),
+            // Canales 2 (27-nov): sonido propio. Oferta = «Ascendente» de 15 s (Alberto: «que aparezca el sonido solo por 15 segundos»);
+            // demás avisos = «Campana alta». El sonido de un canal no se puede cambiar después: por eso son canales nuevos.
+            PN.createChannel({ id: "pedidos2", name: "Ofertas de viaje", description: "Timbre de 15 s cuando un pasajero pide viaje", sound: "timbre_oferta.wav", importance: 5, visibility: 1, vibration: true }),
+            PN.createChannel({ id: "chat2", name: "Avisos y mensajes", description: "Mensajes del pasajero, cambios y avisos de Rumbo", sound: "timbre_aviso.wav", importance: 5, visibility: 1, vibration: true })
           ]).catch(function () {}).then(function () { return PN.register(); });
         })
         .catch(function () {});
@@ -8980,19 +9119,44 @@
   // Tres beeps, no uno: un solo tono corto se pierde si el conductor tiene
   // el teléfono en el bolsillo o en el soporte del auto con ruido — pedido
   // explícito de que la alerta sea "emergente", no un aviso discreto.
+  // Timbre de la oferta (Alberto eligió la opción 4 «Ascendente», 27-nov; diseno/timbres): La-Re-Fa-La agudo, dos veces (~1,2 s). Suena en bucle
+  // mientras la oferta está abierta. Es el mismo sonido del canal «pedidos2» (res/raw/timbre_oferta.wav) con la app cerrada.
+  function sonarTimbreOferta() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.7].forEach(function (r) {
+        [880, 1175, 1397, 1760].forEach(function (f, k) {
+          var osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine"; osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(f, ctx.currentTime);
+          var t = ctx.currentTime + r + k * 0.12;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.9, t + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.start(t); osc.stop(t + 0.14);
+        });
+      });
+      setTimeout(function () { try { if (ctx.close) ctx.close(); } catch (e) {} }, 1400);   // un contexto por toque: se libera al terminar
+    } catch (e) {}
+  }
+  // Aviso común (cambios del pasajero, mensaje nuevo, pago recibido): opción 2 «Campana alta», una vez: dos golpes de Sol 6 con parciales de campana.
+  // Es el mismo sonido del canal «chat2» (res/raw/timbre_aviso.wav).
   function sonarAviso() {
     try {
       var ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [0, 0.5, 1.0].forEach(function (retraso) {
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.frequency.value = 880;
-        var t = ctx.currentTime + retraso;
-        gain.gain.setValueAtTime(0.2, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-        osc.start(t); osc.stop(t + 0.35);
+      [0, 0.8].forEach(function (r) {
+        [[1568, 0.36], [4328, 0.15], [8467, 0.09]].forEach(function (p) {
+          var osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(p[0], ctx.currentTime);
+          var t = ctx.currentTime + r;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(p[1], t + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+          osc.start(t); osc.stop(t + 0.75);
+        });
       });
+      setTimeout(function () { try { if (ctx.close) ctx.close(); } catch (e) {} }, 1800);
     } catch (e) {}
   }
 
@@ -9002,6 +9166,15 @@
      se responde. "Ver detalle" lo cierra y abre la ventana con toda la información. */
   var emergenteId = "", emergenteVence = NaN, emergenteTotal = 0, emergenteReloj = null, emergenteRepite = null;
   var emergenteDescartado = {};
+  var ofertaPush = null;   // oferta abierta desde el aviso (el conductor desconectado no la recibe en su lista)
+  // Tocar el aviso «Nuevo pedido» (app cerrada o desconectado): si el viaje sigue disponible para este conductor se abre la oferta para tomarla.
+  function abrirOfertaPush(pedidoId) {
+    return apiPost({ accion: "oferta_push", pedido_id: pedidoId }).then(function (res) {
+      if (!res || !res.ok) { rbAlerta((res && res.error) || TEXTO_SIN_CONEXION); return; }
+      if (res.disponible && res.pedido) { ofertaPush = res.pedido; actualizarEmergente([res.pedido]); return; }
+      rbAlerta(res.mensaje || "Este viaje ya fue tomado por otro conductor");
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
   function mmssCorto(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + dosDig(s % 60); }
   function tickEmergente() {
     var resto = emergenteVence - Date.now();
@@ -9039,18 +9212,23 @@
   }
   function actualizarEmergente(pedidos) {
     if (MODO !== "conductor") return;
+    // La oferta abierta desde el aviso sigue a la vista hasta decidir o vencer (el sondeo del conductor desconectado no la trae).
+    if (ofertaPush && !emergenteDescartado[ofertaPush.pedido_id] && Date.parse(ofertaPush.vence_en) > Date.now()) {
+      if (!pedidos.some(function (x) { return x.pedido_id === ofertaPush.pedido_id; })) pedidos = [ofertaPush].concat(pedidos);
+    } else ofertaPush = null;
     var p = null;
     for (var i = 0; i < pedidos.length; i++) if (!emergenteDescartado[pedidos[i].pedido_id]) { p = pedidos[i]; break; }
     if (!p) { cerrarEmergente(); return; }
     var el = document.getElementById("pedidoEmergente");
     var nuevo = emergenteId !== p.pedido_id;
-    if (nuevo) llenarEmergente(p);
+    if (nuevo) { llenarEmergente(p); sonarTimbreOferta(); }
     el.hidden = false;
     if (!emergenteReloj) emergenteReloj = setInterval(tickEmergente, 1000);
+    // Timbre en bucle (Alberto, 27-nov: «Ascendente» hasta aceptar o rechazar): se repite cada 1,5 s; cerrarEmergente lo apaga.
     if (!emergenteRepite) emergenteRepite = setInterval(function () {
-      sonarAviso();
-      if ("vibrate" in navigator) navigator.vibrate([250, 120, 250]);
-    }, 8000);
+      sonarTimbreOferta();
+      if ("vibrate" in navigator) navigator.vibrate([400, 150, 400]);
+    }, 1500);
   }
   // Recién aceptado el viaje, «En curso» aún no cargó: dice «Cargando» en vez de «aparecerá aquí».
   function textoVacioEnCurso(cargando) {
@@ -9065,8 +9243,12 @@
     boton.disabled = true;
     apiPost({ accion: accion, pedido_id: id }).then(function (res) {
       boton.disabled = false;
-      if (!res || !res.ok) { rbAlerta("Error: " + ((res && res.error) || "no se pudo")); return; }
+      // Aceptar estando desconectado: el servidor conecta solo, o responde el mismo error que al conectarse (T&C vigentes, documentos, jornada).
+      if (res && res.requiere_tyc) { borrarLocalSeguro(claveTycConductor()); document.getElementById("tycNuevoCond").hidden = false; return; }
+      if (res && res.documentos) avisarDocsPendientes(res.error);
+      if (!res || !res.ok) { if (!(res && res.documentos)) rbAlerta("Error: " + ((res && res.error) || "no se pudo")); return; }
       emergenteDescartado[id] = true;
+      if (ofertaPush && ofertaPush.pedido_id === id) ofertaPush = null;
       cerrarEmergente();
       cargarPedidos(); cargarViajesEnCurso();
       if (accion === "confirmar_pedido") { ultimoAceptar = Date.now(); cerrarDetalleViaje(); textoVacioEnCurso(true); mostrarPestana("enCurso"); ponerHoja("medio"); }
@@ -9772,17 +9954,7 @@
     var b = document.getElementById("burbujaChat");
     b.classList.remove("nuevo"); void b.offsetWidth; b.classList.add("nuevo");
     try { if (navigator.vibrate) navigator.vibrate([90, 60, 90]); } catch (e) {}
-    try {
-      var ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [0, 0.16].forEach(function (t, i) {
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.connect(g); g.connect(ctx.destination);
-        o.frequency.value = i ? 1046 : 784;
-        g.gain.setValueAtTime(0.14, ctx.currentTime + t);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.22);
-        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.22);
-      });
-    } catch (e) {}
+    sonarAviso();   // «Campana alta», una vez (Alberto, 27-nov)
     if (ventanaChatAbierta()) return;   // abierta en otra pestaña: basta el punto rojo
     var vista = document.getElementById("chatVistaPrevia");
     var r = b.getBoundingClientRect();

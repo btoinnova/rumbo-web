@@ -728,6 +728,26 @@
   .msg-titulo { margin: 0 0 4px; font-size: 20px; line-height: 1.3; }
   .msg-hora { margin: 0 0 16px; font-size: 13px; color: var(--text-2); }
   .msg-texto { margin: 0; font-size: 16px; line-height: 1.55; white-space: pre-line; }
+  /* Ilustración por tipo de mensaje (27-nov, lámina aprobada): trazo 1,5 sobre fondo suave del tipo; naranja solo lo que pide atención. */
+  .msg-ilus { flex: none; width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .msg-ilus svg { width: 36px; height: 36px; }
+  .msg-ilus-grande { width: 96px; height: 96px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 4px 0 16px; }
+  .msg-ilus-grande svg { width: 72px; height: 72px; }
+  .msg-ilus-caja:empty { display: none; }
+  .ilus-turq { background: #E3F6F8; } .ilus-ok { background: #E3F5EC; } .ilus-pet { background: #E6EDF2; }
+  .ilus-nar { background: #FDEADD; }
+  /* Mi cuenta · Foto de perfil (28-nov): círculo de 64 px, texto al lado y el botón de cambio a todo el ancho debajo. */
+  .foto-perfil { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 12px; align-items: center; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; margin: 0 0 12px; }
+  .foto-perfil[hidden], .foto-perfil .btn[hidden] { display: none; }
+  .fp-circulo { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #E3F6F8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311304A' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4'/%3E%3C/svg%3E") center / 36px no-repeat; box-shadow: 0 0 0 2px #14B8C4; }
+  .fp-circulo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fp-tx strong { display: block; font-size: 16px; color: #11304A; }
+  .fp-tx span { display: block; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
+  .foto-perfil .btn { grid-column: 1 / -1; width: 100%; margin: 0; }
+  /* Dentro de «Mis datos» (ya es tarjeta): sin tarjeta anidada, solo un filete abajo. */
+  .card .foto-perfil { background: none; border: 0; border-bottom: 1px dashed #D5DEE5; border-radius: 0; box-shadow: none; padding: 0 0 16px; margin: 0 0 16px; }
+  .msg-fila .msg-punto { align-self: center; margin-top: 0; }
+  .msg-fila .msg-cuerpo { align-self: center; }
   .modal-opc.pagina #listaMensajesP { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .mensaje-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
   .mensaje-item strong { display: block; font-size: 16px; }
@@ -1968,7 +1988,7 @@
    <!-- Nueva versión de los T&C (12-nov-2026, abogado): sin aceptarla no se piden viajes. -->
    <div class="rb-pop tyc-nuevo" id="tycNuevo" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoTx">
      <div class="rb-pop-caja">
-       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-11-17-tyc7.2). Cambio principal: el recorrido del vehículo durante el viaje puede conservarse hasta doce meses como respaldo del cobro y ante reclamos (cláusula 9.2 bis); tu ubicación en vivo se sigue borrando al terminar el viaje. Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
+       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-11-27-tyc7.3). Cambios principales: para registrarte se piden tu correo, tu teléfono, tu cédula y una foto de tu rostro; tu foto de perfil la ve el conductor solo después de aceptar tu viaje (cláusulas 9.5 y 9.5 bis); el recorrido y el expediente de cada viaje, incluido el chat, se conservan hasta cinco años (cláusulas 9.2 bis y 9.2 ter). Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
        <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoAcepto">Acepto</button></div>
      </div>
    </div>
@@ -1978,7 +1998,7 @@
        <div class="tyc-cuerpo" id="tycCuerpo" tabindex="0">
 <!--TYC-PASAJERO-INICIO-->
 <p>Plataforma: Rumbo Móvil, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a la plataforma. En adelante, "Rumbo".</p>
-<p>Versión: 2026-11-17-tyc7.2 · 17 de noviembre de 2026.</p>
+<p>Versión: 2026-11-27-tyc7.3 · 27 de noviembre de 2026.</p>
 <p>Al crear su cuenta y marcar la casilla "Acepto", el Pasajero declara haber leído y aceptado íntegramente los presentes Términos y Condiciones. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado a través de la aplicación antes de su entrada en vigencia.</p>
 <h4>1. Naturaleza del servicio</h4>
 <p>1.1. Rumbo es una plataforma tecnológica de intermediación que vincula a los pasajeros con conductores independientes. Rumbo no es una empresa de transportes, no presta el servicio de conducción, no es propietaria de los vehículos ni empleadora de los conductores.</p>
@@ -2014,10 +2034,12 @@
 <h4>9. Comunicaciones y protección de datos personales</h4>
 <p>9.1. El Conductor no tiene acceso al teléfono ni al correo electrónico del Pasajero. La comunicación se realiza a través del chat de Rumbo. Se prohíbe acordar viajes o pagos al margen de la aplicación; toda propuesta en tal sentido deberá ser reportada.</p>
 <p>9.2. La ubicación del Pasajero se comparte en tiempo real con el Conductor solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el viaje finaliza y el Pasajero desciende del vehículo. Se utiliza solo para el encuentro y el seguimiento del viaje en curso, y se apaga y elimina al término o cancelación del viaje. El Pasajero no necesita mantener su ubicación activa después del viaje y puede denegar el permiso de ubicación sin que ello impida el funcionamiento del servicio.</p>
-<p>9.2 bis. Recorrido del vehículo. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo con el GPS del teléfono del Conductor: puntos de posición con su hora, asociados al número del viaje. Es necesario para ejecutar el contrato, pues con él se miden los kilómetros, el tiempo y los peajes que forman el precio (cap. 3), y es el respaldo de ese cobro; también se usa para atender reclamos, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Rumbo puede conservarlo hasta doce meses desde el término del viaje, o hasta que termine un reclamo, un accidente, una denuncia o un requerimiento de autoridad relacionado con el viaje, y luego lo elimina o anonimiza; si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin datos de contacto. Solo accede personal autorizado de Rumbo, con registro de cada acceso; no se vende ni se cede con fines comerciales, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público, limitado a lo indispensable. El Pasajero puede pedir el recorrido de sus viajes desde "Ayuda y reclamos".</p>
+<p>9.2 bis. Recorrido del vehículo. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo con el GPS del teléfono del Conductor: puntos de posición con su hora, asociados al número del viaje. Es necesario para ejecutar el contrato, pues con él se miden los kilómetros, el tiempo y los peajes que forman el precio (cap. 3), y es el respaldo de ese cobro; también se usa para atender reclamos, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Rumbo puede conservarlo hasta cinco años desde el término del viaje, o hasta que termine un reclamo, un accidente, una denuncia o un requerimiento de autoridad relacionado con el viaje, y luego lo elimina o anonimiza; si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin datos de contacto. Solo accede personal autorizado de Rumbo, con registro de cada acceso; no se vende ni se cede con fines comerciales, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público, limitado a lo indispensable. El Pasajero puede pedir el recorrido de sus viajes desde "Ayuda y reclamos".</p>
+<p>9.2 ter. Expediente del viaje. Por cada viaje, Rumbo conserva un expediente con el pedido, sus horas, el precio y los cobros, las cancelaciones y no presentaciones, el recorrido del vehículo, los mensajes intercambiados en el chat del viaje, las calificaciones con sus motivos y los reclamos. Se conserva hasta cinco años desde el viaje, o hasta que termine un reclamo, una denuncia o un requerimiento de autoridad iniciado en ese plazo, y luego se elimina o se anonimiza. Se protege contra alteraciones y cada acceso queda registrado. Si el Pasajero elimina su cuenta, el expediente se conserva por el mismo plazo, sin sus datos de contacto. Solo accede personal autorizado de Rumbo; se entrega a terceros únicamente por orden de un tribunal o requerimiento escrito del Ministerio Público, y el contenido del chat, solo por orden judicial.</p>
 <p>9.3. Los datos personales se tratan para administrar la cuenta y los viajes, procesar los pagos, remitir avisos, brindar seguridad y soporte, y cumplir la normativa vigente. La aplicación registra además un identificador anónimo de la instalación con fines estadísticos. Los datos de la tarjeta son procesados por un proveedor externo y Rumbo no los almacena. El tratamiento se funda en la ejecución del contrato de intermediación, en el consentimiento del Pasajero y en el cumplimiento de obligaciones legales. Los datos no se comercializan ni se transfieren a terceros ajenos a la prestación del servicio, salvo mandato legal o requerimiento de autoridad competente. El Pasajero puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, en los términos de la ley de protección de datos personales aplicable, desde "Mi cuenta" o por el canal de soporte de la aplicación.</p>
 <p>9.4. Registro de cotizaciones. Cada vez que el Pasajero calcula un viaje, Rumbo registra la consulta, aunque no solicite el viaje: las direcciones y coordenadas de origen y destino, la ruta, la distancia y el tiempo estimados, el precio calculado y un identificador de la instalación, sin nombre ni teléfono. Se usa para calcular y verificar precios, detectar errores de direcciones o de rutas, mejorar la precisión del servicio y atender reclamos. Se conserva por 90 días y luego se elimina automáticamente; si el Pasajero elimina su cuenta, las cotizaciones registradas desde su instalación se eliminan a más tardar a los 90 días de registradas.</p>
-<p>9.5. Verificación de identidad. Para habilitar ciertas funciones, la aplicación puede solicitar la cédula de identidad (frente y reverso, con su fecha de vencimiento) y fotografías del rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no podrá usar las funciones que dependan de la verificación.</p>
+<p>9.5. Registro y verificación de identidad. Para registrarse, el Pasajero entrega su correo electrónico, su número de teléfono, la cédula de identidad (frente y reverso, con su fecha de vencimiento) y una fotografía de su rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no es posible registrarse ni solicitar viajes.</p>
+<p>9.5 bis. Foto de perfil. Con la autorización expresa del Pasajero, otorgada por separado, una fotografía de su rostro se usa como foto de perfil. El Conductor la ve solo después de aceptar el viaje y hasta su término, con el único fin de reconocer al Pasajero en el punto de encuentro; no la ve antes de aceptarlo. No se usa reconocimiento facial automatizado ni otra finalidad. Se conserva mientras exista la cuenta. Cada cambio de foto queda registrado con la foto anterior, la nueva, su fecha y su motivo, y cada foto reemplazada se conserva hasta cinco años desde su reemplazo. Rumbo puede rechazar una foto que no muestre con claridad el rostro del titular. Del mismo modo, el Pasajero ve la foto de perfil del Conductor asignado. Se prohíbe guardar, copiar o difundir la foto de la contraparte o usarla para otro fin. La foto de perfil es necesaria para solicitar viajes; el Pasajero puede revocar esta autorización desde "Ayuda y reclamos" o eliminando su cuenta.</p>
 <h4>10. Responsabilidad</h4>
 <p>El Conductor es responsable del estado y mantenimiento del vehículo, de la vigencia de su documentación, de la contratación de los seguros exigidos por la normativa vigente (entre ellos el Seguro Obligatorio de Accidentes Personales, que cubre por muerte y lesiones a los ocupantes del vehículo en un accidente) y del cumplimiento de las normas de tránsito durante la conducción. Rumbo responde por el funcionamiento de la plataforma y por el proceso de cobro, así como por aquello que la ley no permita excluir. Nada de lo dispuesto en estos Términos limita los derechos que la ley reconoce al Pasajero en su calidad de consumidor. El Pasajero es responsable de los daños que cause al vehículo.</p>
 <h4>11. Propiedad intelectual</h4>
@@ -2035,7 +2057,7 @@
    <div class="modal-opc pagina" id="modalMensajeLeer" hidden role="dialog" aria-labelledby="modalMensajeLeerTit">
      <div class="modal-opc-hoja">
        <div class="pagina-cab"><button type="button" data-cierra="modalMensajeLeer" aria-label="Volver">&#8249;</button><h3 id="modalMensajeLeerTit">Mensaje</h3></div>
-       <div class="msg-leer" id="mensajeLeerCuerpo"><h4 class="msg-titulo" id="mensajeLeerTitulo"></h4><p class="msg-hora" id="mensajeLeerHora"></p><p class="msg-texto" id="mensajeLeerTexto"></p></div>
+       <div class="msg-leer" id="mensajeLeerCuerpo"><div class="msg-ilus-caja" id="mensajeLeerIlus"></div><h4 class="msg-titulo" id="mensajeLeerTitulo"></h4><p class="msg-hora" id="mensajeLeerHora"></p><p class="msg-texto" id="mensajeLeerTexto"></p></div>
      </div>
    </div>
 
@@ -2391,6 +2413,7 @@
         <span class="card-title">Mis datos</span>
       </div>
       <p class="nota" id="sesionTexto" style="margin:0 0 14px;"></p>
+      <div class="foto-perfil" id="fotoPerfil" hidden><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="fp-tx"><strong>Foto de perfil</strong><span id="fotoPerfilEstado"></span></div><button type="button" class="btn btn-chico" id="btnCambioFoto" hidden>Solicitar cambio de foto</button></div>
       <div class="campo" style="margin-bottom:12px;">
         <label class="campo-label" for="cuentaNombre">Nombre y apellido</label>
         <input type="text" id="cuentaNombre" autocomplete="name" readonly aria-describedby="cuentaNombreNota">
@@ -3067,7 +3090,7 @@
   // Versión del texto que se le muestra al pasajero al marcar el
   // checkbox — si el texto cambia, subir este número: así, ante un
   // reclamo, se puede probar QUÉ decía el texto que aceptó (Ley 21.719).
-  var VERSION_POLITICA = "2026-11-17-tyc7.2";   // versión de los T&C y la política que se aceptan al registrarse
+  var VERSION_POLITICA = "2026-11-27-tyc7.3";   // versión de los T&C y la política que se aceptan al registrarse
 
   // El QR/link de cada conductor trae ?c=<conductor_id>. Se guarda en
   // localStorage para que, si el pasajero cierra y vuelve a abrir sin el
@@ -3400,7 +3423,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 101;
+  var APP_VERSION = 102;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -3629,6 +3652,14 @@
       document.body.appendChild(raiz);
     });
   }
+  // Recuadro guía (px de pantalla dentro del visor) → px del video. El video se ve con object-fit: cover: se escala para llenar el visor y
+  // se recorta el sobrante centrado. Devuelve el rectángulo a copiar del video, siempre dentro de él.
+  function recorteMarco(vw, vh, visorW, visorH, m) {
+    var esc = Math.max(visorW / vw, visorH / vh), ox = (vw * esc - visorW) / 2, oy = (vh * esc - visorH) / 2;
+    var sx = Math.max(0, Math.round((m.x + ox) / esc)), sy = Math.max(0, Math.round((m.y + oy) / esc));
+    var sw = Math.min(vw - sx, Math.round(m.w / esc)), sh = Math.min(vh - sy, Math.round(m.h / esc));
+    return { sx: sx, sy: sy, sw: Math.max(1, sw), sh: Math.max(1, sh) };
+  }
   function tomarFotoConMarco(d) {
     return new Promise(function (listo, fallo) {
       if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { fallo(new Error("sin cámara")); return; }
@@ -3647,8 +3678,11 @@
           if (b.dataset.cam === "no") { cerrar(null); return; }
           if (!video.videoWidth) { raiz.querySelector(".cam-texto").textContent = "La cámara se está preparando, espera un segundo…"; return; }
           var c = document.createElement("canvas");
-          c.width = video.videoWidth; c.height = video.videoHeight;
-          c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+          // Solo lo que está dentro del recuadro guía (Alberto, 27-nov): sin el fondo.
+          var vr = raiz.querySelector(".cam-visor").getBoundingClientRect(), mr = raiz.querySelector(".cam-marco").getBoundingClientRect();
+          var rc = recorteMarco(video.videoWidth, video.videoHeight, vr.width, vr.height, { x: mr.left - vr.left, y: mr.top - vr.top, w: mr.width, h: mr.height });
+          c.width = rc.sw; c.height = rc.sh;
+          c.getContext("2d").drawImage(video, rc.sx, rc.sy, rc.sw, rc.sh, 0, 0, c.width, c.height);
           c.toBlob(function (blob) { cerrar(blob); }, "image/jpeg", 0.9);
         });
         document.body.appendChild(raiz);
@@ -3735,6 +3769,42 @@
   /* ---------- Verifica tu identidad (Mi cuenta): una pantalla por documento (cédula y rostro), el mismo código del conductor ---------- */
   var DOCS_CONSENTIMIENTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a tratar las imágenes de mi cédula de identidad y fotografías de mi rostro, datos personales sensibles, solo para verificar que soy el titular de la cuenta en el servicio Rumbo, sin usarlas para otros fines. Las revisa personal autorizado de Rumbo; no se usa reconocimiento facial automático. Las imágenes se eliminan dentro de los 30 días siguientes a su revisión y se conserva solo el resultado y su fecha. Puedo pedir que las eliminen antes escribiendo por Ayuda o borrando mi cuenta.";
   var DOCS_CONSENTIMIENTO_ANTECEDENTES = "";
+  // Foto de perfil (§2.2 de legal/FOTO-PERFIL-2026-11-27.md; plazo decidido por Alberto el 27-nov): autorización SEPARADA de la de verificación.
+  var FOTO_PERFIL_TEXTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a usar una fotografía de mi rostro como foto de perfil, para que el conductor de cada viaje que solicito pueda reconocerme en el punto de encuentro. El conductor la ve solo después de aceptar el viaje y hasta su término; no la ve antes de aceptarlo. No se usa reconocimiento facial automático ni otra finalidad. Se conserva mientras exista mi cuenta. Si la cambio, Rumbo guarda la anterior y la nueva, con su fecha y el motivo, hasta cinco años desde su reemplazo, para acreditar quién solicitó cada viaje. Puedo revocar esta autorización por Ayuda y reclamos o eliminando mi cuenta.";
+  /* Mi cuenta · Foto de perfil (27/28-nov): la propia, su estado y «Solicitar cambio de foto» (motivo, foto de frente guiada, autorización de perfil;
+     sin volver a pedir la cédula). La vigente sigue hasta que Rumbo apruebe el cambio. */
+  var ESTADO_FOTO_PERFIL = { VALIDADO: "La ve tu conductor después de aceptar tu viaje.", EN_REVISION: "En revisión por Rumbo.", SIN: "Se agrega al verificar tu identidad." };
+  function cargarMiFotoPerfil() {
+    if (!tokenPasajero()) return Promise.resolve();
+    return apiPost({ accion: "mi_foto_perfil_pasajero", pasajero_token: tokenPasajero() }).then(function (res) { if (res && res.ok) pintarFotoPerfil(res); }).catch(function () {});
+  }
+  function pintarFotoPerfil(res) {
+    var circ = document.getElementById("fotoPerfilCirculo");
+    circ.textContent = "";
+    if (res.data_url) { var img = document.createElement("img"); img.alt = "Tu foto de perfil"; img.src = res.data_url; circ.appendChild(img); }
+    document.getElementById("fotoPerfilEstado").textContent = res.cambio_pendiente ? "Tu nueva foto está en revisión. Sigue la actual hasta que Rumbo la apruebe." : (ESTADO_FOTO_PERFIL[res.estado] || ESTADO_FOTO_PERFIL.SIN);
+    document.getElementById("btnCambioFoto").hidden = res.estado !== "VALIDADO" || !!res.cambio_pendiente;
+    document.getElementById("fotoPerfil").hidden = false;
+  }
+  function solicitarCambioFoto() {
+    var motivo = "";
+    return rbPedir("¿Por qué quieres cambiar tu foto de perfil?", { si: "Continuar", no: "Cancelar" }).then(function (m) {
+      if (m === null || m === undefined) return null;
+      motivo = String(m).trim();
+      if (motivo.length < 3) { rbAlerta("Cuéntanos el motivo del cambio de foto."); return null; }
+      return tomarRostrosGuiado(["SELFIE"]);
+    }).then(function (fotos) {
+      if (!fotos || !fotos.SELFIE) return null;
+      return pedirAutorizacion(FOTO_PERFIL_TEXTO).then(function (si) { return si ? achicarFoto(fotos.SELFIE) : null; });
+    }).then(function (dataUrl) {
+      if (!dataUrl) return;
+      return apiPost({ accion: "subir_documento_pasajero", pasajero_token: tokenPasajero(), tipo: "SELFIE", archivo_data_url: dataUrl, motivo_cambio: motivo, consentimiento_perfil: true, consentimiento: true }).then(function (res) {
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo enviar tu foto."); return; }
+        rbAlerta("Recibimos tu nueva foto. Tu foto actual sigue vigente hasta que Rumbo la revise.", "ok");
+        cargarMiFotoPerfil();
+      });
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
   var DOCS_BADGE = { FALTA: "badge-gris", EN_REVISION: "badge-azul", VALIDADO: "badge-verde", POR_VENCER: "badge-ambar", VENCIDO: "badge-rojo", RECHAZADO: "badge-rojo" };
   var DOCS_TEXTO_ESTADO = { FALTA: "Falta", EN_REVISION: "En revisión", VALIDADO: "Validado", POR_VENCER: "Por vencer", VENCIDO: "Vencido", RECHAZADO: "Rechazado" };
   var docsDatos = null;
@@ -3921,7 +3991,10 @@
     if (falta) { rbAlerta(falta); return; }
     var sensible = grupo.caras.some(function (c) { return pd.fotos[c.tipo] && c.doc.sensible; });
     var texto = sensible ? DOCS_CONSENTIMIENTO : (grupo.def.id === "ANTECEDENTES" ? DOCS_CONSENTIMIENTO_ANTECEDENTES : "");
+    var conPerfil = grupo.def.id === "ROSTRO" && !!pd.fotos.SELFIE;   // la foto de frente es la de perfil: pide además su autorización (§2.2)
     (texto ? pedirAutorizacion(texto) : Promise.resolve(true)).then(function (autoriza) {
+      return autoriza && conPerfil ? pedirAutorizacion(FOTO_PERFIL_TEXTO) : autoriza;
+    }).then(function (autoriza) {
       if (!autoriza) return;
       var tipos = grupo.def.tipos.filter(function (t) { return pd.fotos[t]; }), total = tipos.length, enviadas = 0, errores = [];
       boton.disabled = true; boton.textContent = "Enviando...";
@@ -3931,6 +4004,7 @@
           var c = grupo.caras.filter(function (x) { return x.tipo === t; })[0];
           return (c.doc.pdf ? leerPdf(pd.fotos[t]) : achicarFoto(pd.fotos[t])).then(function (dataUrl) {
             var cuerpo = { accion: "subir_documento_pasajero", pasajero_token: tokenPasajero(), tipo: t, archivo_data_url: dataUrl, consentimiento: c.doc.consentimiento ? true : undefined };
+            if (t === "SELFIE" && conPerfil) cuerpo.consentimiento_perfil = true;
             if (c.doc.vence === "FECHA") cuerpo.vence_en = pd.valores[t];
             if (t === "LICENCIA_FRENTE") { cuerpo.clase = pd.valores.clase; cuerpo.lentes = pd.valores.lentes === "SI" ? true : undefined; }
             if (c.doc.vence === "EMISION_6M") { cuerpo.emitido_en = pd.valores.emision; cuerpo.folio = pd.valores.folio; cuerpo.codigo = pd.valores.codigo; }
@@ -4034,7 +4108,7 @@
           var cuando = d && !isNaN(d.getTime()) ? d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }) + (r.hora_viaje ? " · " + r.hora_viaje : "") : "";
           var fila = document.createElement("div"); fila.className = "viaje-fila";
           var info = document.createElement("div");
-          var l1 = document.createElement("div"); l1.className = "viaje-ruta"; l1.textContent = r.origen + " → " + r.destino;
+          var l1 = document.createElement("div"); l1.className = "viaje-ruta"; l1.textContent = direccionCorta(r.origen) + " → " + direccionCorta(r.destino);
           var l2 = document.createElement("div"); l2.className = "viaje-detalle"; l2.textContent = cuando + " · " + fmt(r.monto) + " · " + (r.estado === "CONFIRMADO" ? "Conductor confirmado" : "Esperando conductor");
           info.appendChild(l1); info.appendChild(l2); fila.appendChild(info); lr.appendChild(fila);
         });
@@ -5924,7 +5998,7 @@
 
   function textoDireccionesCambio(c) {
     var par = c.paradas ? String(c.paradas).split("|").filter(Boolean) : [];
-    return (c.origen ? "Salida: " + c.origen + ". " : "") + (par.length ? "Paradas: " + par.join(", ") + ". " : "") + "Destino: " + c.destino + ".";
+    return (c.origen ? "Salida: " + direccionCorta(c.origen) + ". " : "") + (par.length ? "Paradas: " + par.map(direccionCorta).join(", ") + ". " : "") + "Destino: " + direccionCorta(c.destino) + ".";
   }
 
   /* En el navegador (sin la app) no llegan los avisos push: se le sugiere instalar la app mientras tiene un viaje en curso.
@@ -5971,7 +6045,7 @@
       if (cambioAvisoClase === "espera") { cambioAvisoTexto = ""; cambioAvisoClase = ""; }
       if (c && c.en && leerCambioVisto() !== c.en) {
         var msg = "";
-        if (c.estado === "APLICADO" && c.por === "CONDUCTOR") msg = "Tu conductor cambió el viaje. Destino: " + c.destino + " · valor " + fmt(c.total_anterior) + " → " + fmt(c.total);
+        if (c.estado === "APLICADO" && c.por === "CONDUCTOR") msg = "Tu conductor cambió el viaje. Destino: " + direccionCorta(c.destino) +" · valor " + fmt(c.total_anterior) + " → " + fmt(c.total);
         else if (c.estado === "ACEPTADO" && c.por === "PASAJERO") msg = "Tu conductor aceptó el cambio. Nuevo valor " + fmt(c.total);
         else if (c.estado === "RECHAZADO" && c.por === "PASAJERO") msg = "Tu viaje sigue como estaba.";
         else if (c.estado === "ACEPTADO" && c.por === "CONDUCTOR") msg = "Aceptaste el cambio. Nuevo valor " + fmt(c.total);
@@ -6079,6 +6153,8 @@
     apiPost({ accion: "cambiar_conductor_pasajero", pasajero_token: s.token, pedido_id: pedidoActualId, motivo: motivo }).then(function (res) {
       b.disabled = false;
       if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo cambiar de conductor."); return; }
+      // Sin otro conductor libre el servidor deja el pedido SIN_CONDUCTOR: no se promete una búsqueda; vuelve al inicio con el aviso de siempre.
+      if (res.estado === "SIN_CONDUCTOR") { clearInterval(pollTimer); volverAInicioSinConductor(); return; }
       viajeConfirmadoMostrado = false; conductorLlegoActual = false;   // el conductor nuevo se muestra como una asignación nueva
       var eb = document.getElementById("estadoBox"); if (eb) eb.textContent = "Buscando otro conductor…";
       rbAlerta("Buscamos otro conductor para ti.", "ok");
@@ -6301,7 +6377,7 @@
     filas.forEach(function (f) {
       var li = document.createElement("li");
       var et = document.createElement("span"); et.className = "rec-etiqueta"; et.textContent = f[0];
-      var tx = document.createElement("span"); tx.textContent = f[1];
+      var tx = document.createElement("span"); tx.textContent = direccionCorta(f[1]);
       li.appendChild(et); li.appendChild(tx); lista.appendChild(li);
     });
     tarjeta.style.display = "block";
@@ -6376,6 +6452,18 @@
     img.addEventListener("load", f);
     if (img.complete) f();
   }
+  // Foto de perfil del conductor asignado dentro del círculo (§2.1: desde la asignación hasta el término). Sin foto queda la inicial.
+  // No se guarda en el teléfono: el servidor la entrega solo mientras el viaje está confirmado.
+  function ponerFotoPerfilConductor(av, pedidoId) {
+    var ses = obtenerSesionPasajero();
+    if (!ses || !ses.token || !pedidoId) return Promise.resolve();
+    return apiPost({ accion: "foto_conductor_perfil", pasajero_token: ses.token, pedido_id: pedidoId }).then(function (res) {
+      if (!res || !res.ok || !res.data_url) return;
+      var img = document.createElement("img");
+      img.alt = "Foto de tu conductor"; img.src = res.data_url;
+      av.textContent = ""; av.appendChild(img);
+    }).catch(function () {});
+  }
   function pintarConductorAsignado(c) {
     aplicarVehiculoConductor(c);   // el auto del mapa = el del conductor asignado
     var clave = [c.conductor_id, c.vehiculo_patente, c.vehiculo_foto_url].join("|");
@@ -6393,6 +6481,7 @@
     var av = document.createElement("div");
     av.className = "cond-av"; av.setAttribute("aria-hidden", "true");
     av.textContent = String(c.nombre || "R").trim().charAt(0).toUpperCase() || "R";
+    ponerFotoPerfilConductor(av, pedidoActualId);
     tarjeta.appendChild(av);
     var textos = document.createElement("div");
     var cabecera = document.createElement("div");
@@ -7935,7 +8024,7 @@ function svgAuto(rumbo, color, tipo) {
       var cual = b.getAttribute("data-menu");
       // Abrir otro ítem del menú cierra «Mis viajes» / «Mi cuenta»: si no, esa pantalla quedaba abierta debajo.
       if (cual !== "cuenta" && cual !== "viajes" && document.body.classList.contains("cta-solo")) cerrarPantallaCuenta();
-      if (cual === "cuenta") { mostrarPestana("cuenta"); abrirPantallaCuenta("cuenta"); }
+      if (cual === "cuenta") { mostrarPestana("cuenta"); abrirPantallaCuenta("cuenta"); cargarMiFotoPerfil(); }
       else if (cual === "viajes") { mostrarPestana("cuenta"); abrirPantallaCuenta("viajes"); }
       else if (cual === "pagos") { pintarMediosPago(); abrirModalOpc("modalMediosPago"); }
       else if (cual === "lugares") { renderLugares(); abrirModalOpc("modalLugares"); }
@@ -7976,6 +8065,37 @@ function svgAuto(rumbo, color, tipo) {
     if (sinLeer > 0) btn.setAttribute("data-n", txt); else btn.removeAttribute("data-n");
     btn.setAttribute("aria-label", sinLeer > 0 ? "Abrir el menú, " + sinLeer + (sinLeer === 1 ? " mensaje sin leer" : " mensajes sin leer") : "Abrir el menú");
   }
+  // Tipo de un mensaje según su título (el servidor no manda el tipo). Lo que pide atención va primero.
+  function tipoMensajeP(titulo) {
+    var s = String(titulo || "").toLowerCase();
+    if (/falta el pago|nadie pudo|se canceló|rechazad|por vencer/.test(s)) return "alerta";
+    if (/cambi/.test(s)) return "cambio";
+    if (/terminó|has llegado/.test(s)) return "fin";
+    if (/llegó/.test(s)) return "llego";
+    if (/en camino|llegando|asignando|confirmado|viaje es|pin para/.test(s)) return "camino";
+    if (/pago recibido|pagado/.test(s)) return "pago";
+    if (/^documento/.test(s)) return "doc";
+    if (/reclamo/.test(s)) return "reclamo";
+    if (/mensaje de tu conductor/.test(s)) return "chat";
+    return "noticia";
+  }
+  var ILUS_MENSAJE_P = {
+    camino: ["turq", "#11304A", '<path d="M6 32h30l-3-10H11z"/><path d="M11 22l3-7h14l3 7"/><circle cx="13" cy="33" r="3" fill="#fff"/><circle cx="31" cy="33" r="3" fill="#fff"/><path d="M38 14c2 1.5 3 3.5 3 6M41 10c3 2.5 4.5 5.5 4.5 10" stroke="#08626A"/>'],
+    llego: ["turq", "#11304A", '<path d="M24 42s11-9.7 11-18a11 11 0 0 0-22 0c0 8.3 11 18 11 18z"/><circle cx="24" cy="24" r="4" fill="#14B8C4" stroke="#14B8C4"/><path d="M10 42h28"/>'],
+    fin: ["ok", "#0F7A4F", '<path d="M14 40V8"/><path d="M14 9h20l-4 6 4 6H14"/><path d="M8 40h14"/>'],
+    pago: ["ok", "#0F7A4F", '<rect x="6" y="12" width="30" height="20" rx="3"/><path d="M6 18h30"/><circle cx="36" cy="32" r="8" fill="#fff"/><path d="M32.5 32l2.5 2.5 4.5-5"/>'],
+    alerta: ["nar", "#8A3F0B", '<circle cx="24" cy="24" r="16"/><path d="M24 15v11M24 31v1"/>'],
+    cambio: ["nar", "#8A3F0B", '<path d="M10 17h28l-6-6"/><path d="M38 31H10l6 6"/>'],
+    doc: ["ok", "#0F7A4F", '<rect x="6" y="11" width="36" height="26" rx="3"/><circle cx="17" cy="22" r="4"/><path d="M11 32c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5M27 20h9M27 26h6"/>'],
+    chat: ["turq", "#11304A", '<path d="M8 10h32v20H20l-8 7v-7H8z"/><path d="M15 18h18M15 24h11"/>'],
+    reclamo: ["pet", "#11304A", '<path d="M8 10h32v20H20l-8 7v-7H8z"/><path d="M18 20l4 4 8-8"/>'],
+    noticia: ["pet", "#11304A", '<path d="M14 6h15l7 7v29H14z"/><path d="M29 6v7h7M19 22h12M19 28h12M19 34h8"/>']
+  };
+  // Ilustración decorativa (el título ya dice el tipo): contenido fijo, sin datos del servidor.
+  function ilusMensajeP(tipo, clase) {
+    var d = ILUS_MENSAJE_P[tipo] || ILUS_MENSAJE_P.noticia;
+    return '<span class="' + clase + ' ilus-' + d[0] + '" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="' + d[1] + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + d[2] + '</svg></span>';
+  }
   function pintarListaMensajesP() {
     var lista = document.getElementById("listaMensajesP");
     if (!lista) return;
@@ -7990,7 +8110,8 @@ function svgAuto(rumbo, color, tipo) {
       var t = document.createElement("strong"); t.textContent = n.titulo;
       var f = document.createElement("span"); f.className = "msg-fecha"; f.textContent = fechaMensajeP(n.creado_en, false);
       var pv = document.createElement("span"); pv.className = "msg-previa"; pv.textContent = n.texto;
-      cab.appendChild(t); cab.appendChild(f); cu.appendChild(cab); cu.appendChild(pv); b.appendChild(pt); b.appendChild(cu);
+      cab.appendChild(t); cab.appendChild(f); cu.appendChild(cab); cu.appendChild(pv); b.appendChild(pt);
+      b.insertAdjacentHTML("beforeend", ilusMensajeP(tipoMensajeP(n.titulo), "msg-ilus")); b.appendChild(cu);
       if (nuevo) { var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = "Sin leer"; b.appendChild(sr); }
       lista.appendChild(b);
     });
@@ -7999,6 +8120,7 @@ function svgAuto(rumbo, color, tipo) {
   function abrirMensajeP(id) {
     var n = mensajesCache.filter(function (x) { return String(x.id) === String(id); })[0];
     if (!n) return;
+    document.getElementById("mensajeLeerIlus").innerHTML = ilusMensajeP(tipoMensajeP(n.titulo), "msg-ilus-grande");
     document.getElementById("mensajeLeerTitulo").textContent = n.titulo;
     document.getElementById("mensajeLeerHora").textContent = fechaMensajeP(n.creado_en, true);
     document.getElementById("mensajeLeerTexto").textContent = n.texto;
@@ -8008,6 +8130,7 @@ function svgAuto(rumbo, color, tipo) {
     pintarListaMensajesP();
     abrirModalOpc("modalMensajeLeer");
   }
+  document.getElementById("btnCambioFoto").addEventListener("click", solicitarCambioFoto);
   document.getElementById("listaMensajesP").addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("[data-mensaje]");
     if (b) abrirMensajeP(b.getAttribute("data-mensaje"));
