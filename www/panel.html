@@ -1932,6 +1932,87 @@
   .mem-hero-lado { font-size: 15px; color: rgba(255, 255, 255, .82); text-transform: capitalize; }
   .mem-hero.alerta .mh-pastilla { background: rgba(239, 109, 25, .18); border-color: rgba(239, 109, 25, .7); color: #FFB27F; }
   .mem-hero.alerta .mh-pastilla i { background: #EF6D19; }
+  /* Menú reagrupado y Mi perfil (láminas menu-billetera-29nov y micuenta-cond-29nov). */
+  #menuLateral .menu-lateral-item .menu-punto.contador { position: static; display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 24px; height: 24px; margin-left: 8px; padding: 0 7px; border: 0; border-radius: 12px; background: #EF6D19; color: #fff; font-size: 15px; font-weight: 700; line-height: 1; }
+  #menuLateral .menu-lateral-item .menu-punto.contador[hidden] { display: none; }
+  body:not(.modo-admin) #menuLateral .menu-pie { margin-top: 16px; padding-top: 8px; border-top: 1px solid #D5DEE5; }
+  body:not(.modo-admin) #menuLateral .menu-pie-item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; font-size: 16px; font-weight: 500; color: #4E5A6C; }
+  body:not(.modo-admin) #menuLateral .menu-pie-item::before { content: ""; flex: none; width: 20px; height: 20px; background: #4E5A6C; -webkit-mask: var(--ico-pie) center / contain no-repeat; mask: var(--ico-pie) center / contain no-repeat; }
+  #menuLateral [data-ajuste=acordeonReclamos] { --ico-pie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01'/%3E%3C/svg%3E"); }
+  #menuLateral [data-ajuste=acordeonTycConductor] { --ico-pie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z'/%3E%3Cpath d='M14 3v4h4M10 12h5M10 16h5'/%3E%3C/svg%3E"); }
+  #menuLateral .mp-perfil { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4'/%3E%3C/svg%3E"); }
+  body:not(.modo-admin) .menu-lateral-cab { cursor: pointer; }
+  .hist-seg.gan-seg { grid-template-columns: repeat(3, 1fr); margin: 12px 16px; }
+  #ganMes { padding: 0 16px 24px; }
+  #ganMes .hist-filtros, #ganMes .hist-filtros .campo { width: 100%; }
+  #ganMes .campo-label { display: none; }
+  #ganMes .hist-cabecera { margin-bottom: 12px; }
+  #ganMes #histResumen { background: none; border: 0; padding: 0; }
+  .ct-hero .ct-id { display: flex; align-items: center; gap: 14px; }
+  .ct-hero .fp-circulo { width: 64px; height: 64px; flex: none; }
+  .ct-hero .mh-cifra { margin-top: 6px; }
+  .ct-hero .mh-sub { margin: 2px 0 0; }
+  .ct-tit { margin: 20px 0 8px; font-size: 15px; font-weight: 700; color: #4E5A6C; }
+  .ct-caja { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 8px 16px; }
+  .ct-fila { display: flex; align-items: center; gap: 10px; min-height: 52px; font-size: 16px; color: #11304A; list-style: none; cursor: default; }
+  summary.ct-fila, button.ct-fila { cursor: pointer; }
+  .ct-fila::-webkit-details-marker { display: none; }
+  .ct-fila > span:first-child { flex: 1; min-width: 0; padding: 10px 0; }
+  .ct-fila small { display: block; margin-top: 2px; font-size: 15px; color: #4E5A6C; overflow-wrap: anywhere; }
+  .ct-fila small.ct-ok { color: #0F7A4F; font-weight: 700; }
+  .ct-fila small.ct-rev { color: #B45309; font-weight: 700; }
+  .ct-caja > * + *, #ctDatos > * + * { border-top: 1px solid #E6ECF0; }
+  #ctDatos .ct-ed[data-ct] { max-width: 50%; text-align: right; line-height: 1.3; }
+  #ctTelGuardar { width: 100%; margin-top: 12px; }
+  .ct-det { padding: 4px 0; }
+  .ct-ed { flex: none; padding: 8px 0 8px 8px; font: 600 15px "IBM Plex Sans", Arial, sans-serif; color: #08626A; background: none; border: 0; cursor: pointer; }
+  .ct-chev { flex: none; width: 18px; height: 18px; fill: none; stroke: #4E5A6C; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  button.ct-fila { width: 100%; padding: 0; background: none; border: 0; font: inherit; text-align: left; }
+  .ct-form { padding: 0 0 16px; }
+  .ct-form > section.card { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .ct-form .card-head, .ct-form .nota { display: none; }
+  .ct-form .btn { width: 100%; }
+  #ctPerfil #fotoPerfil { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; background: none; border: 0; border-top: 1px solid #E6ECF0; border-radius: 0; box-shadow: none; min-height: 52px; }
+  #ctPerfil #fotoPerfil[hidden] { display: none; }
+  #ctPerfil #fotoPerfil .fp-circulo { display: none; }
+  #ctPerfil #fotoPerfil .fp-tx { flex: 1; padding: 10px 0; }
+  #ctPerfil #fotoPerfil .fp-tx strong { font-size: 16px; font-weight: 400; }
+  #ctPerfil #btnCambioFoto { width: auto; min-height: 0; margin: 0; padding: 8px 0 8px 8px; background: none !important; border: 0 !important; box-shadow: none; font-size: 15px; font-weight: 600; color: #08626A !important; }
+  body:not(.modo-admin) #btnCerrarSesion.ct-salir { display: block; width: 100%; min-height: 48px; margin: 28px 0 8px !important; background: none; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: none; font: 600 16px "IBM Plex Sans", Arial, sans-serif; color: #B3261E; }
+  /* Historial de pagos del conductor v2 (láminas historial-29nov). El admin conserva su selector y su tabla. */
+  body.modo-admin .mes-nav { display: none; }
+  body:not(.modo-admin) #histMes { display: none; }
+  body:not(.modo-admin) #acordeonHistorial .hist-filtros, body:not(.modo-admin) #acordeonHistorial .hist-filtros .campo { width: 100%; }
+  body:not(.modo-admin) #acordeonHistorial .hist-filtros .campo-label { font-size: 15px; text-transform: none; letter-spacing: 0; font-weight: 600; color: #11304A; }
+  .mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; padding: 4px; }
+  .mes-nav span { font-size: 17px; font-weight: 700; color: #11304A; }
+  .mes-nav span::first-letter { text-transform: uppercase; }
+  .mn-b { width: 44px; height: 44px; border: 0; border-radius: 8px; background: #F2F4F5; color: #11304A; font-size: 24px; line-height: 1; cursor: pointer; }
+  body:not(.modo-admin) #histResumen { background: none !important; border: 0 !important; padding: 0 !important; }
+  #histResumen .menu-hero { margin: 0 0 4px; }
+  #histResumen .mh-filas { grid-template-columns: 1fr; gap: 6px; }
+  #histResumen .mh-filas div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  #histResumen .mh-filas b { display: inline; white-space: nowrap; }
+  .hist-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 12px 0; background: #E6ECF0; border-radius: 8px; }
+  .hist-seg button { min-height: 40px; border: 0; border-radius: 6px; background: none; font: 600 15px "IBM Plex Sans", Arial, sans-serif; color: #4E5A6C; cursor: pointer; }
+  .hist-seg button[aria-pressed=true] { background: #fff; color: #11304A; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
+  .hist-caja { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 0 16px; }
+  .hd-cab { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 6px; border-bottom: 1px solid #D5DEE5; font-size: 15px; font-weight: 700; color: #4E5A6C; }
+  .hd-cab b { color: #11304A; white-space: nowrap; }
+  .hist-dia + .hist-dia .hd-cab { padding-top: 16px; }
+  .hist-mas { width: 100%; margin: 12px 0 0 !important; }
+  #histLista .pago-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; width: 100%; margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid #E6ECF0; border-radius: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  #histLista .hist-dia:last-child .pago-item:last-child { border-bottom: 0; }
+  #histLista .pi-izq { min-width: 0; }
+  #histLista .pi-izq strong { display: block; font-size: 16px; font-weight: 600; color: #11304A; }
+  #histLista .pi-izq > span { display: block; margin-top: 2px; font-size: 15px; color: #4E5A6C; }
+  #histLista .pi-der { text-align: right; flex: none; }
+  #histLista .pi-der b { display: block; font-size: 16px; font-weight: 700; color: #11304A; white-space: nowrap; }
+  #histLista .pi-der .badge { display: inline-block; margin-top: 2px; font-size: 15px; }
+  #histLista .pi-det { display: none; flex-basis: 100%; padding: 8px 12px; background: #F2F4F5; border-radius: 8px; font-size: 15px; color: #4E5A6C; }
+  #histLista .pi-det span { display: block; }
+  #histLista .pi-det b { font-weight: 600; color: #11304A; }
+  #histLista .pago-item[aria-expanded=true] .pi-det { display: block; }
   /* Bono de bienvenida (lámina bono2-28nov): tono propio, distinto del petróleo del arco, filete superior turquesa de 1 px. */
   #memBono:empty { display: none; }
   .bono-bienv { margin: 0 0 14px; padding: 16px; background: #0D253A; color: #fff; border-radius: 8px; border-top: 1px solid rgba(20, 184, 196, .55); box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
@@ -2401,7 +2482,7 @@
       <div class="acordeon-cuerpo">
         <div class="hist-cabecera">
           <div class="hist-filtros">
-            <div class="campo"><label class="campo-label" for="histMes">Mes</label><input type="month" id="histMes"></div>
+            <div class="campo"><label class="campo-label" for="histMes">Mes</label><input type="month" id="histMes"><div class="mes-nav" id="histMesNav"><button type="button" class="mn-b" id="histMesAnt" aria-label="Mes anterior">‹</button><span id="histMesTxt" aria-live="polite"></span><button type="button" class="mn-b" id="histMesSig" aria-label="Mes siguiente">›</button></div></div>
             <div class="campo" id="histFiltroConductor" style="display:none;">
               <label class="campo-label" for="histConductor">Conductor</label>
               <select id="histConductor"><option value="">Todos</option></select>
@@ -2856,8 +2937,23 @@
     </div></section>
     </div></details>
     <details class="acordeon simple" id="acordeonCuenta"><summary>Mi cuenta</summary><div class="acordeon-cuerpo">
-    <div class="menu-hero"><span class="mh-pastilla"><i></i>Conectado</span><p class="mh-cifra" id="cuentaHeroNombre"></p></div>
-    <div class="foto-perfil" id="fotoPerfil" hidden><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="fp-tx"><strong>Foto de perfil</strong><span id="fotoPerfilEstado"></span></div><button type="button" class="btn btn-chico" id="btnCambioFoto" hidden>Solicitar cambio de foto</button></div>
+    <div class="menu-hero ct-hero"><div class="ct-id"><span class="fp-circulo solo-conductor" id="ctFoto" aria-hidden="true"></span><div><span class="mh-pastilla"><i></i>Conectado</span><p class="mh-cifra" id="cuentaHeroNombre"></p><p class="mh-sub solo-conductor" id="ctHeroSub" hidden></p></div></div></div>
+    <!-- Mi perfil del conductor (lámina micuenta-cond-29nov): datos privados juntos. Nombre, RUT y teléfono en solo lectura por ahora. -->
+    <div class="solo-conductor" id="ctPerfil">
+      <h3 class="ct-tit">Datos personales</h3>
+      <div class="ct-caja"><div id="ctDatos"></div>
+        <details class="ct-det" id="ctCorreo"><summary class="ct-fila"><span>Correo<small id="ctCorreoTxt"></small></span><span class="ct-ed">Editar</span></summary><div class="ct-form" id="ctCorreoForm"></div></details>
+        <div class="foto-perfil" id="fotoPerfil" hidden><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="fp-tx"><strong>Foto de perfil</strong><span id="fotoPerfilEstado"></span></div><button type="button" class="btn btn-chico" id="btnCambioFoto" hidden>Solicitar cambio</button></div></div>
+      <h3 class="ct-tit">Documentos y vehículo</h3>
+      <div class="ct-caja"><button type="button" class="ct-fila" id="ctDocs"><span>Documentos<small id="ctDocsTxt"></small></span><svg class="ct-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="ct-fila" id="ctVeh"><span>Vehículo<small id="ctVehTxt"></small></span><svg class="ct-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <h3 class="ct-tit">Cuenta bancaria</h3>
+      <div class="ct-caja"><button type="button" class="ct-fila" id="ctBanco"><span>Donde te transferimos<small id="ctBancoTxt"></small></span><span class="ct-ed">Editar</span></button></div>
+      <h3 class="ct-tit">Seguridad</h3>
+      <div class="ct-caja">
+        <details class="ct-det" id="ctClave"><summary class="ct-fila"><span>Clave<small>••••••••</small></span><span class="ct-ed">Cambiar</span></summary><div class="ct-form" id="ctClaveForm"></div></details>
+        <div class="ct-fila"><span>Código de recuperación<small>Llega a tu correo si olvidas la clave</small></span></div></div>
+    </div>
     <!-- Cerrar sesión solo desde acá, a propósito: la sesión queda abierta
          (hasta 5 dispositivos) y no debe cerrarse por un toque accidental. -->
     <button class="btn btn-danger" id="btnCerrarSesion" type="button" style="width:100%;margin:0 0 6px;">Cerrar sesión en este dispositivo</button>
@@ -2962,6 +3058,7 @@
   <div class="menu-lateral-seccion solo-red">Cuenta</div>
   <button type="button" class="menu-lateral-item solo-red" data-adm="cuenta">Mi cuenta</button>
   <!-- Conductor: 4 ítems. Cada subítem abre su propia pantalla con flecha atrás. Viaje en curso y ofertas viven en la pantalla principal. -->
+  <button type="button" class="menu-lateral-item solo-conductor mp-perfil" data-ajuste="acordeonCuenta" data-titulo="Mi perfil">Mi perfil<span class="menu-punto" id="puntoItemDocs" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-conductor" data-ajuste="acordeonQr" data-titulo="Mi QR">Mi QR</button>
   <button type="button" class="menu-grupo solo-conductor" data-grupo="viajes" aria-expanded="false">Mis viajes<span class="menu-punto" id="puntoItemPedidos" hidden></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="menu-sub solo-conductor" data-sub="viajes" hidden>
@@ -2972,17 +3069,11 @@
   </div>
   <button type="button" class="menu-grupo solo-conductor" data-grupo="billetera" aria-expanded="false">Mi billetera<svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="menu-sub solo-conductor" data-sub="billetera" hidden>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-adm="ganancias">Mis ganancias</button>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-adm="semana">Resumen semanal</button>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonHistorial">Historial de pagos</button>
+    <button type="button" class="menu-lateral-item menu-sub-item" data-adm="ganancias">Ganancias</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonMembresia">Membresía</button>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonRecibo" data-titulo="Cuenta bancaria">Cuenta bancaria</button>
   </div>
-  <button type="button" class="menu-grupo solo-conductor" data-grupo="config" aria-expanded="false">Configuración<span class="menu-punto" id="puntoGrupoConfig" hidden></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="menu-grupo solo-conductor" data-grupo="config" aria-expanded="false">Configuración<svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="menu-sub solo-conductor" data-sub="config" hidden>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonCuenta" data-titulo="Mi cuenta">Mi cuenta</button>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonVehiculo" data-titulo="Mi auto">Mi auto</button>
-    <button type="button" class="menu-lateral-item menu-sub-item docs-menu" data-adm="documentos">Documentos<span class="menu-punto" id="puntoItemDocs" hidden></span></button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-ajuste="acordeonGps" data-titulo="Navegación GPS">Navegación GPS</button>
   </div>
   <div class="menu-pie solo-conductor">
@@ -3326,7 +3417,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 99;
+  var APP_VERSION = 100;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4122,7 +4213,7 @@
      (antes era una lista larga de acordeones). Se arman moviendo los bloques que ya existen en
      Ajustes (mismos id y mismos manejadores: no se duplica nada); el conductor sigue igual.
      --------------------------------------------------------------- */
-  var PANTALLAS_ADMIN = { ganancias: "Mis ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", vehiculos: "Vehículos compartidos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
+  var PANTALLAS_ADMIN = { ganancias: "Ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", vehiculos: "Vehículos compartidos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
   function crearPantallaAdmin(id) {
     var p = document.createElement("section");
     p.className = "adm-pantalla"; p.id = "adm-" + id; p.hidden = true;
@@ -4237,7 +4328,86 @@
   var FOTO_PERFIL_TEXTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a usar una fotografía de mi rostro como foto de perfil, para que el pasajero de cada viaje que acepto pueda reconocerme. El pasajero la ve desde que se le asigna el viaje hasta su término. No se usa reconocimiento facial automático ni otra finalidad. Se conserva mientras exista mi cuenta. Si la cambio, Rumbo guarda la anterior y la nueva, con su fecha y el motivo, hasta cinco años desde el término de mi relación con Rumbo, para acreditar quién realizó cada viaje. Puedo revocar esta autorización por Ayuda y reclamos; sin ella no es posible habilitarme como conductor, porque el pasajero debe poder identificarme.";
   /* Mi cuenta · Foto de perfil (27/28-nov): la propia, su estado y «Solicitar cambio de foto» (motivo, foto de frente guiada, autorización de perfil;
      sin volver a pedir la cédula). La vigente sigue hasta que Rumbo apruebe el cambio. */
-  var ESTADO_FOTO_PERFIL = { VALIDADO: "Es la que ve el pasajero de cada viaje que aceptas.", EN_REVISION: "En revisión por Rumbo.", SIN: "Se agrega al verificar tu identidad, en Documentos." };
+  var ESTADO_FOTO_PERFIL = { VALIDADO: "Vigente", EN_REVISION: "En revisión por Rumbo.", SIN: "Se agrega al verificar tu identidad, en Documentos." };
+  // Mi perfil del conductor (lámina micuenta-cond-29nov, aprobada): datos privados juntos. Nombre, RUT y teléfono en solo lectura (sin «Editar»
+  // hasta que se decida si se editan directo o por solicitud al admin). Las tarjetas de clave y correo se mudan aquí solo en el conductor:
+  // el admin las toma del cuerpo para su propia «Mi cuenta».
+  function enmascararCorreo(c) { c = String(c || ""); var i = c.indexOf("@"); return i > 0 ? c.charAt(0) + "•••" + c.slice(i) : c; }
+  // Alberto («dale», 29-nov): Nombre y RUT solo lectura, salen de la cédula vigente (el RUT lleva a Documentos); Teléfono con «Editar» directo.
+  function htmlDatosPerfil(c) {
+    c = c || {};
+    var esc = function (v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    return (c.nombre ? '<div class="ct-fila"><span>Nombre<small>' + esc(c.nombre) + '</small></span></div>' : "") +
+      '<div class="ct-fila"><span>RUT<small>' + (c.rut ? esc(c.rut) : "Se toma de tu cédula vigente") + '</small></span><button type="button" class="ct-ed" data-ct="docs">Se actualiza con tu cédula</button></div>' +
+      '<details class="ct-det" id="ctTel"><summary class="ct-fila"><span>Teléfono<small>' + (c.telefono ? esc(c.telefono) : "Agrega tu teléfono") + '</small></span><span class="ct-ed">Editar</span></summary>' +
+      '<div class="ct-form"><div class="campo"><label class="campo-label" for="ctTelInput">Teléfono nuevo</label><input type="tel" id="ctTelInput" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="+56 9 1234 5678"></div>' +
+      '<button class="btn btn-secundario" id="ctTelGuardar" type="button">Guardar teléfono</button><p class="msg" id="ctTelMsg"></p></div></details>';
+  }
+  function telefonoPerfil(t) {
+    var d = String(t || "").replace(/\D/g, "");
+    if (d.length === 11 && d.indexOf("569") === 0) d = d.slice(2);
+    return d.length === 9 && d.charAt(0) === "9" ? "+56" + d : "";
+  }
+  function textoDocsPerfil(resumen, docs) {
+    var rev = !resumen || !resumen.ok || (docs || []).some(function (d) { return d.estado === "POR_VENCER" || d.estado === "VENCIDO" || d.estado === "RECHAZADO"; });
+    return { txt: rev ? "Por revisar" : "Al día", ok: !rev };
+  }
+  function textoBancoPerfil(d) {
+    if (!d || !d.banco || !d.numero) return "Agrega dónde te transferimos";
+    return [d.banco, d.tipo].filter(Boolean).join(" · ") + " ···" + String(d.numero).replace(/\D/g, "").slice(-4);
+  }
+  var miPerfilArmado = false;
+  function armarMiPerfil() {
+    if (MODO === "admin" || miPerfilArmado) return;
+    miPerfilArmado = true;
+    var cerrar = document.getElementById("btnCerrarSesion"), cuerpo = cerrar.parentNode, by = cuerpo.querySelector(":scope > .by-pie");
+    var secs = [].filter.call(cuerpo.children, function (n) { return n.tagName === "SECTION"; });
+    document.getElementById("ctClaveForm").appendChild(secs[0]);
+    document.getElementById("ctCorreoForm").appendChild(secs[1]);
+    cerrar.removeAttribute("style"); cerrar.className = "ct-salir"; cuerpo.appendChild(cerrar); if (by) cuerpo.appendChild(by);
+    document.getElementById("ctDocs").addEventListener("click", function () { abrirPantallaAdmin("documentos"); });
+    document.getElementById("ctVeh").addEventListener("click", function () { irASeccionAjustes("acordeonVehiculo", "Mi auto"); });
+    document.getElementById("ctBanco").addEventListener("click", function () { irASeccionAjustes("acordeonRecibo", "Cuenta bancaria"); });
+    document.getElementById("ctDatos").addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-ct=docs]")) { abrirPantallaAdmin("documentos"); return; }
+      var g = ev.target.closest("#ctTelGuardar"); if (!g) return;
+      var msg = document.getElementById("ctTelMsg"), tel = telefonoPerfil(document.getElementById("ctTelInput").value);
+      if (!tel) { msg.textContent = "Escribe un celular chileno, por ejemplo +56 9 1234 5678."; msg.className = "msg error"; return; }
+      g.disabled = true;
+      apiPost({ accion: "actualizar_mi_perfil", telefono: tel }).then(function (r) {
+        g.disabled = false;
+        if (!r || !r.ok) { msg.textContent = (r && r.error) || "No se pudo guardar. Inténtalo de nuevo."; msg.className = "msg error"; return; }
+        var nuevo = (r.perfil && r.perfil.telefono) || tel, s = obtenerSesion();
+        if (s && s.conductor) { s.conductor.telefono = nuevo; guardarSesion(s); }
+        rbAlerta("Listo, guardamos tu teléfono.", "ok"); pintarMiPerfil();
+      }).catch(function () { g.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  }
+  function pintarDatosPerfil(p) {
+    document.getElementById("ctDatos").innerHTML = htmlDatosPerfil(p);
+    document.getElementById("ctCorreoTxt").textContent = enmascararCorreo(p.email) || "Agrega tu correo";
+  }
+  function pintarMiPerfil() {
+    var s = obtenerSesion(), c = (s && s.conductor) || {};
+    pintarDatosPerfil(c);
+    // Datos frescos del servidor (Algoritmo, 29-nov): mi_perfil → {nombre, rut (de la cédula vigente), telefono, email}.
+    apiPost({ accion: "mi_perfil" }).then(function (r) {
+      if (!r || !r.ok || !r.perfil) return;
+      var ab = document.getElementById("ctTel"); if (ab && ab.open) return;   // no pisar lo que el conductor está escribiendo
+      pintarDatosPerfil(r.perfil);
+    }).catch(function () {});
+    var v = [c.vehiculo_marca, c.vehiculo_modelo].filter(Boolean).join(" ");
+    document.getElementById("ctVehTxt").textContent = [v, c.vehiculo_patente].filter(Boolean).join(" · ") || "Agrega tu auto";
+    var st = document.getElementById("menuStats"), sub = document.getElementById("ctHeroSub");
+    sub.textContent = st ? st.textContent : ""; sub.hidden = !sub.textContent;
+    apiPost({ accion: "mis_documentos" }).then(function (r) {
+      if (!r || !r.ok) return;
+      var d = textoDocsPerfil(r.resumen, r.documentos), el = document.getElementById("ctDocsTxt");
+      el.textContent = d.txt; el.className = d.ok ? "ct-ok" : "ct-rev";
+    }).catch(function () {});
+    apiPost({ accion: "mi_transferencia" }).then(function (r) { document.getElementById("ctBancoTxt").textContent = textoBancoPerfil(r && r.ok ? r.datos : null); }).catch(function () {});
+  }
+  function copiarFotoHero() { var o = document.getElementById("fotoPerfilCirculo"), d = document.getElementById("ctFoto"); if (o && d) d.innerHTML = o.innerHTML; }
   function cargarMiFotoPerfil() {
     if (MODO !== "conductor") return Promise.resolve();
     return apiPost({ accion: "mi_foto_perfil" }).then(function (res) { if (res && res.ok) pintarFotoPerfil(res); }).catch(function () {});
@@ -4805,8 +4975,7 @@
     if (!punto || !resumen) return;
     var urgente = !resumen.ok || (docs || []).some(function (d) { return d.estado === "POR_VENCER" || d.estado === "VENCIDO" || d.estado === "RECHAZADO"; });
     if (!docs && resumen.vence_min) urgente = urgente || diasHasta(resumen.vence_min) <= 30;
-    punto.hidden = !urgente;
-    var grupo = document.getElementById("puntoGrupoConfig"); if (grupo) grupo.hidden = !urgente;
+    punto.hidden = !urgente;   // 29-nov: el punto vive en «Mi perfil» (a la vista); ya no hay punto en Configuración
   }
 
   function pintarDocsAdmin(res) {
@@ -5023,8 +5192,18 @@
     }
   }
 
-  var admAbierta = "";
+  var admAbierta = "", ganTab = "hoy";
+  // Ganancias del conductor (lámina menu-billetera-29nov): Hoy = Mis ganancias, Semana = Resumen semanal, Mes = Historial de pagos v2.
+  function pintarGanTab(tab) {
+    ganTab = tab;
+    [].forEach.call(document.querySelectorAll("#ganSeg [data-gt]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.gt === tab)); });
+    document.getElementById("mv-ganancias").hidden = tab !== "hoy";
+    document.getElementById("mv-semana").hidden = tab !== "semana";
+    document.getElementById("ganMes").hidden = tab !== "mes";
+    if (tab === "hoy") cargarMisGanancias(); else if (tab === "semana") cargarResumenSemanal(semanaPedida); else cargarHistorial();
+  }
   function abrirPantallaAdmin(id) {
+    if (id === "semana") { id = "ganancias"; ganTab = "semana"; } else if (id === "ganancias") ganTab = "hoy";
     if (id === "documentos") armarPantallaDocs();
     if (id === "vehiculos") armarPantallaVehiculosAdmin();
     if ((id === "solicitudes" || id === "reservas" || id === "viajes") && !document.getElementById("adm-" + id)) crearPantallaMisViajes(id);
@@ -5033,20 +5212,12 @@
     if (id === "publicar" && MODO === "admin" && !document.getElementById("adm-" + id)) armarPantallaPublicar();
     if (id === "ganancias" && !document.getElementById("adm-" + id)) {
       var pg = crearPantallaAdmin("ganancias");
+      var seg = document.createElement("div"); seg.id = "ganSeg"; seg.className = "hist-seg gan-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Periodo");
+      seg.innerHTML = '<button type="button" data-gt="hoy">Hoy</button><button type="button" data-gt="semana">Semana</button><button type="button" data-gt="mes">Mes</button>';
+      seg.addEventListener("click", function (ev) { var b = ev.target.closest("[data-gt]"); if (b) pintarGanTab(b.dataset.gt); });
+      pg.appendChild(seg);
       var cg = document.createElement("div"); cg.className = "adm-scroll"; cg.id = "mv-ganancias"; pg.appendChild(cg);
-      cg.addEventListener("click", function (ev) {
-        var b = ev.target.closest("button[data-dia]");
-        if (!b) return;
-        var p = b.getAttribute("data-dia").split("-"), n = Number(b.getAttribute("data-viajes"));
-        var f = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-        var nom = f.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "short" });
-        [].forEach.call(cg.querySelectorAll("button[data-dia]"), function (x) { x.classList.toggle("sel", x === b); });
-        document.getElementById("ganDiaSel").textContent = nom.charAt(0).toUpperCase() + nom.slice(1) + ": " + fmt(Number(b.getAttribute("data-ganado"))) + " · " + n + (n === 1 ? " viaje" : " viajes");
-      });
-    }
-    if (id === "semana" && !document.getElementById("adm-" + id)) {
-      var ps = crearPantallaAdmin("semana");
-      var cs = document.createElement("div"); cs.className = "adm-scroll"; cs.id = "mv-semana"; ps.appendChild(cs);
+      var cs = document.createElement("div"); cs.className = "adm-scroll"; cs.id = "mv-semana"; cs.hidden = true; pg.appendChild(cs);
       cs.addEventListener("click", function (ev) {
         var ir = ev.target.closest("[data-semana-ir]");
         if (ir) { cargarResumenSemanal(Number(ir.getAttribute("data-semana-ir"))); return; }
@@ -5055,6 +5226,18 @@
         var nueva = semanaVista + Number(mv.getAttribute("data-semana-mover"));
         if (nueva > 0 || nueva < -52) return;
         cargarResumenSemanal(nueva);
+      });
+      // Mes: el Historial de pagos v2 (mismos nodos, se mudan a esta pestaña).
+      var cm = document.createElement("div"); cm.className = "adm-scroll"; cm.id = "ganMes"; cm.hidden = true; pg.appendChild(cm);
+      hijosDe("#acordeonHistorial > .acordeon-cuerpo").forEach(function (n) { cm.appendChild(n); });
+      cg.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-dia]");
+        if (!b) return;
+        var p = b.getAttribute("data-dia").split("-"), n = Number(b.getAttribute("data-viajes"));
+        var f = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var nom = f.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "short" });
+        [].forEach.call(cg.querySelectorAll("button[data-dia]"), function (x) { x.classList.toggle("sel", x === b); });
+        document.getElementById("ganDiaSel").textContent = nom.charAt(0).toUpperCase() + nom.slice(1) + ": " + fmt(Number(b.getAttribute("data-ganado"))) + " · " + n + (n === 1 ? " viaje" : " viajes");
       });
     }
     var p = document.getElementById("adm-" + id);
@@ -5077,8 +5260,7 @@
     else if (id === "tarifas") cargarTarifas();
     else if (id === "documentos") cargarDocumentos();
     else if (id === "solicitudes" || id === "reservas" || id === "viajes") cargarMisViajes(id);
-    else if (id === "ganancias") cargarMisGanancias();
-    else if (id === "semana") cargarResumenSemanal(semanaPedida);
+    else if (id === "ganancias") pintarGanTab(ganTab);
     else if (id === "notificaciones") cargarNotificaciones(true);
     else if (id === "publicar") cargarEnviadas();
     else if (id === "clientes") cargarMisClientes();
@@ -5636,8 +5818,43 @@
     document.getElementById("histMes").value = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0");
   })();
 
+  // Historial del conductor v2 (láminas diseno/historial-29nov, Alberto: «Todo»): viajes por día con subtotal del día completo (aunque
+  // «Ver más» lo corte), filtro Todos / Sin cobrar, de a 20, detalle Desde/Hasta al tocar, hora 24 h. El admin sigue con su tabla.
+  var histDatos = [], histVer = 20, histFiltro = "todos";
+  function htmlHistLista(viajes, filtro, ver) {
+    var sin = viajes.filter(function (v) { return !v.pagado; }), lista = filtro === "sin" ? sin : viajes;
+    var diaDe = function (v) { var d = new Date(v.fecha); return isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "numeric", month: "short" }).replace(/\./g, ""); };
+    var tot = {}, dias = [], porDia = {};
+    lista.forEach(function (v) { var k = diaDe(v); tot[k] = tot[k] || { n: 0, s: 0 }; tot[k].n++; tot[k].s += Number(v.monto || 0); });
+    lista.slice(0, ver).forEach(function (v) { var k = diaDe(v); if (!porDia[k]) { porDia[k] = []; dias.push(k); } porDia[k].push(v); });
+    var html = dias.map(function (k) {
+      return '<div class="hist-dia"><div class="hd-cab"><span>' + escapar(k) + ' · ' + tot[k].n + (tot[k].n === 1 ? " viaje" : " viajes") + '</span><b>' + escapar(fmt(tot[k].s)) + '</b></div>' + porDia[k].map(function (v) {
+        var d = new Date(v.fecha), det = v.origen || v.destino;
+        return '<button type="button" class="pago-item"' + (det ? ' aria-expanded="false"' : "") + '><span class="pi-izq"><strong>' + escapar(isNaN(d.getTime()) ? "" : d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })) + '</strong><span>' + escapar([v.nombre ? nomP(v.nombre) : "", v.forma || ""].filter(Boolean).join(" · ")) + '</span></span>' +
+          '<span class="pi-der"><b>' + escapar(fmt(v.monto)) + '</b>' + (v.pagado ? '<span class="badge badge-verde">Cobrado</span>' : '<span class="badge badge-ambar">Sin cobrar</span>') + '</span>' +
+          (det ? '<span class="pi-det"><span>Desde <b>' + escapar(direccionCortaAdm(v.origen)) + '</b></span><span>Hasta <b>' + escapar(direccionCortaAdm(v.destino)) + '</b></span></span>' : "") + '</button>';
+      }).join("") + '</div>';
+    }).join("");
+    return '<div class="hist-seg" role="group" aria-label="Filtrar viajes"><button type="button" data-hf="todos" aria-pressed="' + (filtro !== "sin") + '">Todos (' + viajes.length + ')</button><button type="button" data-hf="sin" aria-pressed="' + (filtro === "sin") + '">Sin cobrar (' + sin.length + ')</button></div>' +
+      (html ? '<div class="hist-caja">' + html + '</div>' : '<p class="vacio">Todo cobrado este mes.</p>') +
+      (lista.length > ver ? '<button type="button" class="btn btn-secundario hist-mas">Ver más viajes (' + (lista.length - ver) + ')</button>' : "");
+  }
+  function mesTextoHist(v) { var m = /^(\d{4})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString("es-CL", { month: "long", year: "numeric" }).replace(" de ", " ") : ""; }
+  function mesMovido(v, n) { var m = /^(\d{4})-(\d{2})$/.exec(v || ""); if (!m) return v; var d = new Date(+m[1], +m[2] - 1 + n, 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+  document.getElementById("histLista").addEventListener("click", function (e) {
+    var f = e.target.closest("[data-hf]"), mas = e.target.closest(".hist-mas"), it = e.target.closest(".pago-item[aria-expanded]");
+    if (f) { histFiltro = f.dataset.hf; histVer = 20; }
+    else if (mas) histVer += 20;
+    else { if (it) it.setAttribute("aria-expanded", it.getAttribute("aria-expanded") === "true" ? "false" : "true"); return; }
+    this.innerHTML = htmlHistLista(histDatos, histFiltro, histVer);
+  });
+  function pintarMesHist() { document.getElementById("histMesTxt").textContent = mesTextoHist(document.getElementById("histMes").value); }
+  [["histMesAnt", -1], ["histMesSig", 1]].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener("click", function () { var el = document.getElementById("histMes"); el.value = mesMovido(el.value, p[1]); pintarMesHist(); cargarHistorial(); });
+  });
   function cargarHistorial() {
     var esAdmin = MODO === "admin";
+    if (!esAdmin) pintarMesHist();
     var mes = document.getElementById("histMes").value;
     var filas = document.getElementById("histFilas");
     var resumen = document.getElementById("histResumen");
@@ -5663,14 +5880,10 @@
           mes === (new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0")) ? "Mes en curso" : mes;
       }
       if (!esAdmin) {
-        // Conductor: tres cifras grandes arriba y una tarjeta por viaje (fecha, pasajero, monto, forma y si se cobró).
-        resumen.innerHTML = res.viajes.length ? '<div class="pago-stats"><div class="pago-stat"><small>Total</small><strong>' + escapar(fmt(res.total)) + '</strong></div><div class="pago-stat"><small>Cobrado</small><strong>' + escapar(fmt(res.cobrado)) + '</strong></div><div class="pago-stat"><small>Pendiente</small><strong>' + escapar(fmt(res.pendiente || 0)) + '</strong></div></div>' + '<p class="pago-sub" style="margin:0 0 4px;">' + res.viajes.length + (res.viajes.length === 1 ? " viaje" : " viajes") + ' este mes</p>' : "Sin viajes finalizados en este mes.";
-        document.getElementById("histLista").innerHTML = res.viajes.map(function (v) {
-          var d = new Date(v.fecha), fch = isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "2-digit", month: "short" }) + " · " + d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
-          return '<div class="pago-item"><div class="pago-fila"><strong>' + escapar(fch) + '</strong><b>' + escapar(fmt(v.monto)) + '</b></div>' +
-            (v.nombre ? '<div class="pago-sub">' + escapar(nomP(v.nombre)) + '</div>' : "") +
-            '<div class="pago-chips">' + escapar(v.forma || "") + ' ' + (v.pagado ? '<span class="badge badge-verde">Cobrado</span>' : '<span class="badge badge-ambar">Sin cobrar</span>') + '</div></div>';
-        }).join("");
+        // Conductor (v2, 29-nov): totales en la tarjeta petróleo y la lista por día con filtro y «Ver más» (htmlHistLista).
+        resumen.innerHTML = res.viajes.length ? htmlHeroMenu({ etiqueta: "Total del mes", cifra: pesosCorto(res.total), unidad: "pesos", sub: res.viajes.length + (res.viajes.length === 1 ? " viaje" : " viajes") + " este mes", filas: [["Cobrado", fmt(res.cobrado)], ["Pendiente", fmt(res.pendiente || 0)]] }) : "Sin viajes finalizados en este mes.";
+        histDatos = res.viajes; histVer = 20; histFiltro = "todos";
+        document.getElementById("histLista").innerHTML = res.viajes.length ? htmlHistLista(histDatos, histFiltro, histVer) : "";
       }
       filas.innerHTML = res.viajes.map(function (v, i) {
         var d = new Date(v.fecha);
@@ -6867,7 +7080,16 @@
     }).catch(function (err) { msg.textContent = TEXTO_SIN_CONEXION; msg.className = "msg error"; });
   });
 
-  document.getElementById("acordeonCuenta").addEventListener("toggle", function () { if (this.open) cargarMiFotoPerfil(); });
+  document.getElementById("acordeonCuenta").addEventListener("toggle", function () {
+    if (!this.open) return;
+    if (MODO !== "admin") { armarMiPerfil(); pintarMiPerfil(); }
+    cargarMiFotoPerfil().then(copiarFotoHero);
+  });
+  // Tocar el nombre en el menú abre Mi perfil (conductor).
+  document.querySelector(".menu-lateral-cab").addEventListener("click", function (ev) {
+    if (MODO === "admin" || ev.target.closest("button")) return;
+    var b = document.querySelector("#menuLateral .mp-perfil"); if (b) b.click();
+  });
   document.getElementById("btnCambioFoto").addEventListener("click", solicitarCambioFoto);
   document.getElementById("btnCerrarSesion").addEventListener("click", async function () {
     if (!(await rbConfirmar("¿Cerrar sesión? Volverás a ingresar con tu usuario y clave."))) return;
