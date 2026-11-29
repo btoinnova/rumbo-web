@@ -1840,6 +1840,70 @@
   body:not(.modo-admin) .adm-pantalla { background: #F5F8FA; }
   .menu-hero { margin: 4px 16px 12px; padding: 16px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
   #panelAjustes .menu-hero { margin: 0 0 14px; }
+  /* AutoDrive MATCH en «Mi vehículo» (28-nov): dos accesos separados por un filete. */
+  #cardAutoDrive .ad-op { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; }
+  #cardAutoDrive .ad-op + .ad-op { border-top: 1px dashed #D5DEE5; }
+  #cardAutoDrive .ad-op strong { font-size: 16px; color: #11304A; }
+  #cardAutoDrive .ad-op p { margin: 0; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
+  #cardAutoDrive .ad-op .btn { width: 100%; margin: 4px 0 0; }
+  /* Vehículos (28-nov, lámina vehiculos-28nov): tarjeta por auto, la que está en uso con borde turquesa; pantallas Agregar y Compartir. */
+  #vehMisVehiculos { display: flex; flex-direction: column; gap: 12px; margin: 0 0 12px; }
+  #vehMisVehiculos[hidden] { display: none; }
+  #vehMisVehiculos .menu-hero { margin: 0; }
+  .veh-card { background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .veh-card.sel { border: 2px solid #14B8C4; padding: 11px 15px; }
+  .veh-cab { display: flex; align-items: center; gap: 12px; }
+  .veh-ico { flex: none; width: 48px; height: 48px; border-radius: 8px; background: #E3F6F8; display: flex; align-items: center; justify-content: center; }
+  .veh-ico svg { width: 32px; height: 32px; fill: none; stroke: #11304A; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .veh-tx { flex: 1; min-width: 0; } .veh-tx b { display: block; font-size: 17px; letter-spacing: .04em; color: #11304A; } .veh-tx span { display: block; font-size: 15px; color: #4E5A6C; }
+  .veh-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .veh-chip { font-size: 15px; font-weight: 600; border-radius: 8px; padding: 2px 10px; background: #E3F6F8; color: #08626A; }
+  .veh-chip.ok { background: #E3F5EC; color: #0F7A4F; } .veh-chip.gr { background: #EAEFF3; color: #4E5A6C; }
+  .veh-acc { display: flex; gap: 8px; } .veh-acc .btn { flex: 1; min-height: 44px; margin: 0; width: auto; }
+  .btn.btn-peligro-suave { background: #fff; color: #B3261E; border: 1px solid #E7B9B5; }
+  .veh-cuenta { margin: 0; font-size: 15px; color: #4E5A6C; text-align: center; }
+  #vehMisVehiculos #btnVehAgregar { width: 100%; margin: 0; }
+  .veh-pantalla .dp-cuerpo { display: flex; flex-direction: column; gap: 12px; }
+  .veh-pantalla .veh-form .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .veh-pantalla .veh-ad { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px !important; }
+  .veh-pantalla .veh-ad strong { font-size: 17px; color: #11304A; }
+  .veh-pantalla .veh-ad p { margin: 0; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
+  .veh-pantalla .veh-ad .btn { width: 100%; margin: 0; }
+  .veh-pantalla .veh-form .campo { margin: 0 0 12px; }
+  .veh-pantalla .menu-hero { margin: 0; }
+  /* Ficha de la persona (admin, 28-nov): secciones con filas etiqueta-valor; cada viaje se despliega. */
+  .fi-sec { padding: 12px 16px; margin: 0; }
+  .fi-sec h3 { margin: 0 0 6px; font-size: 17px; color: #11304A; }
+  .fi-fila { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px; color: #4E5A6C; }
+  .fi-fila + .fi-fila { border-top: 1px dashed #D5DEE5; }
+  .fi-fila b { color: #11304A; text-align: right; font-weight: 600; }
+  .fi-item { padding: 8px 0; } .fi-item + .fi-item { border-top: 1px dashed #D5DEE5; }
+  .fi-item b { display: block; font-size: 15px; color: #11304A; } .fi-item span { display: block; font-size: 15px; color: #4E5A6C; }
+  .fi-viaje { border-top: 1px dashed #D5DEE5; padding: 8px 0; }
+  .fi-viaje summary { cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: #4E5A6C; min-height: 44px; }
+  .fi-viaje summary b { color: #11304A; } .fi-viaje summary i { font-style: normal; font-weight: 600; color: #08626A; }
+  .fi-viaje h4 { margin: 10px 0 4px; font-size: 15px; color: #11304A; }
+  .fi-chat { margin: 0 0 4px; font-size: 15px; color: #11304A; } .fi-chat small { color: #4E5A6C; }
+  .fi-ruta svg { width: 100%; height: auto; background: #F2F6F8; border-radius: 8px; margin-top: 8px; }
+  /* Vehículos v2 (lámina ejecutiva aprobada 28-nov): títulos de sección, filas con placa, estados en texto firme, acciones en fila. */
+  .veh-tit { margin: 4px 0 -4px; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #4E5A6C; }
+  .card.veh-lista, .card.veh-ad { padding: 2px 16px !important; margin: 0; background: #fff !important; border: 1px solid #D5DEE5 !important; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12) !important; }   /* «Ajustes» deja las tarjetas transparentes: estas sí llevan fondo */
+  .card.veh-ad { padding: 14px 16px !important; }
+  .veh-fila { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .veh-fila + .veh-fila, .veh-dfila + .veh-dfila { border-top: 1px dashed #D5DEE5; }
+  .veh-fila .veh-tx { flex: 1; min-width: 0; } .veh-fila .veh-tx b { display: block; font-size: 16px; color: #11304A; } .veh-fila .veh-tx span { display: block; font-size: 15px; color: #4E5A6C; }
+  .veh-placa { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 0; height: 32px; padding: 0 6px; border: 2px solid #11304A; border-radius: 6px; background: #fff; font: 700 16px ui-monospace, Consolas, monospace; letter-spacing: .06em; color: #11304A; }
+  .veh-dfila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; font-size: 16px; color: #4E5A6C; }
+  .veh-est { font-weight: 700; white-space: nowrap; } .veh-est.ok { color: #0F7A4F; } .veh-est.nar { color: #B45309; } .veh-est.mal { color: #B3261E; } .veh-est.rev { color: #127088; } .veh-est.gr { color: #4E5A6C; }
+  .veh-link { flex: none; background: none; border: 0; padding: 8px 0; min-height: 44px; font: 700 15px inherit; font-family: inherit; color: #127088; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .veh-link.mal { color: #B3261E; align-self: center; }
+  #vehMisVehiculos > .veh-link.mal { display: block; margin: -4px auto 0; }
+  .veh-acciones { display: flex; flex-direction: column; gap: 8px; }
+  .veh-acciones .btn { width: 100%; margin: 0; min-height: 48px; }
+  .veh-acciones .btn:only-child { grid-column: 1 / -1; }
+  .veh-pantalla .dp-pie .veh-link { align-self: center; }
+  .veh-nota { margin: 0; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
+  #cardAutoDrive .ad-nota { margin: 4px 0 0; font-size: 15px; color: #4E5A6C; text-align: center; }
   /* Mi cuenta · Foto de perfil (28-nov): círculo de 64 px, texto al lado y el botón de cambio a todo el ancho debajo. */
   .foto-perfil { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 12px; align-items: center; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); padding: 12px 16px; margin: 0 0 12px; }
   .foto-perfil[hidden], .foto-perfil .btn[hidden] { display: none; }
@@ -1870,6 +1934,22 @@
   .mem-hero-lado { font-size: 15px; color: rgba(255, 255, 255, .82); text-transform: capitalize; }
   .mem-hero.alerta .mh-pastilla { background: rgba(239, 109, 25, .18); border-color: rgba(239, 109, 25, .7); color: #FFB27F; }
   .mem-hero.alerta .mh-pastilla i { background: #EF6D19; }
+  /* Bono de bienvenida (lámina bono2-28nov): tono propio, distinto del petróleo del arco, filete superior turquesa de 1 px. */
+  #memBono:empty { display: none; }
+  .bono-bienv { margin: 0 0 14px; padding: 16px; background: #0D253A; color: #fff; border-radius: 8px; border-top: 1px solid rgba(20, 184, 196, .55); box-shadow: 0 2px 4px rgba(17, 48, 74, .18); }
+  .bono-bienv .mh-pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid rgba(20, 184, 196, .5); border-radius: 8px; background: rgba(20, 184, 196, .18); color: #7FE3EA; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .bono-bienv .mh-pastilla i { width: 8px; height: 8px; border-radius: 50%; background: #14B8C4; }
+  .bono-bienv .mem-hero-top { flex-wrap: wrap; row-gap: 6px; }
+  .bb-vence { font-size: 15px; color: rgba(255, 255, 255, .82); white-space: nowrap; }
+  .bb-tit { margin: 12px 0 2px; font-size: 22px; font-weight: 700; line-height: 1.2; color: #fff; }
+  .bb-sub { margin: 0 0 6px; font-size: 15px; color: rgba(255, 255, 255, .82); }
+  .bb-esc { display: block; width: 100%; height: auto; margin: 6px 0 0; }
+  .bb-esc .bb-b { font: 700 16px "IBM Plex Sans", Arial, sans-serif; fill: rgba(255, 255, 255, .75); }
+  .bb-esc .ok .bb-b { fill: #7FE3EA; }
+  .bb-esc .bb-p { font: 500 15px "IBM Plex Sans", Arial, sans-serif; fill: rgba(255, 255, 255, .82); }
+  .bb-esc .bb-m { fill: rgba(255, 255, 255, .6); }
+  .bb-pie { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 15px; color: rgba(255, 255, 255, .82); }
+  .bb-pie b { color: #fff; }
   .mem-arco { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto 0; }
   .mem-arco .ma-eti { font: 500 15px "IBM Plex Sans", Arial, sans-serif; fill: rgba(255, 255, 255, .82); }
   .mem-arco .ma-cifra { font: 700 34px "IBM Plex Sans", Arial, sans-serif; fill: #fff; }
@@ -1941,6 +2021,16 @@
   .pago-mb-caja { width: 100%; }
   .pago-mb-caja .cl-acc { flex-direction: column; }
   .pago-mb { width: 100%; }
+  /* ESTILO EJECUTIVO v2 · menús (Alberto: «Aplicar el estilo a todos los menus», 28-nov; lámina ejecutiva aprobada). Estados como texto firme de
+     color, sin píldora ni fondo; botones secundarios blancos con borde petróleo, no pastel. Último bloque: manda. */
+  .badge { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; font-weight: 700; }
+  .badge-verde { color: #0F7A4F !important; }
+  .badge-ambar { color: #B45309 !important; }
+  .badge-rojo { color: #B3261E !important; }
+  .badge-azul { color: #127088 !important; }
+  .badge-gris { color: #4E5A6C !important; }
+  .btn.btn-chico:not(.btn-centrar), .btn.btn-secundario { background: #fff !important; background-image: none !important; border: 1px solid #11304A !important; color: #11304A !important; box-shadow: none !important; }
+  .btn.btn-chico:not(.btn-centrar):active, .btn.btn-secundario:active { background: #EEF3F6 !important; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2430,6 +2520,7 @@
     <section class="card" id="cardMembresia">
       <div class="card-head"><span class="card-title">Membresía Rumbo</span></div>
       <div id="memHero"></div>
+      <div id="memBono"></div>
       <div id="memResumen" style="margin:0 0 12px;"></div>
       <p class="ayuda" id="memBonoTexto" style="margin:0 0 12px;" hidden></p>
       <div class="mem-pista" id="memPista"><div class="mem-barra" id="memBarra" role="progressbar" aria-valuemin="0"><div class="mem-relleno" id="memRelleno"></div></div></div>
@@ -2646,6 +2737,7 @@
       <div id="listaReclamosAdmin"><p class="vacio">Cargando...</p></div>
     </div></details>
     <details class="acordeon simple" id="acordeonVehiculo"><summary>Mi vehículo</summary><div class="acordeon-cuerpo">
+    <div id="vehMisVehiculos" hidden></div>
     <section class="card">
       <div class="card-head"><span class="card-title">Mi vehículo</span></div>
       <div class="menu-hero"><span class="mh-pastilla"><i></i>Lo ve tu pasajero</span><p class="mh-sub">Para reconocer tu auto.</p></div>
@@ -2657,6 +2749,7 @@
           <p class="msg" id="vehFotoMsg" style="margin:8px 0 0;"></p>
         </div>
       </div>
+      <div id="vehCampos">
       <div class="fila" style="margin-top:16px;">
         <div class="campo">
           <label class="campo-label" for="vehPatente">Patente</label>
@@ -2679,6 +2772,15 @@
       </div>
       <button class="btn btn-chico" id="btnGuardarVehiculo" type="button">Guardar vehículo</button>
       <p class="msg" id="vehiculoMsg" style="margin:10px 2px 0;"></p>
+      </div>
+    </section>
+    <!-- AutoDrive MATCH, la plataforma de arriendo de BTo Innova (Alberto, 28-nov). Por ahora abre el demo web («Versión de prueba»). -->
+    <section class="card" id="cardAutoDrive">
+      <div class="card-head"><span class="card-title">AutoDrive MATCH</span></div>
+      <div class="menu-hero"><span class="mh-pastilla"><i></i>AutoDrive MATCH</span><p class="mh-sub">Arriendo de autos para trabajar, de BTo Innova.</p></div>
+      <div class="ad-op"><strong>Busca un conductor para tu auto</strong><p>Publica tu auto y encuentra un conductor validado que lo arriende.</p><button class="btn btn-chico" type="button" data-autodrive="dueno">Abrir AutoDrive MATCH</button></div>
+      <div class="ad-op"><strong>¿No tienes auto? Búscalo aquí</strong><p>Dueños que arriendan su auto para trabajar.</p><button class="btn btn-chico" type="button" data-autodrive="catalogo">Abrir AutoDrive MATCH</button></div>
+      <p class="ad-nota">Versión de prueba · Servicio de AutoDrive MATCH · by BTo Innova soluciones</p>
     </section>
     </div></details>
 
@@ -2848,6 +2950,7 @@
   <div class="menu-lateral-seccion solo-red">Operación</div>
   <button type="button" class="menu-lateral-item solo-red" data-adm="conductores">Conductores</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="documentos">Documentos<span class="menu-punto" id="puntoItemDocsAdm" hidden></span></button>
+  <button type="button" class="menu-lateral-item solo-red" data-adm="vehiculos">Vehículos compartidos<span class="menu-punto" id="puntoItemVehAdm" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="reclamos">Reclamos<span class="menu-punto" id="puntoItemReclamos" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="pedidos">Registro de pedidos</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="rutas">Rutas de viajes</button>
@@ -3225,7 +3328,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 98;
+  var APP_VERSION = 99;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -3916,6 +4019,7 @@
             (c.vehiculo ? '<div class="cond-sub">' + escapar(c.vehiculo) + '</div>' : '') + '</div>' + etiqueta + '</div>' +
           (botones ? '<div class="btn-row">' + botones + '</div>' : '') +
           (switchTarifa ? '<div class="cond-switches">' + switchTarifa + '</div>' : '') +
+          '<div class="btn-row"><button type="button" class="btn btn-chico" data-ficha-tipo="conductor" data-ficha-id="' + escapar(c.conductor_id) + '" data-ficha-nombre="' + escapar(c.nombre) + '">Ver ficha</button></div>' +
         '</div>';
       }).join("") || '<p class="vacio">No hay conductores.</p>';
     }).catch(function () { if (!lista.querySelector(".cond-card")) lista.innerHTML = '<p class="vacio">Sin conexión. Revisa tu internet y reintenta.</p>'; });   // sin red no se borra lo que ya se ve
@@ -4020,7 +4124,7 @@
      (antes era una lista larga de acordeones). Se arman moviendo los bloques que ya existen en
      Ajustes (mismos id y mismos manejadores: no se duplica nada); el conductor sigue igual.
      --------------------------------------------------------------- */
-  var PANTALLAS_ADMIN = { ganancias: "Mis ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
+  var PANTALLAS_ADMIN = { ganancias: "Mis ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", vehiculos: "Vehículos compartidos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
   function crearPantallaAdmin(id) {
     var p = document.createElement("section");
     p.className = "adm-pantalla"; p.id = "adm-" + id; p.hidden = true;
@@ -4314,6 +4418,15 @@
   // Lo que el servidor exige y todavía no está: devuelve el aviso, o "" si ya se puede enviar.
   // El motivo del admin se muestra dentro de una frase: sin punto final para no duplicarlo.
   function docMotivo(m) { return String(m || "").trim().replace(/[.\s]+$/, ""); }
+  // RUT de la cédula (28-nov, un RUT por cuenta): sin puntos ni espacios, dígito verificador módulo 11. Devuelve «12.345.678-5» o "" si no es válido.
+  function rutCedula(v) {
+    var m = /^(\d{7,8})-?([\dK])$/.exec(String(v == null ? "" : v).replace(/[.\s]/g, "").toUpperCase());
+    if (!m) return "";
+    var suma = 0, mult = 2;
+    for (var i = m[1].length - 1; i >= 0; i--) { suma += parseInt(m[1][i], 10) * mult; mult = mult === 7 ? 2 : mult + 1; }
+    var dv = 11 - (suma % 11); dv = dv === 11 ? "0" : dv === 10 ? "K" : String(dv);
+    return dv === m[2] ? m[1].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv : "";
+  }
   function docsFaltaDato(grupo, fotos, valores) {
     var sin = carasPorTomar(grupo).filter(function (t) { return !fotos[t]; });
     if (sin.length) {
@@ -4325,6 +4438,7 @@
       var ca = grupo.caras[i];
       if (!fotos[ca.tipo]) continue;
       if (ca.doc.vence === "FECHA" && !valores[ca.tipo]) return "Indica el vencimiento: " + grupo.def.nombre.toLowerCase() + ".";
+      if (ca.tipo === "CEDULA_FRENTE" && !rutCedula(valores.rut)) return "Indica tu RUT con su dígito verificador (por ejemplo 12.345.678-5).";
       if (ca.tipo === "LICENCIA_FRENTE" && !valores.clase) return "Indica la clase de tu licencia.";
       if (ca.doc.vence === "EMISION_6M") {
         if (!valores.emision) return "Indica la fecha de emisión del certificado.";
@@ -4393,6 +4507,7 @@
     grupo.caras.forEach(function (c) {
       var activo = !!pd.fotos[c.tipo] || pend.indexOf(c.tipo) !== -1;
       if (!activo) return;
+      if (c.tipo === "CEDULA_FRENTE") campos += '<div class="campo"><label class="campo-label" for="dpRut">Tu RUT</label><input type="text" id="dpRut" autocomplete="off" autocapitalize="characters" placeholder="12.345.678-5" data-dp-campo="rut" value="' + escapar(dpValor("rut")) + '"></div>';
       if (c.doc.vence === "FECHA") campos += '<div class="campo"><label class="campo-label" for="dpV' + c.tipo + '">Vencimiento de ' + escapar(grupo.def.nombre.toLowerCase()) + '</label><input type="date" id="dpV' + c.tipo + '" data-dp-campo="' + c.tipo + '" value="' + dpValor(c.tipo) + '"></div>';
       if (c.tipo === "LICENCIA_FRENTE") campos += '<label class="dp-check"><input type="checkbox" data-dp-campo="lentes"' + (pd.valores.lentes === "SI" ? " checked" : "") + '> Mi licencia exige lentes</label>';
       if (c.tipo === "LICENCIA_FRENTE") campos += '<div class="campo"><label class="campo-label" for="dpClase">Clase de tu licencia</label><select id="dpClase" data-dp-campo="clase">' + ["", "B", "A1", "A2", "A3", "A4", "A5", "C", "D", "E", "F"].map(function (o) { return '<option value="' + o + '"' + (pd.valores.clase === o ? " selected" : "") + '>' + (o || "Elige tu clase") + '</option>'; }).join("") + '</select></div>';
@@ -4466,6 +4581,8 @@
             var cuerpo = { accion: "subir_documento", tipo: t, archivo_data_url: dataUrl, consentimiento: c.doc.consentimiento ? true : undefined };
             if (t === "SELFIE" && conPerfil) cuerpo.consentimiento_perfil = true;
             if (c.doc.vence === "FECHA") cuerpo.vence_en = pd.valores[t];
+            if (t === "CEDULA_FRENTE") cuerpo.rut = rutCedula(pd.valores.rut);
+            if (grupo.def.zona === "VEHICULO" && docsDatos && docsDatos.vehiculo_id) cuerpo.vehiculo_id = docsDatos.vehiculo_id;   // 28-nov: cada conductor sube los de SU auto
             if (t === "LICENCIA_FRENTE") { cuerpo.clase = pd.valores.clase; cuerpo.lentes = pd.valores.lentes === "SI" ? true : undefined; }
             if (c.doc.vence === "EMISION_6M") { cuerpo.emitido_en = pd.valores.emision; cuerpo.folio = pd.valores.folio; cuerpo.codigo = pd.valores.codigo; }
             return apiPost(cuerpo);
@@ -4776,7 +4893,8 @@
       }).join("");
       return '<div class="cond-card"><div class="cond-cab"><div class="cond-avatar">' + escapar(String(c.nombre || "?").trim().charAt(0).toUpperCase()) + '</div><div class="cond-datos"><div class="cond-nombre">' + escapar(c.nombre) + '</div>' +
         '<div class="cond-sub">' + escapar(c.email || "") + '</div><div class="docs-adm-chips">' + chips + '</div></div></div>' +
-        '<details class="acordeon simple" style="margin-top:10px;"' + (c.por_revisar ? " open" : "") + '><summary>Documentos</summary><div class="acordeon-cuerpo">' + items + '</div></details></div>';
+        '<details class="acordeon simple" style="margin-top:10px;"' + (c.por_revisar ? " open" : "") + '><summary>Documentos</summary><div class="acordeon-cuerpo">' + items + '</div></details>' +
+        '<div class="btn-row"><button type="button" class="btn btn-chico" data-ficha-tipo="' + (c.es_pasajero ? "pasajero" : "conductor") + '" data-ficha-id="' + escapar(c.es_pasajero ? c.pasajero_id : c.conductor_id) + '" data-ficha-nombre="' + escapar(c.nombre) + '">Ver ficha</button></div></div>';
     }
   }
 
@@ -4910,6 +5028,7 @@
   var admAbierta = "";
   function abrirPantallaAdmin(id) {
     if (id === "documentos") armarPantallaDocs();
+    if (id === "vehiculos") armarPantallaVehiculosAdmin();
     if ((id === "solicitudes" || id === "reservas" || id === "viajes") && !document.getElementById("adm-" + id)) crearPantallaMisViajes(id);
     if ((id === "clientes" || id === "bajas" || id === "rutas" || id === "rutadet") && !document.getElementById("adm-" + id)) armarPantallaCartera(id);
     if (id === "notificaciones" && !document.getElementById("adm-" + id)) armarPantallaNotificaciones();
@@ -4953,6 +5072,7 @@
       sondeoAdminTimer = setInterval(function () { if (!document.hidden) cargarConductoresAdmin(); }, SONDEO_MS);
     } else if (id === "pagos") abrirHistorial();
     else if (id === "liquidaciones") cargarLiquidaciones();
+    else if (id === "vehiculos") cargarVehiculosAdmin();
     else if (id === "mp") cargarMpEmpresa();
     else if (id === "reclamos") cargarReclamosAdmin();
     else if (id === "pedidos") cargarRegistroPedidos();
@@ -6050,6 +6170,30 @@
       '<div class="mem-hero-lim"><span>' + escapar(d.izq) + '</span><span>' + escapar(d.der) + '</span></div>' +
       (d.logro ? '<p class="mem-hero-logro">' + escapar(d.logro) + '</p>' : "") + '</div>';
   }
+  // Bono de bienvenida (lámina diseno/bono2-28nov, aprobada 28-nov): sección propia debajo del arco, solo dentro de la ventana del servidor.
+  // Escalones de bono_hitos llenados con pagado_mes; montos y fecha del servidor, aquí solo formato. Nunca «falta».
+  function fechaDiaBono(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? Number(m[3]) + " " + ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"][Number(m[2]) - 1] + " " + m[1] : ""; }
+  function htmlBonoBienvenida(res) {
+    if (!res || !res.bono_en_ventana || !Array.isArray(res.bono_hitos) || !res.bono_hitos.length) return "";
+    var hitos = res.bono_hitos.slice(0, 3), pagado = Number(res.pagado_mes) || 0, sig = res.bono_siguiente, logrado = Number(res.bono) || 0;
+    var hasta = fechaDiaBono(res.bono_hasta), W = 326, base = 122, w = 96, gap = 9, alt = [34, 60, 90];
+    var svg = '<svg class="bb-esc" viewBox="0 0 ' + W + ' 172" role="img" aria-label="Escalones del bono: ' + escapar(hitos.map(function (h) { return "bono " + pesosCorto(h.bono) + " con meta " + pesosCorto(h.pago); }).join(", ")) + '">' +
+      '<defs><linearGradient id="bbSig" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#14B8C4" stop-opacity=".85"/><stop offset="1" stop-color="#14B8C4" stop-opacity=".35"/></linearGradient></defs>';
+    hitos.forEach(function (h, i) {
+      var x = 2 + i * (w + gap), cx = x + w / 2, a = alt[i] || 90, top = base - a, prev = i ? Number(hitos[i - 1].pago) : 0, pago = Number(h.pago);
+      var ok = pagado >= pago, esSig = !ok && (i === 0 || pagado >= prev), frac = ok ? 1 : pagado <= prev ? 0 : (pagado - prev) / (pago - prev);
+      svg += '<g class="bb-paso' + (ok ? " ok" : "") + '"><rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + a + '" rx="6" fill="rgba(255,255,255,.06)" stroke="' + (esSig ? "#14B8C4" : "rgba(255,255,255,.22)") + '" stroke-width="' + (esSig ? 1.5 : 1) + '"/>';
+      if (frac > 0) { var hf = Math.round(a * frac * 10) / 10; svg += '<rect x="' + x + '" y="' + (base - hf) + '" width="' + w + '" height="' + hf + '" rx="6" fill="' + (ok ? "#14B8C4" : "url(#bbSig)") + '"/>'; }
+      svg += '<text x="' + cx + '" y="' + (top - 10) + '" text-anchor="middle" class="bb-b">' + (ok ? "✓ " : "") + pesosCorto(h.bono) + '</text>' +
+        '<text x="' + cx + '" y="' + (base + 20) + '" text-anchor="middle" class="bb-p"><tspan class="bb-m">meta</tspan><tspan x="' + cx + '" dy="18">' + pesosCorto(pago) + '</tspan></text></g>';
+    });
+    svg += '</svg>';
+    var tit = sig ? "A " + fmt(Number(sig.pago) - pagado) + " de tu próximo bono" : "Meta máxima lograda";
+    var sub = sig ? "Bono de " + fmt(sig.bono) + " al llegar a " + fmt(sig.pago) + " pagados este mes." : "Ganaste " + fmt(logrado) + " de bono este mes. Se abona a tu favor.";
+    return '<section class="bono-bienv" aria-label="Bono de bienvenida"><div class="mem-hero-top"><span class="mh-pastilla"><i></i>Bono de bienvenida</span>' + (hasta ? '<span class="bb-vence">Vence el ' + hasta + '</span>' : "") + '</div>' +
+      '<p class="bb-tit">' + escapar(tit) + '</p><p class="bb-sub">' + escapar(sub) + '</p>' + svg +
+      '<p class="bb-pie">Llevas <b>' + fmt(pagado) + '</b> pagados' + (logrado > 0 ? ' · Bono asegurado: <b>' + fmt(logrado) + '</b>' : "") + '</p></section>';
+  }
   function cargarMembresia() {
     var acum = document.getElementById("memAcumulado"), saldo = document.getElementById("memSaldo");
     api({ accion: "mi_membresia" }).then(function (res) {
@@ -6082,6 +6226,7 @@
             logro: res.liberado ? "Llegaste al tope: el resto del mes viajas sin descuento." : "Al llegar al tope, el resto del mes viajas sin descuento." })
         : vigente ? htmlArcoMembresia({ pastilla: dias <= 3 ? "Vence pronto" : "Pago único", alerta: dias <= 3, lado: "30 días", frac: Math.max(0, dias) / 30, eti: "Vigencia", cifra: Math.max(0, dias) + (dias === 1 ? " día" : " días"), unidad: "de 30", izq: fechaMem(res.pago_unico_desde), der: fechaMem(res.pago_unico_hasta),
             logro: "Hasta el " + fechaMem(res.pago_unico_hasta) + " recibes cada viaje completo." }) : "";
+      document.getElementById("memBono").innerHTML = htmlBonoBienvenida(res);
       document.getElementById("memBonoTexto").hidden = true;
       acum.textContent = unico ? (vigente ? "Durante la vigencia no se descuenta membresía por viaje." : "") : (res.liberado ? "Pagas 0 % el resto del mes." : "");
       saldo.innerHTML = textoSaldoMembresia(res);
@@ -6243,6 +6388,256 @@
     }).catch(function (err) { msg.textContent = TEXTO_SIN_CONEXION; msg.className = "msg error"; });
   });
 
+  // AutoDrive MATCH (28-nov): demo web hasta que BTo Innova termine la app. Para cambiar a la versión final, basta con esta dirección.
+  var AUTODRIVE_URL = "https://ttolabs.github.io/autodrive-match-web/";
+  function abrirAutoDrive(cual) {
+    window.open(AUTODRIVE_URL + (cual === "dueno" ? "dueno/" : "catalogo/"), "_system");
+  }
+  document.getElementById("cardAutoDrive").addEventListener("click", function (ev) { var b = ev.target.closest("[data-autodrive]"); if (b) abrirAutoDrive(b.getAttribute("data-autodrive")); });
+
+  /* VEHÍCULOS (lámina diseno/vehiculos-28nov, aprobada por Alberto): hasta 3 autos, el que está en uso, dueño o autorizado; Agregar (con «¿No tienes
+     auto? Búscalo aquí»), Compartir con dos caminos (correo o AutoDrive MATCH) y Quitar/Dejarlo. Servidor de Algoritmo: mis_vehiculos y compañía.
+     Sin la acción nueva (servidor viejo) queda el formulario de siempre. */
+  var vehiculosCache = [];
+  var VEH_ICONO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32h36l-4-11H10z"/><path d="M10 21l4-8h20l4 8"/><circle cx="14" cy="33" r="3" fill="#fff"/><circle cx="34" cy="33" r="3" fill="#fff"/></svg>';
+  function cargarMisVehiculos() {
+    if (MODO !== "conductor") return Promise.resolve();
+    var docs = apiPost({ accion: "mis_documentos" }).then(function (r) { return r && r.ok ? r.documentos || [] : null; }).catch(function () { return null; });
+    return apiPost({ accion: "mis_vehiculos" }).then(function (res) {
+      if (!res || !res.ok || !Array.isArray(res.vehiculos)) return;
+      vehiculosCache = res.vehiculos;
+      return docs.then(function (d) {
+        var caja = document.getElementById("vehMisVehiculos");
+        caja.innerHTML = htmlMisVehiculos(res, d); caja.hidden = false;
+        document.getElementById("vehCampos").hidden = true;
+        document.getElementById("cardAutoDrive").hidden = true;
+      });
+    }).catch(function () {});
+  }
+  // Lámina ejecutiva v2 (aprobada por Alberto, 28-nov): tarjeta petróleo con el auto en uso y sus documentos al día, lista con placa,
+  // documentos del auto con estado en texto, Agregar (principal) + Compartir (dueño) y Quitar/Dejar como texto rojo.
+  var TIPOS_DOC_AUTO = [["PADRON", "Padrón"], ["PERMISO_CIRCULACION", "Permiso de circulación"], ["SOAP", "SOAP"], ["REVISION_TECNICA", "Revisión técnica"]];
+  var EST_DOC_AUTO = { VALIDADO: ["ok", "Validado"], POR_VENCER: ["nar", "Por vencer"], VENCIDO: ["mal", "Vencido"], RECHAZADO: ["mal", "Rechazado"], EN_REVISION: ["rev", "En revisión"], FALTA: ["gr", "Falta"] };
+  function htmlMisVehiculos(res, docs) {
+    var lista = res.vehiculos || [], max = res.max || 3, actual = lista.filter(function (v) { return v.actual; })[0];
+    var nombreAuto = function (v) { return String((v.marca || "") + " " + (v.modelo || "")).trim(); };
+    var desc = function (v) { return [nombreAuto(v), v.color].filter(function (x) { return String(x || "").trim(); }).join(" · "); };
+    var dueno = actual && actual.rol === "PROPIETARIO";
+    var docsAuto = docs ? TIPOS_DOC_AUTO.map(function (t) { var d = docs.filter(function (x) { return x.tipo === t[0]; })[0]; return { nombre: t[1], estado: d ? d.estado : "FALTA", vence: d && d.vence_en }; }) : null;
+    var alDia = docsAuto ? docsAuto.filter(function (x) { return x.estado === "VALIDADO" || x.estado === "POR_VENCER"; }).length : 0;
+    var h = actual ? htmlHeroMenu({ etiqueta: "En uso", cifra: actual.patente, sub: desc(actual) + (actual.anio ? " · " + actual.anio : "") + " · " + (dueno ? "Eres el dueño" : "Autorizado por su dueño"), filas: docsAuto ? [["Documentos", alDia + " de " + docsAuto.length + " al día"]] : [] })
+      : htmlHeroMenu({ etiqueta: "Mi vehículo", cifra: "Agrega tu auto", sub: "Puedes tener hasta " + max + " vehículos." });
+    if (lista.length) h += '<p class="veh-tit">Mis vehículos · ' + lista.length + ' de ' + max + '</p><div class="card veh-lista">' + lista.map(function (v) {
+      return '<div class="veh-fila"><span class="veh-placa">' + escapar(v.patente) + '</span><div class="veh-tx"><b>' + escapar(nombreAuto(v)) + '</b><span>' + escapar([v.color, v.rol === "PROPIETARIO" ? "dueño" : "autorizado por su dueño"].filter(function (x) { return String(x || "").trim(); }).join(" · ")) + '</span></div>' +
+        (v.actual ? '<span class="veh-est ok">En uso</span>' : '<button type="button" class="veh-link" data-veh-usar="' + escapar(v.vehiculo_id) + '">Usar</button>') + '</div>';
+    }).join("") + '</div>';
+    if (actual && docsAuto) h += '<p class="veh-tit">Documentos de ' + escapar(actual.patente) + '</p><div class="card veh-lista">' + docsAuto.map(function (x) {
+      var e = EST_DOC_AUTO[x.estado] || ["gr", x.estado], txt = x.estado === "POR_VENCER" && x.vence ? "Vence " + fechaLarga(x.vence) : e[1];
+      return '<div class="veh-dfila"><span>' + x.nombre + '</span><b class="veh-est ' + e[0] + '">' + escapar(txt) + '</b></div>';
+    }).join("") + '</div>';
+    h += '<div class="veh-acciones"><button type="button" class="btn btn-primario" id="btnVehAgregar"' + (lista.length >= max ? " disabled" : "") + '>Agregar vehículo</button>' +
+      (actual && dueno ? '<button type="button" class="btn btn-secundario" data-veh-compartir="' + escapar(actual.vehiculo_id) + '">Compartir</button>' : "") + '</div>';
+    if (actual) h += '<button type="button" class="veh-link mal" data-veh-quitar="' + escapar(actual.vehiculo_id) + '">' + (dueno ? "Quitar " : "Dejar ") + escapar(actual.patente) + '</button>';
+    return h;
+  }
+  function vehDe(id) { return vehiculosCache.filter(function (v) { return v.vehiculo_id === id; })[0]; }
+  function usarVehiculo(id) {
+    return apiPost({ accion: "elegir_vehiculo", vehiculo_id: id }).then(function (res) {
+      if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo cambiar de vehículo."); return; }
+      var v = vehiculosCache.filter(function (x) { return x.vehiculo_id === id; })[0];
+      if (v) fijarAspectoMiAuto(v.color || "", v.marca || "", v.modelo || "");
+      cargarMisVehiculos();
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
+  function quitarVehiculo(id) {
+    var v = vehiculosCache.filter(function (x) { return x.vehiculo_id === id; })[0];
+    if (!v) return Promise.resolve();
+    var dueno = v.rol === "PROPIETARIO";
+    return rbConfirmar(dueno ? "¿Quitar " + v.patente + "? Los conductores autorizados también dejan de usarlo." : "¿Dejar de usar " + v.patente + "?", { si: dueno ? "Quitar" : "Dejarlo", no: "Cancelar" }).then(function (si) {
+      if (!si) return;
+      return apiPost({ accion: "quitar_vehiculo", vehiculo_id: id }).then(function (res) {
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo quitar el vehículo."); return; }
+        cargarMisVehiculos();
+      });
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
+  // Pantallas completas (mismo marco que las de documentos: cabecera, cuerpo con desplazamiento y pie fijo).
+  function abrirPantallaVeh(titulo, cuerpo, pie) {
+    var raiz = document.createElement("section");
+    raiz.className = "dp veh-pantalla"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", titulo);
+    raiz.innerHTML = '<div class="dp-cab"><button type="button" class="dp-volver" data-veh-cerrar aria-label="Volver">&#8249;</button><h2></h2></div><div class="dp-cuerpo">' + cuerpo + '</div><div class="dp-pie">' + pie + '</div>';
+    raiz.querySelector("h2").textContent = titulo;
+    raiz.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-veh-cerrar")) raiz.remove();
+      else if (b.dataset.autodrive) abrirAutoDrive(b.dataset.autodrive);
+    });
+    document.body.appendChild(raiz);
+    raiz.querySelector(".dp-volver").focus();
+    return raiz;
+  }
+  function htmlAgregarVehiculo() {
+    var campo = function (id, rot, ph, extra) { return '<div class="campo"><label class="campo-label" for="' + id + '">' + rot + '</label><input type="text" id="' + id + '" placeholder="' + ph + '" autocomplete="off"' + (extra || "") + '></div>'; };
+    return '<div class="card veh-form">' + campo("vaPatente", "Patente", "ABCD12", ' autocapitalize="characters"') + campo("vaMarca", "Marca", "Toyota") + campo("vaModelo", "Modelo", "Yaris") +
+      '<div class="fila">' + campo("vaColor", "Color", "Gris") + campo("vaAnio", "Año", "2021", ' inputmode="numeric" maxlength="4"') + '</div></div>' +
+      '<p class="veh-nota">Si el auto es de otro conductor de Rumbo, pídele que te invite desde su app.</p>' +
+      '<p class="veh-tit">AutoDrive MATCH</p><div class="card veh-lista"><div class="veh-fila"><div class="veh-tx"><b>¿No tienes auto? Búscalo aquí</b><span>Dueños que arriendan su auto para trabajar.</span></div><button type="button" class="veh-link" data-autodrive="catalogo">Abrir ↗</button></div></div>';
+  }
+  function datosAgregarVehiculo() {
+    var val = function (id) { return String(document.getElementById(id).value || "").trim(); };
+    return { patente: val("vaPatente").toUpperCase().replace(/[\s.\-·]/g, ""), marca: val("vaMarca"), modelo: val("vaModelo"), color: val("vaColor"), anio: parseInt(val("vaAnio"), 10) || 0 };
+  }
+  function abrirAgregarVehiculo() {
+    var raiz = abrirPantallaVeh("Agregar vehículo", htmlAgregarVehiculo(), '<button type="button" class="btn btn-primario" data-veh-agregar>Agregar</button><button type="button" class="veh-link" data-veh-cerrar>Cancelar</button>');
+    raiz.querySelector("[data-veh-agregar]").addEventListener("click", function () {
+      var b = this, d = datosAgregarVehiculo();
+      if (!d.patente || !d.marca || !d.modelo) { rbAlerta("Completa la patente, la marca y el modelo."); return; }
+      b.disabled = true;
+      apiPost(Object.assign({ accion: "agregar_vehiculo" }, d)).then(function (res) {
+        b.disabled = false;
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo agregar el vehículo."); return; }
+        raiz.remove(); rbAlerta("Vehículo agregado.", "ok"); cargarMisVehiculos();
+      }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  }
+  function htmlCompartirVehiculo(v) {
+    var aut = Array.isArray(v.autorizados) ? v.autorizados : null;
+    return htmlHeroMenu({ etiqueta: v.patente, sub: String((v.marca || "") + " " + (v.modelo || "")).trim() + " · nunca lo usan dos al mismo tiempo.", filas: aut ? [["Autorizados", aut.length + (aut.length === 1 ? " conductor" : " conductores")], ["Uso", "Uno a la vez"]] : [] }) +
+      (aut && aut.length ? '<p class="veh-tit">Autorizados</p><div class="card veh-lista">' + aut.map(function (a) { return '<div class="veh-dfila"><span>' + escapar(a.nombre || a.email) + '</span><b class="veh-est ' + (a.estado === "ACTIVO" ? "ok" : "nar") + '">' + (a.estado === "ACTIVO" ? "Activo" : "En revisión") + '</b></div>'; }).join("") + '</div>' : "") +
+      '<p class="veh-tit">Invitar a un conductor de Rumbo</p><div class="card veh-ad"><div class="campo"><label class="campo-label" for="vcCorreo">Correo del conductor</label><input type="email" id="vcCorreo" placeholder="conductor@correo.cl" autocomplete="off"></div>' +
+      '<p>Rumbo revisa la invitación antes de habilitarla.</p><button type="button" class="btn btn-primario" data-veh-invitar>Enviar invitación</button></div>' +
+      '<p class="veh-tit">Buscar un conductor</p><div class="card veh-lista"><div class="veh-fila"><div class="veh-tx"><b>AutoDrive MATCH</b><span>Publica tu auto y recibe conductores validados que lo arriendan.</span></div><button type="button" class="veh-link" data-autodrive="dueno">Abrir ↗</button></div></div>' +
+      '<p class="veh-nota">Servicio de AutoDrive MATCH · by BTo Innova soluciones</p>';
+  }
+  function abrirCompartirVehiculo(v) {
+    var raiz = abrirPantallaVeh("Comparte tu auto", htmlCompartirVehiculo(v), '<button type="button" class="veh-link" data-veh-cerrar>Cerrar</button>');
+    raiz.querySelector("[data-veh-invitar]").addEventListener("click", function () {
+      var b = this, correo = String(document.getElementById("vcCorreo").value || "").trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { rbAlerta("Escribe el correo del conductor."); return; }
+      b.disabled = true;
+      apiPost({ accion: "invitar_conductor_vehiculo", vehiculo_id: v.vehiculo_id, email: correo }).then(function (res) {
+        b.disabled = false;
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo enviar la invitación."); return; }
+        raiz.remove(); rbAlerta("Invitación enviada. Rumbo la revisa y te avisa.", "ok");
+      }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    });
+  }
+  document.getElementById("vehMisVehiculos").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.id === "btnVehAgregar") abrirAgregarVehiculo();
+    else if (b.dataset.vehUsar) usarVehiculo(b.dataset.vehUsar);
+    else if (b.dataset.vehQuitar) quitarVehiculo(b.dataset.vehQuitar);
+    else if (b.dataset.vehCompartir) { var v = vehDe(b.dataset.vehCompartir); if (v) abrirCompartirVehiculo(v); }
+  });
+  document.getElementById("acordeonVehiculo").addEventListener("toggle", function () { if (this.open) cargarMisVehiculos(); });
+
+  // Admin · Vehículos compartidos: invitaciones por revisar (aprobar o rechazar con motivo).
+  function armarPantallaVehiculosAdmin() {
+    if (document.getElementById("adm-vehiculos")) return;
+    var p = crearPantallaAdmin("vehiculos");
+    p.insertAdjacentHTML("beforeend", '<div class="adm-scroll" id="vehAdmLista"><p class="vacio">Cargando...</p></div>');
+    document.getElementById("vehAdmLista").addEventListener("click", clicVehiculosAdmin);
+  }
+  function cargarVehiculosAdmin() {
+    return apiPost({ accion: "vehiculos_admin" }).then(function (res) {
+      var lista = res && res.ok ? res.pendientes || [] : [];
+      document.getElementById("vehAdmLista").innerHTML = htmlVehiculosAdmin(lista);
+      var punto = document.getElementById("puntoItemVehAdm"); if (punto) punto.hidden = !lista.length;
+    }).catch(function () { document.getElementById("vehAdmLista").innerHTML = '<p class="vacio">' + TEXTO_SIN_CONEXION + '</p>'; });
+  }
+  function htmlVehiculosAdmin(lista) {
+    var h = htmlHeroMenu({ etiqueta: "Por revisar", cifra: lista.length, sub: "Invitaciones para compartir un auto" });
+    if (!lista.length) return h + '<p class="vacio">No hay invitaciones por revisar.</p>';
+    return h + lista.map(function (x) {
+      var id = escapar(x.vinculo_id);
+      return '<div class="cond-card"><div class="cond-cab"><div class="cond-avatar">' + escapar(String(x.patente || "?").charAt(0)) + '</div><div class="cond-datos"><div class="cond-nombre">' + escapar(x.patente) + ' · ' + escapar(x.marca) + ' ' + escapar(x.modelo) + '</div>' +
+        '<div class="cond-sub">' + escapar(x.propietario) + ' → ' + escapar(x.conductor) + '</div>' + (x.invitado_en ? '<div class="cond-sub">' + fechaLarga(x.invitado_en) + '</div>' : "") + '</div></div>' +
+        '<div class="docs-adm-acciones"><button class="btn btn-chico" type="button" data-vc-aprobar="' + id + '">Aprobar</button><button class="btn btn-chico" type="button" data-vc-rechazar="' + id + '">Rechazar</button></div></div>';
+    }).join("");
+  }
+  function clicVehiculosAdmin(ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (!b.dataset.vcAprobar && !b.dataset.vcRechazar) return;
+    var aprueba = !!b.dataset.vcAprobar, id = b.dataset.vcAprobar || b.dataset.vcRechazar;
+    (aprueba ? Promise.resolve("") : rbPedir("¿Por qué se rechaza? Lo verá el dueño del auto.", { si: "Rechazar", no: "Cancelar" })).then(function (motivo) {
+      if (motivo === null || motivo === undefined) return;
+      motivo = String(motivo).trim();
+      if (!aprueba && !motivo) { rbAlerta("Escribe el motivo del rechazo."); return; }
+      b.disabled = true;
+      return apiPost({ accion: "aprobar_vehiculo_compartido", vinculo_id: id, aprobado: aprueba, motivo: motivo }).then(function (res) {
+        b.disabled = false;
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo guardar."); return; }
+        cargarVehiculosAdmin();
+      });
+    }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+  }
+  /* FICHA DE LA PERSONA (admin, solo lectura; servidor v158: admin_ficha_conductor / admin_ficha_pasajero {id, motivo}). Se pide el motivo antes de
+     abrir (queda registrado en el servidor). Muestra nombres, nunca códigos internos. Desde Conductores y Documentos: botón «Ver ficha». */
+  var NOMBRE_DOC_FICHA = { CEDULA_FRENTE: "Cédula (adelante)", CEDULA_REVERSO: "Cédula (atrás)", LICENCIA_FRENTE: "Licencia (adelante)", LICENCIA_REVERSO: "Licencia (atrás)",
+    SELFIE: "Rostro de frente", SELFIE_IZQ: "Rostro a la izquierda", SELFIE_DER: "Rostro a la derecha", ANTECEDENTES: "Certificado de antecedentes", PADRON: "Padrón",
+    PERMISO_CIRCULACION: "Permiso de circulación", SOAP: "Seguro obligatorio (SOAP)", REVISION_TECNICA: "Revisión técnica" };
+  var ESTADO_VIAJE_FICHA = { COMPLETADO: "Terminado", CANCELADO: "Cancelado", CONFIRMADO: "En curso", PENDIENTE: "Pendiente", SIN_CONDUCTOR: "Sin conductor" };
+  var FORMA_PAGO_FICHA = { EFECTIVO: "Efectivo", MERCADOPAGO: "Tarjeta", TRANSFERENCIA: "Transferencia" };
+  // Igual que en la app del pasajero: sin «, Chile», región ni código postal.
+  function direccionCortaAdm(d) {
+    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
+  }
+  function htmlFicha(res) {
+    var p = res.persona || {}, esCond = res.tipo !== "PASAJERO", e = res.estadistica || {};
+    var fila = function (a, b) { return b === "" || b === undefined || b === null ? "" : '<div class="fi-fila"><span>' + a + '</span><b>' + escapar(b) + '</b></div>'; };
+    var hora = function (iso) { if (!iso) return ""; var d = new Date(iso); return isNaN(d.getTime()) ? "" : fechaLarga(iso) + " " + d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }); };
+    var cal = e.calificaciones ? "★ " + String(e.calificacion_promedio).replace(".", ",") + " (" + e.calificaciones + ")" : "Sin calificaciones";
+    var h = htmlHeroMenu({ etiqueta: esCond ? "Conductor" : "Pasajero", cifra: p.nombre, sub: p.ingreso ? "Ingresó el " + fechaLarga(p.ingreso) : "",
+      filas: esCond ? [["Asignados", e.asignados || 0], ["Completados", e.completados || 0], ["Calificación", cal]]
+        : [["Pedidos", e.pedidos || 0], ["Completados", e.completados || 0], ["Cancelaciones", e.cancelaciones || 0], ["No se presentó", e.no_presentaciones || 0], ["Calificación", cal]] });
+    var seccion = function (titulo, cuerpo) { return cuerpo ? '<section class="card fi-sec"><h3>' + titulo + '</h3>' + cuerpo + '</section>' : ""; };
+    var datos = fila("Teléfono", p.telefono ? "+" + p.telefono : "");
+    if (esCond) {
+      var contrib = { PERSONA_NATURAL: "Persona natural", EMPRESA: "Empresa" }[p.tipo_contribuyente] || String(p.tipo_contribuyente || "").replace(/_/g, " ").toLowerCase();
+      datos += fila("Estado", p.activo ? (p.autorizado_red ? "Habilitado · en la red" : "Habilitado") : "Suspendido o por aprobar") + fila("Vehículo", p.vehiculo_patente) + fila("Tipo de contribuyente", contrib) +
+        fila("Términos aceptados", p.terminos_version ? p.terminos_version + (p.terminos_at ? " · " + fechaLarga(p.terminos_at) : "") : "") + fila("Documentos al día", p.documentos_al_dia ? "Sí" : "No");
+    } else {
+      datos += fila("Correo", p.email) + fila("Política aceptada", p.politica_version) + fila("Cuenta", p.eliminado_at ? "Eliminada el " + fechaLarga(p.eliminado_at) : "Activa");
+    }
+    h += seccion("Datos", datos);
+    h += seccion("Documentos", (res.documentos || []).map(function (d) {
+      return '<div class="fi-item"><b>' + escapar(NOMBRE_DOC_FICHA[d.tipo] || d.tipo) + '</b><span>' + escapar(DOCS_TEXTO_ESTADO[d.estado] || d.estado) +
+        (d.vence_en ? " · vence " + escapar(fechaLarga(d.vence_en)) : "") + (d.subido_at ? " · subido " + escapar(fechaLarga(d.subido_at)) : "") + (d.revisado_por ? " · revisó " + escapar(d.revisado_por) : "") + '</span></div>';
+    }).join(""));
+    if (esCond) h += seccion("Vehículos", (res.vehiculos || []).map(function (v) {
+      return '<div class="fi-item"><b>' + escapar([v.patente, (v.marca || "") + " " + (v.modelo || ""), v.color].filter(function (x) { return String(x || "").trim(); }).join(" · ")) + '</b><span>' +
+        (v.rol === "PROPIETARIO" ? "Dueño" : "Autorizado") + (v.actual ? " · En uso" : "") + (v.estado ? " · " + escapar(String(v.estado).toLowerCase()) : "") + '</span></div>';
+    }).join(""));
+    h += seccion("Fotos de perfil", (res.fotos || []).map(function (f) {
+      return '<div class="fi-item"><b>' + escapar(fechaLarga(f.registrado_at)) + ' · ' + escapar({ APROBADO: "Aprobada", RECHAZADO: "Rechazada", PENDIENTE: "En revisión" }[f.estado] || f.estado) + '</b><span>' + escapar(f.motivo) + '</span></div>';
+    }).join(""));
+    h += seccion("Viajes", (res.viajes || []).map(function (v) {
+      var otro = esCond ? fila("Pasajero", v.pasajero_nombre) : fila("Conductor", nombreConductorVisible(v.conductor_nombre));
+      var calif = function (n, m) { return n ? "★ " + n + (m ? " · " + m : "") : ""; };
+      var rec = (v.recorrido || []).map(function (q) { return [Number(q.lat), Number(q.lng)]; }).filter(function (q) { return isFinite(q[0]) && isFinite(q[1]); });
+      return '<details class="fi-viaje"><summary><b>' + escapar(hora(v.creado_at)) + '</b><span>' + escapar(direccionCortaAdm(v.origen) + " → " + direccionCortaAdm(v.destino)) + '</span><i>' + escapar(ESTADO_VIAJE_FICHA[v.estado] || v.estado) + '</i></summary>' +
+        otro + fila("Cobro ofrecido", v.cobro_ofertado ? fmt(v.cobro_ofertado) : "") + fila("Cobro final", v.cobro_final ? fmt(v.cobro_final) : "") + fila("Pagó el pasajero", v.monto_pasajero ? fmt(v.monto_pasajero) : "") +
+        fila("Forma de pago", FORMA_PAGO_FICHA[v.forma_pago] || v.forma_pago) + fila("Calificación recibida", calif(v.calificacion_recibida, v.motivo_calificacion_recibida)) + fila("Calificación dada", calif(v.calificacion_dada, v.motivo_calificacion_dada)) +
+        fila("Aceptado", hora(v.aceptado_at)) + fila("Iniciado", hora(v.iniciado_at)) + fila("Terminado", hora(v.completado_at)) + fila("Cancelado", hora(v.cancelado_at)) + fila("Motivo de cancelación", v.motivo_cancelacion) +
+        (rec.length > 1 ? '<div class="fi-ruta">' + svgRutas([], rec) + '</div>' : "") +
+        ((v.chat || []).length ? '<h4>Chat</h4>' + v.chat.map(function (m) { return '<p class="fi-chat"><b>' + (m.autor === "pasajero" ? "Pasajero" : "Conductor") + '</b> ' + escapar(m.texto) + ' <small>' + escapar(hora(m.creado_at)) + '</small></p>'; }).join("") : "") +
+        ((v.eventos || []).length ? '<h4>Eventos</h4>' + v.eventos.map(function (x) { return '<p class="fi-chat"><b>' + escapar(x.tipo) + '</b> ' + escapar(x.detalle) + ' <small>' + escapar(hora(x.creado_at)) + '</small></p>'; }).join("") : "") +
+        '</details>';
+    }).join(""));
+    return h;
+  }
+  function abrirFicha(tipo, id, nombre) {
+    return rbPedir("¿Por qué abres la ficha de " + nombre + "? Queda registrado.", { si: "Abrir ficha", no: "Cancelar" }).then(function (m) {
+      if (m === null || m === undefined) return;
+      var motivo = String(m).trim();
+      if (motivo.length < 3) { rbAlerta("Indica el motivo de la consulta."); return; }
+      return apiPost({ accion: tipo === "pasajero" ? "admin_ficha_pasajero" : "admin_ficha_conductor", id: id, motivo: motivo }).then(function (res) {
+        if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo abrir la ficha."); return; }
+        abrirPantallaVeh("Ficha de " + nombre, htmlFicha(res), '<button type="button" class="btn btn-chico" data-veh-cerrar>Cerrar</button>');
+      });
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
+  }
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-ficha-id]"); if (b && MODO === "admin") abrirFicha(b.dataset.fichaTipo, b.dataset.fichaId, b.dataset.fichaNombre); });
   document.getElementById("btnGuardarVehiculo").addEventListener("click", function () {
     var msg = document.getElementById("vehiculoMsg");
     msg.textContent = "Guardando..."; msg.className = "msg";
@@ -10397,7 +10792,9 @@
             // El servidor no tiene registrada la aceptación de los T&C vigentes (EXIGIR_TYC_SERVIDOR): se borra la marca local y se abre «nuevos términos»;
             // su «Acepto» la registra en el servidor (aceptar_tyc_conductor) y vuelve a conectar.
             if (res && res.requiere_tyc) { borrarLocalSeguro(claveTycConductor()); document.getElementById("tycNuevoCond").hidden = false; }
-            else if (res && res.documentos) avisarDocsPendientes(res.error); else rbAlerta((res && res.error) || "Reintenta cambiar tu estado de conexión.");
+            else if (res && res.documentos) avisarDocsPendientes(res.error);
+            else if (res && res.vehiculo_ocupado) rbAlerta(res.error || "Ese auto está conectado con otro conductor. Elige otro en Mi vehículo.");
+            else rbAlerta((res && res.error) || "Reintenta cambiar tu estado de conexión.");
           }
         }).catch(function () { conectadoManual = !deseado; pintarEstadoTablero(); rbAlerta(TEXTO_SIN_CONEXION); });
       });

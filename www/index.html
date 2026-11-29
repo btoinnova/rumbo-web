@@ -745,6 +745,54 @@
   .fp-tx span { display: block; font-size: 15px; line-height: 1.4; color: #4E5A6C; }
   .foto-perfil .btn { grid-column: 1 / -1; width: 100%; margin: 0; }
   /* Dentro de «Mis datos» (ya es tarjeta): sin tarjeta anidada, solo un filete abajo. */
+  /* Registro con carnet y selfie (28-nov): barra de 3 pasos y pantalla «Cuenta creada». */
+  /* Registro v2 (lámina ejecutiva aprobada 28-nov): paso como encabezado con barra; fotos en filas con la acción a la derecha; principal petróleo. */
+  .paso-tit { position: relative; display: flex; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 0 0 8px; border-bottom: 3px solid #D5DEE5; font-size: 15px; font-weight: 700; color: #11304A; }
+  .paso-tit::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 3px; width: var(--avance, 66%); background: #14B8C4; }
+  .paso-tit span { font-weight: 600; color: #4E5A6C; }
+  .reg-tit { margin: 12px 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #4E5A6C; }
+  .dp.reg .dp-paso { display: none; }
+  .dp.reg .dp-cara { display: flex; flex-wrap: nowrap; align-items: center; text-align: left; gap: 4px 12px; margin: 0 0 8px; padding: 12px 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: 0 1px 3px rgba(17, 48, 74, .12); }
+  .dp.reg .dp-cara-cab { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; gap: 2px; margin: 0; }
+  .dp.reg .dp-cara > .btn, .dp.reg .dp-cara > .dp-nota { flex: none; }
+  .dp.reg .dp-cara { flex-direction: row !important; text-align: left !important; } .dp.reg .dp-cara-cab { align-items: flex-start !important; text-align: left !important; } .dp.reg .dp-cara-cab strong { text-align: left; }   /* otra regla las pone en columna centrada */
+  .dp.reg .dp-cara-cab .badge { background: none; padding: 0; border: 0; font-weight: 700; }
+  .dp.reg .dp-cara .btn { width: auto; min-height: 44px; margin: 0; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; color: #127088 !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .dp.reg .dp-cara .dp-mini { width: 64px; height: 44px; object-fit: cover; border-radius: 4px; margin: 0; }
+  .dp.reg .dp-pie .btn-ok { background: linear-gradient(180deg, #127088, #11304A); border-color: #11304A; }
+  .dp.reg .dp-pie [data-dp-cerrar] { background: none !important; border: 0 !important; box-shadow: none !important; color: #127088 !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  /* Cuenta creada v2: contenido arriba (no centrado), filas etiqueta-estado. */
+  .reg-listo .reg-listo-cuerpo { display: flex; flex-direction: column; gap: 12px; align-items: stretch; justify-content: flex-start; text-align: left; padding: 16px; }
+  .reg-listo .reg-listo-cuerpo .menu-hero { margin: 0; }
+  .card.reg-lista { padding: 2px 16px; margin: 0; }
+  .reg-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; font-size: 16px; color: #4E5A6C; }
+  .reg-fila + .reg-fila { border-top: 1px dashed #D5DEE5; }
+  .reg-est { font-weight: 700; white-space: nowrap; } .reg-est.ok { color: #0F7A4F; } .reg-est.rev { color: #127088; }
+  .reg-listo .reg-tit { margin: 4px 0 -4px; }
+  /* Mi cuenta v2 (lámina ejecutiva aprobada 28-nov): tarjeta petróleo con foto, estado y nombre; datos como filas mientras no se editan. */
+  .cuenta-hero { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 16px; border-radius: 8px; background: linear-gradient(165deg, #11304A 0%, #163F60 100%); box-shadow: 0 2px 4px rgba(17, 48, 74, .18); color: #fff; }
+  .cuenta-hero .fp-circulo { box-shadow: 0 0 0 2px #7FE3EA; }
+  .cuenta-hero .ch-tx { min-width: 0; }
+  .cuenta-hero #sesionTexto { margin: 6px 0 0 !important; padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: 20px; }
+  .ch-estado { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid rgba(20, 184, 196, .5); border-radius: 8px; background: rgba(20, 184, 196, .18); color: #7FE3EA; font-size: 15px; font-weight: 600; }
+  .ch-estado i { width: 8px; height: 8px; border-radius: 50%; background: #14B8C4; }
+  .ch-estado.alerta { border-color: rgba(239, 109, 25, .7); background: rgba(239, 109, 25, .18); color: #FFB27F; } .ch-estado.alerta i { background: #EF6D19; }
+  #fotoPerfil { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; } #fotoPerfil[hidden] { display: none; }
+  #fotoPerfil .reg-tit { margin: 0; }
+  #fotoPerfil .reg-fila:has(#btnCambioFoto[hidden]) { display: none; }
+  .veh-link { background: none; border: 0; padding: 8px 0; min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700; color: #127088; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #cardSesion .campo:has(input[readonly]) { display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin: 0 !important; padding: 11px 0; border-bottom: 1px dashed #D5DEE5; }
+  #cardSesion .campo:has(input[readonly]) .campo-label { margin: 0; font-size: 16px; font-weight: 400; color: #4E5A6C; }
+  #cardSesion .campo:has(input[readonly]) input { flex: 1; min-width: 0; width: auto !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; text-align: right !important; font-size: 16px; font-weight: 700; color: #11304A; }
+  #cardSesion #cuentaNombreNota { display: none; }
+  #cardSesion:has(#cuentaTelefono:not([readonly])) #cuentaNombreNota { display: block; }
+  #cardSesion #btnEditarCuenta { margin-top: 14px; }
+  #cardSesion .cuenta-tit { margin: 0 0 2px; } #fotoPerfil { margin: 14px 0 0; } .reg-fila b { color: #11304A; }
+  #fotoPerfil .reg-lista { padding: 0; }   /* dentro de «Mis datos»: sin tarjeta dentro de tarjeta */
+  .reg-pasos { display: flex; gap: 6px; margin: 0 0 6px; }
+  .reg-pasos i { flex: 1; height: 4px; border-radius: 2px; background: #D5DEE5; }
+  .reg-pasos i.on { background: #14B8C4; }
+  .reg-paso { margin: 0 0 14px; font-size: 15px; color: #4E5A6C; }
   .card .foto-perfil { background: none; border: 0; border-bottom: 1px dashed #D5DEE5; border-radius: 0; box-shadow: none; padding: 0 0 16px; margin: 0 0 16px; }
   .msg-fila .msg-punto { align-self: center; margin-top: 0; }
   .msg-fila .msg-cuerpo { align-self: center; }
@@ -1746,6 +1794,16 @@
     body.pas-pantalla .wiz-hoja { border-radius: var(--r-hoja) var(--r-hoja) 0 0; box-shadow: var(--sombra-hoja), 0 0 0 1px var(--border); }
     body.pas-pantalla .hoja-asa { border-radius: var(--r-hoja) var(--r-hoja) 0 0; }
   }
+  /* ESTILO EJECUTIVO v2 · menús (Alberto: «Aplicar el estilo a todos los menus», 28-nov; lámina ejecutiva aprobada). Estados como texto firme de
+     color, sin píldora ni fondo; botones secundarios blancos con borde petróleo, no pastel. Último bloque: manda. */
+  .badge { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; font-weight: 700; }
+  .badge-verde { color: #0F7A4F !important; }
+  .badge-ambar { color: #B45309 !important; }
+  .badge-rojo { color: #B3261E !important; }
+  .badge-azul { color: #127088 !important; }
+  .badge-gris { color: #4E5A6C !important; }
+  .btn.btn-chico:not(.btn-centrar), .btn.btn-secundario { background: #fff !important; background-image: none !important; border: 1px solid #11304A !important; color: #11304A !important; box-shadow: none !important; }
+  .btn.btn-chico:not(.btn-centrar):active, .btn.btn-secundario:active { background: #EEF3F6 !important; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2377,6 +2435,7 @@
         <span class="card-title">Crea tu cuenta</span>
       </div>
       <p class="nota" style="margin:0 0 14px;">Una sola vez. Así tu conductor te reconoce en cada viaje.</p>
+      <div class="reg-pasos solo-crear" aria-hidden="true"><i class="on"></i><i></i><i></i></div><p class="reg-paso solo-crear">Paso 1 de 3 · Tus datos</p>
       <div class="segmentado" role="group" aria-label="Tipo de acceso" style="margin-bottom:14px;">
         <button class="seg-btn active" id="modoCrear" type="button">Crear cuenta</button>
         <button class="seg-btn" id="modoIngresar" type="button">Ya tengo cuenta</button>
@@ -2412,8 +2471,8 @@
         <svg class="ico ico-sm" aria-hidden="true"><use href="#i-persona"/></svg>
         <span class="card-title">Mis datos</span>
       </div>
-      <p class="nota" id="sesionTexto" style="margin:0 0 14px;"></p>
-      <div class="foto-perfil" id="fotoPerfil" hidden><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="fp-tx"><strong>Foto de perfil</strong><span id="fotoPerfilEstado"></span></div><button type="button" class="btn btn-chico" id="btnCambioFoto" hidden>Solicitar cambio de foto</button></div>
+      <div class="cuenta-hero"><span class="fp-circulo" id="fotoPerfilCirculo"></span><div class="ch-tx"><span class="ch-estado" id="cuentaHeroEstado"><i></i>Tu cuenta</span><p class="nota" id="sesionTexto" style="margin:0 0 14px;"></p></div></div>
+      <p class="reg-tit cuenta-tit">Datos</p>
       <div class="campo" style="margin-bottom:12px;">
         <label class="campo-label" for="cuentaNombre">Nombre y apellido</label>
         <input type="text" id="cuentaNombre" autocomplete="name" readonly aria-describedby="cuentaNombreNota">
@@ -2427,6 +2486,7 @@
         <label class="campo-label" for="cuentaEmail">Correo</label>
         <input type="email" id="cuentaEmail" autocomplete="email" readonly>
       </div>
+      <div id="fotoPerfil" hidden><p class="reg-tit">Foto de perfil</p><div class="reg-lista"><div class="reg-fila"><span>Quién la ve</span><b>Tu conductor, al aceptar</b></div><div class="reg-fila"><span>Estado</span><b class="reg-est" id="fotoPerfilEstado"></b></div><div class="reg-fila"><span>Cambiarla</span><button type="button" class="veh-link" id="btnCambioFoto" hidden>Solicitar cambio</button></div></div></div>
       <button class="btn btn-medio" id="btnEditarCuenta" type="button">Editar</button>
       <div class="btn-row" id="filaGuardarCuenta" hidden>
         <button class="btn btn-chico" id="btnCancelarEdicionCuenta" type="button">Cancelar</button>
@@ -3423,7 +3483,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 102;
+  var APP_VERSION = 103;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -3773,7 +3833,7 @@
   var FOTO_PERFIL_TEXTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a usar una fotografía de mi rostro como foto de perfil, para que el conductor de cada viaje que solicito pueda reconocerme en el punto de encuentro. El conductor la ve solo después de aceptar el viaje y hasta su término; no la ve antes de aceptarlo. No se usa reconocimiento facial automático ni otra finalidad. Se conserva mientras exista mi cuenta. Si la cambio, Rumbo guarda la anterior y la nueva, con su fecha y el motivo, hasta cinco años desde su reemplazo, para acreditar quién solicitó cada viaje. Puedo revocar esta autorización por Ayuda y reclamos o eliminando mi cuenta.";
   /* Mi cuenta · Foto de perfil (27/28-nov): la propia, su estado y «Solicitar cambio de foto» (motivo, foto de frente guiada, autorización de perfil;
      sin volver a pedir la cédula). La vigente sigue hasta que Rumbo apruebe el cambio. */
-  var ESTADO_FOTO_PERFIL = { VALIDADO: "La ve tu conductor después de aceptar tu viaje.", EN_REVISION: "En revisión por Rumbo.", SIN: "Se agrega al verificar tu identidad." };
+  var ESTADO_FOTO_PERFIL = { VALIDADO: "Vigente", EN_REVISION: "En revisión", SIN: "Se agrega al verificar tu identidad" };
   function cargarMiFotoPerfil() {
     if (!tokenPasajero()) return Promise.resolve();
     return apiPost({ accion: "mi_foto_perfil_pasajero", pasajero_token: tokenPasajero() }).then(function (res) { if (res && res.ok) pintarFotoPerfil(res); }).catch(function () {});
@@ -3782,7 +3842,8 @@
     var circ = document.getElementById("fotoPerfilCirculo");
     circ.textContent = "";
     if (res.data_url) { var img = document.createElement("img"); img.alt = "Tu foto de perfil"; img.src = res.data_url; circ.appendChild(img); }
-    document.getElementById("fotoPerfilEstado").textContent = res.cambio_pendiente ? "Tu nueva foto está en revisión. Sigue la actual hasta que Rumbo la apruebe." : (ESTADO_FOTO_PERFIL[res.estado] || ESTADO_FOTO_PERFIL.SIN);
+    document.getElementById("fotoPerfilEstado").className = "reg-est " + (res.cambio_pendiente || res.estado === "EN_REVISION" ? "rev" : res.estado === "VALIDADO" ? "ok" : "");
+    document.getElementById("fotoPerfilEstado").textContent = res.cambio_pendiente ? "Cambio en revisión" : (ESTADO_FOTO_PERFIL[res.estado] || ESTADO_FOTO_PERFIL.SIN);
     document.getElementById("btnCambioFoto").hidden = res.estado !== "VALIDADO" || !!res.cambio_pendiente;
     document.getElementById("fotoPerfil").hidden = false;
   }
@@ -3854,6 +3915,15 @@
   // Lo que el servidor exige y todavía no está: devuelve el aviso, o "" si ya se puede enviar.
   // El motivo del admin se muestra dentro de una frase: sin punto final para no duplicarlo.
   function docMotivo(m) { return String(m || "").trim().replace(/[.\s]+$/, ""); }
+  // RUT de la cédula (28-nov, un RUT por cuenta): sin puntos ni espacios, dígito verificador módulo 11. Devuelve «12.345.678-5» o "" si no es válido.
+  function rutCedula(v) {
+    var m = /^(\d{7,8})-?([\dK])$/.exec(String(v == null ? "" : v).replace(/[.\s]/g, "").toUpperCase());
+    if (!m) return "";
+    var suma = 0, mult = 2;
+    for (var i = m[1].length - 1; i >= 0; i--) { suma += parseInt(m[1][i], 10) * mult; mult = mult === 7 ? 2 : mult + 1; }
+    var dv = 11 - (suma % 11); dv = dv === 11 ? "0" : dv === 10 ? "K" : String(dv);
+    return dv === m[2] ? m[1].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv : "";
+  }
   function docsFaltaDato(grupo, fotos, valores) {
     var sin = carasPorTomar(grupo).filter(function (t) { return !fotos[t]; });
     if (sin.length) {
@@ -3865,6 +3935,7 @@
       var ca = grupo.caras[i];
       if (!fotos[ca.tipo]) continue;
       if (ca.doc.vence === "FECHA" && !valores[ca.tipo]) return "Indica el vencimiento: " + grupo.def.nombre.toLowerCase() + ".";
+      if (ca.tipo === "CEDULA_FRENTE" && !rutCedula(valores.rut)) return "Indica tu RUT con su dígito verificador (por ejemplo 12.345.678-5).";
       if (ca.tipo === "LICENCIA_FRENTE" && !valores.clase) return "Indica la clase de tu licencia.";
       if (ca.doc.vence === "EMISION_6M") {
         if (!valores.emision) return "Indica la fecha de emisión del certificado.";
@@ -3916,7 +3987,9 @@
     var faltan = pend.filter(function (t) { return !pd.fotos[t]; });
     var pasos = Math.max(pend.length, tomadas, 1), paso = Math.min(tomadas + 1, pasos);
     var h = '<div class="dp-cab"><button type="button" class="dp-volver" data-dp-cerrar aria-label="Volver">&#8249;</button><h2>' + escapar(grupo.def.nombre) + '</h2></div><div class="dp-cuerpo">';
-    h += '<p class="dp-paso">' + (pasos > 1 ? "Paso " + paso + " de " + pasos : "Un solo paso") + '</p><ul class="dp-ayuda">' + grupo.def.ayuda.concat(esRostro && licenciaExigeLentes() ? ["Tu licencia exige lentes: póntelos para las 3 fotos."] : []).map(function (t) { return "<li>" + escapar(t) + "</li>"; }).join("") + "</ul>";
+    h += htmlPasosRegistro(grupo.def.id);
+    var ayudaHtml = '<ul class="dp-ayuda">' + grupo.def.ayuda.concat(esRostro && licenciaExigeLentes() ? ["Tu licencia exige lentes: póntelos para las 3 fotos."] : []).map(function (t) { return "<li>" + escapar(t) + "</li>"; }).join("") + "</ul>";
+    h += '<p class="dp-paso">' + (pasos > 1 ? (registroGuiado ? "Foto " : "Paso ") + paso + " de " + pasos : "Un solo paso") + '</p>' + (registroGuiado ? "" : ayudaHtml);
     grupo.caras.forEach(function (c) {
       var e = c.doc.estado, foto = pd.fotos[c.tipo], rotulo = c.cara || grupo.def.nombre;
       h += '<div class="dp-cara"><div class="dp-cara-cab"><strong>' + escapar(rotulo) + '</strong><span class="badge ' + (foto ? "badge-azul" : DOCS_BADGE[e]) + '">' + (foto ? "Lista para enviar" : DOCS_TEXTO_ESTADO[e]) + '</span></div>';
@@ -3933,6 +4006,7 @@
     grupo.caras.forEach(function (c) {
       var activo = !!pd.fotos[c.tipo] || pend.indexOf(c.tipo) !== -1;
       if (!activo) return;
+      if (c.tipo === "CEDULA_FRENTE") campos += '<div class="campo"><label class="campo-label" for="dpRut">Tu RUT</label><input type="text" id="dpRut" autocomplete="off" autocapitalize="characters" placeholder="12.345.678-5" data-dp-campo="rut" value="' + escapar(dpValor("rut")) + '"></div>';
       if (c.doc.vence === "FECHA") campos += '<div class="campo"><label class="campo-label" for="dpV' + c.tipo + '">Vencimiento de ' + escapar(grupo.def.nombre.toLowerCase()) + '</label><input type="date" id="dpV' + c.tipo + '" data-dp-campo="' + c.tipo + '" value="' + escapar(dpValor(c.tipo)) + '"></div>';
       if (c.tipo === "LICENCIA_FRENTE") campos += '<label class="dp-check"><input type="checkbox" data-dp-campo="lentes"' + (pd.valores.lentes === "SI" ? " checked" : "") + '> Mi licencia exige lentes</label>';
       if (c.tipo === "LICENCIA_FRENTE") campos += '<div class="campo"><label class="campo-label" for="dpClase">Clase de tu licencia</label><select id="dpClase" data-dp-campo="clase">' + ["", "B", "A1", "A2", "A3", "A4", "A5", "C", "D", "E", "F"].map(function (o) { return '<option value="' + o + '"' + (pd.valores.clase === o ? " selected" : "") + '>' + (o || "Elige tu clase") + '</option>'; }).join("") + '</select></div>';
@@ -3940,12 +4014,15 @@
         '<div class="campo"><label class="campo-label" for="dpFolio">Folio</label><input type="text" id="dpFolio" inputmode="numeric" autocomplete="off" data-dp-campo="folio" value="' + escapar(dpValor("folio")) + '"></div>' +
         '<div class="campo"><label class="campo-label" for="dpCodigo">Código de verificación</label><input type="text" id="dpCodigo" autocomplete="off" data-dp-campo="codigo" value="' + escapar(dpValor("codigo")) + '"></div>';
     });
-    h += campos + '</div><div class="dp-pie">';
+    h += campos;
+    if (registroGuiado) h += '<p class="reg-tit">Para que se apruebe</p>' + ayudaHtml;
+    h += '</div><div class="dp-pie">';
     if (!esPdf && faltan.length) h += '<button type="button" class="btn btn-ok" data-dp-empezar>' + (esRostro ? "Empezar: " + faltan.length + (faltan.length === 1 ? " foto" : " fotos") : (tomadas ? "Seguir: " : "Tomar foto: ") + (grupo.caras.filter(function (c) { return c.tipo === faltan[0]; })[0].cara || grupo.def.nombre).toLowerCase()) + '</button>';
     if (esRostro && !faltan.length && !tomadas && !pend.length) h += '<button type="button" class="btn btn-secundario" data-dp-todas>Reemplazar mis 3 fotos</button>';
     if (tomadas && !faltan.length) h += '<button type="button" class="btn btn-ok" data-dp-enviar>Enviar a revisión</button>';
-    h += '<button type="button" class="btn btn-chico" data-dp-cerrar>' + (faltan.length || tomadas ? "Cancelar" : "Cerrar") + '</button></div>';
+    h += '<button type="button" class="btn btn-chico" data-dp-cerrar>' + (registroGuiado ? "Terminar después" : (faltan.length || tomadas ? "Cancelar" : "Cerrar")) + '</button></div>';
     pd.raiz.innerHTML = h;
+    pd.raiz.classList.toggle("reg", registroGuiado);   // lámina ejecutiva v2: fotos en filas, requisitos al final
     pd.raiz.setAttribute("aria-label", grupo.def.nombre); var v = pd.raiz.querySelector(".dp-volver"); if (v && !scroll) v.focus();
     var cuerpo = pd.raiz.querySelector(".dp-cuerpo"); if (cuerpo) cuerpo.scrollTop = scroll;
   }
@@ -4006,6 +4083,7 @@
             var cuerpo = { accion: "subir_documento_pasajero", pasajero_token: tokenPasajero(), tipo: t, archivo_data_url: dataUrl, consentimiento: c.doc.consentimiento ? true : undefined };
             if (t === "SELFIE" && conPerfil) cuerpo.consentimiento_perfil = true;
             if (c.doc.vence === "FECHA") cuerpo.vence_en = pd.valores[t];
+            if (t === "CEDULA_FRENTE") cuerpo.rut = rutCedula(pd.valores.rut);
             if (t === "LICENCIA_FRENTE") { cuerpo.clase = pd.valores.clase; cuerpo.lentes = pd.valores.lentes === "SI" ? true : undefined; }
             if (c.doc.vence === "EMISION_6M") { cuerpo.emitido_en = pd.valores.emision; cuerpo.folio = pd.valores.folio; cuerpo.codigo = pd.valores.codigo; }
             return apiPost(cuerpo);
@@ -4017,6 +4095,7 @@
       }, Promise.resolve()).then(function () {
         if (!errores.length) {
           cerrarPantallaDoc();
+          if (siguientePasoRegistro(grupo.def.id)) { cargarDocumentos(); return; }
           rbAlerta(grupo.def.nombre + " enviado a revisión. Te avisamos cuando Rumbo lo valide.", "ok");
           cargarDocumentos();
           return;
@@ -4039,9 +4118,90 @@
     return apiPost({ accion: "mis_documentos_pasajero", pasajero_token: tokenPasajero() }).then(function (res) {
       if (!res || !res.ok) { document.getElementById("identResumen").textContent = "No pudimos cargar tus documentos. Intenta de nuevo en un momento."; return; }
       docsDatos = res; pintarIdentidad();
+      identidadEstado = res.identidad || identidadDeDocs(res.documentos || []); identidadExigida = res.identidad_exigida === true; actualizarBotonPedir(); pintarEstadoCuentaHero();
       if (pantallaDoc) pintarPantallaDoc();
     }).catch(function () { document.getElementById("identResumen").textContent = "Sin conexión. Revisa tu internet para ver tus documentos."; });
   }
+  /* Registro con carnet y selfie (lámina diseno/registro-28nov, aprobada 28-nov). Alberto: sin carnet y selfie VALIDADOS no se piden viajes; a las
+     cuentas sin carnet se les pide al abrir. Lo exige el servidor con IDENTIDAD_PASAJERO_EXIGIDA (identidad_exigida); mismo orden de estados. */
+  var registroGuiado = false, identidadEstado = "", identidadExigida = false;
+  var CORREO_VALIDO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var TIPOS_IDENTIDAD = { CEDULA: ["CEDULA_FRENTE", "CEDULA_REVERSO"], ROSTRO: ["SELFIE", "SELFIE_IZQ", "SELFIE_DER"] };
+  function identidadDeDocs(docs) {
+    var est = TIPOS_IDENTIDAD.CEDULA.concat(TIPOS_IDENTIDAD.ROSTRO).map(function (t) { var d = (docs || []).filter(function (x) { return x.tipo === t; })[0]; return d ? d.estado : "FALTA"; });
+    if (est.indexOf("RECHAZADO") >= 0) return "RECHAZADO";
+    if (est.some(function (e) { return e === "FALTA" || e === "VENCIDO" || !e; })) return "FALTA";
+    if (est.indexOf("EN_REVISION") >= 0) return "EN_REVISION";
+    return "VALIDADO";
+  }
+  // Primer documento que falta enviar (o repetir): la cédula antes que el rostro; "" si ya está todo enviado.
+  function pasoIdentidadPendiente(docs) {
+    var falta = function (tipos) { return identidadDeDocs((docs || []).filter(function (d) { return tipos.indexOf(d.tipo) >= 0; }).concat(TIPOS_IDENTIDAD.CEDULA.concat(TIPOS_IDENTIDAD.ROSTRO).filter(function (t) { return tipos.indexOf(t) < 0; }).map(function (t) { return { tipo: t, estado: "VALIDADO" }; }))); };
+    var c = falta(TIPOS_IDENTIDAD.CEDULA), r = falta(TIPOS_IDENTIDAD.ROSTRO);
+    if (c === "FALTA" || c === "RECHAZADO") return "CEDULA";
+    if (r === "FALTA" || r === "RECHAZADO") return "ROSTRO";
+    return "";
+  }
+  function htmlPasosRegistro(grupoId) {
+    if (!registroGuiado) return "";
+    var rostro = grupoId === "ROSTRO";
+    return '<div class="paso-tit"' + (rostro ? ' style="--avance:100%"' : "") + '>Paso ' + (rostro ? "3 de 3 · Rostro<span>Cédula enviada</span>" : "2 de 3 · Cédula<span>Datos listos</span>") + '</div>';
+  }
+  function iniciarRegistroGuiado() {
+    registroGuiado = true;
+    return cargarIdentidad().then(function () {
+      var g = pasoIdentidadPendiente((docsDatos && docsDatos.documentos) || []);
+      if (g) abrirPantallaDoc(g); else registroGuiado = false;
+    });
+  }
+  // Tras enviar un documento en el registro: la cédula lleva al rostro; el rostro, a «Cuenta creada». false = fuera del registro.
+  function siguientePasoRegistro(grupoId) {
+    if (!registroGuiado) return false;
+    var resto = ((docsDatos && docsDatos.documentos) || []).filter(function (d) { return TIPOS_IDENTIDAD.ROSTRO.indexOf(d.tipo) >= 0; });
+    if (grupoId === "CEDULA" && pasoIdentidadPendiente(resto.concat(TIPOS_IDENTIDAD.CEDULA.map(function (t) { return { tipo: t, estado: "EN_REVISION" }; }))) === "ROSTRO") { abrirPantallaDoc("ROSTRO"); return true; }
+    registroGuiado = false;
+    mostrarCuentaCreada();
+    return true;
+  }
+  // Lámina ejecutiva v2 (aprobada 28-nov): tarjeta petróleo con el nombre y dos datos; estado del registro y lo que ya puede hacer, en filas.
+  function mostrarCuentaCreada() {
+    var ses = obtenerSesionPasajero(), nombre = primerNombre(ses && ses.pasajero && ses.pasajero.nombre);
+    var fila = function (a, b, c) { return '<div class="reg-fila"><span>' + a + '</span><b class="reg-est ' + c + '">' + b + '</b></div>'; };
+    var raiz = document.createElement("section");
+    raiz.className = "dp reg-listo"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", "Cuenta creada");
+    raiz.innerHTML = '<div class="dp-cab"><h2>Tu cuenta</h2></div><div class="dp-cuerpo reg-listo-cuerpo">' +
+      htmlHeroMenu({ etiqueta: "Cuenta creada", cifra: nombre || "Bienvenida a Rumbo", sub: "Estamos verificando tu identidad.", filas: [["Aviso", "Por Mensajes"], ["Pedir viajes", "Al validar"]] }) +
+      '<p class="reg-tit">Estado de tu registro</p><div class="card reg-lista">' + fila("Datos personales", "Listo", "ok") + fila("Cédula", "En revisión", "rev") + fila("Fotos del rostro", "En revisión", "rev") + fila("Foto de perfil", "En revisión", "rev") + '</div>' +
+      '<p class="reg-tit">Mientras tanto</p><div class="card reg-lista">' + fila("Cotizar viajes", "Disponible", "ok") + fila("Guardar tus lugares", "Disponible", "ok") + '</div></div>' +
+      '<div class="dp-pie"><button type="button" class="btn btn-primario">Entendido</button></div>';
+    raiz.querySelector("button").addEventListener("click", function () { raiz.remove(); });
+    document.body.appendChild(raiz);
+    raiz.querySelector("button").focus();
+  }
+  // Al solicitar: true = no se pide (texto neutro en la fila de pedir). Sin carnet, abre el registro guiado.
+  // Mi cuenta v2: la pastilla de la tarjeta dice el estado de la identidad.
+  function pintarEstadoCuentaHero() {
+    var el = document.getElementById("cuentaHeroEstado"); if (!el) return;
+    var t = identidadEstado === "VALIDADO" ? "Identidad verificada" : identidadEstado === "EN_REVISION" ? "Identidad en revisión" : (identidadEstado === "FALTA" || identidadEstado === "RECHAZADO") ? "Verifica tu identidad" : "Tu cuenta";
+    el.innerHTML = "<i></i>" + t;
+    el.classList.toggle("alerta", identidadEstado === "FALTA" || identidadEstado === "RECHAZADO");
+  }
+  function bloqueoIdentidad() {
+    if (!identidadExigida || !identidadEstado || identidadEstado === "VALIDADO") return false;
+    var pt = document.getElementById("pedirTexto");
+    if (identidadEstado === "EN_REVISION") { pt.textContent = "Estamos revisando tu identidad. Te avisamos por Mensajes cuando puedas pedir tu viaje."; pt.className = "nota"; return true; }
+    pt.textContent = "Para pedir tu viaje, verifica tu identidad."; pt.className = "nota";
+    iniciarRegistroGuiado();
+    return true;
+  }
+  // Al abrir la app (decisión b): con el interruptor encendido y sin carnet o con algo rechazado, se pide; nunca encima de un viaje en curso.
+  function revisarIdentidadAlAbrir() {
+    if (!obtenerSesionPasajero()) return Promise.resolve();
+    return cargarIdentidad().then(function () {
+      if (identidadExigida && (identidadEstado === "FALTA" || identidadEstado === "RECHAZADO") && !pedidoActualId) iniciarRegistroGuiado();
+    });
+  }
+  setTimeout(revisarIdentidadAlAbrir, 3000);
   function pintarIdentidad() {
     var grupos = docsGrupos((docsDatos && docsDatos.documentos) || []), lista = document.getElementById("identLista");
     var listos = grupos.filter(function (g) { return g.estado === "VALIDADO" || g.estado === "POR_VENCER"; }).length;
@@ -4256,7 +4416,7 @@
   // botón "roto". Sin cuenta, el propio handler lo manda a "Mi cuenta" con
   // el mensaje correspondiente (ver más abajo).
   function actualizarBotonPedir() {
-    document.getElementById("btnPedir").disabled = !rutaActual;
+    document.getElementById("btnPedir").disabled = !rutaActual || (identidadExigida && identidadEstado === "EN_REVISION");
   }
 
   // Crear cuenta o "Ya tengo cuenta": mismo formulario, cambian los campos.
@@ -4355,6 +4515,7 @@
       msg.textContent = crear ? "Completa nombre, WhatsApp y clave." : "Completa tu WhatsApp y tu clave.";
       msg.className = "nota error"; return;
     }
+    if (crear && !CORREO_VALIDO.test(correo)) { msg.textContent = "Escribe tu correo."; msg.className = "nota error"; return; }   // obligatorio desde el 28-nov (registro con carnet)
     if (crear && clave.length < 6) { msg.textContent = "Tu clave necesita 6 caracteres o más."; msg.className = "nota error"; return; }
     if (crear && !document.getElementById("chkPolitica").checked) {   // incluye los términos y condiciones
       msg.textContent = "Acepta los términos para continuar.";
@@ -4382,6 +4543,7 @@
       // (junto con el check de datos de arriba) — no en cada pantalla que
       // lo necesite después (mapa, "usar mi ubicación", compartir viaje).
       if (crear && navigator.geolocation) navigator.geolocation.getCurrentPosition(function () {}, function () {}, { timeout: 8000 });
+      if (crear) iniciarRegistroGuiado();   // pasos 2 y 3: cédula y rostro (lámina registro-28nov)
       // Con la cuenta lista, lo natural es volver a lo que estaba haciendo:
       // pedir el viaje. Si ya tenía la ruta calculada, el botón ya está activo.
       mostrarPestana("cotizar");
@@ -5668,6 +5830,7 @@
       return;
     }
     if (!tycPasajeroAlDia()) { document.getElementById("tycNuevo").hidden = false; return; }   // nueva versión de los T&C: sin aceptarla no se pide
+    if (bloqueoIdentidad()) return;   // Alberto 28-nov: sin carnet y selfie validados no se piden viajes
     if (!rutaActual) {
       pedirTexto.textContent = "Calcula el precio para solicitar.";
       pedirTexto.className = "nota error";
@@ -5742,6 +5905,7 @@
         btn.disabled = false;
         return;
       }
+      if (!res.ok && res.requiere_identidad) { identidadEstado = res.identidad || "FALTA"; identidadExigida = true; pedirTexto.textContent = res.error; pedirTexto.className = "nota"; btn.disabled = false; actualizarBotonPedir(); if (identidadEstado !== "EN_REVISION") iniciarRegistroGuiado(); return; }
       if (!res.ok) throw new Error(res.error || "error desconocido");
       if (esParaOtro) guardarContacto(document.getElementById("nombreTercero").value, document.getElementById("telefonoTercero").value.trim());
       if (reservaLejana(fechaHoraCotizada.fecha, fechaHoraCotizada.hora)) {
