@@ -1943,6 +1943,7 @@
   #menuLateral .mp-perfil { --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4'/%3E%3C/svg%3E"); }
   body:not(.modo-admin) .menu-lateral-cab { cursor: pointer; }
   .hist-seg.gan-seg { grid-template-columns: repeat(3, 1fr); margin: 12px 16px; }
+  .hist-seg.res-seg { margin: 12px 16px 0; }
   #ganMes { padding: 0 16px 24px; }
   #ganMes .hist-filtros, #ganMes .hist-filtros .campo { width: 100%; }
   #ganMes .campo-label { display: none; }
@@ -3062,7 +3063,6 @@
   <button type="button" class="menu-lateral-item solo-conductor" data-ajuste="acordeonQr" data-titulo="Mi QR">Mi QR</button>
   <button type="button" class="menu-grupo solo-conductor" data-grupo="viajes" aria-expanded="false">Mis viajes<span class="menu-punto" id="puntoItemPedidos" hidden></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="menu-sub solo-conductor" data-sub="viajes" hidden>
-    <button type="button" class="menu-lateral-item menu-sub-item" data-adm="solicitudes">Solicitudes de reserva</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="reservas">Reservas</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="viajes">Historial de viajes</button>
     <button type="button" class="menu-lateral-item menu-sub-item" data-adm="clientes">Mis clientes</button>
@@ -3417,7 +3417,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 100;
+  var APP_VERSION = 101;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -5204,6 +5204,7 @@
   }
   function abrirPantallaAdmin(id) {
     if (id === "semana") { id = "ganancias"; ganTab = "semana"; } else if (id === "ganancias") ganTab = "hoy";
+    if (id === "solicitudes") { id = "reservas"; resTab = "por"; } else if (id === "reservas") resTab = "";
     if (id === "documentos") armarPantallaDocs();
     if (id === "vehiculos") armarPantallaVehiculosAdmin();
     if ((id === "solicitudes" || id === "reservas" || id === "viajes") && !document.getElementById("adm-" + id)) crearPantallaMisViajes(id);
@@ -5259,7 +5260,8 @@
     else if (id === "pedidos") cargarRegistroPedidos();
     else if (id === "tarifas") cargarTarifas();
     else if (id === "documentos") cargarDocumentos();
-    else if (id === "solicitudes" || id === "reservas" || id === "viajes") cargarMisViajes(id);
+    else if (id === "reservas") pintarResTab(resTab);
+    else if (id === "viajes") cargarMisViajes(id);
     else if (id === "ganancias") pintarGanTab(ganTab);
     else if (id === "notificaciones") cargarNotificaciones(true);
     else if (id === "publicar") cargarEnviadas();
@@ -5412,25 +5414,55 @@
     return htmlHeroMenu({ etiqueta: "Tus viajes", cifra: n, unidad: n === 1 ? "viaje" : "viajes", filas: porCalificar ? [["Por calificar", porCalificar + (porCalificar === 1 ? " pasajero" : " pasajeros")]] : [] });
   }
   var MV_VACIO = { solicitudes: "Aquí verás tus solicitudes de reserva.", reservas: "Aquí verás tus reservas.", viajes: "Aquí verás tus viajes terminados." };
+  // Reservas (lámina reservas-29nov, aprobada): Solicitudes y Reservas en una pantalla con pestañas «Por confirmar» / «Confirmadas».
+  var resTab = "";
+  function htmlResSeg(nS, nR, tab) {
+    return '<button type="button" data-rt="por" aria-pressed="' + (tab === "por") + '">Por confirmar' + (nS ? " (" + nS + ")" : "") + '</button>' +
+      '<button type="button" data-rt="conf" aria-pressed="' + (tab === "conf") + '">Confirmadas' + (nR ? " (" + nR + ")" : "") + '</button>';
+  }
+  function verResTab(tab) {
+    resTab = tab;
+    [].forEach.call(document.querySelectorAll("#resSeg [data-rt]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.rt === tab)); });
+    document.getElementById("mv-solicitudes").hidden = tab !== "por";
+    document.getElementById("mv-reservas").hidden = tab !== "conf";
+  }
+  function pintarResTab(tab) {
+    ["solicitudes", "reservas"].forEach(function (l) { var c = document.getElementById("mv-" + l); if (c) c.innerHTML = '<p class="nota" style="margin:16px;">Cargando…</p>'; });
+    api({ accion: "mis_viajes_conductor" }).then(function (r) {
+      if (!r || !r.ok) { verResTab("conf"); cargarMisViajes("reservas", r || { ok: false }); return; }
+      var nS = (r.solicitudes || []).length, nR = (r.reservas || []).length;
+      resTab = tab || (nS ? "por" : "conf");
+      document.getElementById("resSeg").innerHTML = htmlResSeg(nS, nR, resTab);
+      verResTab(resTab);
+      cargarMisViajes("solicitudes", r); cargarMisViajes("reservas", r);
+    }).catch(function () { verResTab("conf"); document.getElementById("mv-reservas").innerHTML = '<p class="msg error" style="margin:16px;">' + TEXTO_SIN_CONEXION + '</p>'; });
+  }
   function crearPantallaMisViajes(id) {
     var p = crearPantallaAdmin(id);
-    var cont = document.createElement("div");
-    cont.className = "adm-scroll"; cont.id = "mv-" + id;
-    p.appendChild(cont);
-    cont.addEventListener("click", function (ev) {
-      var cal = ev.target.closest("button[data-calificar]");
-      if (cal) { abrirCalificarPasajero(cal.dataset.calificar); return; }
-      var btn = ev.target.closest("button[data-accion]");
-      if (!btn) {
-        var it = ev.target.closest(".mv-item[data-viaje]");
-        if (it) abrirFichaViaje(it.dataset.viaje, id);
-        return;
-      }
-      btn.disabled = true;
-      apiPost({ accion: btn.dataset.accion, pedido_id: btn.dataset.id }).then(function (res) {
-        if (!res.ok) { rbAlerta("Error: " + res.error); btn.disabled = false; return; }
-        cargarMisViajes(id);
-      }).catch(function () { btn.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+    if (id === "reservas") {
+      var seg = document.createElement("div"); seg.id = "resSeg"; seg.className = "hist-seg res-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Reservas");
+      seg.addEventListener("click", function (ev) { var b = ev.target.closest("[data-rt]"); if (b) verResTab(b.dataset.rt); });
+      p.appendChild(seg);
+    }
+    (id === "reservas" ? ["solicitudes", "reservas"] : [id]).forEach(function (lid) {
+      var cont = document.createElement("div");
+      cont.className = "adm-scroll"; cont.id = "mv-" + lid;
+      p.appendChild(cont);
+      cont.addEventListener("click", function (ev) {
+        var cal = ev.target.closest("button[data-calificar]");
+        if (cal) { abrirCalificarPasajero(cal.dataset.calificar); return; }
+        var btn = ev.target.closest("button[data-accion]");
+        if (!btn) {
+          var it = ev.target.closest(".mv-item[data-viaje]");
+          if (it) abrirFichaViaje(it.dataset.viaje, lid);
+          return;
+        }
+        btn.disabled = true;
+        apiPost({ accion: btn.dataset.accion, pedido_id: btn.dataset.id }).then(function (res) {
+          if (!res.ok) { rbAlerta("Error: " + res.error); btn.disabled = false; return; }
+          if (lid === "solicitudes" || lid === "reservas") pintarResTab(lid === "solicitudes" ? "por" : "conf"); else cargarMisViajes(lid);
+        }).catch(function () { btn.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+      });
     });
   }
   // Sin relleno de Google: código postal, región y país.
@@ -5688,11 +5720,11 @@
     });
   });
 
-  function cargarMisViajes(id) {
+  function cargarMisViajes(id, previo) {
     var cont = document.getElementById("mv-" + id);
     if (!cont) return;
-    cont.innerHTML = '<p class="nota" style="margin:16px;">Cargando…</p>';
-    api({ accion: "mis_viajes_conductor" }).then(function (r) {
+    if (!previo) cont.innerHTML = '<p class="nota" style="margin:16px;">Cargando…</p>';
+    (previo ? Promise.resolve(previo) : api({ accion: "mis_viajes_conductor" })).then(function (r) {
       if (!r || !r.ok) { cont.innerHTML = '<p class="msg error" style="margin:16px;">' + escapar((r && r.error) || "No se pudo cargar") + '</p>'; return; }
       pintarResumenMenu(r.resumen);
       var lista = id === "solicitudes" ? r.solicitudes : id === "reservas" ? r.reservas : r.historial;
