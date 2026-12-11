@@ -403,6 +403,12 @@ h1 .sonrisa path { fill:none; stroke:var(--naranja); stroke-width:5; stroke-line
   /* ---- Enlaces: web con ?c=, app con portapapeles (igual que la portada actual) ---- */
   var c = ""; try { c = new URLSearchParams(location.search).get("c") || ""; } catch (e) {}
   var webs = document.querySelectorAll("[data-web]"), apps = document.querySelectorAll("[data-app]");
+  // ÚNICO valor a cambiar cuando exista la ficha: "https://play.google.com/store/apps/details?id=cl.rumbo.pasajero". Vacío = APK.
+  var URL_PLAY = "";
+  function enlaceApp(play, apk, c) {
+    if (!play) return apk;
+    return /^[A-Za-z0-9_-]{4,80}$/.test(c) ? play + "&referrer=" + encodeURIComponent("rumbo-c:" + c) : play;
+  }
   if (c) {
     var q = document.querySelector("[data-quien]"); if (q) q.textContent = "Tu conductor te invitó a Rumbo.";
     Array.prototype.forEach.call(document.querySelectorAll("[data-nota]"), function (n) { n.textContent = "Con cualquiera de las dos quedas ligado a tu conductor."; });
@@ -410,6 +416,7 @@ h1 .sonrisa path { fill:none; stroke:var(--naranja); stroke-width:5; stroke-line
   Array.prototype.forEach.call(webs, function (a) { if (c) a.href = "index.html?c=" + encodeURIComponent(c); });
   Array.prototype.forEach.call(apps, function (a) {
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)) a.hidden = true;
+    a.href = enlaceApp(URL_PLAY, a.href, c);
     a.addEventListener("click", function (ev) {
       if (!c || !navigator.clipboard) return;
       ev.preventDefault();

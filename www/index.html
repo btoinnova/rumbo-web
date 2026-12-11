@@ -1093,6 +1093,11 @@
   .chat-burbuja.mia { align-self: flex-end; background: var(--primary); color: var(--primary-ink); border-bottom-right-radius: 4px; }
   .chat-burbuja.suya { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
   .chat-hora { display: block; font-size: 12px; opacity: 0.7; margin-top: 3px; }
+  .aviso-bloqueo-deuda { margin: 8px 0 0; padding: 12px 16px; border: 1px solid #8A2C20; border-radius: 8px; color: #8A2C20; }
+  .aviso-bloqueo-deuda p { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .aviso-bloqueo-deuda .btn { width: 100%; min-height: 48px; }
+  .aviso-bloqueo-deuda[hidden] { display: none; }
+  .chat-quien { display: block; font-size: 15px; font-weight: 600; }
   .chat-entrada { display: flex; gap: 8px; }
   .chat-entrada input {
     flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: var(--r-input);
@@ -1201,6 +1206,14 @@
   }
   .nav-badge.activo { display: block; }
 
+  .bloqueo-pas { margin: 0 2px 10px; padding: 12px; border: 1px solid #B45309; border-radius: 8px; background: #FFF8EF; }
+  .bloqueo-pas[hidden] { display: none; }
+  .bloqueo-pas p { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #11304A; }
+  .bloqueo-pas .btn { width: 100%; margin: 0 0 8px; }
+  .aut-bloque { margin-bottom: 16px; }
+  .aut-texto { max-height: 168px; overflow-y: auto; margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+  .aut-texto p { margin: 0 0 8px; }
+  .aut-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
   .check-fila { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; color: var(--text-2); line-height: 1.4; cursor: pointer; }
   .check-fila input { margin-top: 2px; width: 18px; height: 18px; flex: none; accent-color: var(--primary); }
   .link-inline { border: none; background: none; padding: 0; color: var(--primary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
@@ -1778,6 +1791,12 @@
   .menu-hero .mh-filas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .16); }
   .menu-hero .mh-filas div { font-size: 15px; color: rgba(255, 255, 255, .82); }
   .menu-hero .mh-filas b { display: block; font-size: 17px; color: #fff; }
+  /* PANTALLA COMPLETA (Alberto 4-dic: «de par a par»): recuadro azul de borde a borde, 16 px de aire al texto, campos y botones a todo el ancho. */
+  .modal-opc.pagina .modal-opc-hoja { padding-left: 16px !important; padding-right: 16px !important; }
+  .modal-opc.pagina .menu-hero, #vistaCuenta .menu-hero { margin-left: -16px !important; margin-right: -16px !important; border-radius: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
+  .modal-opc.pagina .campo input, .modal-opc.pagina .campo select, .modal-opc.pagina .campo textarea { width: 100% !important; box-sizing: border-box; }
+  .modal-opc.pagina .btn:not(.btn-chico) { width: 100% !important; margin-left: 0; margin-right: 0; }
+  #modalReclamos textarea { min-height: 30vh !important; }
   /* Rediseño etapa 2 (maquetas de diseno/apps): botón principal turquesa, secundario claro, pastillas con punto y hoja del pasajero. Solo estilos de clases: ids y handlers intactos; --r-card y --r-btn no se tocan. */
   .btn-primario { background: linear-gradient(180deg, #1B4F78, #11304A); color: #FFFFFF; box-shadow: 0 10px 26px -10px rgba(7,24,42,.7), 0 2px 0 rgba(255,255,255,.25) inset; min-height: 56px; font-size: 17px; font-weight: 700; }
   .btn-primario:hover:not(:disabled) { background: linear-gradient(180deg, #22608F, #16405F); }
@@ -2011,6 +2030,7 @@
           <p class="precio-incluye" id="precioIncluye" hidden></p>
           <p class="precio-descuento" id="precioDescuento" hidden></p>
           <p class="precio-resumen" id="precioResumen"></p>
+          <p class="precio-nota" id="precioReajuste" hidden></p>
           <dl class="precio-detalle" hidden>
             <div class="detalle-fila"><dt id="lblKm">Distancia</dt><dd id="outKm">—</dd></div>
             <div class="detalle-fila"><dt id="lblMin">Tiempo</dt><dd id="outMin">—</dd></div>
@@ -2019,11 +2039,18 @@
           </dl>
           <p class="precio-nota" id="etaCotizar" style="display:none;font-weight:600;"></p>
           <div class="precio-fila" id="avisoSaldo" hidden><span>Saldo pendiente</span><b id="avisoSaldoMonto"></b></div>
+          <div class="precio-fila" id="avisoDeuda" hidden><span>Viaje anterior sin pagar</span><b id="avisoDeudaMonto"></b></div>
+          <div class="aviso-bloqueo-deuda" id="avisoBloqueoDeuda" hidden><p>No puedes pedir viajes hasta pagar una deuda.</p><button type="button" class="btn btn-primario" id="btnIrPagarDeuda">Pagar deuda</button><button type="button" class="btn btn-secundario" id="btnAyudaDeuda">Ayuda</button></div>
         </section>
         <div class="ruta-card" id="rutaCard" aria-label="Ruta del viaje"></div>
         <ul class="wiz-resumen" id="wizResumen" aria-label="Resumen del viaje"></ul>
       </div>
       <div class="wiz-pie">
+        <div class="bloqueo-pas" id="bloqueoPas" role="alert" hidden>
+          <p id="bloqueoTx"></p>
+          <button type="button" class="btn btn-medio" id="bloqueoAccion">Autorizar</button>
+          <button type="button" class="link-inline" id="bloqueoAyuda">Ayuda</button>
+        </div>
         <p class="nota pedir-peaje" id="pedirPeaje" hidden style="margin:0 2px 8px;"></p>
         <p class="nota" id="pedirTexto" style="margin:0 2px 8px;"></p>
         <button type="button" class="pago-fila" id="filaPago" aria-haspopup="dialog">
@@ -2031,7 +2058,7 @@
           <span class="pago-nombre" id="pagoNombre">Efectivo</span>
           <span class="pago-cambiar">Cambiar ›</span>
         </button>
-        <p class="acepta-arriendo" id="aceptaArriendo">Al tocar «Solicitar viaje» aceptas el <strong>contrato de arriendo de vehículo con chofer</strong> con el conductor que tome tu viaje y los <button type="button" class="link-inline" id="verTycViaje">términos y condiciones</button>.</p>
+        <p class="acepta-arriendo" id="aceptaArriendo">Al tocar «Solicitar viaje» aceptas los <button type="button" class="link-inline" id="verTycViaje">términos y condiciones</button>.</p>
         <button class="btn btn-primario" id="btnPedir" type="button" disabled>
           <span class="pedir-monto" id="pedirMonto"></span>
           Solicitar viaje
@@ -2046,7 +2073,7 @@
    <!-- Nueva versión de los T&C (12-nov-2026, abogado): sin aceptarla no se piden viajes. -->
    <div class="rb-pop tyc-nuevo" id="tycNuevo" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoTx">
      <div class="rb-pop-caja">
-       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-11-27-tyc7.3). Cambios principales: para registrarte se piden tu correo, tu teléfono, tu cédula y una foto de tu rostro; tu foto de perfil la ve el conductor solo después de aceptar tu viaje (cláusulas 9.5 y 9.5 bis); el recorrido y el expediente de cada viaje, incluido el chat, se conservan hasta cinco años (cláusulas 9.2 bis y 9.2 ter). Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
+       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-12-04-tyc8). Cambios principales: nuevo orden y redacción; el valor del viaje puede ajustarse por tráfico, dentro del límite informado antes de pedirlo (cláusula 4.3); los datos de cada viaje se conservan hasta un año (capítulo 6); para registrarte y pedir viajes se exige cédula de identidad chilena, incluida la de extranjeros emitida en Chile (cláusula 3.1); un viaje no pagado queda como deuda y se cobra en el viaje siguiente (cláusula 4.11). Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
        <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoAcepto">Acepto</button></div>
      </div>
    </div>
@@ -2055,57 +2082,82 @@
        <div class="pagina-cab"><button type="button" data-cierra="modalTyc" aria-label="Volver">&#8249;</button><h3 id="modalTycTit">Términos y condiciones</h3></div>
        <div class="tyc-cuerpo" id="tycCuerpo" tabindex="0">
 <!--TYC-PASAJERO-INICIO-->
-<p>Plataforma: Rumbo Móvil, aplicación desarrollada y operada por BTo Innova SpA, RUT 78.533.592-9 (nombre comercial "BTo Innova soluciones"), titular de las obligaciones que estos Términos atribuyen a la plataforma. En adelante, "Rumbo".</p>
-<p>Versión: 2026-11-27-tyc7.3 · 27 de noviembre de 2026.</p>
-<p>Al crear su cuenta y marcar la casilla "Acepto", el Pasajero declara haber leído y aceptado íntegramente los presentes Términos y Condiciones. Rumbo conservará registro de la fecha, la hora y la versión aceptadas. Estos Términos y las condiciones comerciales pueden cambiar más adelante, lo que será informado a través de la aplicación antes de su entrada en vigencia.</p>
-<h4>1. Naturaleza del servicio</h4>
-<p>1.1. Rumbo es una plataforma tecnológica de intermediación que vincula a los pasajeros con conductores independientes. Rumbo no es una empresa de transportes, no presta el servicio de conducción, no es propietaria de los vehículos ni empleadora de los conductores.</p>
-<p>1.2. Cada viaje aceptado por un conductor constituye un contrato privado de arriendo de vehículo con chofer, regido por el Código Civil, celebrado entre el Pasajero y el Conductor. Rumbo actúa en calidad de mandataria e intermediaria tecnológica: calcula el valor del viaje, recauda el pago cuando este se efectúa con tarjeta y lo traspasa al Conductor.</p>
-<p>1.3. Al solicitar un viaje, el Pasajero manifiesta su voluntad de arrendar el vehículo con chofer en los términos aquí previstos; el Conductor, al aceptarlo, se obliga a prestar el servicio de conducción.</p>
-<h4>2. Cuenta del Pasajero</h4>
-<p>El Pasajero debe ser mayor de 18 años y proporcionar información veraz, completa y actualizada. Es responsable de la confidencialidad de su clave y de toda actividad realizada con su cuenta. Desde la sección "Mi cuenta" podrá solicitar una copia de sus datos o eliminar su cuenta.</p>
-<h4>3. Precio</h4>
-<p>3.1. Antes de solicitar el viaje, el Pasajero conoce su valor estimado en pesos chilenos, calculado con la distancia y el tiempo estimados del trayecto, el valor por hora de la franja horaria del viaje (valle, media, punta o fuerte, según el día y la hora; las franjas y los valores vigentes se informan en la aplicación) y, cuando el trayecto contemple autopistas, el valor aproximado de los peajes, que se destaca en la cotización ("Incluye $X de peaje de autopista"). El trayecto y la ruta efectivos, incluido si se usa o no una autopista, dependen de las condiciones del viaje y se acuerdan entre el Pasajero y el Conductor a bordo del vehículo; la aplicación no los impone. Los viajes desde o hacia el aeropuerto consideran el regreso del vehículo, según se informa en la cotización.</p>
-<p>3.2. Dentro de la ciudad, el valor informado antes de solicitar el viaje es un precio estimativo y es el que se cobra, sin reajuste por tráfico ni por mayor duración del trayecto, salvo que el Pasajero cambie el destino, el punto de recogida o las paradas, que exceda el tiempo de espera contratado o el tiempo de espera sin costo en la recogida, o que el vehículo utilice efectivamente autopistas con peaje no incluidas en el valor informado, caso en que se agrega el valor de los peajes utilizados, conforme a la tarifa vigente y verificado con la ubicación del viaje. Fuera de la ciudad, mientras la diferencia entre el viaje efectivamente realizado y el cotizado se mantenga dentro de la tolerancia informada en la aplicación, se cobrará el valor cotizado; fuera de ella, el valor final podrá reajustarse a la conclusión del viaje, en función del tiempo y la distancia efectivamente recorridos, únicamente por las siguientes causas: cambio del destino o del punto de recogida, paradas agregadas o suprimidas, un recorrido sustancialmente más largo o lento que el estimado, o tráfico extraordinario. El reajuste no podrá exceder el límite máximo informado previamente en la aplicación. Si el Pasajero modifica el destino o agrega paradas, se le informará el nuevo valor y, cuando el aumento sea relevante, el cambio requerirá su aceptación expresa.</p>
-<p>3.3. La espera en el punto de recogida dispone de un tiempo sin costo; excedido este, se cobrará conforme a la tarifa vigente informada en la aplicación.</p>
-<p>3.4. Si el Pasajero estima que el valor final no corresponde al trayecto realizado, podrá reclamarlo a través de la sección "Ayuda y reclamos" de la aplicación. Rumbo evaluará el caso y, si corresponde, ajustará el cobro.</p>
-<p>3.5. Peajes. El valor de los peajes de autopista que se informa en la cotización es aproximado. Puede actualizarse, al alza o a la baja, si la concesionaria cobra un valor real distinto o si el peaje no se utiliza. El valor real se contrasta con la factura o estado de cuenta oficial que la autopista entrega al Conductor una vez que informa oficialmente el monto, y la diferencia se ajusta en el valor del viaje. Cuando la diferencia se conoce después del viaje, se cobra o devuelve a la tarjeta con que el Pasajero pagó; si pagó en efectivo o por transferencia, no se le cobra esa diferencia y, si fuera a su favor, puede solicitar su devolución en "Ayuda y reclamos".</p>
-<p>3.6. Alta demanda. En los horarios de mayor demanda que la aplicación informa, el valor por hora que se usa para el componente de tiempo del viaje puede aumentar, con un máximo de 30 %; el aumento no se aplica a los combustibles ni a los peajes. Los días, los tramos horarios y el porcentaje vigentes se informan siempre en la aplicación y pueden variar. El valor informado antes de solicitar el viaje ya incluye el aumento y, una vez solicitado, el valor informado no cambia por este motivo. Rumbo puede desactivarlo cuando no corresponda.</p>
-<h4>4. Cargo por uso de la aplicación</h4>
-<p>Cada viaje comprende un cargo por el uso de la aplicación, incorporado en el precio total informado al Pasajero, sin que procedan cobros adicionales posteriores por este concepto. Dicho cargo financia el procesamiento de los pagos, la seguridad, el soporte y el funcionamiento del software. Su monto podrá ser modificado mediante notificación previa a través de la aplicación, aplicándose exclusivamente a los viajes solicitados con posterioridad a ella. En todo caso, el Pasajero conocerá el precio final estimado antes de confirmar el viaje.</p>
-<h4>5. Formas de pago</h4>
-<p>5.1. El Pasajero elige la forma de pago antes de solicitar el viaje: tarjeta de crédito o débito, a través de un procesador de pagos externo, efectivo o transferencia al Conductor. Podrá cambiarla mientras el viaje no esté pagado. Si la forma elegida no pudiera completarse, el Pasajero elegirá nuevamente al término del viaje.</p>
-<p>5.2. En los pagos con tarjeta, Rumbo recauda el monto por cuenta del Conductor y se lo traspasa. En caso de pago en cuotas, los intereses son cobrados por el banco o emisor, y no por Rumbo.</p>
-<p>5.3. En los pagos en efectivo o por transferencia, el pago se entenderá recibido cuando el Conductor lo confirme. Si el Pasajero ya hubiere pagado con tarjeta, el Conductor no podrá exigir un nuevo pago.</p>
-<p>5.4. El cargo de cancelación del cap. 7, cuando corresponda, se cobra con la tarjeta registrada del Pasajero. Si no pudiera cobrarse en ese momento, no se acumulará a viajes siguientes ni se impedirá el uso de la aplicación por ello.</p>
-<h4>6. PIN de inicio</h4>
-<p>Cuando el Conductor se dirija al punto de recogida o esté por llegar, la aplicación exhibirá al Pasajero un PIN de inicio. El Pasajero deberá entregarlo al Conductor antes de abordar el vehículo, y sin dicho PIN el viaje no podrá iniciarse. Esta medida tiene por objeto que el Pasajero aborde el vehículo correcto, por lo que no debe compartirse con terceros ni con anticipación. Si el PIN se extravía o se bloquea, el Pasajero podrá solicitar uno nuevo desde la aplicación.</p>
-<h4>7. Cancelación y cambio de conductor</h4>
-<p>7.1. El Pasajero puede cancelar el viaje desde la aplicación en cualquier momento antes de abordar, es decir, antes de que el viaje se inicie con el PIN. Iniciado el viaje, este se termina con el ajuste del cap. 3.</p>
-<p>7.2. Si todavía no hay un conductor asignado, cancelar no tiene costo, sin importar cuánto tiempo haya pasado.</p>
-<p>7.3. Con un conductor asignado, cancelar no tiene costo durante los primeros 3 minutos contados desde que se asigna el vehículo. Pasado ese plazo, se cobra un cargo fijo por cancelación, cuyo monto vigente se informa en la aplicación antes de confirmar la cancelación (hoy, $1.200 pesos). El cargo compensa al Conductor por el tiempo y el combustible ya destinados al viaje, y cubre el costo de la transacción electrónica de Rumbo; $900 pesos se abonan al Conductor. El cargo se cobra con la tarjeta registrada; por ahora no se cobra cuando el Pasajero eligió efectivo o transferencia. El monto exacto se informa en la aplicación al cancelar, antes de confirmar la cancelación.</p>
-<p>7.4. En las reservas rige la misma regla del 7.3: sin costo si aún no hay Conductor asignado o dentro de los 3 minutos desde la asignación; pasado ese plazo, cargo fijo de $1.200 pesos, aunque falte tiempo para la hora de la reserva. El monto exacto se informa en la aplicación al cancelar, antes de confirmar la cancelación.</p>
-<p>7.5. En lugar de cancelar, el Pasajero puede solicitar el cambio de conductor o de vehículo (por ejemplo, porque el vehículo no corresponde, el conductor está lejos o demora, o prefiere otro). El cambio no tiene costo y mantiene el precio y la hora de solicitud. Con cada nueva asignación comienzan nuevamente los 3 minutos del 7.3. El conductor reemplazado no recibe sanción.</p>
-<h4>8. Conductor habitual, asignación y reservas</h4>
-<p>8.1. Si el Pasajero ingresa mediante el código QR de un Conductor, su solicitud se ofrecerá en primer lugar a este. Si no se encontrare disponible o no respondiere, se ofrecerá a otro Conductor disponible, con el fin de evitar esperas prolongadas. Al término del viaje, el Pasajero podrá calificar al Conductor.</p>
-<p>8.2. En las reservas (viajes para una hora posterior), si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo podrá reasignar la reserva a otro Conductor que sí llegue, e informará al Pasajero. La reasignación no cambia el precio.</p>
-<h4>9. Comunicaciones y protección de datos personales</h4>
-<p>9.1. El Conductor no tiene acceso al teléfono ni al correo electrónico del Pasajero. La comunicación se realiza a través del chat de Rumbo. Se prohíbe acordar viajes o pagos al margen de la aplicación; toda propuesta en tal sentido deberá ser reportada.</p>
-<p>9.2. La ubicación del Pasajero se comparte en tiempo real con el Conductor solo desde cinco minutos antes de la hora reservada o, en los viajes inmediatos, cuando el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el viaje finaliza y el Pasajero desciende del vehículo. Se utiliza solo para el encuentro y el seguimiento del viaje en curso, y se apaga y elimina al término o cancelación del viaje. El Pasajero no necesita mantener su ubicación activa después del viaje y puede denegar el permiso de ubicación sin que ello impida el funcionamiento del servicio.</p>
-<p>9.2 bis. Recorrido del vehículo. Durante cada viaje iniciado, Rumbo registra el recorrido del vehículo con el GPS del teléfono del Conductor: puntos de posición con su hora, asociados al número del viaje. Es necesario para ejecutar el contrato, pues con él se miden los kilómetros, el tiempo y los peajes que forman el precio (cap. 3), y es el respaldo de ese cobro; también se usa para atender reclamos, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Rumbo puede conservarlo hasta cinco años desde el término del viaje, o hasta que termine un reclamo, un accidente, una denuncia o un requerimiento de autoridad relacionado con el viaje, y luego lo elimina o anonimiza; si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin datos de contacto. Solo accede personal autorizado de Rumbo, con registro de cada acceso; no se vende ni se cede con fines comerciales, y solo se entrega a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público, limitado a lo indispensable. El Pasajero puede pedir el recorrido de sus viajes desde "Ayuda y reclamos".</p>
-<p>9.2 ter. Expediente del viaje. Por cada viaje, Rumbo conserva un expediente con el pedido, sus horas, el precio y los cobros, las cancelaciones y no presentaciones, el recorrido del vehículo, los mensajes intercambiados en el chat del viaje, las calificaciones con sus motivos y los reclamos. Se conserva hasta cinco años desde el viaje, o hasta que termine un reclamo, una denuncia o un requerimiento de autoridad iniciado en ese plazo, y luego se elimina o se anonimiza. Se protege contra alteraciones y cada acceso queda registrado. Si el Pasajero elimina su cuenta, el expediente se conserva por el mismo plazo, sin sus datos de contacto. Solo accede personal autorizado de Rumbo; se entrega a terceros únicamente por orden de un tribunal o requerimiento escrito del Ministerio Público, y el contenido del chat, solo por orden judicial.</p>
-<p>9.3. Los datos personales se tratan para administrar la cuenta y los viajes, procesar los pagos, remitir avisos, brindar seguridad y soporte, y cumplir la normativa vigente. La aplicación registra además un identificador anónimo de la instalación con fines estadísticos. Los datos de la tarjeta son procesados por un proveedor externo y Rumbo no los almacena. El tratamiento se funda en la ejecución del contrato de intermediación, en el consentimiento del Pasajero y en el cumplimiento de obligaciones legales. Los datos no se comercializan ni se transfieren a terceros ajenos a la prestación del servicio, salvo mandato legal o requerimiento de autoridad competente. El Pasajero puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, en los términos de la ley de protección de datos personales aplicable, desde "Mi cuenta" o por el canal de soporte de la aplicación.</p>
-<p>9.4. Registro de cotizaciones. Cada vez que el Pasajero calcula un viaje, Rumbo registra la consulta, aunque no solicite el viaje: las direcciones y coordenadas de origen y destino, la ruta, la distancia y el tiempo estimados, el precio calculado y un identificador de la instalación, sin nombre ni teléfono. Se usa para calcular y verificar precios, detectar errores de direcciones o de rutas, mejorar la precisión del servicio y atender reclamos. Se conserva por 90 días y luego se elimina automáticamente; si el Pasajero elimina su cuenta, las cotizaciones registradas desde su instalación se eliminan a más tardar a los 90 días de registradas.</p>
-<p>9.5. Registro y verificación de identidad. Para registrarse, el Pasajero entrega su correo electrónico, su número de teléfono, la cédula de identidad (frente y reverso, con su fecha de vencimiento) y una fotografía de su rostro. Son datos personales sensibles y solo se tratan con la autorización expresa del Pasajero, otorgada por separado de estos Términos, con la finalidad exclusiva de verificar su identidad mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido, no se comparten con los Conductores, y las imágenes se eliminan a los 30 días de subidas, conservándose solo el resultado de la verificación; si nadie las hubiera revisado a los 90 días, se eliminan igualmente y la verificación queda rechazada. También se eliminan al eliminar la cuenta. El Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta" y revocar la autorización; sin ella no es posible registrarse ni solicitar viajes.</p>
-<p>9.5 bis. Foto de perfil. Con la autorización expresa del Pasajero, otorgada por separado, una fotografía de su rostro se usa como foto de perfil. El Conductor la ve solo después de aceptar el viaje y hasta su término, con el único fin de reconocer al Pasajero en el punto de encuentro; no la ve antes de aceptarlo. No se usa reconocimiento facial automatizado ni otra finalidad. Se conserva mientras exista la cuenta. Cada cambio de foto queda registrado con la foto anterior, la nueva, su fecha y su motivo, y cada foto reemplazada se conserva hasta cinco años desde su reemplazo. Rumbo puede rechazar una foto que no muestre con claridad el rostro del titular. Del mismo modo, el Pasajero ve la foto de perfil del Conductor asignado. Se prohíbe guardar, copiar o difundir la foto de la contraparte o usarla para otro fin. La foto de perfil es necesaria para solicitar viajes; el Pasajero puede revocar esta autorización desde "Ayuda y reclamos" o eliminando su cuenta.</p>
-<h4>10. Responsabilidad</h4>
-<p>El Conductor es responsable del estado y mantenimiento del vehículo, de la vigencia de su documentación, de la contratación de los seguros exigidos por la normativa vigente (entre ellos el Seguro Obligatorio de Accidentes Personales, que cubre por muerte y lesiones a los ocupantes del vehículo en un accidente) y del cumplimiento de las normas de tránsito durante la conducción. Rumbo responde por el funcionamiento de la plataforma y por el proceso de cobro, así como por aquello que la ley no permita excluir. Nada de lo dispuesto en estos Términos limita los derechos que la ley reconoce al Pasajero en su calidad de consumidor. El Pasajero es responsable de los daños que cause al vehículo.</p>
-<h4>11. Propiedad intelectual</h4>
-<p>Los derechos de propiedad intelectual e industrial sobre Rumbo Móvil (código fuente, diseños, marcas, logotipos y textos) pertenecen a BTo Innova SpA o se encuentran licenciados a su favor. El Pasajero dispone únicamente de una licencia de uso personal, revocable, no exclusiva e intransferible para utilizar la aplicación conforme a estos Términos. Se prohíbe su reproducción, modificación, descompilación o cualquier explotación no autorizada.</p>
-<h4>12. Modificaciones, reclamos y legislación aplicable</h4>
-<p>Estos Términos y las condiciones comerciales (precios, franjas, cargos, porcentajes y plazos) pueden cambiar más adelante. Las modificaciones serán informadas en la aplicación antes de su entrada en vigencia; se aplicarán únicamente a los viajes solicitados con posterioridad al aviso, nunca a los ya solicitados.</p>
-<p>Identificación y reclamos: BTo Innova SpA, RUT 78.533.592-9, domicilio en la comuna de Ñuñoa, Región Metropolitana; correo contacto@rumbomovil.cl; teléfono y WhatsApp +56 9 2397 1471. La atención es telefónica, por mensajería y dentro de la aplicación; Rumbo no atiende en oficina abierta al público. Los reclamos podrán presentarse a través de la sección "Ayuda y reclamos" de la aplicación, por esos medios o a ese correo.</p>
-<p>Estos Términos se rigen por la ley chilena. Las controversias podrán someterse previamente a los canales de atención de Rumbo, sin que ello restrinja el derecho del Pasajero, en su calidad de consumidor, a recurrir ante el juzgado de policía local de su domicilio o del domicilio de Rumbo, conforme a la Ley N° 19.496. Si la Ley N° 21.553 resultare aplicable a la plataforma, estos Términos se entenderán adaptados a sus disposiciones. Si alguna disposición de estos Términos fuere declarada nula o inaplicable, las restantes mantendrán plena vigencia.</p>
+<p>Versión: 2026-12-04-tyc8 · 4 de diciembre de 2026.</p>
+<h4>1. Relación contractual</h4>
+<p>1.1. <strong>Partes.</strong> Estos Términos y Condiciones (los "Términos") regulan el acceso y el uso de la aplicación Rumbo Móvil y de los servicios que se ofrecen por su intermedio (los "Servicios"), puestos a disposición por <strong>BTo Innova SpA</strong>, RUT 78.533.592-9, nombre comercial "BTo Innova soluciones", domiciliada en Ñuñoa, Santiago ("Rumbo").</p>
+<p>1.2. <strong>Aceptación.</strong> El Pasajero acepta estos Términos al crear su cuenta, mediante dos casillas: (a) la casilla de aceptación, con la que acepta estos Términos y autoriza el tratamiento de los datos personales que en ella se enumeran; y (b) la casilla de autorización expresa de sus datos sensibles y del registro de su recorrido, conforme a las cláusulas 6.6 a 6.8. Rumbo conserva registro de la fecha, la hora y la versión aceptadas.</p>
+<p>1.3. <strong>Modificaciones.</strong> Rumbo puede modificar estos Términos y las condiciones comerciales (precios, franjas, cargos, porcentajes y plazos). Las modificaciones se informan en la Aplicación antes de su entrada en vigencia y se aplican únicamente a los Viajes solicitados con posterioridad al aviso.</p>
+<p>1.4. <strong>Definiciones.</strong></p>
+<p>a) <strong>Aplicación:</strong> la aplicación móvil Rumbo Móvil y sus servicios asociados.</p>
+<p>b) <strong>Pasajero:</strong> persona natural mayor de 18 años, titular de una cuenta en la Aplicación.</p>
+<p>c) <strong>Conductor:</strong> persona natural que, en forma independiente, presta el servicio de transporte con el vehículo registrado en la Aplicación.</p>
+<p>d) <strong>Viaje:</strong> servicio de transporte de pasajeros que el Conductor presta al Pasajero en forma independiente, solicitado y aceptado por medio de la Aplicación.</p>
+<p>e) <strong>Reserva:</strong> Viaje solicitado para una hora posterior a la de su solicitud.</p>
+<p>f) <strong>Cotización:</strong> valor del Viaje, informado en pesos chilenos antes de su solicitud.</p>
+<p>g) <strong>PIN de inicio:</strong> código que la Aplicación entrega al Pasajero para iniciar el Viaje.</p>
+<p>h) <strong>Expediente del viaje:</strong> conjunto de registros asociados a cada Viaje, descrito en la cláusula 6.4.</p>
+<p>i) <strong>"Mi cuenta"</strong> y <strong>"Ayuda":</strong> secciones de la Aplicación destinadas, respectivamente, a la administración de la cuenta y a la atención del Pasajero, incluida la opción "Necesito ayuda con un viaje".</p>
+<h4>2. Los Servicios</h4>
+<p>2.1. <strong>Objeto.</strong> Rumbo pone a disposición del Pasajero una plataforma tecnológica para solicitar y programar Viajes con Conductores independientes registrados en la Aplicación, y gestiona el cobro de cada Viaje como agente de cobro del Conductor.</p>
+<p>2.2. <strong>Prestación del Viaje.</strong> Cada Viaje es prestado directamente por el Conductor al Pasajero, en forma independiente y bajo su responsabilidad. El Pasajero contrata el Viaje al solicitarlo y el Conductor se obliga a prestarlo al aceptarlo.</p>
+<p>2.3. <strong>Asignación.</strong> Si el Pasajero ingresa mediante el código QR de un Conductor, su solicitud se ofrece en primer lugar a ese Conductor; si este no estuviere disponible o no respondiere, se ofrece a otro Conductor disponible. En las Reservas, si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo puede reasignar la Reserva a otro Conductor, con aviso al Pasajero y sin modificar el precio.</p>
+<p>2.4. <strong>Licencia.</strong> Rumbo otorga al Pasajero una licencia de uso personal, revocable, no exclusiva e intransferible para utilizar la Aplicación conforme a estos Términos.</p>
+<p>2.5. <strong>Restricciones.</strong> Se prohíbe reproducir, modificar, descompilar o explotar de cualquier otra forma no autorizada la Aplicación.</p>
+<p>2.6. <strong>Titularidad.</strong> Los derechos de propiedad intelectual e industrial sobre Rumbo Móvil (código fuente, diseños, marcas, logotipos y textos) pertenecen a BTo Innova SpA o se encuentran licenciados a su favor.</p>
+<h4>3. Uso de los Servicios</h4>
+<p>3.1. <strong>Cuenta.</strong> Para usar los Servicios, el Pasajero debe ser mayor de 18 años y registrar una cuenta personal con información veraz, completa y actualizada. Para registrarse, entrega su correo electrónico, su número de teléfono, su cédula de identidad chilena, incluida la de extranjeros emitida en Chile, con su número de RUN, y una fotografía de su rostro. Es responsable de la confidencialidad de su clave y de toda actividad realizada con su cuenta. Desde "Mi cuenta" puede solicitar una copia de sus datos o eliminar su cuenta.</p>
+<p>3.2. <strong>Inicio del Viaje.</strong> Cuando el Conductor se dirija al punto de recogida o esté por llegar, la Aplicación exhibe al Pasajero el PIN de inicio, que el Pasajero entrega al Conductor antes de abordar. El Viaje se inicia con el PIN. El PIN es personal y debe entregarse solo al Conductor asignado, en el momento de abordar; en los Viajes para otra persona, lo entrega quien viaja (cláusula 3.6). Si se extravía o se bloquea, el Pasajero puede solicitar uno nuevo desde la Aplicación.</p>
+<p>3.3. <strong>Comunicaciones.</strong> La comunicación entre el Pasajero y el Conductor se realiza por el chat de la Aplicación; el Conductor accede solo a los datos necesarios para el Viaje. Se prohíbe acordar Viajes o pagos al margen de la Aplicación, y toda propuesta en ese sentido debe reportarse a Rumbo.</p>
+<p>3.4. <strong>Calificaciones.</strong> Al término del Viaje, el Pasajero puede calificar al Conductor.</p>
+<p>3.5. <strong>Daños.</strong> El Pasajero responde de los daños que cause al vehículo.</p>
+<p>3.6. <strong>Viajes para otra persona.</strong> El Pasajero puede solicitar un Viaje para otra persona, con su nombre y teléfono, aunque esa persona no esté registrada. La Aplicación permite al Pasajero enviarle por WhatsApp un enlace para seguir el Viaje, ver el PIN de inicio y escribir al Conductor, con una invitación a registrarse; el enlace deja de mostrar esos datos cuando el Viaje termina, se cancela o queda sin Conductor. El Pasajero declara estar autorizado por esa persona para entregar su nombre y teléfono y le informa estos Términos. El Pasajero que solicita el Viaje es responsable de lo que ocurra en él: su pago, la conducta de quien viaja y los daños que cause. Los datos de esa persona se usan para ese Viaje y forman parte de su expediente; si después se registra con el mismo teléfono, Rumbo anota que fue invitada por el Pasajero y por el Conductor que realizó ese Viaje.</p>
+<h4>4. Precio y pago</h4>
+<p>4.1. <strong>Cotización.</strong> Antes de solicitar el Viaje, el Pasajero conoce su valor en pesos chilenos. El valor considera la distancia y el tiempo estimados del trayecto, el día y la hora del Viaje, los peajes de autopista cuando el trayecto los contemple, que se informan en forma destacada, y, en los Viajes desde o hacia el aeropuerto, el regreso del vehículo. Cada Viaje incluye un cargo por uso de la Aplicación, comprendido en el precio total informado.</p>
+<p>4.2. <strong>Ruta.</strong> El trayecto y la ruta efectivos, incluido el uso de autopistas, se acuerdan entre el Pasajero y el Conductor a bordo del vehículo.</p>
+<p>4.3. <strong>Valor final.</strong></p>
+<p>a) Se cobra el valor cotizado cuando el Viaje se realiza conforme a lo estimado.</p>
+<p>b) Dentro y fuera de la ciudad, el valor final puede reajustarse al término del Viaje, según el tiempo y la distancia efectivamente recorridos, cuando el tráfico o las detenciones del vehículo prolongan el Viaje por sobre la duración estimada; el recorrido es sustancialmente más largo que el estimado; o el Pasajero cambia el destino, el punto de recogida o las paradas. El tiempo y la distancia se miden con la ubicación del vehículo durante el Viaje, y toda detención prolongada, incluidas las que pide el Pasajero, se considera tiempo del Viaje. El reajuste por estas causas no puede exceder el límite máximo informado previamente en la Aplicación.</p>
+<p>d) Se agregan, además, la espera que exceda el tiempo contratado o el tiempo sin costo en la recogida, y los peajes de autopistas efectivamente utilizadas no incluidas en la Cotización, conforme a la tarifa vigente y verificados con la ubicación del Viaje.</p>
+<p>c) Si el Pasajero modifica el destino o agrega paradas, se le informa el nuevo valor. Cuando el aumento sea relevante, el cambio requiere su aceptación expresa.</p>
+<p>4.4. <strong>Espera.</strong> La espera en el punto de recogida dispone de un tiempo sin costo. Excedido ese tiempo, se cobra conforme a la tarifa vigente informada en la Aplicación.</p>
+<p>4.5. <strong>Peajes.</strong> Los peajes se cobran aparte del valor del Viaje, según los efectivamente utilizados; el peaje no utilizado no se cobra. El valor informado en la Cotización es aproximado y se ajusta al valor cobrado por la concesionaria. La diferencia conocida después del Viaje se cobra o se restituye en la tarjeta con que el Pasajero pagó. Si pagó en efectivo o por transferencia, la diferencia en su contra no se cobra.</p>
+<p>4.6. <strong>Alta demanda.</strong> En los horarios de mayor demanda, el valor del Viaje puede aumentar. El valor informado antes de solicitar el Viaje ya incluye el aumento y, una vez solicitado, se mantiene.</p>
+<p>4.7. <strong>Formas de pago.</strong> Antes de solicitar el Viaje, el Pasajero elige la forma de pago: tarjeta de crédito o débito, procesada por un proveedor de pagos externo; efectivo; o transferencia al Conductor. Puede cambiarla mientras el Viaje no esté pagado. Si la forma elegida no pudiera completarse, el Pasajero elegirá nuevamente al término del Viaje. En los pagos en cuotas, los intereses los cobra el banco o el emisor.</p>
+<p>4.8. <strong>Agente de cobro.</strong> En los pagos con tarjeta, Rumbo recauda el valor del Viaje por cuenta del Conductor; el pago efectuado a Rumbo se entiende efectuado al Conductor. En los pagos en efectivo o por transferencia, el pago se entiende recibido cuando el Conductor lo confirma. Pagado el Viaje con tarjeta, el Conductor no puede exigir un nuevo pago.</p>
+<p>4.9. <strong>Ayuda con el valor.</strong> Si el Pasajero necesita ayuda con el valor de un Viaje, puede solicitarla en "Ayuda", opción "Necesito ayuda con un viaje". Rumbo revisa el caso y, si corresponde, ajusta el cobro.</p>
+<p>4.10. <strong>Modificación de valores.</strong> Rumbo se reserva el derecho de modificar las tarifas y los valores del uso de la Aplicación, incluidos el cargo por uso y el cargo por cancelación. Los nuevos valores se informan previamente en la Aplicación y se aplican solo a los Viajes solicitados después de su publicación.</p>
+<p>4.11. <strong>Viajes no pagados.</strong> Si un Viaje terminado no se paga, incluido el caso en que quien viaja por otra persona desciende sin pagar (cláusula 3.6), el Conductor lo marca como "No pagó" en la Aplicación al terminar el Viaje, que termina igual, y Rumbo analiza el caso. Si Rumbo confirma la falta de pago, el precio total de ese Viaje, que incluye el cargo por uso de la Aplicación (cláusula 4.1), queda como deuda del Pasajero que lo solicitó, quien es informado en la Aplicación. El Pasajero puede solicitar un nuevo Viaje: al terminarlo, se le cobra el valor de ese Viaje más la deuda pendiente. Si ese Viaje tampoco se paga, la cuenta queda bloqueada para solicitar Viajes hasta que pague al menos una de las dos deudas. El Pasajero también puede pagar la deuda desde "Mi cuenta" con tarjeta; recibido el pago, el caso se cierra. Si la deuda no se paga dentro del mes calendario del Viaje, Rumbo la cubre y, desde ese momento, el Pasajero debe esa suma a Rumbo, que queda subrogado en los derechos del Conductor; el Pasajero consiente en ello al aceptar estos Términos. El Pasajero puede objetar la deuda en "Ayuda", opción "Necesito ayuda con un viaje".</p>
+<p>4.12. <strong>Monto declarado.</strong> En los Viajes pagados en efectivo o por transferencia, el Conductor declara en la Aplicación el monto recibido, y el Pasajero recibe aviso de ese monto. Si es menor que el precio, la diferencia se rige por la cláusula 4.11. Si es mayor, el exceso queda a favor del Pasajero que solicitó el Viaje y se aplica a su próximo Viaje. El Pasajero puede objetar el monto en "Ayuda", opción "Necesito ayuda con un viaje".</p>
+<h4>5. Cancelación y cambio de conductor</h4>
+<p>5.1. El Pasajero puede cancelar el Viaje desde la Aplicación en cualquier momento antes de su inicio con el PIN. Iniciado el Viaje, este termina con el valor que resulte de la cláusula 4.</p>
+<p>5.2. La cancelación es sin costo mientras no haya un Conductor asignado, cualquiera sea el tiempo transcurrido.</p>
+<p>5.3. Con un Conductor asignado, la cancelación es sin costo durante los primeros 3 minutos contados desde la asignación del vehículo. Pasado ese plazo, se cobra un cargo fijo de cancelación, cuyo monto se informa en la Aplicación antes de confirmar la cancelación. El cargo se cobra con la tarjeta registrada, solo cuando el Pasajero eligió pagar con tarjeta. Si el cargo no pudiera cobrarse en ese momento, no se acumula a Viajes siguientes ni impide el uso de la Aplicación.</p>
+<p>5.4. En las Reservas rige la misma regla: la cancelación es sin costo mientras no haya Conductor asignado o dentro de los 3 minutos siguientes a la asignación; pasado ese plazo, se cobra el cargo fijo de cancelación, aunque falte tiempo para la hora reservada.</p>
+<p>5.5. En lugar de cancelar, el Pasajero puede solicitar, sin costo, el cambio de conductor o de vehículo. El cambio mantiene el precio y la hora de la solicitud, y con cada nueva asignación vuelve a correr el plazo de 3 minutos de la cláusula 5.3.</p>
+<h4>6. Datos personales</h4>
+<p>6.1. <strong>Tratamiento.</strong> Los datos que Rumbo registra y sus plazos de conservación se enumeran en las autorizaciones que el Pasajero otorga al registrarse y en la Política de Privacidad. Rumbo trata los datos personales del Pasajero para administrar la cuenta y los Viajes, procesar los pagos, enviar avisos, brindar seguridad y soporte, y cumplir la normativa vigente. La Aplicación registra, además, un identificador anónimo de la instalación con fines estadísticos. Los datos de la tarjeta los procesa el proveedor de pagos; Rumbo conserva solo sus identificadores, los últimos cuatro dígitos y el vencimiento. El tratamiento se funda, según el caso, en la ejecución del contrato, en el consentimiento del Pasajero, en el cumplimiento de obligaciones legales, en el interés legítimo de Rumbo y en la defensa de derechos ante tribunales u órganos públicos. Los datos se comunican a terceros solo cuando lo exija la prestación del servicio, un mandato legal o un requerimiento de autoridad competente.</p>
+<p>6.2. <strong>Ubicación compartida con el Conductor.</strong> La ubicación del Pasajero se comparte en tiempo real con el Conductor desde cinco minutos antes de la hora reservada o, en los Viajes inmediatos, desde que el Conductor se encuentra a cinco minutos o menos del punto de recogida, y hasta que el Viaje finaliza y el Pasajero desciende del vehículo. Se usa solo para el encuentro y el seguimiento del Viaje en curso, y la ubicación compartida se elimina al término o cancelación del Viaje, sin perjuicio del registro de la cláusula 6.7. Antes de la llegada del vehículo al punto de recogida, el Pasajero puede denegar el permiso de ubicación y solicitar igualmente el servicio.</p>
+<p>6.3. <strong>Recorrido del vehículo.</strong> Durante cada Viaje iniciado, Rumbo registra el recorrido del vehículo mediante el GPS del teléfono del Conductor: posiciones con su hora, asociadas al número del Viaje. Con él se miden la distancia, el tiempo y los peajes que conforman el precio, y se usa también para atender las solicitudes de ayuda, resguardar la seguridad y defender derechos ante tribunales u organismos públicos. Se conserva hasta un año desde el término del Viaje, o hasta la conclusión de una solicitud de ayuda, accidente, denuncia o requerimiento de autoridad relacionado con él, y luego se elimina o anonimiza. Si el Pasajero elimina su cuenta, se conserva por el mismo plazo, sin sus datos de contacto. El Pasajero puede solicitar el recorrido de sus Viajes en "Ayuda".</p>
+<p>6.4. <strong>Expediente del viaje.</strong> Por cada Viaje, Rumbo conserva un expediente con la solicitud, sus horas, el precio y los cobros, las cancelaciones y no presentaciones, el recorrido del vehículo, el recorrido del Pasajero, los mensajes del chat del Viaje, las calificaciones con sus motivos y las solicitudes de ayuda. Se conserva hasta un año desde el Viaje, o hasta la conclusión de una solicitud de ayuda, denuncia o requerimiento de autoridad iniciado en ese plazo, y luego se elimina o anonimiza. Se protege contra alteraciones. Los registros de precios, cobros y documentos tributarios se conservan, además, por el plazo que exija la normativa tributaria. Si el Pasajero elimina su cuenta, el expediente se conserva por el mismo plazo, sin sus datos de contacto.</p>
+<p>6.5. <strong>Acceso y entrega a terceros.</strong> A los registros de las cláusulas 6.3, 6.4 y 6.7 accede solo personal autorizado de Rumbo, con registro de cada acceso. Se entregan a terceros únicamente por orden de un tribunal o requerimiento escrito del Ministerio Público, limitados a lo indispensable; el contenido del chat, solo por orden judicial.</p>
+<p>6.6. <strong>Verificación de identidad.</strong> Las imágenes del documento de identidad (cédula de identidad chilena, incluida la de extranjeros emitida en Chile, por ambos lados, con su fecha de vencimiento) y de la fotografía del rostro son datos personales sensibles y se tratan con la autorización expresa del Pasajero, otorgada en la casilla separada, con la finalidad exclusiva de verificar su identidad, para la seguridad de Pasajeros y Conductores, mediante revisión visual por personal autorizado de Rumbo, sin reconocimiento facial automatizado. Se almacenan con acceso restringido y son de uso interno de Rumbo. Las imágenes se eliminan a los 30 días de su carga, y se conserva solo el resultado de la verificación; si no hubieren sido revisadas a los 90 días, se eliminan y la verificación se entiende rechazada. También se eliminan al eliminarse la cuenta, y el Pasajero puede eliminarlas en cualquier momento desde "Mi cuenta". Sin la autorización, o si las imágenes no coinciden con el titular de la cuenta, la cuenta se bloquea.</p>
+<p>6.7. <strong>Recorrido del Pasajero.</strong> Con la autorización expresa otorgada en la misma casilla, Rumbo registra la ubicación del teléfono del Pasajero, con su hora y asociada al número del Viaje, desde que el vehículo llega al punto de recogida hasta que el Pasajero desciende y el Viaje finaliza, como respaldo del servicio y para cotejarla con el recorrido del vehículo. El registro se efectúa solo durante ese lapso y se usa exclusivamente para esa finalidad. Durante ese lapso, la Aplicación requiere el permiso de ubicación del teléfono. El registro forma parte del Expediente del viaje.</p>
+<p>6.8. <strong>Foto de perfil.</strong> Con la autorización expresa otorgada en la misma casilla, una fotografía del rostro del Pasajero se usa como foto de perfil. El Conductor la ve solo después de aceptar el Viaje y hasta su término, con el único fin de reconocer al Pasajero en el punto de encuentro, sin reconocimiento facial automatizado. Se conserva mientras exista la cuenta. Cada cambio de foto queda registrado con la foto anterior, la nueva, su fecha y su motivo, y cada foto reemplazada se conserva hasta un año desde su reemplazo. Rumbo puede rechazar una foto que no muestre con claridad el rostro del titular. El Pasajero, a su vez, ve la foto de perfil del Conductor asignado. Se prohíbe guardar, copiar o difundir la foto de la contraparte o usarla para otro fin.</p>
+<p>6.9. <strong>Revocación.</strong> El Pasajero puede revocar la autorización de las cláusulas 6.6 a 6.8 en cualquier momento desde "Mi cuenta" o "Ayuda". Revocada, cesa el tratamiento, y los registros de su recorrido se eliminan, salvo los necesarios para una solicitud de ayuda, una denuncia o un requerimiento de autoridad en curso. La autorización es requisito para registrarse y solicitar Viajes.</p>
+<p>6.10. <strong>Cotizaciones.</strong> Cada cálculo de un Viaje queda registrado aunque no se solicite: direcciones y coordenadas de origen y destino, ruta, distancia y tiempo estimados, precio calculado e identificador de la instalación, sin nombre ni teléfono. El registro se usa para calcular y verificar precios, corregir errores de direcciones o rutas, mejorar la precisión del servicio y atender las solicitudes de ayuda. Se conserva por 90 días y luego se elimina automáticamente, también en caso de eliminación de la cuenta.</p>
+<p>6.11. <strong>Derechos del titular.</strong> El Pasajero puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, conforme a la ley de protección de datos personales aplicable, desde "Mi cuenta" o por el canal de soporte de la Aplicación.</p>
+<h4>7. Responsabilidad</h4>
+<p>7.1. El Conductor es responsable del estado y la mantención del vehículo, de la vigencia de su documentación, de la contratación de los seguros exigidos por la normativa vigente, entre ellos el Seguro Obligatorio de Accidentes Personales, y del cumplimiento de las normas de tránsito.</p>
+<p>7.2. Rumbo responde por el funcionamiento de la plataforma y por el proceso de cobro, y por aquello que la ley le imponga.</p>
+<p>7.3. Estos Términos se aplican sin perjuicio de los derechos que la ley reconoce al Pasajero en su calidad de consumidor.</p>
+<h4>8. Legislación aplicable y resolución de conflictos</h4>
+<p>8.1. Estos Términos se rigen por la ley chilena.</p>
+<p>8.2. Las controversias pueden someterse previamente a los canales de atención de Rumbo, sin perjuicio del derecho del Pasajero, en su calidad de consumidor, a recurrir ante el juzgado de policía local de su domicilio o del domicilio de Rumbo, conforme a la Ley N° 19.496.</p>
+<h4>9. Otras disposiciones</h4>
+<p>9.1. <strong>Atención al Pasajero.</strong> BTo Innova SpA, RUT 78.533.592-9, domicilio en Ñuñoa, Santiago. Correo: contacto@rumbomovil.cl. Teléfono y WhatsApp: +56 9 2397 1471. La atención es telefónica, por mensajería y en la Aplicación. El Pasajero puede pedir ayuda en "Ayuda", por los medios indicados o al correo señalado.</p>
+<p>9.2. <strong>Notificaciones.</strong> Rumbo notifica al Pasajero a través de la Aplicación.</p>
+<p>9.3. <strong>Normativa sectorial.</strong> Si la Ley N° 21.553 resultare aplicable a la plataforma, estos Términos se entenderán adaptados a sus disposiciones.</p>
+<p>9.4. <strong>Divisibilidad.</strong> Si alguna disposición de estos Términos fuere declarada nula o inaplicable, las restantes mantendrán plena vigencia.</p>
 <!--TYC-PASAJERO-FIN-->
        </div>
        <button type="button" class="btn btn-primario" data-cierra="modalTyc" style="margin-top:12px;">Cerrar</button>
@@ -2130,7 +2182,7 @@
    <div class="modal-opc pagina" id="modalReclamos" hidden role="dialog" aria-labelledby="modalReclamosTit">
      <div class="modal-opc-hoja">
        <div class="pagina-cab"><button type="button" data-cierra="modalReclamos" aria-label="Volver">&#8249;</button><h3 id="modalReclamosTit">Ayuda</h3></div>
-       <div class="menu-hero"><span class="mh-pastilla"><i></i>Te respondemos aquí</span><p class="mh-sub">Escríbenos por un viaje, un pago o tu cuenta.</p></div>
+       <div class="menu-hero"><span class="mh-pastilla"><i></i>Necesito ayuda con un viaje</span><p class="mh-sub">Te respondemos aquí.</p></div>
        <div class="campo" style="margin-bottom:10px;">
          <label class="campo-label" for="reclamoTipoP">Tema</label>
          <select id="reclamoTipoP" style="width:100%;min-height:48px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;background:var(--surface);color:var(--text);font:inherit;">
@@ -2427,6 +2479,23 @@
       <button type="button" id="btnVolverCuenta" aria-label="Volver">&#8249;</button>
       <h2>Mi cuenta</h2>
     </div>
+    <section class="card" id="cardSaldoFavor" hidden>
+      <div class="precio-fila"><span>Saldo a favor</span><b id="saldoFavorMonto"></b></div>
+      <button type="button" class="btn btn-secundario" id="btnAyudaFavor">Ayuda</button>
+    </section>
+    <section class="card" id="cardDeuda" hidden>
+      <div class="precio-fila"><span>Viaje anterior sin pagar</span><b id="deudaCuentaMonto"></b></div>
+      <button type="button" class="btn btn-primario" id="btnPagarDeuda">Pagar deuda</button>
+      <div id="deudaCvvForm" hidden>
+        <label class="campo-label">Código de seguridad de tu <span id="deudaTarjetaTxt"></span></label>
+        <div class="mp-campo" id="mpCvvDeuda"></div>
+        <p class="nota error" id="deudaError" role="alert" style="margin:8px 0 0;"></p>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn btn-chico" id="btnCancelarDeuda">Cancelar</button>
+          <button type="button" class="btn btn-medio" id="btnConfirmarDeuda">Pagar</button>
+        </div>
+      </div>
+    </section>
     <!-- Cuenta del pasajero: se pide UNA sola vez. Después queda la
          sesión guardada y solo se muestra la línea compacta de "sos vos". -->
     <section class="card" id="cardCuenta" data-enter="btnCrearCuenta">
@@ -2434,7 +2503,7 @@
         <svg class="ico ico-sm" aria-hidden="true"><use href="#i-persona"/></svg>
         <span class="card-title">Crea tu cuenta</span>
       </div>
-      <p class="nota" style="margin:0 0 14px;">Una sola vez. Así tu conductor te reconoce en cada viaje.</p>
+      <p class="nota" style="margin:0 0 14px;">Una sola vez.</p>
       <div class="reg-pasos solo-crear" aria-hidden="true"><i class="on"></i><i></i><i></i></div><p class="reg-paso solo-crear">Paso 1 de 3 · Tus datos</p>
       <div class="segmentado" role="group" aria-label="Tipo de acceso" style="margin-bottom:14px;">
         <button class="seg-btn active" id="modoCrear" type="button">Crear cuenta</button>
@@ -2456,10 +2525,13 @@
         <label class="campo-label" for="claveCliente">Clave (mínimo 6 caracteres)</label>
         <input type="password" id="claveCliente" autocomplete="current-password">
       </div>
-      <label class="check-fila solo-crear" style="margin-bottom:16px;">
-        <input type="checkbox" id="chkPolitica">
-        <span>Acepto los <button type="button" class="link-inline" id="verTyc">términos y condiciones</button> y entiendo cómo Rumbo usa mis datos para coordinar mis viajes. <button type="button" class="link-inline" id="verPolitica">Ver cómo usamos tus datos</button></span>
-      </label>
+      <div class="solo-crear aut-bloque">
+        <label class="check-fila"><input type="checkbox" id="chkPolitica"><span id="aut1Intro"></span></label>
+        <div class="aut-texto" id="aut1" tabindex="0"></div>
+        <p class="aut-links"><button type="button" class="link-inline" id="verTyc">Términos y condiciones</button> <button type="button" class="link-inline" id="verPolitica">Ver cómo usamos tus datos</button></p>
+        <label class="check-fila"><input type="checkbox" id="chkTrazo"><span id="aut2Intro"></span></label>
+        <div class="aut-texto" id="aut2" tabindex="0"></div>
+      </div>
       <button class="btn btn-medio" id="btnCrearCuenta" type="button" style="width:100%;">Crear mi cuenta</button>
       <button class="btn btn-medio" id="btnHuellaPasajero" type="button" style="width:100%;margin-top:10px;display:none;">Ingresar con huella</button>
       <p class="nota" id="cuentaMsg" style="margin:10px 2px 0;"></p>
@@ -2476,7 +2548,7 @@
       <div class="campo" style="margin-bottom:12px;">
         <label class="campo-label" for="cuentaNombre">Nombre y apellido</label>
         <input type="text" id="cuentaNombre" autocomplete="name" readonly aria-describedby="cuentaNombreNota">
-        <p class="nota" id="cuentaNombreNota" style="margin:4px 2px 0;">Es el de tu cédula y no se puede cambiar.</p>
+        <p class="nota" id="cuentaNombreNota" style="margin:4px 2px 0;">Según tu cédula.</p>
       </div>
       <div class="campo" style="margin-bottom:12px;">
         <label class="campo-label" for="cuentaTelefono">WhatsApp</label>
@@ -2528,6 +2600,9 @@
         <span class="card-title">Cédula y fotos de tu rostro</span>
       </div>
       <p class="nota" id="identResumen" style="margin:0 0 6px;">Cargando...</p>
+      <label class="check-fila" style="margin:8px 0;"><input type="checkbox" id="chkTrazoCuenta" disabled><span id="aut2IntroCuenta"></span></label>
+      <div class="aut-texto" id="aut2Cuenta" tabindex="0"></div>
+      <p class="nota" id="trazoMsg" style="margin:6px 2px 10px;"></p>
             <div id="identLista"></div>
       <button class="btn btn-peligro" id="btnEliminarFotosIdentidad" type="button" style="margin-top:10px;">Eliminar mis fotos de identidad</button>
       <p class="nota" id="identMsg" style="margin:8px 2px 0;"></p>
@@ -2550,8 +2625,9 @@
 
     <section class="card plegable" id="cardPrivacidad" style="display:none;">
       <div class="card-head" role="button" tabindex="0"><span class="card-title">Tus datos y privacidad</span></div>
-      <p class="nota" style="margin:0 0 14px;">Descarga o borra tus datos. Al borrar se eliminan tu perfil, tu tarjeta guardada, tus mensajes y ubicación, los comprobantes de transferencia, tus fotos de identidad y el nombre y el texto de tus reclamos. De los viajes solo quedan monto, fechas y forma de pago, sin nombre, teléfonos, PIN ni direcciones (obligación tributaria).</p>
+      <p class="nota" style="margin:0 0 14px;">Descarga o borra tus datos.</p>
       <button class="btn btn-medio" id="btnExportarDatos" type="button" style="margin-bottom:10px;">Descargar mis datos</button>
+      <button class="btn btn-medio" id="btnPedirBloqueo" type="button" style="margin-bottom:10px;">Pedir bloqueo de mis datos</button>
       <button class="btn btn-medio" id="btnCerrarSesionPasajero" type="button" style="margin-bottom:10px;">Cerrar sesión</button>
       <p class="by-pie">by BTo Innova soluciones</p>
       <button class="btn btn-peligro" id="btnBorrarCuenta" type="button">Borrar mis datos</button>
@@ -2660,7 +2736,7 @@
 <div class="modal-opc pagina" id="modalMediosPago" hidden role="dialog" aria-labelledby="modalMediosPagoTit">
   <div class="modal-opc-hoja">
     <div class="pagina-cab"><button type="button" data-cierra="modalMediosPago" aria-label="Volver">&#8249;</button><h3 id="modalMediosPagoTit">Medios de pago</h3></div>
-    <div class="menu-hero"><span class="mh-pastilla"><i></i>Tu pago preferido</span><p class="mh-sub">Elige tu pago preferido. Puedes cambiarlo en cada viaje.</p></div>
+    <div class="menu-hero"><span class="mh-pastilla"><i></i>Tu pago preferido</span></div>
     <div class="fp-lista" id="mediosPagoLista">
       <button type="button" class="pago-opcion" data-forma="MERCADOPAGO"><svg class="ico" aria-hidden="true"><use href="#i-tarjeta"/></svg><span class="pago-op-txt"><strong>Tarjeta</strong><small>Crédito o débito</small></span><span class="pago-check" aria-hidden="true"></span></button>
       <button type="button" class="pago-opcion" data-forma="EFECTIVO"><svg class="ico" aria-hidden="true"><use href="#i-billete"/></svg><span class="pago-op-txt"><strong>Efectivo</strong><small>Le pagas al conductor al llegar</small></span><span class="pago-check" aria-hidden="true"></span></button>
@@ -2689,10 +2765,10 @@
           <button type="button" class="btn btn-medio" id="btnGuardarTarjeta">Guardar tarjeta</button>
         </div>
       </div>
-      <p class="nota" style="margin:12px 0 0;">Mercado Pago recibe los datos de tu tarjeta: Rumbo nunca los ve ni los guarda. Pedimos el código de seguridad en cada pago.</p>
+      <p class="nota" style="margin:12px 0 0;">Tu tarjeta la procesa Mercado Pago. Rumbo no guarda sus datos.</p>
     </section>
     <div class="card" id="tarjetaInactiva" style="margin-top:16px;" hidden>
-      <p class="nota" style="margin:0;"><strong>Tarjeta:</strong> al terminar pagas en una página segura de Mercado Pago.</p>
+      <p class="nota" style="margin:0;"><strong>Tarjeta:</strong> al terminar pagas en Mercado Pago.</p>
     </div>
   </div>
 </div>
@@ -3095,7 +3171,7 @@
 
   // Tope de espera: con mala señal una llamada colgada ya no deja "Calculando…"/"Enviando…" eternos (rechaza y cae en el catch).
   // Subidas de archivos y cobros: tope largo (180 s). Cortarlos antes dejaría "error" en pantalla con la operación ya hecha en el servidor.
-  var ACCIONES_LARGAS = { subir_comprobante: 1, pagar_con_tarjeta: 1, guardar_tarjeta: 1 };
+  var ACCIONES_LARGAS = { subir_comprobante: 1, pagar_con_tarjeta: 1, pagar_deuda: 1, guardar_tarjeta: 1 };
   function conTimeout(opciones, accion) {
     opciones = opciones || {};
     if (typeof AbortController === "undefined") return opciones;
@@ -3150,7 +3226,7 @@
   // Versión del texto que se le muestra al pasajero al marcar el
   // checkbox — si el texto cambia, subir este número: así, ante un
   // reclamo, se puede probar QUÉ decía el texto que aceptó (Ley 21.719).
-  var VERSION_POLITICA = "2026-11-27-tyc7.3";   // versión de los T&C y la política que se aceptan al registrarse
+  var VERSION_POLITICA = "2026-12-04-tyc8";   // versión de los T&C y la política que se aceptan al registrarse
 
   // El QR/link de cada conductor trae ?c=<conductor_id>. Se guarda en
   // localStorage para que, si el pasajero cierra y vuelve a abrir sin el
@@ -3483,7 +3559,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 105;
+  var APP_VERSION = 106;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -3567,7 +3643,7 @@
       document.getElementById(id).style.display = hayCuenta ? "block" : "none";
     });
     [].forEach.call(document.querySelectorAll(".ajustes-grupo.solo-sesion"), function (el) { el.style.display = hayCuenta ? "block" : "none"; });
-    if (hayCuenta) { cargarMisViajes(); cargarIdentidad(); iniciarPush(); restaurarViajeActivo(); cargarConductorFrecuente(); }
+    if (hayCuenta) { cargarMisViajes(); cargarIdentidad(); if (typeof refrescarTarjeta === "function") refrescarTarjeta(); iniciarPush(); restaurarViajeActivo(); cargarConductorFrecuente(); }
     var brandSub = document.getElementById("brandSubPasajero");
     // Junto al logo: la plataforma y el saludo (cabe en una línea, también con el encabezado compacto).
     brandSub.textContent = hayCuenta
@@ -3656,6 +3732,7 @@
         paradas: String(v.paradas || "").split("|").map(function (s) { return s.trim(); }).filter(Boolean),
         fecha: v.fecha, hora: v.hora
       };
+      if (v.viajero) viajeActualInfo.para = v.viajero;
       historialChatSilencioso = true;
       ultimoMensajeEn = "";
       mostrarVistaEstado(v.total);
@@ -3827,7 +3904,7 @@
   }
 
   /* ---------- Verifica tu identidad (Mi cuenta): una pantalla por documento (cédula y rostro), el mismo código del conductor ---------- */
-  var DOCS_CONSENTIMIENTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a tratar las imágenes de mi cédula de identidad y fotografías de mi rostro, datos personales sensibles, solo para verificar que soy el titular de la cuenta en el servicio Rumbo, sin usarlas para otros fines. Las revisa personal autorizado de Rumbo; no se usa reconocimiento facial automático. Las imágenes se eliminan dentro de los 30 días siguientes a su revisión y se conserva solo el resultado y su fecha. Puedo pedir que las eliminen antes escribiendo por Ayuda o borrando mi cuenta.";
+  var DOCS_CONSENTIMIENTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a tratar las imágenes de mi cédula de identidad y fotografías de mi rostro, datos personales sensibles, solo para verificar que soy el titular de la cuenta en el servicio Rumbo, sin usarlas para otros fines. Las revisa personal autorizado de Rumbo; no se usa reconocimiento facial automático. Las imágenes se eliminan a los 30 días de su carga, o a los 90 si no hubieren sido revisadas, y se conserva solo el resultado y su fecha. Puedo pedir que las eliminen antes escribiendo por Ayuda o borrando mi cuenta.";
   var DOCS_CONSENTIMIENTO_ANTECEDENTES = "";
   // Foto de perfil (§2.2 de legal/FOTO-PERFIL-2026-11-27.md; plazo decidido por Alberto el 27-nov): autorización SEPARADA de la de verificación.
   var FOTO_PERFIL_TEXTO = "Autorizo a Rumbo, marca y aplicación de BTo Innova SpA (RUT 78.533.592-9), a usar una fotografía de mi rostro como foto de perfil, para que el conductor de cada viaje que solicito pueda reconocerme en el punto de encuentro. El conductor la ve solo después de aceptar el viaje y hasta su término; no la ve antes de aceptarlo. No se usa reconocimiento facial automático ni otra finalidad. Se conserva mientras exista mi cuenta. Si la cambio, Rumbo guarda la anterior y la nueva, con su fecha y el motivo, hasta cinco años desde su reemplazo, para acreditar quién solicitó cada viaje. Puedo revocar esta autorización por Ayuda y reclamos o eliminando mi cuenta.";
@@ -3880,7 +3957,7 @@
     { id: "LICENCIA", zona: "PERSONA", nombre: "Licencia de conducir", tipos: ["LICENCIA_FRENTE", "LICENCIA_REVERSO"], caras: ["Parte de adelante", "Parte de atrás"], marco: "tarjeta",
       ayuda: ["Usa tu licencia vigente, no una copia.", "Ponla dentro del marco, con buena luz y sin reflejos.", "Por atrás está la tabla de clases: que se lea completa.", "Después escribe tu clase y el vencimiento."] },
     { id: "ANTECEDENTES", zona: "PERSONA", nombre: "Certificado de antecedentes", tipos: ["ANTECEDENTES"], caras: [""], marco: "",
-      ayuda: ["Descárgalo gratis en registrocivil.cl, como certificado de antecedentes para fines especiales.", "Te llega en PDF a tu correo. Guárdalo en tu teléfono o computador y elígelo aquí.", "Vale 6 meses. Escribe el folio y el código de verificación como aparecen."] },
+      ayuda: ["Descárgalo sin costo en registrocivil.cl, como certificado de antecedentes para fines especiales.", "Te llega en PDF a tu correo. Guárdalo en tu teléfono o computador y elígelo aquí.", "Vale 6 meses. Escribe el folio y el código de verificación como aparecen."] },
     { id: "ROSTRO", zona: "PERSONA", nombre: "Fotos de tu rostro", tipos: ["SELFIE", "SELFIE_IZQ", "SELFIE_DER"], caras: ["De frente", "Mirando a tu izquierda", "Mirando a tu derecha"], marco: "rostro",
       ayuda: ["Fondo claro y liso, con luz de frente y sin sombras en la cara.", "Sin gorro ni nada sobre la cabeza, y sin lentes oscuros.", "Si usas lentes ópticos, póntelos.", "Te guiamos en cada una de las 3 fotos, sin video."] },
     { id: "PADRON", zona: "VEHICULO", nombre: "Padrón del vehículo", tipos: ["PADRON"], caras: [""], marco: "hoja",
@@ -4205,7 +4282,7 @@
   function pintarIdentidad() {
     var grupos = docsGrupos((docsDatos && docsDatos.documentos) || []), lista = document.getElementById("identLista");
     var listos = grupos.filter(function (g) { return g.estado === "VALIDADO" || g.estado === "POR_VENCER"; }).length;
-    document.getElementById("identResumen").textContent = listos === grupos.length ? "Tu identidad está verificada." : "Verificados: " + listos + " de " + grupos.length + ". Así tu conductor sabe que eres tú.";
+    document.getElementById("identResumen").textContent = listos === grupos.length ? "Tu identidad está verificada." : "Verificados: " + listos + " de " + grupos.length + ".";
     lista.textContent = "";
     grupos.forEach(function (g) {
       var fila = document.createElement("div"); fila.className = "ident-fila";
@@ -4416,7 +4493,7 @@
   // botón "roto". Sin cuenta, el propio handler lo manda a "Mi cuenta" con
   // el mensaje correspondiente (ver más abajo).
   function actualizarBotonPedir() {
-    document.getElementById("btnPedir").disabled = !rutaActual || (identidadExigida && identidadEstado === "EN_REVISION");
+    document.getElementById("btnPedir").disabled = !rutaActual || (identidadExigida && identidadEstado === "EN_REVISION") || (typeof deudaBloquea !== "undefined" && deudaBloquea === true);
   }
 
   // Crear cuenta o "Ya tengo cuenta": mismo formulario, cambian los campos.
@@ -4503,6 +4580,92 @@
   document.getElementById("modoCrear").addEventListener("click", function () { modoCuenta = "crear"; pintarModoCuenta(); });
   document.getElementById("modoIngresar").addEventListener("click", function () { modoCuenta = "ingresar"; pintarModoCuenta(); });
 
+  // Autorización de datos del pasajero en dos casillas (Alberto, 4-dic): texto exacto de legal/ejecutivo/AUTORIZACION-PASAJERO.md.
+  var AUTORIZACION_PASAJERO = {
+    c1Intro: "Acepto los Términos y Condiciones y autorizo a BTo Innova SpA, RUT 78.533.592-9, domiciliada en Ñuñoa, Santiago, responsable de la aplicación Rumbo Móvil, a registrar y tratar mis datos personales conforme a la Política de Privacidad, para crear mi cuenta, gestionar mis viajes y sus pagos, y atender mis solicitudes de ayuda. Los datos y sus plazos son:",
+    c1: ["a) Cuenta: nombre, teléfono, correo electrónico, clave cifrada, identificadores para el envío de avisos, y la fecha y la versión de los términos aceptados. Se conservan mientras exista la cuenta.",
+      "b) Tarjeta: identificadores entregados por el procesador de pagos, últimos cuatro dígitos y vencimiento, sin el número de la tarjeta. Se conservan mientras la tarjeta esté registrada.",
+      "c) Viajes: origen, destino y paradas; fecha y hora; precio, cobros y forma de pago; esperas y cancelaciones; PIN de inicio; calificaciones y comentarios; y nombre y teléfono de la persona que viaja cuando el viaje se solicita para otra persona, a quien puedo enviar el enlace del viaje desde la aplicación.",
+      "d) Ubicación: la ubicación de mi teléfono, compartida con el conductor en los momentos indicados en los Términos y Condiciones; el recorrido del vehículo en cada viaje; y mi recorrido durante el viaje, conforme a la autorización de la casilla 2.",
+      "e) Comunicaciones: mensajes del chat de cada viaje y solicitudes de ayuda.",
+      "f) Cotizaciones: las consultas de precio, con un identificador de la instalación de la aplicación, sin nombre ni teléfono. Se conservan 90 días.",
+      "g) Preferencias y registros: conductor frecuente; quién me invitó a registrarme, si corresponde; y registro de cada acceso a mis datos por personal de Rumbo.",
+      "Los datos de las letras c), d) y e) integran el expediente de cada viaje y se conservan hasta un año desde el viaje, o hasta la conclusión de una solicitud de ayuda, denuncia o requerimiento de autoridad en curso. Los registros de cobros y documentos tributarios se conservan por el plazo que exija la ley. Los datos no se venden ni se ceden con fines comerciales, y solo se entregan a terceros por orden de un tribunal o requerimiento escrito del Ministerio Público; el chat, solo por orden judicial. Puedo ejercer mis derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo desde «Mi cuenta» o «Ayuda»."],
+    c2Intro: "Autorizo expresamente a BTo Innova SpA a tratar las imágenes de mi cédula de identidad chilena, incluida la de extranjeros emitida en Chile, y fotografías de mi rostro, datos personales sensibles, y a registrar mi recorrido durante cada viaje, para verificar mi identidad por la seguridad de pasajeros y conductores, usar mi foto de perfil y respaldar cada viaje. Puedo revocar esta autorización en «Mi cuenta» o «Ayuda». En detalle:",
+    c2: ["a) Verificar mi identidad, mediante revisión visual por personal autorizado, sin reconocimiento facial automatizado. Las imágenes se eliminan a los 30 días de su carga, o a los 90 si no hubieren sido revisadas, y se conserva solo el resultado. Si no autorizo, o si las imágenes no coinciden conmigo, la cuenta se bloquea.",
+      "b) Usar una fotografía de mi rostro como foto de perfil, visible para el conductor solo después de aceptar el viaje y hasta su término. Se conserva mientras exista la cuenta; cada foto reemplazada, hasta un año desde su reemplazo.",
+      "c) Registrar mi recorrido: la ubicación de mi teléfono, con su hora, solo desde que el vehículo llega a buscarme hasta que desciendo y el viaje finaliza, como respaldo del viaje y para cotejarla con el recorrido del vehículo. Forma parte del expediente del viaje y se conserva hasta un año desde el viaje, o hasta la conclusión de una solicitud de ayuda, denuncia o requerimiento de autoridad en curso.",
+      "Puedo revocar esta autorización en cualquier momento desde «Mi cuenta» o «Ayuda». Revocada, cesa el registro, y los registros existentes se eliminan, salvo los necesarios para una solicitud de ayuda, una denuncia o un requerimiento de autoridad en curso. Sin esta autorización no es posible registrarse ni solicitar viajes."]
+  };
+  [["aut1Intro", "c1Intro"], ["aut2Intro", "c2Intro"], ["aut2IntroCuenta", "c2Intro"], ["aut1", "c1"], ["aut2", "c2"], ["aut2Cuenta", "c2"]].forEach(function (par) {
+    var el = document.getElementById(par[0]), v = AUTORIZACION_PASAJERO[par[1]];
+    if (typeof v === "string") { el.textContent = v; return; }
+    el.textContent = ""; v.forEach(function (x) { var p = document.createElement("p"); p.textContent = x; el.appendChild(p); });
+  });
+  // Casilla 2: consentir_trazo con la versión vigente que informa el servidor; retirar siempre se puede.
+  // T&C 4.3 b (tyc8): el límite del reajuste por tráfico se informa antes de pedir; el valor lo manda el servidor.
+  function textoReajusteMaximo(v) { return Number(v) > 0 ? "El valor final puede subir hasta " + fmt(Number(v)) + "." : ""; }
+  var trazoVersion = "", autorizacionOk = null;
+  // Alberto (4-dic): sin la casilla 2, o con la identidad rechazada (cédula y rostro no coinciden), no se piden viajes. Solo el estado y la acción.
+  function estadoBloqueoPasajero(autorizado, identidad) {
+    if (autorizado === false) return { texto: "Autoriza tu identidad para pedir viajes.", accion: "Autorizar" };
+    if (identidad === "RECHAZADO") return { texto: "Vuelve a tomar tus fotos para pedir viajes.", accion: "Tomar fotos" };
+    return null;
+  }
+  function bloqueoPasajero() {
+    var b = estadoBloqueoPasajero(autorizacionOk, identidadEstado), caja = document.getElementById("bloqueoPas");
+    caja.hidden = !b;
+    if (!b) return false;
+    document.getElementById("bloqueoTx").textContent = b.texto; document.getElementById("bloqueoAccion").textContent = b.accion;
+    return true;
+  }
+  document.getElementById("bloqueoAccion").addEventListener("click", function () {
+    if (autorizacionOk === false) {
+      var m = document.querySelector("[data-menu=cuenta]"); if (m) m.click();
+      setTimeout(function () { var c = document.getElementById("cardIdentidad"); c.classList.add("abierto"); c.scrollIntoView({ block: "start" }); }, 300);
+    } else iniciarRegistroGuiado();
+  });
+  // T&C 6.11: bloqueo u oposición se piden por Ayuda (tema ya puesto).
+  document.getElementById("btnPedirBloqueo").addEventListener("click", function () {
+    var m = document.querySelector("[data-menu=reclamos]"); if (m) m.click();
+    document.getElementById("reclamoTipoP").value = "CUENTA";
+    document.getElementById("reclamoTextoP").value = "Pido el bloqueo de mis datos.";
+  });
+  document.getElementById("bloqueoAyuda").addEventListener("click", function () { var m = document.querySelector("[data-menu=reclamos]"); if (m) m.click(); });
+  function autorizarTrazo(si) {
+    var tk = tokenPasajero();
+    if (!si) return apiPost({ accion: "consentir_trazo", pasajero_token: tk, consentimiento: false });
+    var v = trazoVersion ? Promise.resolve(trazoVersion) : apiPost({ accion: "mi_cuenta_pasajero", pasajero_token: tk }).then(function (r) { return (r && r.ok && r.trazo && r.trazo.version_vigente) || ""; });
+    return v.then(function (ver) { return apiPost({ accion: "consentir_trazo", pasajero_token: tk, consentimiento: true, version: ver }); });
+  }
+  function pintarTrazo(tr) {
+    var c = document.getElementById("chkTrazoCuenta");
+    if (!c || !tr) return;
+    trazoVersion = tr.version_vigente || ""; autorizacionOk = trazoVersion ? !!tr.consentido : null; c.checked = !!tr.consentido; c.disabled = !trazoVersion && !tr.consentido;
+  }
+  document.getElementById("chkTrazoCuenta").addEventListener("change", function () {
+    var c = this, msg = document.getElementById("trazoMsg");
+    c.disabled = true; msg.textContent = "";
+    var volver = function (texto) { c.disabled = false; c.checked = !c.checked; msg.textContent = texto; msg.className = "nota error"; };
+    autorizarTrazo(c.checked).then(function (r) {
+      if (!r || !r.ok) { if (r && r.version_vigente) trazoVersion = r.version_vigente; volver((r && r.error) || "No se pudo guardar. Inténtalo de nuevo."); return; }
+      autorizacionOk = c.checked; document.getElementById("bloqueoPas").hidden = true;
+      c.disabled = false; msg.className = "nota"; msg.textContent = c.checked ? "Autorización guardada." : "Autorización retirada.";
+    }).catch(function () { volver(TEXTO_SIN_CONEXION); });
+  });
+
+  // Invitado por un viaje para otra persona: la página del enlace (mismo sitio web) deja su nombre y teléfono para no escribirlos de nuevo.
+  function datosInvitado(crudo) {
+    try { var v = JSON.parse(crudo || "null"); return v && v.nombre ? { nombre: String(v.nombre), telefono: String(v.telefono || "") } : null; } catch (e) { return null; }
+  }
+  (function () {
+    var inv = datosInvitado(leerLocalSeguro("rumbo_invitado"));
+    if (!inv || obtenerSesionPasajero()) return;
+    var n = document.getElementById("nombreCliente"), f = document.getElementById("telefonoCliente");
+    if (!n.value) n.value = inv.nombre;
+    if (!f.value) f.value = inv.telefono;
+  })();
+
   document.getElementById("btnCrearCuenta").addEventListener("click", function () {
     var nombre = document.getElementById("nombreCliente").value.trim();
     var telefono = document.getElementById("telefonoCliente").value.trim();
@@ -4521,6 +4684,7 @@
       msg.textContent = "Acepta los términos para continuar.";
       msg.className = "nota error"; return;
     }
+    if (crear && !document.getElementById("chkTrazo").checked) { msg.textContent = "Marca la segunda autorización para continuar."; msg.className = "nota error"; return; }
     msg.textContent = crear ? "Creando tu cuenta..." : "Ingresando..."; msg.className = "nota";
     apiPost(crear
       ? { accion: "registrar_pasajero", nombre: nombre, telefono: telefono, email: correo, clave: clave, acepta_politica: true, version_politica: VERSION_POLITICA }
@@ -4532,6 +4696,8 @@
         return;
       }
       guardarSesionPasajero(res);
+      borrarLocalSeguro("rumbo_invitado");
+      if (crear) autorizarTrazo(true).catch(function () {});   // si falla, queda sin marcar en «Mi cuenta» para marcarla ahí
       if (crear && res.pasajero) guardarLocalSeguro("rumbo_tyc_ok_" + res.pasajero.pasajero_id, VERSION_POLITICA);   // acaba de aceptar la versión vigente al registrarse
       var gv = leerViajeGuardado();   // lo guardado de OTRA cuenta no se hereda
       if (gv && res.pasajero && gv.pasajero_id !== res.pasajero.pasajero_id) { borrarViajeLocal(); if (pedidoActualId) document.getElementById("btnNuevoPedido").click(); }
@@ -4659,7 +4825,7 @@
   });
 
   document.getElementById("btnBorrarCuenta").addEventListener("click", async function () {
-    if (!(await rbConfirmar("¿Borrar tus datos? No se puede deshacer."))) return;
+    if (!(await rbConfirmar("¿Borrar tus datos? No se puede deshacer.\n\nSe borran tu perfil, tu tarjeta, tus fotos y tus consultas. Los datos de tus viajes se conservan sin tu nombre ni tu contacto, por obligación legal."))) return;
     var clave = await rbPedir("Para confirmar, escribe tu clave:", { clave: true });
     if (!clave) return;
     accionCuenta({ accion: "borrar_cuenta_pasajero", clave: clave }, "privacidadMsg", function () {
@@ -4898,7 +5064,8 @@
     var peajeTotal = peaje * FACTOR_PEAJE;
     // La dinámica multiplica solo el tiempo; todo viaje lleva la tarifa mínima (oferta mínima = mínima × (1 − cargo)), igual que el servidor.
     var time = horas * tarifaH.valorHora * tarifaH.factorDemanda;
-    var total = Math.max(fuel + time + peajeTotal, Math.round(tarifaMinimaDe(tarifas) * (1 - (Number(cargoApp) || 0))));
+    // Mínimo SIN peaje (4-dic-2026, Alberto: «El peaje se cobra aparte, sobre el mínimo.»): igual que totalConMinimo_ del servidor.
+    var total = Math.max(fuel + time, Math.round(tarifaMinimaDe(tarifas) * (1 - (Number(cargoApp) || 0)))) + peajeTotal;
 
     return {
       fueraDeSantiago: fueraDeSantiago, punta: tarifaH.punta, nivel: tarifaH.nivel,
@@ -4950,6 +5117,8 @@
     pie.hidden = true; pie.textContent = "";
     var partesResumen = [textoKm(rutaActual.km), rutaActual.minutos + " min"];
     document.getElementById("precioResumen").textContent = partesResumen.join(" · ") + (idaYVuelta ? " · ida y vuelta" : "");
+    var pr = document.getElementById("precioReajuste"), tr = typeof textoReajusteMaximo === "function" ? textoReajusteMaximo(rutaActual.reajuste_maximo) : "";
+    if (pr) { pr.textContent = tr; pr.hidden = !tr; }
 
     return d;
   }
@@ -5830,6 +5999,7 @@
       return;
     }
     if (!tycPasajeroAlDia()) { document.getElementById("tycNuevo").hidden = false; return; }   // nueva versión de los T&C: sin aceptarla no se pide
+    if (typeof bloqueoPasajero === "function" && bloqueoPasajero()) return;
     if (bloqueoIdentidad()) return;   // Alberto 28-nov: sin carnet y selfie validados no se piden viajes
     if (!rutaActual) {
       pedirTexto.textContent = "Calcula el precio para solicitar.";
@@ -5879,7 +6049,7 @@
     return apiPost({
       accion: "crear_pedido",
       dispositivo: idDispositivo(),
-      tyc_version: VERSION_POLITICA,   // versión de los T&C / contrato de arriendo que acepta al solicitar
+      tyc_version: VERSION_POLITICA,   // versión de los T&C que acepta al solicitar
       cotizacion_id: cotizacionIdActual,
       pasajero_token: sesion.token,
       conductor_id: obtenerConductorId() || "",
@@ -5905,6 +6075,12 @@
         btn.disabled = false;
         return;
       }
+      if (!res.ok && res.bloqueado_deuda) {
+        deudaBloquea = true; pintarAvisoDeuda(); btn.disabled = false; pedirTexto.textContent = ""; pedirTexto.className = "nota";
+        if (await rbConfirmar(res.error || "No puedes pedir viajes hasta pagar una deuda.", { si: "Pagar deuda", no: "Cerrar" })) irAPagarDeuda();
+        return;
+      }
+      if (!res.ok && res.requiere_autorizacion) { autorizacionOk = false; bloqueoPasajero(); btn.disabled = false; return; }
       if (!res.ok && res.requiere_identidad) { identidadEstado = res.identidad || "FALTA"; identidadExigida = true; pedirTexto.textContent = res.error; pedirTexto.className = "nota"; btn.disabled = false; actualizarBotonPedir(); if (identidadEstado !== "EN_REVISION") iniciarRegistroGuiado(); return; }
       if (!res.ok) throw new Error(res.error || "error desconocido");
       if (esParaOtro) guardarContacto(document.getElementById("nombreTercero").value, document.getElementById("telefonoTercero").value.trim());
@@ -5920,7 +6096,8 @@
       document.getElementById("btnCompartirViaje").style.display = tokenSeguimientoActual ? "block" : "none";
       viajeActualInfo = {
         origen: document.getElementById("origen").value.trim(), destino: document.getElementById("destino").value.trim(),
-        paradas: obtenerParadas(), fecha: fechaHoraCotizada.fecha, hora: fechaHoraCotizada.hora
+        paradas: obtenerParadas(), fecha: fechaHoraCotizada.fecha, hora: fechaHoraCotizada.hora,
+        para: esParaOtro ? { nombre: document.getElementById("nombreTercero").value.trim(), telefono: document.getElementById("telefonoTercero").value.trim() } : null
       };
       mostrarVistaEstado(res.total);
       guardarViajeLocal(res.total);
@@ -5958,6 +6135,7 @@
     if (viajeActualInfo && Math.abs(new Date(viajeActualInfo.fecha + "T" + viajeActualInfo.hora + ":00").getTime() - Date.now()) <= 25 * 60 * 1000) cuando = "ahora";
     document.getElementById("estadoDetalle").textContent = "Total " + fmt(totalConfirmado) +
       (cuando ? (cuando === "ahora" ? " · Viaje para ahora" : " · Viaje para " + cuando) : "");
+    pintarBotonCompartir();
     pintarRecorrido();
   }
 
@@ -6358,10 +6536,19 @@
   }
   // Al finalizar con saldo: viaje, saldo y total por separado. null = nada que mostrar.
   function filasFinConSaldo(res) {
-    var saldo = Number(res && res.saldo_pendiente) || 0, viaje = Number(res && res.total) || 0;
-    if (!(saldo > 0)) return null;
-    return { filas: [["Viaje", fmt(viaje)], ["Saldo pendiente por una cancelación", fmt(saldo)], ["Total a pagar", fmt(viaje + saldo)]],
-             nota: "Tenías un saldo pendiente de " + pesosCancelacion(saldo) + " por una cancelación. Se suma a este viaje. No tiene intereses." };
+    var deuda = Number(res && res.deuda_no_pago) || 0, viaje = Number(res && res.total) || 0;
+    var saldo = Math.max(0, (Number(res && res.saldo_pendiente) || 0) - deuda);   // saldo_pendiente ya trae la deuda: aquí solo la cancelación
+    var favor = Number(res && res.saldo_favor_usado) || 0;
+    if (!(saldo > 0) && !(deuda > 0) && !(favor > 0)) return null;
+    var filas = [["Viaje", fmt(viaje)]];
+    if (saldo > 0) filas.push(["Saldo pendiente por una cancelación", fmt(saldo)]);
+    if (deuda > 0) filas.push(["Viaje anterior sin pagar", fmt(deuda)]);
+    if (favor > 0) filas.push(["Saldo a favor", "−" + fmt(favor)]);
+    filas.push(["Total a pagar", fmt(favor > 0 && res.total_con_saldo != null ? Number(res.total_con_saldo) : viaje + saldo + deuda - favor)]);
+    return { filas: filas,
+             nota: deuda > 0 ? "Si no pagas este viaje, no podrás pedir otro hasta pagar una deuda."
+               : !(saldo > 0) ? ""
+               : "Tenías un saldo pendiente de " + pesosCancelacion(saldo) + " por una cancelación. Se suma a este viaje. No tiene intereses." };
   }
   function pintarFinSaldo(res) {
     var d = filasFinConSaldo(res), bloque = document.getElementById("finSaldoBloque");
@@ -6388,6 +6575,77 @@
   new MutationObserver(function () { if (document.getElementById("modalTyc").hidden && tycVerPendiente) { tycVerPendiente = false; if (!tycPasajeroAlDia()) document.getElementById("tycNuevo").hidden = false; } }).observe(document.getElementById("modalTyc"), { attributes: true, attributeFilter: ["hidden"] });
   document.getElementById("tycNuevoAcepto").addEventListener("click", function () { guardarLocalSeguro(clavePolitica(), VERSION_POLITICA); document.getElementById("tycNuevo").hidden = true; document.getElementById("btnPedir").click(); });
   var saldoCuenta = 0;   // mi_cuenta_pasajero.saldo_pendiente: cancelaciones sin cobrar
+  var bloqueoAvisado = false;
+  var deudaCuenta = 0, deudaBloquea = false;   // mi_cuenta_pasajero.deuda_no_pago / deuda_bloquea: viaje sin pagar confirmado
+  function pintarAvisoDeuda() {
+    var el = document.getElementById("avisoDeuda"); if (!el) return;
+    document.getElementById("avisoDeudaMonto").textContent = deudaCuenta > 0 ? pesosCancelacion(deudaCuenta) : "";
+    el.hidden = !(deudaCuenta > 0);
+    document.getElementById("cardDeuda").hidden = !(deudaCuenta > 0);
+    document.getElementById("deudaCuentaMonto").textContent = deudaCuenta > 0 ? pesosCancelacion(deudaCuenta) : "";
+    document.getElementById("btnPagarDeuda").textContent = deudaViajes.length > 1 ? "Pagar " + pesosCancelacion(deudaViajes[0].monto) : "Pagar deuda";
+    document.getElementById("avisoBloqueoDeuda").hidden = !deudaBloquea;
+    if (typeof actualizarBotonPedir === "function") actualizarBotonPedir();
+    if (deudaBloquea && !bloqueoAvisado) {   // se informa al entrar, no solo al cotizar
+      bloqueoAvisado = true;
+      rbConfirmar("No puedes pedir viajes hasta pagar una deuda.", { si: "Pagar deuda", no: "Cerrar" }).then(function (si) { if (si) irAPagarDeuda(); });
+    }
+  }
+  var deudaViajes = [];
+  function irAPagarDeuda() { var m = document.querySelector("[data-menu=cuenta]"); if (m) m.click(); }
+  function cerrarCvvDeuda() { document.getElementById("deudaCvvForm").hidden = true; document.getElementById("btnPagarDeuda").hidden = false; }
+  // Paga con la tarjeta guardada la deuda más antigua (con una basta para volver a pedir): solo se pide el código de seguridad.
+  function pagarDeuda() {
+    if (!tarjetasInfo.activas) { rbConfirmar("El pago con tarjeta no está disponible.", { si: "Ayuda", no: "Cerrar" }).then(function (si) { if (si) abrirAyudaDeuda(); }); return; }
+    if (!tarjetaGuardada) { rbConfirmar("Agrega tu tarjeta para pagar la deuda.", { si: "Agregar tarjeta", no: "Cerrar" }).then(function (si) { if (si) abrirModalOpc("modalMediosPago"); }); return; }
+    document.getElementById("deudaError").textContent = "";
+    document.getElementById("deudaTarjetaTxt").textContent = textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4;
+    document.getElementById("deudaCvvForm").hidden = false; document.getElementById("btnPagarDeuda").hidden = true;
+    montarCamposTarjeta([{ clave: "cvvDeuda", tipo: "securityCode", div: "#mpCvvDeuda", ph: "CVV" }])
+      .catch(function () { document.getElementById("deudaError").textContent = "Revisa tu conexión y reintenta."; });
+  }
+  function confirmarPagoDeuda() {
+    var err = document.getElementById("deudaError"), btn = document.getElementById("btnConfirmarDeuda"), sesion = obtenerSesionPasajero(), v = deudaViajes[0];
+    if (btn.disabled || !mpSdk || !tarjetaGuardada || !sesion || !sesion.token || !v) return;
+    btn.disabled = true; err.className = "nota"; err.textContent = "Procesando el pago…";
+    mpSdk.fields.createCardToken({ cardId: tarjetaGuardada.id }).then(function (t) {
+      return apiPost({ accion: "pagar_deuda", pasajero_token: sesion.token, pedido_id: v.pedido_id, token_cvv: t.id });
+    }).then(function (r) {
+      btn.disabled = false;
+      if (!r || !r.ok) { err.className = "nota error"; err.textContent = (r && r.error) || "No se pudo pagar."; return; }
+      cerrarCvvDeuda();
+      rbAlerta(r.estado === "approved" ? "Pago recibido ✓" : "Tu pago está en revisión.", "ok");
+      refrescarDeuda();
+    }).catch(function (e) { btn.disabled = false; err.className = "nota error"; err.textContent = textoErrorMp(e); });
+  }
+  function refrescarDeuda() {
+    var s = obtenerSesionPasajero(); if (!s || !s.token) return;
+    apiPost({ accion: "mi_cuenta_pasajero", pasajero_token: s.token }).then(function (r) {
+      if (!r || !r.ok) return;
+      deudaCuenta = Number(r.deuda_no_pago) || 0; deudaBloquea = r.deuda_bloquea === true; deudaViajes = r.deuda_viajes || []; pintarAvisoDeuda(); saldoFavor = Number(r.saldo_favor) || 0; pintarSaldoFavor();
+    }).catch(function () {});
+  }
+  document.getElementById("btnPagarDeuda").addEventListener("click", pagarDeuda);
+  document.getElementById("btnCancelarDeuda").addEventListener("click", cerrarCvvDeuda);
+  document.getElementById("btnConfirmarDeuda").addEventListener("click", confirmarPagoDeuda);
+  document.getElementById("btnIrPagarDeuda").addEventListener("click", irAPagarDeuda);
+  // Saldo a favor (pagó de más en mano): se usa en el próximo viaje; si el monto no cuadra, «Ayuda».
+  var saldoFavor = 0;
+  function pintarSaldoFavor() {
+    document.getElementById("cardSaldoFavor").hidden = !(saldoFavor > 0);
+    document.getElementById("saldoFavorMonto").textContent = saldoFavor > 0 ? pesosCancelacion(saldoFavor) : "";
+  }
+  document.getElementById("btnAyudaFavor").addEventListener("click", function () {
+    abrirModalOpc("modalReclamos"); cargarMisReclamosP();
+    document.getElementById("reclamoTipoP").value = "PAGO";
+    document.getElementById("reclamoTextoP").value = "Revisar mi saldo a favor de " + pesosCancelacion(saldoFavor) + ".";
+  });
+  function abrirAyudaDeuda() {
+    abrirModalOpc("modalReclamos"); cargarMisReclamosP();
+    document.getElementById("reclamoTipoP").value = "PAGO";
+    document.getElementById("reclamoTextoP").value = "Tengo un viaje sin pagar" + (deudaCuenta > 0 ? " de " + pesosCancelacion(deudaCuenta) : "") + ".";
+  }
+  document.getElementById("btnAyudaDeuda").addEventListener("click", abrirAyudaDeuda);
   function pintarAvisoSaldo() {
     var el = document.getElementById("avisoSaldo"), n = Number(saldoCuenta);
     document.getElementById("avisoSaldoMonto").textContent = n > 0 ? pesosCancelacion(n) : "";   // fila corta «Saldo pendiente $1.200 pesos»: solo si existe, sin explicación
@@ -6395,12 +6653,10 @@
   }
   function textoCancelacion(ahoraMs, r) {
     if (r && r.conductor === false) return { cobra: false, texto: "Cancelar no tiene costo." };   // sin conductor asignado no se cobra nada nunca
-    if (!r || !isFinite(r.asignadoMs) || !r.asignadoMs) return { cobra: null, texto: "Cancelar no tiene costo si pasaron menos de 3 minutos desde que se asignó tu conductor; después cuesta $1.200 pesos." };
+    if (!r || !isFinite(r.asignadoMs) || !r.asignadoMs) return { cobra: null, texto: "Cancelar puede costar $1.200 pesos." };
     var pasoMin = r.gratisMin;
     if (ahoraMs + (r.desfaseMs || 0) - r.asignadoMs > pasoMin * 60000) {
-      var extra = r.forma === "EFECTIVO" || r.forma === "TRANSFERENCIA" ? " Quedará un saldo pendiente de " + pesosCancelacion(r.costo) + " que se sumará al terminar tu próximo viaje."   // efectivo/transferencia: no se cobra ahora, queda como saldo
-        : r.forma === "MERCADOPAGO" ? " Se cobrará a tu tarjeta." : "";
-      return { cobra: true, texto: "Cancelar cuesta " + pesosCancelacion(r.costo) + " porque pasaron más de " + pasoMin + " minutos desde que se asignó tu conductor." + extra };
+      return { cobra: true, texto: "Cancelar cuesta " + pesosCancelacion(r.costo) + "." };   // solo el monto, sin el porqué (Alberto 29-nov; T&C 7)
     }
     return { cobra: false, texto: "Cancelar no tiene costo." };
   }
@@ -6429,7 +6685,7 @@
       var cobrado = res.cargo_cancelacion !== undefined && res.cargo_cancelacion !== null ? Number(res.cargo_cancelacion) > 0 : cobraAlPedir;   // manda lo que cobró el servidor
       viajeInvalido(false);
       mostrarPestana("cotizar");
-      if (cobrado) rbAlerta("Se cobró la cancelación porque pasaron más de 3 minutos desde que se asignó tu conductor.");
+      if (cobrado) rbAlerta("Se cobró la cancelación: " + pesosCancelacion(Number(res.cargo_cancelacion) || relojCancelacion.costo || 1200) + ".");
       else rbAlerta("Cancelaste tu viaje, sin costo.", "ok");
     }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
@@ -6745,7 +7001,7 @@
   }
   function textoLlegadaEspera(rest, costo) {
     var m = Math.floor(rest / 60), sg = rest % 60;
-    return { linea: "Tu conductor llegó. Tienes 3 minutos; después se cobra " + pesosCancelacion(costo) + ".", cuenta: rest > 0 ? m + ":" + (sg < 10 ? "0" : "") + sg : "Pasaron los 3 minutos" };
+    return { linea: "Tu conductor llegó. Después, " + pesosCancelacion(costo) + ".", cuenta: rest > 0 ? m + ":" + (sg < 10 ? "0" : "") + sg : "Pasaron los 3 minutos" };
   }
   var llegadaCuentaEstado = null;   // { rest0, desde, costo } mientras el conductor espera en el punto de encuentro
   function pintarLlegadaCuenta() {
@@ -6848,10 +7104,10 @@
     if (!(cotizado > 0) || (!(total > cotizado) && !(esperaVal > 0))) { tarjeta.style.display = "none"; return; }   // paga lo informado: el valor ya está arriba
     var ajuste = total - cotizado - esperaVal;
     var filas = [["Tarifa estimada", fmt(cotizado), ""]];
-    if (esperaVal > 0) filas.push(["Espera en la recogida (" + Math.round(esperaMin) + " min, " + esperaGratisMin + " sin costo)", "+ " + fmt(esperaVal), "ajuste"]);
+    if (esperaVal > 0) filas.push(["Espera en la recogida (" + Math.round(esperaMin) + " min)", "+ " + fmt(esperaVal), "ajuste"]);
     if (ajuste > 0) filas.push(["Ajuste por tiempo y distancia reales", "+ " + fmt(ajuste), "ajuste"]);
     filas.push(["Total a pagar", fmt(total), "final"]);
-    var motivos = ajuste > 0 ? motivosDelAumento(res) : ["Tu conductor te esperó " + Math.round(esperaMin) + " min en el punto de recogida; los primeros " + esperaGratisMin + " no se cobran."];
+    var motivos = ajuste > 0 ? motivosDelAumento(res) : ["Espera: " + Math.round(esperaMin) + " min."];
     document.getElementById("motivoDesglose").textContent = motivos.join(" ");
     var cont = document.getElementById("desgloseFinal");
     cont.innerHTML = "";
@@ -6899,12 +7155,19 @@
   }
   // Si el peaje que venía en el valor no se usó y se descontó, el comprobante solo dice el motivo (sin cifras). Lo guarda el servidor en motivo_recalculo.
   function notaPeajeDescontado(res) {
-    return String((res && res.motivo_recalculo) || "").split(",").map(function (x) { return x.trim(); }).indexOf("PEAJE_NO_TOMADO") >= 0 ? "No se cobró el peaje porque no se utilizó." : "";
+    return String((res && res.motivo_recalculo) || "").split(",").map(function (x) { return x.trim(); }).indexOf("PEAJE_NO_TOMADO") >= 0 ? "Sin peaje." : "";
+  }
+  // Con un viaje anterior sin pagar, todo el cierre habla del mismo total (viaje + deuda). Sin deuda, como siempre.
+  function totalDeCierre(res) {
+    var viaje = Number(res && res.total) || 0, deuda = Number(res && res.deuda_no_pago) || 0;
+    if (Number(res && res.saldo_favor_usado) > 0 && res.total_con_saldo != null) return Number(res.total_con_saldo);
+    if (!(deuda > 0)) return viaje;
+    return Number(res.total_con_saldo) || viaje + (Number(res.saldo_pendiente) || 0);
   }
   function mostrarFinDeViaje(res) {
     document.body.classList.add("viaje-terminado");
     document.getElementById("cardFin").style.display = "block";
-    document.getElementById("finTotal").textContent = fmt(Number(res.total) || 0);
+    document.getElementById("finTotal").textContent = fmt(Number(res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total) || 0);
     pintarFinSaldo(res);   // con saldo pendiente por una cancelación: viaje, saldo y total por separado
     var fp = res.forma_pago, pagado = res.estado_pago === "PAGADO";
     document.getElementById("finTitulo").textContent = pagado ? "Viaje finalizado" : "Has llegado a tu destino";
@@ -6983,11 +7246,11 @@
     });
     mostrar("pagoAltTransf", !!opc.transferencia);
     mostrar("pagoMpInfo", sel === "MERCADOPAGO");
-    document.getElementById("pagoMpTit").textContent = "Pagarás " + fmt(res.total) + " con tarjeta";
+    document.getElementById("pagoMpTit").textContent = "Pagarás " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con tarjeta";
     document.getElementById("pagoMpTxt").textContent = "Crédito o débito, también en cuotas. Toca «Pagar».";
     document.getElementById("pagoMpNota").textContent = "El interés de las cuotas lo cobra tu banco, no Rumbo.";
     mostrar("pagoEfectivoInfo", sel === "EFECTIVO");
-    document.getElementById("pagoEfectivoTit").textContent = "Pagarás " + fmt(res.total) + " en efectivo";
+    document.getElementById("pagoEfectivoTit").textContent = "Pagarás " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " en efectivo";
     document.getElementById("pagoEfectivoTxt").textContent = "Entrégaselo a tu conductor; él confirma el pago.";
     var tr = fp === "TRANSFERENCIA" && opc.transferencia;
     mostrar("pagoTransfInfo", !!tr);
@@ -7077,7 +7340,7 @@
     if (res.estado_pago === "PENDIENTE" && res.mp_link && !pagoCambiando) {
       box.className = "estado-box pendiente";
       box.textContent = "Llegaste. Paga tu viaje";
-      btnPagar.textContent = "Pagar " + fmt(res.total) + " con tarjeta";
+      btnPagar.textContent = "Pagar " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con tarjeta";
       btnPagar.href = res.mp_link;
       btnPagar.style.display = "flex";
       nota.style.display = "none";
@@ -7358,6 +7621,8 @@
     });
   }
 
+  // Viaje para otra persona: los mensajes que escribe el tercero desde el enlace se rotulan.
+  function rotuloAutorChat(autor) { return autor === "viajero" ? "Quien viaja" : ""; }
   function pintarMensaje(m, esMio, silencioso) {
     // El mismo mensaje puede llegar dos veces (la respuesta al enviarlo y el
     // sondeo que ya venía en camino): se dibuja una sola.
@@ -7371,6 +7636,8 @@
     var burbuja = document.createElement("div");
     burbuja.className = "chat-burbuja " + (esMio ? "mia" : "suya");
     burbuja.textContent = m.texto;
+    var rotulo = m.autor === "viajero" ? rotuloAutorChat(m.autor) : "";
+    if (rotulo) { var quien = document.createElement("strong"); quien.className = "chat-quien"; quien.textContent = rotulo; burbuja.insertBefore(quien, burbuja.firstChild); }
     var hora = document.createElement("span");
     hora.className = "chat-hora";
     var d = new Date(m.creado_en);
@@ -7773,7 +8040,32 @@ function svgAuto(rumbo, color, tipo) {
   // pasajero: ver seguimientoPublico() en el backend.
   // Compartir el seguimiento: selector del teléfono si existe (navigator.share); en el WebView de la app no existe y el link se copiaba a mano:
   // ahora abre WhatsApp directo con el link ya escrito (wa.me). Solo si eso falla se copia.
+  // Viaje para otra persona (T&C 3.6): el enlace va al WhatsApp de quien viaja, con invitación a registrarse. Sin precios ni pagos.
+  function urlWhatsappViajero(para, link) {
+    var tel = String(para.telefono || "").replace(/\D/g, "");
+    tel = tel.replace(/^0+/, "");
+    if (/^9\d{8}$/.test(tel)) tel = "56" + tel;
+    if (!/^569\d{8}$/.test(tel)) tel = "";   // dudoso: no se adivina el número, se elige el contacto en WhatsApp
+    var nombre = String(para.nombre || "").trim().split(/\s+/)[0];
+    var msg = "Hola " + nombre + ", pedí un viaje para ti en Rumbo. Síguelo aquí: " + link +
+      "\nEl enlace muestra tu PIN de inicio y Rumbo guarda tu teléfono." +
+      "\n\n¿Aún no tienes Rumbo? Regístrate: https://btoinnova.github.io/rumbo-web/";
+    return "https://wa.me/" + tel + "?text=" + encodeURIComponent(msg);
+  }
+  function textoBotonCompartir(para, corto) {
+    var nombre = String((para && para.nombre) || "").trim().split(/\s+/)[0];
+    if (nombre) return "Enviar por WhatsApp";
+    return corto ? "Compartir" : "Compartir mi viaje en vivo";
+  }
+  function pintarBotonCompartir() {
+    var para = viajeActualInfo && viajeActualInfo.para, corto = document.getElementById("btnSegCompartir");
+    document.getElementById("btnCompartirViaje").textContent = textoBotonCompartir(para, false);
+    corto.querySelector("span").textContent = textoBotonCompartir(para, true);
+    corto.setAttribute("aria-label", para ? "Enviar por WhatsApp el enlace del viaje a " + String(para.nombre).split(" ")[0] : "Compartir mi viaje en vivo");
+  }
   function compartirLinkViaje(link) {
+    var para = typeof viajeActualInfo !== "undefined" && viajeActualInfo && viajeActualInfo.para;
+    if (para) { window.open(urlWhatsappViajero(para, link), "_system"); return; }
     var msg = "Sigue mi viaje en vivo con Rumbo:";
     if (navigator.share) {
       navigator.share({ title: "Mi viaje en Rumbo", text: msg, url: link }).catch(function () {});
@@ -7982,7 +8274,7 @@ function svgAuto(rumbo, color, tipo) {
     apiPost({ accion: "mis_reclamos_pasajero", pasajero_token: ses.token }).then(function (res) {
       caja.textContent = "";
       if (!res || !res.ok || !res.reclamos.length) return;
-      var t = document.createElement("div"); t.className = "ajustes-grupo"; t.textContent = "Tus reclamos"; caja.appendChild(t);
+      var t = document.createElement("div"); t.className = "ajustes-grupo"; t.textContent = "Tus consultas"; caja.appendChild(t);
       res.reclamos.forEach(function (r) {
         var d = document.createElement("div"); d.style.cssText = "border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;";
         var a = document.createElement("div"); a.style.cssText = "font-size:12px;color:var(--text-3);"; a.textContent = (r.estado === "RESUELTO" ? "Respondido" : "En revisión") + " · " + new Date(r.creado_en).toLocaleDateString("es-CL", { day: "2-digit", month: "short" });
@@ -8034,6 +8326,8 @@ function svgAuto(rumbo, color, tipo) {
       if (!r || !r.ok) return;
       tarjetasInfo = r.tarjetas || tarjetasInfo; tarjetaGuardada = r.tarjeta || null;
       saldoCuenta = Number(r.saldo_pendiente) || 0; pintarAvisoSaldo();
+      deudaCuenta = Number(r.deuda_no_pago) || 0; deudaBloquea = r.deuda_bloquea === true; deudaViajes = r.deuda_viajes || []; pintarAvisoDeuda(); saldoFavor = Number(r.saldo_favor) || 0; pintarSaldoFavor();
+      pintarTrazo(r.trazo);
       tycServidor = (r.cuenta && r.cuenta.version_politica) || "";
       pintarTarjetaPantalla();
     }).catch(function () {});
@@ -8144,7 +8438,7 @@ function svgAuto(rumbo, color, tipo) {
   function pintarPagoTarjetaGuardada(res) {
     var ver = !!(tarjetasInfo.activas && tarjetaGuardada && res && res.estado_pago === "PENDIENTE" && res.forma_pago === "MERCADOPAGO");
     document.getElementById("pagoGuardada").hidden = !ver;
-    if (ver) { document.getElementById("btnPagarGuardada").textContent = "Pagar " + fmt(res.total) + " con " + textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4; }
+    if (ver) { document.getElementById("btnPagarGuardada").textContent = "Pagar " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con " + textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4; }
   }
   // Medios de pago: la preferencia (la misma que usa la fila de pago al pedir).
   function pintarMediosPago() {

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguimiento de viaje — Rumbo</title>
 <link rel="icon" type="image/png" href="img/favicon-pasajero-192.png?v=70">
 <link rel="apple-touch-icon" href="img/favicon-pasajero-192.png?v=70">
@@ -35,7 +35,7 @@
   header span { font-size: 15px; font-weight: 500; color: #B7C6D2; }
   main { max-width: 480px; margin: 0 auto; padding: 16px; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-  #mapa { width: 100%; height: 320px; border-radius: 8px; background: var(--surface-2); }
+  #mapa { width: 100%; height: 240px; border-radius: 8px; background: var(--surface-2); }
   #cardMapa { padding: 0; overflow: hidden; }
   .estado {
     display: inline-block; padding: 4px 12px; border-radius: 99px;
@@ -60,28 +60,67 @@
   .etapas[hidden], .leyenda[hidden] { display: none; }
   .leyenda b.vuelta { border-top: 4px dotted var(--primary); }
   .nota { font-size: 15px; color: var(--text-3); text-align: center; padding: 24px 8px; }
+  h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  #chatLista p { margin: 0; padding: 8px 0; border-top: 1px dashed var(--border); overflow-wrap: anywhere; }
+  #chatLista:empty { display: none; }
+  #chatForm { display: flex; gap: 8px; margin-top: 8px; }
+  #chatTexto { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+  .boton { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary); color: var(--primary-ink); text-decoration: none; cursor: pointer; }
+  .boton.secundario { background: var(--surface); color: var(--primary); }
+  .boton:disabled { opacity: .55; }
+  #chatRapidos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  #chatRapidos .boton { flex: 1 1 140px; font-size: 15px; }
+  .pin { font-size: 28px; font-weight: 700; letter-spacing: .3em; line-height: 1.2; }
+  .patente { font-size: 24px; font-weight: 700; letter-spacing: .04em; line-height: 1.2; }
+  .pin small { display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+  #cardFin p { margin: 0 0 12px; font-size: 18px; font-weight: 600; text-align: center; }
+  :focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
+  #chatError { margin: 8px 0 0; font-size: 15px; color: var(--danger); }
+  #chatError:empty { display: none; }
   .by { margin: 8px 0 24px; text-align: center; font-size: 14px; color: #4E5A6C; }
 </style>
 </head>
 <body>
   <header><img src="img/rumbo-palabra-minuscula-blanco.png" alt="Rumbo"><span>Seguimiento</span></header>
   <main>
-    <div class="card">
+    <div class="card" id="cardEstado">
       <span class="estado pendiente" id="estado">Cargando...</span>
       <div class="etapas" id="etapas" hidden></div>
+      <div id="cardViaje">
+      <div class="fila" id="filaPin" style="display:none;"><span class="et">PIN</span><span class="val pin"><span id="pin"></span><small>Díselo al conductor al subir.</small></span></div>
       <div class="fila" id="filaEta" style="display:none;"><span class="et">Llegada</span><span class="val" id="eta"></span></div>
       <div class="fila"><span class="et">Salida</span><span class="val" id="origen">—</span></div>
       <div class="fila"><span class="et">Destino</span><span class="val" id="destino">—</span></div>
       <div class="conductor" id="conductorInfo" style="display:none;">
         <div class="fila"><span class="et">Conductor</span><span class="val" id="conductorNombre"></span></div>
+        <div class="fila"><span class="et">Patente</span><span class="val patente" id="conductorPatente"></span></div>
         <div class="fila"><span class="et">Vehículo</span><span class="val" id="conductorAuto"></span></div>
       </div>
+      </div>
+    </div>
+    <!-- Solo en viajes pedidos para otra persona y confirmados: aparece cuando el servidor manda 'chat'. -->
+    <div class="card" id="cardChat" style="display:none;">
+      <h2>Mensaje al conductor</h2>
+      <div id="chatLista" aria-live="polite"></div>
+      <div id="chatRapidos">
+        <button type="button" class="boton secundario" data-rapido="Voy bajando">Voy bajando</button>
+        <button type="button" class="boton secundario" data-rapido="Estoy en el punto de encuentro">Ya estoy en el punto</button>
+      </div>
+      <form id="chatForm">
+        <input type="text" id="chatTexto" maxlength="500" placeholder="Escribe aquí" aria-label="Mensaje al conductor" autocomplete="off">
+        <button type="submit" class="boton" id="chatEnviar">Enviar</button>
+      </form>
+      <p id="chatError" role="alert"></p>
     </div>
     <div class="card" id="cardMapa" style="display:none;">
       <div id="mapa"></div>
       <div class="leyenda" id="leyenda" hidden><span><b></b>Ida</span><span><b class="vuelta"></b>Vuelta</span></div>
     </div>
     <p class="nota" id="notaVacia" style="display:none;">Este link de seguimiento ya no está disponible (el viaje terminó hace tiempo o el link es incorrecto).</p>
+    <div class="card" id="cardFin" style="display:none;">
+      <p>¿Te gustó?</p>
+      <a class="boton" href="https://btoinnova.github.io/rumbo-web/pasajero.html">Pide tu próximo viaje</a>
+    </div>
     <p class="by">by BTo Innova soluciones</p>
   </main>
 
@@ -249,12 +288,73 @@
   function direccionCorta(d) {
     return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
   }
+  var chatPintado = "";
+  function pintarChat(res) {
+    var card = document.getElementById("cardChat");
+    if (!res.ok || !Array.isArray(res.chat)) { card.style.display = "none"; return; }
+    card.style.display = "block";
+    document.getElementById("chatRapidos").style.display = res.viaje_iniciado ? "none" : "flex";
+    var clave = JSON.stringify(res.chat);
+    if (clave === chatPintado) return;
+    chatPintado = clave;
+    var lista = document.getElementById("chatLista");
+    lista.textContent = "";
+    res.chat.forEach(function (m) {
+      var p = document.createElement("p"), quien = document.createElement("strong");
+      quien.textContent = (m.autor === "conductor" ? "Conductor" : m.autor === "viajero" ? "Tú" : "Pasajero") + ": ";
+      p.appendChild(quien); p.appendChild(document.createTextNode(String(m.texto || "")));
+      lista.appendChild(p);
+    });
+  }
+  function enviarChat(texto, boton, campo) {
+    var error = document.getElementById("chatError");
+    if (!texto || boton.disabled) return;
+    boton.disabled = true; error.textContent = "";
+    fetch(API_URL, { method: "POST", body: JSON.stringify({ accion: "seguimiento_mensaje", t: token, texto: texto }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || "no enviado");
+        if (campo) campo.value = "";
+        consultar();
+      })
+      .catch(function () { error.textContent = "No se envió. Intenta de nuevo."; })
+      .then(function () { boton.disabled = false; });
+  }
+  document.getElementById("chatForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var campo = document.getElementById("chatTexto");
+    enviarChat(campo.value.trim(), document.getElementById("chatEnviar"), campo);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rapido]"), function (b) {
+    b.addEventListener("click", function () { enviarChat(b.getAttribute("data-rapido"), b, null); });
+  });
+
+  // PIN de inicio (solo viajes para otra persona; lo manda el servidor): desaparece al iniciar el viaje.
+  function pinVisible(res) {
+    return res.estado === "CONFIRMADO" && !res.viaje_iniciado && /^\d{4}$/.test(String(res.pin || "")) ? String(res.pin) : "";
+  }
+  // Viaje terminado o cancelado: el enlace ya no muestra direcciones, conductor ni mapa.
+  function pintarFin(res) {
+    var terminado = res.estado === "COMPLETADO" || res.estado === "CANCELADO" || res.estado === "SIN_CONDUCTOR";
+    var pin = pinVisible(res);
+    document.getElementById("filaPin").style.display = pin ? "flex" : "none";
+    document.getElementById("pin").textContent = pin;
+    document.getElementById("cardFin").style.display = res.estado === "COMPLETADO" ? "block" : "none";
+    if (terminado) { document.getElementById("cardViaje").style.display = "none"; document.getElementById("cardMapa").style.display = "none"; document.getElementById("etapas").hidden = true; document.getElementById("cardChat").style.display = "none"; }
+    if (res.viajero && res.viajero.nombre) {
+      try { localStorage.setItem("rumbo_invitado", JSON.stringify({ nombre: res.viajero.nombre, telefono: res.viajero.telefono || "" })); } catch (e) { /* sin almacenamiento, se escribe a mano */ }
+    }
+  }
+
   function pintar(res) {
+    pintarChat(res);
     if (!res.ok) {
       document.getElementById("estado").className = "estado error";
       document.getElementById("estado").textContent = "No disponible";
       document.getElementById("notaVacia").style.display = "block";
-      document.querySelector(".card").style.display = "none";
+      document.getElementById("cardEstado").style.display = "none";
+      document.getElementById("cardMapa").style.display = "none";
+      document.getElementById("cardFin").style.display = "none";
       return;
     }
     document.getElementById("origen").textContent = direccionCorta(res.origen) || "—";
@@ -272,17 +372,18 @@
         cuando = dv.toLocaleDateString("es-CL", { weekday: "short", day: "2-digit", month: "2-digit" }) + " " +
           dv.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
       }
-      e = [res.viaje_iniciado ? "En viaje" : agendadoLejos ? "Viaje confirmado para " + cuando : "El conductor va a buscar al pasajero", "confirmado"];
+      var paraQuienViaja = !!res.pin || Array.isArray(res.chat);
+      e = [res.viaje_iniciado ? "En viaje" : agendadoLejos ? "Viaje confirmado para " + cuando : paraQuienViaja ? "Tu conductor va en camino" : "El conductor va a buscar al pasajero", "confirmado"];
     }
     estadoEl.textContent = e[0];
     estadoEl.className = "estado " + e[1];
-    pintarEtapas(res); pintarEta(res);
+    pintarEtapas(res); pintarEta(res); pintarFin(res);
 
     if (res.conductor) {
       document.getElementById("conductorInfo").style.display = "flex";
       document.getElementById("conductorNombre").textContent = primerNombre(res.conductor.nombre);
       var auto = [res.conductor.vehiculo_marca, res.conductor.vehiculo_modelo, res.conductor.vehiculo_color].filter(Boolean).join(" · ");
-      if (res.conductor.vehiculo_patente) auto += (auto ? " — " : "") + res.conductor.vehiculo_patente;
+      document.getElementById("conductorPatente").textContent = res.conductor.vehiculo_patente || "—";
       document.getElementById("conductorAuto").textContent = auto;
     }
 
@@ -308,11 +409,14 @@
     if (res.estado === "COMPLETADO" || res.estado === "SIN_CONDUCTOR" || res.estado === "CANCELADO") clearInterval(sondeo);
   }
 
+  var fallos = 0;
   function consultar() {
     fetch(API_URL + "?accion=seguimiento_publico&t=" + encodeURIComponent(token || ""))
       .then(function (r) { return r.json(); })
-      .then(pintar)
-      .catch(function () { /* reintenta en el próximo sondeo */ });
+      .then(function (res) { fallos = 0; pintar(res); })
+      .catch(function () {   // reintenta en el próximo sondeo
+        if (++fallos >= 3) { var el = document.getElementById("estado"); el.textContent = "Sin conexión. Reintentando"; el.className = "estado error"; document.getElementById("filaEta").style.display = "none"; }
+      });
   }
 
   if (!token) {
