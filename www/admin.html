@@ -25,10 +25,10 @@
   :root {
     --f-dinero: "IBM Plex Sans", "Montserrat", system-ui, sans-serif;   /* cifras y filas del conductor: alinean bien y se leen a 15-16 px */
     --f-texto: Carlito, Calibri, "Montserrat", system-ui, sans-serif;   /* textos largos: ayudas, explicaciones, términos y condiciones */
-    --bg: #F8F9FA; --bg-grad-1: #F8F9FA; --bg-grad-2: #F8F9FA;
+    --bg: #E8EDF0; --bg-grad-1: #E8EDF0; --bg-grad-2: #E8EDF0;
     --surface: #FFFFFF; --surface-2: #F4F6F8;
     --border: #E2E6EA; --border-strong: #C9D0D7;
-    --text: #101828; --text-2: #4A5462; --text-3: #66717D;
+    --text: #101828; --text-2: #4A5462; --text-3: #5C6772;
     /* Naranja de la marca (el del logo, medido en img/logo-carita.png) y su versión oscura para texto sobre claro (contraste AA). */
     --naranja: #EF6D19; --naranja-texto: #C2410C; --naranja-soft: #FFF1E6;
     --primary: #11304A; --primary-hover: #0E2637; --primary-ink: #FFFFFF;
@@ -39,8 +39,8 @@
     --danger: #B3392B; --danger-soft: #FBEDEB;
     --warn: #966A11; --warn-soft: #FBF3DC; --warn-border: #EFD99A;
     --info: #2455A4; --info-soft: #E7EFFB; --info-border: #BDD3F0;
-    --shadow-sm: none;
-    --shadow-md: none;
+    --shadow-sm: 0 2px 4px rgba(17,48,74,.16);
+    --shadow-md: none;   /* las hojas y ventanas llevan su propia sombra; solo las tarjetas (--shadow-sm) se elevan */
     --r-card: 8px; --r-input: 8px; --r-btn: 8px;
     /* Rediseño (maquetas de diseno/apps, etapa 0): tokens NUEVOS, aún sin uso; nada cambia a la vista. Quedan fuera --naranja, --naranja-texto, --r-card y --r-btn de la maqueta porque ya existen arriba con otro valor. */
     --noche: #07182A; --noche-2: #0B2238; --petroleo: #11304A; --petroleo-2: #16405F;
@@ -1132,6 +1132,41 @@
   .tv-info strong { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
   .tv-info span { font-size: 14px; color: var(--text-2); }
   .tv-info[hidden], .tv-navegar[hidden] { display: none; }
+  /* Controles del mapa (12-dic): «N» y «Centrar», a la izquierda (a la derecha va «Navegar»). */
+  .mapa-ctrl { position: fixed; left: 16px; bottom: calc(var(--hoja-vis, 0px) + 12px); z-index: 31; display: flex; flex-direction: column; gap: 10px; }
+  body.con-tarjeta .mapa-ctrl { bottom: calc(var(--tv-h, 120px) + 12px); }
+  .mapa-ctrl-btn { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid #D5DEE5; border-radius: 8px; background: #fff; color: #11304A; box-shadow: 0 2px 4px rgba(10, 34, 54, .18); cursor: pointer; }
+  /* Pop-up de evento y sección «Eventos» del administrador (13-dic) */
+  .evento-pop h2 { margin: 4px 0 2px; font-size: 20px; line-height: 1.2; color: #11304A; }
+  .evento-tipo { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EF6D19; color: #fff; font: 700 14px/1.3 var(--f-dinero, Arial, sans-serif); }
+  .evento-tipo.aviso { background: #11304A; }
+  .evento-quien { margin: 0 0 2px; font: 700 16px/1.3 var(--f-dinero, Arial, sans-serif); color: #11304A; }
+  .evento-lugar, .evento-nota, .evento-aviso { margin: 0 0 10px; font-size: 15px; line-height: 1.35; color: #3A4656; }
+  .evento-aviso { margin: 8px 0 12px; opacity: .85; }
+  .evento-fila { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font: 600 15px/1.3 var(--f-dinero, Arial, sans-serif); color: #11304A; }
+  .evento-fila span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .evento-pag { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; font: 700 15px/1.3 var(--f-dinero, Arial, sans-serif); color: #11304A; }
+  .evento-pag[hidden] { display: none; }
+  .evento-pag .btn { min-height: 44px; padding: 8px 14px; }
+  .evento-bt { display: flex; gap: 10px; }
+  .evento-bt button { flex: 1; min-height: 48px; font-size: 16px; font-weight: 700; border-radius: 12px; }
+  .ev-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin: 0 0 10px; background: var(--surface); }
+  .ev-item strong { display: block; font-size: 16px; color: #11304A; }
+  .ev-item small { display: block; font-size: 15px; color: #3A4656; margin-top: 2px; }
+  .ev-estado { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font: 700 14px/1.4 var(--f-dinero, Arial, sans-serif); background: #E9EEF2; color: #11304A; }
+  .ev-estado.ahora { background: #EF6D19; color: #fff; }
+  .ev-acciones { display: flex; gap: 8px; margin-top: 10px; }
+  .ev-acciones button { flex: 1; min-height: 44px; }
+  .ev-form { display: grid; gap: 10px; padding-bottom: 16px; }
+  .ev-form[hidden] { display: none; }
+  .ev-form input[type="text"], .ev-form input[type="date"], .ev-form input[type="time"], .ev-form select, .ev-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 48px; }
+  .ev-form textarea { min-height: 84px; }
+  .ev-form .horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ev-form .ll { font-size: 15px; color: #3A4656; margin: -4px 0 0; }
+  .mapa-ctrl-btn[hidden] { display: none; }
+  .mapa-ctrl-btn.on { background: #11304A; color: #fff; border-color: #11304A; }
+  .mapa-ctrl-btn svg { width: 24px; height: 24px; }
+  .mapa-ctrl-btn:focus-visible { outline: 3px solid #14B8C4; outline-offset: 2px; }
   .tv-navegar { position: fixed; right: 16px; bottom: calc(var(--tv-h, 120px) + 12px); z-index: 31; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: none; border-radius: 24px; background: var(--primary); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .tv-navegar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   body:not(.con-tarjeta) .tv-navegar { display: none !important; }
@@ -1154,7 +1189,7 @@
   .tv-nopres[hidden] { display: none !important; }
   /* Cobro dentro de la tarjeta de arriba (Alberto, 12-nov-2026): bajo «Por cobrar», 48 px o más y fondo sólido (el del pie se perdía sobre el mapa). */
   .btn.btn-chico.btn-nopago { border-color: var(--danger) !important; color: var(--danger) !important; }
-  .tv-nopago { display: block; width: 100%; margin: 16px 0 0; min-height: 48px; padding: 8px 16px; border: 1.5px solid var(--danger); border-radius: var(--r-btn); background: #fff; color: var(--danger); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .tv-nopago { display: block; width: 100%; margin: 16px 0 0; min-height: 48px; padding: 8px 16px; border: 1.5px solid var(--border); border-radius: var(--r-btn); background: #fff; color: var(--danger); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .tv-nopago[hidden] { display: none; }
   .btn.cobro-listo { margin-top: 12px; }
   .btn.cobro-otro { width: 100%; min-height: 48px; margin-top: 12px; }
@@ -1796,6 +1831,14 @@
   #itinerarioViaje .pedido-card > .ayuda { display: none; }
   /* El aviso del bono vive bajo el encabezado (antes se dibujaba encima del logo) y su texto no se sale. */
   .chip-bono { top: calc(var(--topbar-h, 60px) + 8px); }
+  /* Mapa de calor (13-dic): tarjeta de la zona más solicitada + leyenda; debajo del chip del bono si está a la vista. */
+  .calor-card { position: absolute; left: 10px; right: 10px; top: calc(var(--topbar-h, 60px) + 8px); z-index: 3; box-sizing: border-box; padding: 10px 14px; border-radius: 14px; background: #fff; color: #11304A; box-shadow: 0 2px 8px rgba(10, 34, 54, .28); font: 700 15px/1.3 var(--f-dinero, Arial, sans-serif); cursor: pointer; }
+  .calor-card[hidden] { display: none; }
+  .calor-card strong { display: block; font: 700 15px/1.3 inherit; }
+  .calor-card small { display: block; font: 500 15px/1.3 var(--f-dinero, Arial, sans-serif); color: #3A4656; }
+  .calor-leyenda { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font: 600 15px/1.2 var(--f-dinero, Arial, sans-serif); }
+  .calor-leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .chip-bono:not([hidden]) ~ .calor-card { top: calc(var(--topbar-h, 60px) + 72px); }
   .chip-bono span { overflow-wrap: anywhere; }
   /* Barra del bono de la membresía: progreso animado, puntos tocables por hito (44 px), marcador del monto actual y chip de lo que falta. */
   .mem-pista { position: relative; padding: 14px 10px; }
@@ -2136,6 +2179,62 @@
   .badge-gris { color: #4E5A6C !important; }
   .btn.btn-chico:not(.btn-centrar), .btn.btn-secundario { background: #fff !important; background-image: none !important; border: 1px solid #11304A !important; color: #11304A !important; box-shadow: none !important; }
   .btn.btn-chico:not(.btn-centrar):active, .btn.btn-secundario:active { background: #EEF3F6 !important; }
+  /* SOLIDEZ 11-dic-2026 (Alberto: «Sí, está bien lo de diseño»; un cambio a la vez, pruebas en pruebas/t_solidez.js). Último bloque: manda.
+     Paleta: azul #11304A se queda; turquesa #1B7396 solo en bloques grandes con texto blanco; #0EA5B0 en puntos, chips e íconos chicos. */
+  /* 2 · Oferta de viaje (conductor): la cabecera va en un bloque navy de borde a borde; cifra de 40 px en blanco. */
+  .pe-cab { background: #11304A; margin: -16px -18px 14px; padding: 16px 18px 18px; border-radius: 14px 14px 0 0; }
+  .pe-cab .pe-etiqueta { color: #C9D8E3; font-size: 15px; }
+  body.cond-pantalla:not(.modo-admin) .pe-cab { margin: -20px -20px 14px; padding: 20px 20px 18px; border-radius: 28px 28px 0 0; }
+  body.cond-pantalla:not(.modo-admin) .pe-cab .pe-etiqueta { color: #A04A00; font-size: 15px; }
+  body.cond-pantalla:not(.modo-admin) .pe-barra.poco span { background: #FF8F7E; }   /* último minuto: antes la regla del conductor la dejaba siempre turquesa */
+  body.cond-pantalla:not(.modo-admin) .pe-barra { background: rgba(255, 255, 255, .25); }
+  body.cond-pantalla:not(.modo-admin) .pe-barra span { background: #5FD3DB; }
+  .pe-cab .pe-tiempo { color: #fff; }
+  body.cond-pantalla:not(.modo-admin) .pe-cab .pe-precio, .pe-cab .pe-precio { font-size: 40px; color: #fff; margin: 10px 0 2px; }
+  .pe-cab .pe-cuando, .pe-cab .pe-cuando * { color: #C9D8E3; }
+  .pe-eta { display: none; }   /* repetía «A recoger» (mismos minutos y km) */
+  /* 2 · Tarjeta del viaje del conductor (recoger, en viaje, cobro): la cabecera es un bloque navy de borde a borde. */
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-fila { background: #11304A; margin: -4px -16px 0; padding: 14px 16px; border-radius: 7px 7px 0 0; }
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-et { color: #C9D8E3; }
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-dir { color: #fff; }
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-sub { color: #C9D8E3; }
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-mas { background: rgba(255, 255, 255, .16); color: #fff; }
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago .tv-et { font-size: 24px; font-weight: 700; letter-spacing: 0; color: #fff; }
+  /* 3 · Rótulos en navy, peso 600, 15 px o más. */
+  body.cond-pantalla:not(.modo-admin) .tv-dato { color: #11304A; font-weight: 600; font-size: 16px; }
+  body:not(.sin-estilo) .pe-tramos b { color: #11304A; font-weight: 600; }
+  /* 4 · «A recoger» y «El viaje» con ícono de trazo 1,5 en cuadro tintado de 48 px. */
+  body:not(.sin-estilo) .pe-tramos > div::before { content: ""; flex: none; width: 48px; height: 48px; background: #E6EEF2 center / 24px no-repeat; border-radius: 8px; }
+  body:not(.sin-estilo) .pe-tramos > div { align-items: center; gap: 12px; }
+  body:not(.sin-estilo) .pe-tramos > div b { margin-right: auto; }
+  body:not(.sin-estilo) .pe-tramos > div:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311304A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E"); }
+  body:not(.sin-estilo) .pe-tramos > div:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311304A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+  /* 5 · Botones de 52 px: Rechazar tintado, «Ver detalle» con contorno de 2 px. */
+  body.cond-pantalla:not(.modo-admin) .pe-segundo .btn-danger { background: #E6EEF2; border-color: transparent; color: #11304A; }
+  body.cond-pantalla:not(.modo-admin) .pe-segundo .btn-chico { border-width: 2px !important; }
+  body.cond-pantalla:not(.modo-admin) .tv-act { min-height: 52px; }
+  /* Admin (teléfono): cabecera navy, casos como tarjetas elevadas, rótulos navy y botones de 52 px. */
+  @media (max-width: 899px) {
+    body.modo-admin .adm-pantalla { background: var(--bg); }
+    body.modo-admin .adm-pantalla .ajustes-cab { background: #11304A; margin: -20px -20px 14px; padding: 16px 20px; }
+    body.modo-admin .adm-pantalla .ajustes-cab h2 { font-size: 24px; color: #fff; }
+    body.modo-admin .adm-pantalla .ajustes-cab button { background: rgba(255, 255, 255, .16); color: #fff; }
+  }
+  body:not(.modo-admin) .ajustes-cab { background: #11304A; margin: 0; padding: 16px; border-top: env(safe-area-inset-top, 0px) solid #11304A; min-height: 0; }
+  body:not(.modo-admin) .ajustes-cab h2 { font-size: 24px; color: #fff; }
+  body:not(.modo-admin) .ajustes-cab + :not(:has(.menu-hero)):not(.menu-hero) { margin-top: 14px !important; }
+  body:not(.modo-admin) .ajustes-cab button { background: rgba(255, 255, 255, .16); color: #fff; }
+  /* NARANJA de marca como ACENTO (ver el bloque del pasajero): avisos, cifra clave y línea fina bajo el título. */
+  .pedido-aviso { font-size: 15px; }
+  .pedido-aviso.aviso-atencion { background: var(--naranja-tinte); color: #9A3412; }   /* solo «casos sin revisar»: los rechazos y errores siguen en rojo */
+  body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago .tv-dato b { color: var(--naranja-texto); }
+  .ajustes-cab h2::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--naranja); }
+  .card .card, details.acordeon { box-shadow: none; }   /* sin elevación apilada: el contenedor y la tarjeta que lleva dentro no suman sombra */
+  .cl-item { background: #fff; border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); margin: 0 0 12px; }
+  .cl-fila span { color: #11304A; font-weight: 600; }
+  body.modo-admin .adm-pantalla .btn.btn-chico { min-height: 52px; }
+  body.modo-admin .adm-pantalla .btn.btn-chico:not(.btn-ok):not(.btn-danger):not(.btn-peligro) { border-width: 2px !important; }
+  .cl-acc .btn { min-height: 52px; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2363,8 +2462,17 @@
         <span id="tabMapaTexto">Cargando mapa...</span>
       </div>
       <button class="btn btn-chico btn-centrar" id="tabBtnCentrar" data-tablero="centrar" type="button" hidden>Usar mi ubicación</button>
+      <div class="mapa-ctrl">
+        <button type="button" class="mapa-ctrl-btn on" id="btnMapaCalor" aria-label="Ocultar demanda y eventos" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".35"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".7"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/></svg></button>
+        <button type="button" class="mapa-ctrl-btn" id="btnMapaNorte" aria-label="Norte arriba" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 9h-10z" fill="#EF6D19" stroke="none"/><path d="M8 21V14l8 7v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mapa-ctrl-btn" id="btnMapaCentrar" aria-label="Centrar en el auto" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      </div>
       <!-- Chip del bono: aparece un rato al abrir la app y al terminar un viaje; nunca durante un viaje. -->
       <div class="chip-bono" id="chipBono" role="status" hidden><span id="chipBonoTexto"></span><button type="button" id="chipBonoCerrar" aria-label="Cerrar">×</button></div>
+      <!-- Mapa de calor: zona más solicitada y leyenda de los 4 niveles (solo con demanda y sin viaje). -->
+      <div class="calor-card" id="calorCard" hidden role="button" tabindex="0" aria-label="Ir a la zona más solicitada">
+        <strong id="calorTitulo"></strong><small id="calorDetalle"></small><div class="calor-leyenda" id="calorLeyenda"></div>
+      </div>
       <!-- Navegación dentro de Rumbo: próximo giro arriba, tiempo y distancia restantes abajo. -->
       <div class="nav-banner" id="navBanner" hidden aria-live="polite">
         <span class="nav-flecha" id="navFlecha" aria-hidden="true">↑</span>
@@ -2895,7 +3003,7 @@
     <section class="card"><div class="tyc-cuerpo" tabindex="0">
 <!--TYC-CONDUCTOR-INICIO-->
 <p><strong>Contrato de prestación de servicios de trabajador independiente de plataformas digitales (Ley N° 21.431)</strong></p>
-<p>Versión: 2026-12-04-tyc6.6 · 4 de diciembre de 2026.</p>
+<p>Versión: 2026-12-13-tyc6.7 · 13 de diciembre de 2026.</p>
 <h4>1. Relación contractual</h4>
 <p>1.1. <strong>Partes.</strong> Estos Términos y Condiciones (los "Términos") constituyen el contrato de prestación de servicios de trabajador independiente de plataformas digitales celebrado entre <strong>BTo Innova SpA</strong>, RUT 78.533.592-9, nombre comercial "BTo Innova soluciones", domiciliada en Ñuñoa, Santiago ("Rumbo"), y el Conductor, persona natural cuyos datos de identificación (nombre completo, RUT, teléfono y correo electrónico) constan en su registro en la Aplicación.</p>
 <p>1.2. <strong>Aceptación y contrato escrito.</strong> El Conductor acepta estos Términos en forma electrónica al registrarse y marcar la casilla de aceptación. Rumbo conserva registro de la fecha, la hora y la versión aceptadas. El Conductor queda habilitado para operar solo después de aceptarlos expresamente y de que Rumbo valide los documentos de la cláusula 5. Una copia vigente de este texto permanece siempre visible en la Aplicación, en la sección "Términos y condiciones".</p>
@@ -2914,7 +3022,7 @@
 <p>2.1. <strong>Objeto.</strong> Rumbo es una plataforma tecnológica que conecta a Conductores independientes con Pasajeros que solicitan Viajes, otorga al Conductor una licencia de uso de su software y gestiona el cobro de los Viajes como agente de cobro del Conductor: calcula el valor del Viaje, recauda los pagos con tarjeta por cuenta del Conductor y se los traspasa.</p>
 <p>2.2. <strong>Prestación del Viaje.</strong> Cada Viaje es un servicio que el Conductor presta directamente al Pasajero, en forma independiente y bajo su responsabilidad. El Pasajero lo contrata al solicitarlo y el Conductor se obliga a prestarlo al aceptarlo.</p>
 <p>2.3. <strong>Información previa.</strong> Antes de que el Conductor acepte un Viaje, la Aplicación le informa el origen y el destino, el valor que percibirá o el valor del Viaje, y el medio de pago del Pasajero.</p>
-<p>2.4. <strong>Asignación.</strong> Las solicitudes se ofrecen a los Conductores conectados y disponibles conforme a criterios objetivos, con prioridad para el Conductor al que el Pasajero se vinculó mediante su código QR. Si este no estuviere disponible, el Viaje puede ofrecerse a otro Conductor. Rumbo adopta resguardos razonables para evitar la discriminación arbitraria entre Conductores en la asignación de Viajes y en el cálculo de los honorarios.</p>
+<p>2.4. <strong>Asignación.</strong> Las solicitudes se ofrecen a los Conductores conectados y disponibles conforme a criterios objetivos, con prioridad para el Conductor al que el Pasajero se vinculó mediante su código QR. Si este no estuviere disponible, el Viaje puede ofrecerse a otro Conductor. En las Reservas, el Conductor dispone de 5 minutos desde que se le ofrece la Reserva para aceptarla; si no la acepta, la Reserva queda anulada para él y se ofrece a otro Conductor. Rumbo adopta resguardos razonables para evitar la discriminación arbitraria entre Conductores en la asignación de Viajes y en el cálculo de los honorarios.</p>
 <p>2.5. <strong>Calificaciones.</strong> Los Pasajeros califican al Conductor. Las calificaciones se utilizan para resguardar la calidad del servicio.</p>
 <p>2.6. <strong>Licencia y titularidad.</strong> La licencia de uso es personal, revocable, no exclusiva e intransferible, y rige mientras la cuenta permanezca vigente. Los derechos de propiedad intelectual e industrial sobre Rumbo (código fuente, diseños, marcas, logotipos y textos) pertenecen a BTo Innova SpA o se encuentran licenciados a su favor. Se prohíbe su reproducción, modificación, descompilación o cualquier explotación no autorizada.</p>
 <h4>3. Independencia del Conductor</h4>
@@ -2922,7 +3030,7 @@
 <p>3.2. El Conductor se conecta y desconecta libremente, con la frecuencia y duración que determine, y acepta o rechaza los Viajes que se le ofrezcan. No es sancionado por rechazar Viajes ni por no conectarse.</p>
 <h4>4. Zona geográfica y valor de los viajes</h4>
 <p>4.1. Los Viajes se ofrecen dentro del territorio de Chile, en las zonas informadas en la Aplicación.</p>
-<p>4.2. El valor de cada Viaje se expresa en pesos chilenos y se determina según las siguientes variables: la distancia y el tiempo del trayecto, el día y la hora del Viaje, los peajes, las esperas y los ajustes informados en la Aplicación antes de cada Viaje. Su variación depende únicamente de esas condiciones objetivas.</p>
+<p>4.2. El valor de cada Viaje se expresa en pesos chilenos y se determina según las siguientes variables: la distancia y el tiempo del trayecto, el día y la hora del Viaje, los peajes incluidos en el valor, las esperas y los ajustes informados en la Aplicación antes de cada Viaje. Su variación depende únicamente de esas condiciones objetivas.</p>
 <h4>5. Requisitos y obligaciones del Conductor</h4>
 <p>5.1. <strong>Habilitación.</strong> Para quedar habilitado, el Conductor debe:</p>
 <p>a) acreditar su identidad con su cédula de identidad y una fotografía de su rostro, previa autorización expresa y separada conforme a la cláusula 11.3;</p>
@@ -2946,23 +3054,23 @@
 <p>d) La misma regla rige para las reservas, aunque falte tiempo para la hora reservada.</p>
 <p>e) Si el Pasajero solicita el cambio de conductor, el Conductor reemplazado no recibe compensación ni sanción.</p>
 <p>f) Los montos vigentes se informan en la Aplicación.</p>
-<p>6.6. <strong>Viaje no pagado.</strong> Si quien viaja no paga un Viaje terminado, el Conductor lo marca como "No pagó" en la Aplicación al terminar el Viaje, que termina igual. Rumbo analiza el caso y decide; si el Pasajero paga, el caso se cierra. El Conductor recibe el valor de ese Viaje cuando Rumbo lo recauda del Pasajero y lo ve reflejado en su liquidación. Si la falta de pago se confirma y el valor no se recauda dentro del mes calendario del Viaje, Rumbo paga al Conductor ese valor el último día de ese mes, descontada la Membresía; con ese pago, el Conductor cede a Rumbo su crédito contra el Pasajero, y desde entonces la deuda del Pasajero es con Rumbo. Si el Pasajero paga en efectivo o por transferencia un Viaje posterior, el Conductor de ese Viaje cobra también la deuda informada en la Aplicación, y ese monto se descuenta de su saldo para pagárselo al Conductor del Viaje no pagado o, si Rumbo ya lo pagó, para Rumbo.</p>
-<p>6.7. <strong>Monto recibido.</strong> En los Viajes pagados en efectivo o por transferencia, el Conductor declara en la Aplicación el monto recibido, sea el total, una parte, nada o más del total. La Membresía se calcula solo sobre lo recibido. La diferencia no recibida se rige por la cláusula 6.6. Lo recibido en exceso queda a favor del Pasajero que solicitó el Viaje, para su próximo Viaje, y se descuenta de los pagos con tarjeta del Conductor; si no los tiene, queda como deuda en su saldo.</p>
+<p>6.6. <strong>Viaje no pagado.</strong> Al terminar el Viaje, el Conductor registra el monto recibido (cláusula 6.7). El Viaje termina igual. Lo que falta del valor del Viaje queda como no pagado. Rumbo analiza el caso y decide. Si el Pasajero paga, el caso se cierra. El Conductor recibe lo no pagado cuando Rumbo lo recauda del Pasajero, y lo ve reflejado en su liquidación. Si la falta de pago se confirma y no se recauda dentro del mes calendario del Viaje, Rumbo paga al Conductor ese valor el último día de ese mes, descontada la Membresía. Con ese pago, el Conductor cede a Rumbo su crédito contra el Pasajero, y la deuda pasa a ser con Rumbo. Si el Pasajero paga en efectivo o por transferencia un Viaje posterior, el Conductor de ese Viaje cobra también la deuda informada en la Aplicación. Ese monto se descuenta de su saldo para pagárselo al Conductor del Viaje no pagado o, si Rumbo ya lo pagó, a Rumbo.</p>
+<p>6.7. <strong>Monto recibido.</strong> En los Viajes pagados en efectivo o por transferencia, el Conductor declara en la Aplicación el monto recibido: el total, una parte, nada o más del total. Si es igual al valor del Viaje, el Viaje queda pagado. La Membresía se calcula solo sobre lo recibido. La diferencia no recibida se rige por la cláusula 6.6. Lo recibido en exceso queda como saldo a favor del Pasajero que solicitó el Viaje, sin intereses ni reajuste, y se descuenta de su próximo Viaje. Rumbo descuenta ese exceso de los pagos con tarjeta del Conductor; si no los tiene, queda como deuda en su saldo.</p>
 <h4>7. Honorarios y tributación</h4>
 <p>7.1. <strong>Honorarios.</strong> Los ingresos del Conductor corresponden a lo cobrado por los Viajes que realiza, según el tiempo y la distancia recorridos, por los servicios que presta, y se le pagan como honorarios. El monto que percibe por cada Viaje, en pesos chilenos, se informa en la Aplicación.</p>
 <p>7.2. <strong>Boleta.</strong> Conforme a la Resolución Exenta SII N° 132 de 2023, el Conductor no emite boletas de honorarios por los servicios prestados mediante Rumbo. Rumbo emite cada mes, hasta el día 5, una boleta de prestación de servicios de terceros electrónica a nombre del Conductor por los honorarios del mes anterior, con la leyenda "Servicio según Ley N° 21.431".</p>
 <p>7.3. <strong>Retención.</strong> Rumbo retiene el impuesto según la tasa vigente del artículo 74 N° 2 de la Ley sobre Impuesto a la Renta, lo declara y lo entera en el Servicio de Impuestos Internos, y paga al Conductor el monto líquido. La boleta y el detalle de la retención quedan a disposición del Conductor. Lo retenido se imputa a sus impuestos y cotizaciones en la Operación Renta.</p>
 <p>7.4. <strong>Honorario mínimo.</strong> Los honorarios por cada hora de servicio efectivamente realizado (cláusula 1.5 e) no son inferiores al valor mínimo por hora que fija el artículo 152 quáter Y del Código del Trabajo. Rumbo lo verifica por cada mes calendario: suma por minutos el tiempo de los Viajes completados en el mes, sin contar dos veces el tiempo en que se superpongan, y lo compara con los honorarios devengados por esos Viajes. Si no alcanzan el mínimo, Rumbo abona la diferencia a favor del Conductor en su liquidación. Los Viajes cuyo tiempo no pueda medirse se revisan y regularizan antes de cerrar el cálculo del mes. El tiempo en que el Conductor está conectado sin un Viaje aceptado no se cuenta. El Conductor puede solicitar por "Ayuda" el detalle de las horas y del cálculo de cada mes.</p>
 <h4>8. Membresía y cargo por uso</h4>
-<p>8.1. <strong>Modalidad porcentual.</strong> El Conductor paga a Rumbo una Membresía equivalente al porcentaje informado en la Aplicación sobre lo que recibe por cada Viaje, peajes incluidos, con el tope por mes calendario, IVA incluido, informado en la Aplicación. Alcanzado el tope, no se cobra Membresía por el resto del mes. Si no se alcanza, se paga únicamente lo acumulado, sin generarse deuda por inactividad. La Membresía se calcula una sola vez por cada Viaje y se descuenta de los cobros con tarjeta o se adeuda conforme a la cláusula 9. Si el Conductor no recibe el valor de un Viaje, por cualquier motivo, no se le descuenta Membresía por ese Viaje; se descuenta cuando se recaude el pago o Rumbo lo pague conforme a la cláusula 6.6, con aviso en la Aplicación. Si después el pago se devuelve o es objeto de un contracargo, Rumbo restituye al Conductor la Membresía descontada por ese Viaje.</p>
-<p>8.2. <strong>Modalidad de pago único.</strong> En lugar de la modalidad porcentual, el Conductor puede pagar una Membresía única por el valor informado en la Aplicación, IVA incluido, que cubre 30 días corridos desde el pago, sin cobro por Viaje durante ese período. Lo pagado no se restituye. El cambio de modalidad se solicita desde el perfil del Conductor: si no tiene Viajes en el período en curso, rige de inmediato; si los tiene, desde el período siguiente. Sin un período pagado vigente, se aplica la modalidad porcentual. Si la cuenta se suspende durante el período, se cobra solo la parte correspondiente a los días transcurridos, y el saldo queda como crédito para el pago de Membresías y cargos, sin liquidarse en dinero.</p>
-<p>8.3. <strong>Peajes.</strong> Los peajes se rectifican contra comprobante. El Conductor presenta al menos una vez al mes el estado de cuenta de su dispositivo de peaje para cruzarlo con sus Viajes, y las diferencias se ajustan a su favor o en su contra.</p>
+<p>8.1. <strong>Modalidad porcentual.</strong> El Conductor paga a Rumbo una Membresía equivalente al porcentaje informado en la Aplicación sobre lo que recibe por cada Viaje, peajes incluidos, con el tope por mes calendario, IVA incluido, informado en la Aplicación. Alcanzado el tope, no se cobra Membresía por el resto del mes. Si no se alcanza, se paga únicamente lo acumulado, sin generarse deuda por inactividad. La Membresía se calcula una sola vez por cada Viaje y se descuenta de los cobros con tarjeta o se adeuda conforme a la cláusula 9. Si el Conductor no recibe el valor de un Viaje, por cualquier motivo, no se le descuenta Membresía por ese Viaje. Se descuenta cuando se recaude el pago o Rumbo lo pague conforme a la cláusula 6.6, con aviso en la Aplicación. Si después el pago se devuelve o es objeto de un contracargo, Rumbo restituye al Conductor la Membresía descontada por ese Viaje.</p>
+<p>8.2. <strong>Modalidad de pago único.</strong> En lugar de la modalidad porcentual, el Conductor puede pagar una Membresía única por el valor informado en la Aplicación, IVA incluido, que cubre 30 días corridos desde el pago, sin cobro por Viaje durante ese período. Lo pagado no se restituye. El cambio de modalidad se solicita desde el perfil del Conductor. Si no tiene Viajes en el período en curso, rige de inmediato; si los tiene, desde el período siguiente. Sin un período pagado vigente, se aplica la modalidad porcentual. Si la cuenta se suspende durante el período, se cobra solo la parte correspondiente a los días transcurridos. El saldo queda como crédito para el pago de Membresías y cargos, sin liquidarse en dinero.</p>
+<p>8.3. <strong>Peajes.</strong> Los peajes del recorrido van incluidos en el valor del Viaje informado al Pasajero, y el Conductor no los cobra por separado. El peaje efectivamente usado reemplaza al informado al terminar el Viaje (cláusula 4.5 de los Términos del Pasajero), y el Conductor lo percibe como parte del valor del Viaje. Los peajes se rectifican contra comprobante. El Conductor presenta al menos una vez al mes el estado de cuenta de su dispositivo de peaje para cruzarlo con sus Viajes, y las diferencias se ajustan a su favor o en su contra.</p>
 <p>8.4. <strong>Consulta.</strong> El acumulado y el saldo pueden consultarse en "Mi dinero".</p>
-<p>8.5. <strong>Bonos, promociones e incentivos.</strong> Rumbo puede, a su sola discreción y en cualquier momento, ofrecer, modificar, suspender o poner término a bonos, promociones, incentivos u otros beneficios para los Conductores, en forma general o para grupos determinados. Cada uno se informa en la Aplicación con su monto, condiciones y vigencia; rige solo desde su publicación y por el período indicado; y no forma parte de la retribución pactada ni genera derecho adquirido ni expectativa de continuidad. Lo devengado conforme a las condiciones informadas se paga. Estos beneficios no alteran la Membresía.</p>
-<p>8.6. <strong>Cargo por uso de la Aplicación.</strong> El precio del Viaje incluye un cargo por uso de la Aplicación, que pertenece a Rumbo y no forma parte del ingreso del Conductor. En los Viajes pagados en efectivo o por transferencia, el Conductor percibe el monto pagado (cláusula 6.7) y adeuda a Rumbo la Membresía y dicho cargo; en los pagados con tarjeta, Rumbo retiene el cargo al recaudar. En un Viaje no pagado (cláusula 6.6), el Conductor no adeuda dicho cargo; Rumbo lo cobra al Pasajero cuando se recupere el pago.</p>
+<p>8.5. <strong>Bonos, promociones e incentivos.</strong> Rumbo puede, a su sola discreción y en cualquier momento, ofrecer, modificar, suspender o poner término a bonos, promociones, incentivos u otros beneficios para los Conductores, en forma general o para grupos determinados. Cada uno se informa en la Aplicación con su monto, condiciones y vigencia, y rige solo desde su publicación y por el período indicado. Cada uno no forma parte de la retribución pactada ni genera derecho adquirido ni expectativa de continuidad. Lo devengado conforme a las condiciones informadas se paga. Estos beneficios no alteran la Membresía.</p>
+<p>8.6. <strong>Cargo por uso de la Aplicación.</strong> El precio del Viaje incluye un cargo por uso de la Aplicación, que pertenece a Rumbo y no forma parte del ingreso del Conductor. En los Viajes pagados en efectivo o por transferencia, el Conductor percibe el monto pagado (cláusula 6.7) y adeuda a Rumbo la Membresía y dicho cargo. En los pagados con tarjeta, Rumbo retiene el cargo al recaudar. En un Viaje no pagado (cláusula 6.6), el Conductor no adeuda dicho cargo. Rumbo lo cobra al Pasajero cuando se recupere el pago.</p>
 <h4>9. Pagos y liquidación</h4>
 <p>9.1. Los pagos con tarjeta se procesan a través de Mercado Pago e ingresan a la cuenta de Rumbo. Rumbo calcula el saldo del Conductor y se lo transfiere semanalmente a la cuenta bancaria registrada en "Mi dinero".</p>
-<p>9.2. El saldo corresponde a lo cobrado con tarjeta, más las compensaciones por cancelación cobradas, menos la Membresía, menos lo adeudado por Viajes pagados en efectivo o por transferencia, más lo que Rumbo pague por Viajes no pagados (cláusula 6.6), y menos lo ya transferido. Lo que el Conductor recibe en efectivo o por transferencia es un adelanto de su liquidación semanal. El saldo negativo se descuenta de los cobros con tarjeta siguientes.</p>
+<p>9.2. <strong>Saldo.</strong> El saldo corresponde a lo cobrado con tarjeta, más las compensaciones por cancelación cobradas, menos la Membresía, menos lo adeudado por Viajes pagados en efectivo o por transferencia, más lo que Rumbo pague por Viajes no pagados (cláusula 6.6), y menos lo ya transferido. Lo que el Conductor recibe en efectivo o por transferencia es un adelanto de su liquidación semanal. El saldo negativo se descuenta de los cobros con tarjeta siguientes.</p>
 <p>9.3. El Conductor responde de que los datos bancarios registrados le pertenezcan y sean correctos. Rumbo puede solicitar la confirmación de todo cambio de cuenta y retener o diferir una liquidación si detecta datos alterados, una solicitud de ayuda pendiente sobre el Viaje, una devolución o un contracargo, hasta su aclaración. La alteración de los registros es causal de suspensión.</p>
 <h4>10. Conexión, desconexión y seguridad</h4>
 <p>10.1. Rumbo aplica los siguientes criterios de seguridad: el PIN de inicio de cada Viaje; el aviso de cada Viaje con su origen y destino antes de su aceptación; y un límite de horas de conducción continua con la Aplicación conectada.</p>
@@ -3070,10 +3178,12 @@
      para responder y dos botones grandes, para decidir sin buscar nada mientras se maneja. -->
 <div class="pedido-emergente solo-conductor" id="pedidoEmergente" hidden role="alertdialog" aria-live="assertive" aria-labelledby="peTitulo">
   <div class="pe-hoja">
+    <div class="pe-cab">
     <div class="pe-cuenta"><div class="pe-barra"><span id="peBarra"></span></div><div class="pe-tiempo" id="peTiempo">5:00</div></div>
     <div class="pe-etiqueta" id="peTitulo">Pedido nuevo</div>
     <div class="pe-precio" id="pePrecio">$0</div>
     <div class="pe-cuando" id="peCuando"></div>
+    </div>
     <div class="pe-ruta">
       <div class="pe-linea"><span class="pe-pto pe-pto-o"></span><span id="peOrigen"></span></div>
       <div class="pe-linea"><span class="pe-pto pe-pto-d"></span><span id="peDestino"></span></div>
@@ -3107,6 +3217,7 @@
   <button type="button" class="menu-lateral-item solo-red" data-adm="reclamos">Reclamos<span class="menu-punto" id="puntoItemReclamos" hidden></span></button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="pedidos">Registro de pedidos</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="rutas">Rutas de viajes</button>
+  <button type="button" class="menu-lateral-item solo-red" data-adm="eventos">Eventos</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="bajas">Bajas de cartera</button>
   <button type="button" class="menu-lateral-item solo-red" data-adm="nopago">Casos de no pago</button>
   <div class="menu-lateral-seccion solo-red">Dinero</div>
@@ -3281,7 +3392,7 @@
 <!-- Nueva versión de los T&C del conductor (12-nov-2026, abogado): sin aceptarla no se conecta. -->
 <div class="rb-pop tyc-nuevo solo-conductor" id="tycNuevoCond" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoCondTx">
   <div class="rb-pop-caja">
-    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-12-04-tyc6.6). Cambios principales: nuevo orden y redacción; puedes pagar la membresía en un pago único (cláusula 8.2); «Ayuda» es el canal oficial de atención (cláusula 13); el recorrido y el expediente de cada viaje se conservan hasta un año (capítulo 11); cada mes verificamos el honorario mínimo legal por hora de servicio y abonamos la diferencia si corresponde (cláusulas 1.5 e y 7.4); puedes marcar un viaje como «No pagó» y no se te descuenta la membresía de ese viaje hasta que se recaude el pago (cláusulas 6.6 y 8.1). Para seguir conectándote debes leerlos y aceptarlos.</p>
+    <p id="tycNuevoCondTx">Actualizamos los Términos y Condiciones del Conductor (versión 2026-12-13-tyc6.7). Cambios principales: el valor del viaje puede cambiar por motivos que se informan al pasajero; los peajes van incluidos en el valor. Para seguir conectándote debes leerlos y aceptarlos.</p>
     <div class="tyc-nuevo-texto" id="tycNuevoCondTexto" hidden></div>
     <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoCondVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoCondAcepto">Acepto</button></div>
   </div>
@@ -3345,12 +3456,26 @@
     <p class="cobro-que" id="cobroQue"></p>
     <p class="cobro-nota" id="cobroNota"></p>
     <div class="cobro-neto" id="cobroNeto"></div>
-    <button type="button" class="btn btn-secundario cobro-otro" id="btnCobroOtro" hidden>Recibí otro monto</button>
+    <button type="button" class="btn btn-secundario cobro-otro" id="btnCobroOtro" hidden>Otro monto</button>
     <button type="button" class="tv-nopago" id="btnCobroNoPago" hidden>No pagó</button>
     <button class="btn btn-ok cobro-listo" id="btnCobroListo" type="button">Listo</button>
   </div>
 </div>
 
+<!-- Pop-up de un evento con bandera en el mapa (conductor y administrador). -->
+<div class="modal-fondo" id="modalEvento" hidden role="dialog" aria-labelledby="eventoNombre">
+  <div class="modal-hoja evento-pop">
+    <span class="evento-tipo" id="eventoTipo"></span>
+    <h2 id="eventoNombre"></h2>
+    <p class="evento-quien" id="eventoQuien" hidden></p>
+    <p class="evento-lugar" id="eventoLugar"></p>
+    <div id="eventoFilas"></div>
+    <p class="evento-nota" id="eventoNota" hidden></p>
+    <div class="evento-pag" id="eventoPag" hidden><span id="eventoPagTxt"></span><button type="button" class="btn btn-suave" id="eventoSig">Siguiente evento</button></div>
+    <p class="evento-aviso">Horarios referenciales. No garantiza viajes ni ingresos.</p>
+    <div class="evento-bt"><button type="button" class="btn btn-ok" id="eventoIr">Ir al lugar</button><button type="button" class="btn btn-suave" id="eventoCerrar">Cerrar</button></div>
+  </div>
+</div>
 <div class="modal-fondo" id="modalCierre" hidden>
   <div class="modal-hoja">
     <h2 style="margin:0 0 12px;font-size:19px;">Finalizar viaje</h2>
@@ -3499,7 +3624,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 102;
+  var APP_VERSION = 103;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4077,7 +4202,7 @@
   document.getElementById("btnVolverIngreso").addEventListener("click", function () { mostrarRegistro(false); });
 
   // Versión de los T&C del conductor que se aceptan al registrarse (ver legal/tyc-conductor.md).
-  var VERSION_TYC_CONDUCTOR = "2026-12-04-tyc6.6";
+  var VERSION_TYC_CONDUCTOR = "2026-12-13-tyc6.7";
   // Nueva aceptación (abogado, 12-nov-2026): sin aceptar la versión vigente el conductor no se conecta. Se guarda en el teléfono (por cuenta, con try/catch) y se manda al servidor al conectar.
   function tycConductorAlDia(aceptada, version) { return !!version && aceptada === version; }
   function claveTycConductor() { var s = obtenerSesion(); return "rumbo_tyc_cond_ok_" + ((s && s.conductor && s.conductor.conductor_id) || ""); }
@@ -4295,7 +4420,7 @@
      (antes era una lista larga de acordeones). Se arman moviendo los bloques que ya existen en
      Ajustes (mismos id y mismos manejadores: no se duplica nada); el conductor sigue igual.
      --------------------------------------------------------------- */
-  var PANTALLAS_ADMIN = { ganancias: "Ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", vehiculos: "Vehículos compartidos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", nopago: "Casos de no pago", rutas: "Rutas de viajes", rutadet: "Ruta del viaje" };
+  var PANTALLAS_ADMIN = { ganancias: "Ganancias", semana: "Resumen semanal", solicitudes: "Solicitudes de reserva", reservas: "Reservas", viajes: "Historial de viajes", viaje: "Detalle del viaje", documentos: "Documentos", vehiculos: "Vehículos compartidos", notificaciones: "Mensajes", publicar: "Publicar noticia", leer: "Mensaje", conductores: "Conductores", pagos: "Historial de pagos", liquidaciones: "Liquidaciones", mp: "Mercado Pago de la empresa", reclamos: "Reclamos", pedidos: "Registro de pedidos", tarifas: "Tarifas de la red", cuenta: "Mi cuenta", clientes: "Mis clientes", bajas: "Bajas de cartera", nopago: "Casos de no pago", rutas: "Rutas de viajes", rutadet: "Ruta del viaje", eventos: "Eventos" };
   function crearPantallaAdmin(id) {
     var p = document.createElement("section");
     p.className = "adm-pantalla"; p.id = "adm-" + id; p.hidden = true;
@@ -5293,6 +5418,7 @@
     if ((id === "clientes" || id === "bajas" || id === "nopago" || id === "rutas" || id === "rutadet") && !document.getElementById("adm-" + id)) armarPantallaCartera(id);
     if (id === "notificaciones" && !document.getElementById("adm-" + id)) armarPantallaNotificaciones();
     if (id === "publicar" && MODO === "admin" && !document.getElementById("adm-" + id)) armarPantallaPublicar();
+    if (id === "eventos" && MODO === "admin" && !document.getElementById("adm-" + id)) armarPantallaEventos();
     if (id === "ganancias" && !document.getElementById("adm-" + id)) {
       var pg = crearPantallaAdmin("ganancias");
       var seg = document.createElement("div"); seg.id = "ganSeg"; seg.className = "hist-seg gan-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Periodo");
@@ -5351,6 +5477,7 @@
     else if (id === "bajas") cargarBajasAdmin();
     else if (id === "nopago") cargarNoPagoAdmin();
     else if (id === "rutas") cargarRutasAdmin();
+    else if (id === "eventos") cargarEventosAdmin();
   }
 
   /* Bandeja de mensajes: bienvenida, documentos y noticias del admin. Cada mensaje se abre en su propia pantalla; lo leído se guarda
@@ -5418,6 +5545,142 @@
           '<span class="msg-para">' + escapar(DESTINO_TXT[String(n.destino || "").toUpperCase()] || "") + '</span></div>';
       }).join("") : '<p class="vacio">Tus noticias enviadas aparecerán aquí.</p>';
     }).catch(function () { el.innerHTML = '<p class="vacio">No se pudo cargar lo enviado.</p>'; });
+  }
+  /* Sección «Eventos» del administrador (13-dic): lista de eventos y formulario para cargarlos. Lo que se completa aquí es lo que aparece en
+     el pop-up de la bandera. Acciones del servidor: eventos_admin, evento_guardar, evento_borrar (diseno/CONTRATO-EVENTOS.md). */
+  var eventosAdmin = [], eventoEditando = "";
+  // Recintos masivos de acceso rápido (Alberto, 13-dic). Sin coordenadas escritas a mano: al tocar uno, la ubicación se pide al buscador de Google.
+  var RECINTOS_EVENTO = ["Centro de Eventos Metropolitan","San Carlos de Apoquindo","Estadio Claro Arena","Parque O'Higgins","Parque Cerrillos","Centro Parque","Bosque Luz","Estadio Nacional","Parque Intercomunal","Movistar Arena","Estadio Bicentenario de La Florida","Estadio Monumental","Estadio Santa Laura","Teatro Caupolicán","Teatro Coliseo","Teatro La Cúpula","Parque Araucano","Parque Bicentenario de Vitacura","Espacio Riesco","Parque El Trapiche, Peñaflor","CasaPiedra, Vitacura","Estación Mapocho","Club La Feria","Club Subterráneo","Club Amanda","Sala Gente","Club Eve","Las Urracas","Teatro Municipal de Santiago","Teatro Nescafé de las Artes","Centro Cultural Matucana 100","Teatro Mori","Teatro UC","Hipódromo Chile","Parque Padre Hurtado","Parque Deportivo La Araucana","Parque Las Palmeras, Renca","Plaza de Maipú","Las Vizcachas, Puente Alto","Teatro Zoco","Centro Cultural CEINA"];
+  function elegirRecinto(nombre) {
+    var inp = document.getElementById("evLugar"), msg = document.getElementById("evUbic");
+    inp.value = nombre; delete inp.dataset.ll;
+    msg.textContent = "Buscando la ubicación...";
+    try {
+      var srv = new google.maps.places.PlacesService(document.createElement("div"));
+      srv.findPlaceFromQuery({ query: nombre + ", Chile", fields: ["name", "formatted_address", "geometry"] }, function (r, st) {
+        if (st !== google.maps.places.PlacesServiceStatus.OK || !r || !r[0] || !r[0].geometry) { msg.textContent = "No se encontró la ubicación. Escribe el lugar y elígelo de la lista."; return; }
+        inp.dataset.ll = r[0].geometry.location.lat() + "," + r[0].geometry.location.lng();
+        msg.textContent = "Ubicación lista: " + (r[0].formatted_address || nombre);
+      });
+    } catch (e) { msg.textContent = "No se pudo buscar la ubicación. Escribe el lugar y elígelo de la lista."; }
+  }
+  function armarPantallaEventos() {
+    var p = crearPantallaAdmin("eventos"), grupos = [], opts = "";
+    TIPOS_EVENTO.forEach(function (x) { if (grupos.indexOf(x.grupo) < 0) grupos.push(x.grupo); });
+    grupos.forEach(function (g) {
+      opts += '<optgroup label="' + escapar(g) + '">' + TIPOS_EVENTO.filter(function (x) { return x.grupo === g; }).map(function (x) { return '<option value="' + x.id + '">' + escapar(x.nombre) + '</option>'; }).join("") + '</optgroup>';
+    });
+    p.insertAdjacentHTML("beforeend",
+      '<div class="adm-scroll">' +
+        '<div id="evLista"><button class="btn btn-ok" type="button" id="evNuevo" style="width:100%;margin-bottom:12px;">Nuevo evento</button><div id="evItems"><p class="vacio">Cargando...</p></div></div>' +
+        '<div class="ev-form" id="evForm" hidden>' +
+          '<h3 class="msg-sub" id="evFormTitulo">Nuevo evento</h3>' +
+          '<label class="campo-label" for="evTipo">Tipo de evento</label><select id="evTipo">' + opts + '</select>' +
+          '<label class="campo-label" for="evNombre">Nombre del evento</label><input type="text" id="evNombre" maxlength="80" placeholder="Ej.: Concierto">' +
+          '<label class="campo-label" for="evQuien">Quién se presenta (opcional)</label><input type="text" id="evQuien" maxlength="120" placeholder="Ej.: Artista o banda">' +
+          '<label class="campo-label" for="evRecinto">Recintos frecuentes (escribe para buscar)</label><input type="text" id="evRecinto" list="evRecintosLista" placeholder="Busca un recinto de la lista" autocomplete="off"><datalist id="evRecintosLista">' + RECINTOS_EVENTO.slice().sort().map(function (n) { return '<option value="' + escapar(n) + '">'; }).join("") + '</datalist>' +
+          '<label class="campo-label" for="evLugar">Lugar</label><input type="text" id="evLugar" maxlength="120" placeholder="Busca el lugar" autocomplete="off">' +
+          '<p class="ll" id="evUbic">Elige el lugar de la lista para ubicar la bandera.</p>' +
+          '<label class="campo-label" for="evFecha">Fecha</label><input type="date" id="evFecha">' +
+          '<div class="horas"><div><label class="campo-label" for="evPuertas">Puertas</label><input type="time" id="evPuertas"></div><div><label class="campo-label" for="evInicio">Inicio</label><input type="time" id="evInicio"></div><div><label class="campo-label" for="evTermino">Término</label><input type="time" id="evTermino"></div></div>' +
+          '<label class="campo-label" for="evNota">Nota para el conductor (opcional)</label><textarea id="evNota" maxlength="240" rows="3" placeholder="Ej.: La salida se concentra por la puerta norte."></textarea>' +
+          '<label class="campo-label"><input type="checkbox" id="evActivo" checked> Mostrar a los conductores</label>' +
+          '<div class="ev-acciones"><button class="btn btn-ok" type="button" id="evGuardar">Guardar</button><button class="btn btn-suave" type="button" id="evCancelar">Cancelar</button></div>' +
+        '</div>' +
+      '</div>');
+    document.getElementById("evNuevo").addEventListener("click", function () { abrirFormEvento(null); });
+    document.getElementById("evCancelar").addEventListener("click", cerrarFormEvento);
+    var rec = document.getElementById("evRecinto");
+    rec.addEventListener("input", function () { if (RECINTOS_EVENTO.indexOf(rec.value) >= 0) { elegirRecinto(rec.value); rec.value = ""; } });
+    document.getElementById("evGuardar").addEventListener("click", guardarEventoAdmin);
+    document.getElementById("evItems").addEventListener("click", function (e) {
+      var ed = e.target.closest("[data-ev-editar]"), bo = e.target.closest("[data-ev-borrar]");
+      if (ed) abrirFormEvento(eventosAdmin.filter(function (x) { return x.evento_id === ed.getAttribute("data-ev-editar"); })[0] || null);
+      else if (bo) borrarEventoAdmin(bo.getAttribute("data-ev-borrar"), bo.getAttribute("data-nombre"));
+    });
+  }
+  // Si el servidor aún no tiene las acciones de eventos responde «accion desconocida: …»: se muestra un aviso claro, no ese texto.
+  function textoErrorEvento(res, respaldo) {
+    var e = res && res.error ? String(res.error) : "";
+    if (/accion desconocida/i.test(e)) return "Los eventos aún no están activos en el servidor. Intenta más tarde.";
+    return e || respaldo;
+  }
+  function textoEstadoEvento(ev, ahora) {
+    var w = ventanaEvento(ev);
+    if (ev.activo === false || /^(no|false|0)$/i.test(String(ev.activo))) return ["Oculto", ""];
+    if (ahora > w.hasta) return ["Pasado", ""];
+    return ahora >= w.desde ? ["Visible ahora", "ahora"] : ["Próximo", ""];
+  }
+  function pintarEventosAdmin() {
+    var el = document.getElementById("evItems"), ahora = new Date();
+    if (!el) return;
+    var l = eventosAdmin.slice().sort(function (a, b) { return ventanaEvento(b).desde - ventanaEvento(a).desde; });
+    el.innerHTML = l.length ? l.map(function (ev) {
+      var tp = tipoEvento(ev.tipo), est = textoEstadoEvento(ev, ahora), f = new Date(ev.fecha + "T12:00:00");
+      var cuando = f.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }) + " · " + filasEvento(ev).map(function (x) { return x[0].split(" ")[0] + " " + x[1]; }).join(" · ");
+      return '<div class="ev-item"><strong>' + escapar(ev.nombre) + '</strong><small>' + escapar(tp.nombre) + (ev.lugar ? " · " + escapar(ev.lugar) : "") + '</small><small>' + escapar(cuando) + '</small>' +
+        '<span class="ev-estado ' + est[1] + '">' + est[0] + '</span>' +
+        '<div class="ev-acciones"><button class="btn btn-chico" type="button" data-ev-editar="' + escapar(ev.evento_id) + '">Editar</button><button class="btn btn-chico" type="button" data-ev-borrar="' + escapar(ev.evento_id) + '" data-nombre="' + escapar(ev.nombre) + '">Borrar</button></div></div>';
+    }).join("") : '<p class="vacio">Aún no hay eventos. Toca «Nuevo evento» para cargar el primero.</p>';
+  }
+  function cargarEventosAdmin() {
+    var el = document.getElementById("evItems");
+    if (!el) return;
+    return apiPost({ accion: "eventos_admin" }).then(function (res) {
+      if (!res || !res.ok) { el.innerHTML = '<p class="vacio">' + escapar(textoErrorEvento(res, "No se pudieron cargar los eventos.")) + '</p>'; return; }
+      eventosAdmin = res.eventos || []; pintarEventosAdmin();
+    }).catch(function () { el.innerHTML = '<p class="vacio">No se pudieron cargar los eventos.</p>'; });
+  }
+  function eventoAutocompletar() {
+    var inp = document.getElementById("evLugar");
+    try {
+      if (!inp || inp.dataset.auto || !window.google || !google.maps.places) return;
+      inp.dataset.auto = "1";
+      var auto = new google.maps.places.Autocomplete(inp, { componentRestrictions: { country: "cl" }, fields: ["formatted_address", "name", "geometry"] });
+      auto.addListener("place_changed", function () {
+        var l = auto.getPlace(); if (!l || !l.geometry) return;
+        inp.value = l.name || l.formatted_address || inp.value;
+        inp.dataset.ll = l.geometry.location.lat() + "," + l.geometry.location.lng();
+        document.getElementById("evUbic").textContent = "Ubicación lista: " + (l.formatted_address || inp.value);
+      });
+      inp.addEventListener("input", function () { delete inp.dataset.ll; document.getElementById("evUbic").textContent = "Elige el lugar de la lista para ubicar la bandera."; });
+    } catch (e) {}
+  }
+  function abrirFormEvento(ev) {
+    var g = function (id) { return document.getElementById(id); }, hoy = new Date();
+    eventoEditando = ev ? String(ev.evento_id || "") : "";
+    g("evFormTitulo").textContent = ev ? "Editar evento" : "Nuevo evento";
+    g("evTipo").value = ev ? ev.tipo : "recital"; g("evNombre").value = ev ? ev.nombre : ""; g("evQuien").value = ev ? (ev.quien || "") : "";
+    g("evLugar").value = ev ? (ev.lugar || "") : ""; g("evLugar").dataset.ll = ev && isFinite(Number(ev.lat)) ? ev.lat + "," + ev.lng : "";
+    if (!ev) delete g("evLugar").dataset.ll;
+    g("evUbic").textContent = ev ? "Ubicación guardada. Si cambias el lugar, elígelo de nuevo en la lista." : "Elige el lugar de la lista para ubicar la bandera.";
+    g("evFecha").value = ev ? ev.fecha : hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+    g("evPuertas").value = ev ? (ev.hora_puertas || "") : ""; g("evInicio").value = ev ? (ev.hora_inicio || "") : ""; g("evTermino").value = ev ? (ev.hora_termino || "") : "";
+    g("evNota").value = ev ? (ev.nota || "") : ""; g("evActivo").checked = ev ? !(ev.activo === false || /^(no|false|0)$/i.test(String(ev.activo))) : true;
+    g("evLista").hidden = true; g("evForm").hidden = false;
+    eventoAutocompletar();
+  }
+  function cerrarFormEvento() { document.getElementById("evForm").hidden = true; document.getElementById("evLista").hidden = false; eventoEditando = ""; }
+  function guardarEventoAdmin() {
+    var g = function (id) { return document.getElementById(id); }, ll = String(g("evLugar").dataset.ll || "").split(",");
+    var ev = { tipo: g("evTipo").value, nombre: g("evNombre").value.trim(), quien: g("evQuien").value.trim(), lugar: g("evLugar").value.trim(), lat: Number(ll[0]), lng: Number(ll[1]),
+      fecha: g("evFecha").value, hora_puertas: g("evPuertas").value, hora_inicio: g("evInicio").value, hora_termino: g("evTermino").value, nota: g("evNota").value.trim(), activo: g("evActivo").checked };
+    if (eventoEditando) ev.evento_id = eventoEditando;
+    var error = validarEvento(ev);
+    if (error) { rbAlerta(error); return; }
+    var b = g("evGuardar"); b.disabled = true;
+    apiPost({ accion: "evento_guardar", evento: ev }).then(function (res) {
+      b.disabled = false;
+      if (!res || !res.ok) { rbAlerta(textoErrorEvento(res, "No se pudo guardar el evento.")); return; }
+      rbAlerta("Evento guardado.", "ok"); cerrarFormEvento(); cargarEventosAdmin(); cargarEventos();
+    }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+  }
+  async function borrarEventoAdmin(id, nombre) {
+    if (!(await rbConfirmar("¿Borrar «" + nombre + "»? Dejará de verse en los mapas."))) return;
+    apiPost({ accion: "evento_borrar", evento_id: id }).then(function (res) {
+      if (!res || !res.ok) { rbAlerta(textoErrorEvento(res, "No se pudo borrar el evento.")); return; }
+      rbAlerta("Evento borrado.", "ok"); cargarEventosAdmin(); cargarEventos();
+    }).catch(function () { rbAlerta(TEXTO_SIN_CONEXION); });
   }
   /* Lectura de un mensaje: pantalla propia con título, fecha y hora, texto completo y, en el admin, «Ir a …» si el mensaje es una tarea. */
   function armarPantallaLeer() {
@@ -5730,7 +5993,7 @@
     var n = Number(a && a.sin_revisar) || 0;
     if (!n) return "";
     var monto = (casos || []).reduce(function (s, x) { return s + (x.no_pago === "EN_ANALISIS" ? Number(x.monto) || 0 : 0); }, 0);
-    return '<div class="pedido-aviso" role="status" style="margin:12px 16px;font-weight:600;">' + n + (n === 1 ? " caso sin revisar" : " casos sin revisar") + " · " + escapar(fmt(monto)) + " · resolver antes del " + escapar(fechaMem(a.cierre)) + "</div>";
+    return '<div class="pedido-aviso aviso-atencion" role="status" style="margin:12px 16px;font-weight:600;">' + n + (n === 1 ? " caso sin revisar" : " casos sin revisar") + " · " + escapar(fmt(monto)) + " · resolver antes del " + escapar(fechaMem(a.cierre)) + "</div>";
   }
   function cargarNoPagoAdmin() {
     var c = document.getElementById("lst-nopago");
@@ -6591,7 +6854,7 @@
     if (!lista || !lista.length) return "";
     var EST = { POR_DESCONTAR: "Se descuenta de tus viajes con tarjeta", DESCONTADO: "Descontado", DEUDA: "Deuda en tu billetera" };
     return '<div class="flota-titulo">Recibiste de más</div>' + lista.map(function (m) {
-      return '<div class="mem-fila"><span>' + escapar(fechaMem(m.fecha)) + '</span><span>−' + fmt(m.monto) + '</span></div><div class="mem-fila"><span>' + (EST[m.estado] || "") + '</span><span></span></div>';
+      return '<div class="mem-fila"><span>' + escapar(fechaMem(m.fecha)) + '</span><span>−' + fmt(m.monto) + '</span></div><div class="mem-fila"><span>' + (EST[m.estado] || "") + (m.confirmado === false ? ". Rumbo debe confirmar el depósito" : "") + '</span><span></span></div>';
     }).join("");
   }
   function cargarMembresia() {
@@ -6628,7 +6891,7 @@
             logro: "Hasta el " + fechaMem(res.pago_unico_hasta) + " recibes cada viaje completo." }) : "";
       document.getElementById("memBono").innerHTML = htmlBonoBienvenida(res);
       document.getElementById("memBonoTexto").hidden = true;
-      acum.textContent = !unico && res.liberado ? "Pagas 0 % el resto del mes." : "";
+      acum.textContent = "";   // «Llegaste al tope» del arco ya lo dice
       saldo.innerHTML = textoSaldoMembresia(res);
       if (res.movimientos_no_pago) document.getElementById("memNoPago").innerHTML = htmlMovNoPago(res.movimientos_no_pago);
       if (res.cobros_de_mas) document.getElementById("memDeMas").innerHTML = htmlCobrosDeMas(res.cobros_de_mas);
@@ -7489,7 +7752,7 @@
     h += '<p class="xp-regla">' + escapar(b.regla) + '</p>';
     if (fr) {
       var cuando = fr.minutos > 0 ? "en " + fr.minutos + " min" : "hace " + (-fr.minutos) + " min";
-      h += '<p class="xp-frontera">A las ' + escapar(fr.hora) + (fr.fecha && fr.fecha !== e.fecha ? " del " + escapar(dmy(fr.fecha)) : "") + " (" + cuando + ") pasa a " + escapar(NIVEL_TXT[fr.nivel_otro_lado] || fr.nivel_otro_lado) +
+      h += '<p class="xp-frontera">A las ' + escapar(fr.hora) + (fr.fecha && fr.fecha !== e.fecha ? " del " + escapar(dmy(fr.fecha)) : "") + " (" + cuando + ") " + (fr.minutos > 0 ? "pasa a " : "pasó a ") + escapar(NIVEL_TXT[fr.nivel_otro_lado] || fr.nivel_otro_lado) +
         (fr.precio_otro_lado !== null && fr.precio_otro_lado !== undefined ? ": " + p(fr.precio_otro_lado) : "") + ".</p>";
     } else h += '<p class="xp-frontera">El bloque no cambia en las próximas 24 horas.</p>';
     h += '<p class="xp-nota">' + (e.modo === "manual" ? "Km y minutos a mano" : "Ruta consultada a Google con tráfico") + " · " + escapar(dmy(e.fecha)) + " " + escapar(e.hora) +
@@ -8876,7 +9139,7 @@
     if (p.estado_pago === "PENDIENTE") {
       var fp = p.forma_pago;
       if (p.no_pago === "EN_ANALISIS") return { etapa: "pago", id: p.pedido_id, etiqueta: "Viaje terminado", titulo: "", filas: [["Monto", pesosCorto(montoCobrar(p))]], sub: "No pago en análisis", boton: { texto: "En análisis", accion: "esperar-pago", clase: "", oculto: true }, crono: null, secundario: null, punto: null, nav: null };
-      return { etapa: "pago", id: p.pedido_id, etiqueta: "Viaje terminado", titulo: "", filas: [["Viaje", pesosCorto(montoCobrar(p))], ["Por cobrar", pesosCorto(montoCobrar(p))]],
+      return { etapa: "pago", id: p.pedido_id, etiqueta: "Viaje terminado", titulo: "", filas: [["Por cobrar", pesosCorto(montoCobrar(p))]],
         sub: fp === "EFECTIVO" ? "Cobra en efectivo" : fp === "TRANSFERENCIA" ? (p.comprobante_subido ? "Transferencia con comprobante PDF recibido ✓" : "Esperando comprobante PDF del pasajero")
           : (fp === "POR_ELEGIR" || !fp) ? "El pasajero está eligiendo cómo pagar" : "Esperando el pago por Mercado Pago",
         // Cobro (12-nov-2026): en efectivo «Me pagó en efectivo» es el botón principal; con transferencia, el del comprobante; con tarjeta/Mercado Pago o sin elegir no hay botón principal
@@ -9201,6 +9464,7 @@
     cb.hidden = !enCobro;
     var sinPago = document.getElementById("tvNoPago");
     sinPago.hidden = !(m.etapa === "pago" && puedeNoPago(p)); sinPago.dataset.id = m.id; sinPago.disabled = tvOcupado;
+    sinPago.textContent = DECLARAR_COBRO_ACTIVO ? "Otro monto" : "No pagó";
     if (enCobro) { cb.textContent = m.boton.texto; cb.dataset.accion = m.boton.accion; cb.dataset.id = m.id; cb.disabled = tvOcupado; }
     var np = document.getElementById("tvNoPres");
     noPresEstado = { p: p, rec: Date.now() };
@@ -9233,6 +9497,7 @@
       if (viajeMapa.tramo) viajeMapa.tramo.setMap(null);
     } catch (e) {}
     viajeMapa = { id: "", linea: null, dest: null, pasajero: null, clave: "", tramo: null, tramoClave: "", tramoPts: null, tramoPara: "", desvioEn: 0 };
+    try { reiniciarSeguirAuto(); } catch (e) {}   // el próximo viaje vuelve a seguir al auto
   }
   function refrescarMapaViaje() {
     var p = elegirFoco(pedidosEnCursoActuales, focoManualId);
@@ -9241,7 +9506,7 @@
   }
   function actualizarMapaViaje(p, m) {
     if (!mapaEspera || !googleMapsListo) return;
-    if (viajeMapa.id !== p.pedido_id) { limpiarMapaViaje(); viajeMapa.id = p.pedido_id; }
+    if (viajeMapa.id !== p.pedido_id) { limpiarMapaViaje(); viajeMapa.id = p.pedido_id; pintarMapaCalor([]); pintarBanderas([]); pintarBotonCalor(); }
     var cod = rutasPorPedido[p.pedido_id];
     // Yendo a buscar al pasajero (después de "Ir a buscar"): se dibuja el camino desde el auto hasta la
     // recogida, una sola vez por viaje, y la ruta del viaje (recogida → destino) espera hasta "Iniciar viaje".
@@ -9290,6 +9555,7 @@
     var clave = p.pedido_id + ":" + (m ? m.etapa : "") + (yendo ? ":yendo" : "");
     if (nav || viajeMapa.clave === clave) return;
     viajeMapa.clave = clave;
+    if (seguirAuto) return;   // 12-dic: con el viaje en curso el mapa sigue al auto (seguirAutoEnMapa)
     var lim = new google.maps.LatLngBounds(), n = 0;
     if (miPosicionConductor) { lim.extend(miPosicionConductor); n++; }
     if (coord) { lim.extend(coord); n++; }
@@ -9365,10 +9631,21 @@
   }
   var MOTIVOS_NO_PAGO = [
     { id: "SIN_DINERO", texto: "No tiene dinero" },
-    { id: "SE_FUE", texto: "Se fue sin pagar" },
+    { id: "SE_FUE", texto: "Se bajó sin pagar" },
+    { id: "SIN_VUELTO", texto: "No tenía vuelto" },
+    { id: "RECLAMO", texto: "Reclamó por el viaje" },
     { id: "NO_LLEGO_TRANSFERENCIA", texto: "No llegó la transferencia" },
     { id: "OTRO", texto: "Otro" }
   ];
+  var MOTIVOS_DE_MAS = [
+    { id: "SIN_VUELTO", texto: "No tenía vuelto" },
+    { id: "TRANSFIRIO_DE_MAS", texto: "Transfirió de más" },
+    { id: "OTRO", texto: "Otro" }
+  ];
+  function motivosDeMas(forma) {
+    var sobra = forma === "TRANSFERENCIA" ? "SIN_VUELTO" : "TRANSFIRIO_DE_MAS";
+    return MOTIVOS_DE_MAS.filter(function (m) { return m.id !== sobra; });
+  }
   function textoMotivoNoPago(id) { var m = MOTIVOS_NO_PAGO.filter(function (x) { return x.id === id; })[0]; return m ? m.texto : ""; }
   function reportarNoPago(id) {
     var p = pedidoEnCurso(id);
@@ -9377,19 +9654,19 @@
   // Elegir el motivo es la confirmación; «Volver» no envía nada.
   // En efectivo no se ofrece la transferencia, y al revés.
   function motivosNoPago(forma) {
-    var sobra = forma === "TRANSFERENCIA" ? "SIN_DINERO" : "NO_LLEGO_TRANSFERENCIA";
-    return MOTIVOS_NO_PAGO.filter(function (m) { return m.id !== sobra; });
+    var sobra = forma === "TRANSFERENCIA" ? { SIN_DINERO: 1, SIN_VUELTO: 1, RECLAMO: 1 } : { NO_LLEGO_TRANSFERENCIA: 1 };
+    return MOTIVOS_NO_PAGO.filter(function (m) { return !sobra[m.id]; });
   }
-  function abrirNoPago(id, monto, forma, recibido) {
+  function abrirNoPago(id, monto, forma, recibido, favor) {
     var lista = document.getElementById("noPagoLista");
-    document.getElementById("noPagoTit").textContent = "No pagó " + fmt(monto);
+    document.getElementById("noPagoTit").textContent = favor > 0 ? "Recibiste " + fmt(favor) + " de más" : "No pagó " + fmt(monto);
     lista.innerHTML = "";
-    motivosNoPago(forma).forEach(function (mo) {
+    (favor > 0 ? motivosDeMas(forma) : motivosNoPago(forma)).forEach(function (mo) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "opcion-viaje"; b.textContent = mo.texto;
       b.addEventListener("click", function () {
         document.getElementById("modalNoPago").hidden = true;
-        if (recibido > 0) { declararCobro(id, recibido, mo.id); cerrarTrasCobro(id); } else enviarNoPago(id, mo.id);   // pago parcial o nada
+        if (typeof recibido === "number" && recibido >= 0) { declararCobro(id, recibido, mo.id); cerrarTrasCobro(id); } else enviarNoPago(id, mo.id);   // «Otro monto»: el 0 también va por declarar_cobro
       });
       lista.appendChild(b);
     });
@@ -9684,7 +9961,11 @@
   })();
   document.getElementById("tvSec").addEventListener("click", function () { accionViaje(this.dataset.accion, this.dataset.id); });
   document.getElementById("tvCobro").addEventListener("click", function () { accionViaje(this.dataset.accion, this.dataset.id); });
-  document.getElementById("tvNoPago").addEventListener("click", function (ev) { ev.stopPropagation(); reportarNoPago(this.dataset.id); });
+  document.getElementById("tvNoPago").addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    if (DECLARAR_COBRO_ACTIVO) { abrirRecibido(this.dataset.id, montoCobrar(pedidoEnCurso(this.dataset.id))); return; }   // «Otro monto»: el 0 también se escribe ahí
+    reportarNoPago(this.dataset.id);
+  });
   document.getElementById("tvNoPres").addEventListener("click", function () { accionViaje("no-presentacion", this.dataset.id); });
   document.getElementById("tvIr").addEventListener("click", function () {
     var p = elegirFoco(pedidosEnCursoActuales, focoManualId), m = p ? modeloTarjeta(p) : null;
@@ -9775,8 +10056,8 @@
     var cn = document.getElementById("cobroNeto"); cn.textContent = neto; cn.hidden = !neto;
     document.getElementById("cobroTit").textContent = "Cobrar el pago";
     var enMano = forma === "EFECTIVO" || forma === "TRANSFERENCIA";
-    document.getElementById("btnCobroNoPago").hidden = false;   // toda forma de pago tiene salida
-    document.getElementById("btnCobroListo").textContent = enMano ? (DECLARAR_COBRO_ACTIVO ? "Recibí todo" : "Pagó") : "Listo";
+    document.getElementById("btnCobroNoPago").hidden = enMano && DECLARAR_COBRO_ACTIVO;   // toda forma de pago tiene salida; con «Otro monto» el 0 se escribe ahí
+    document.getElementById("btnCobroListo").textContent = enMano ? (DECLARAR_COBRO_ACTIVO ? "Me pagó" : "Pagó") : "Listo";
     document.getElementById("btnCobroOtro").hidden = !(enMano && DECLARAR_COBRO_ACTIVO);
     cobroValor = monto; cobroForma = forma;
     document.getElementById("modalCobro").hidden = false;
@@ -9801,7 +10082,7 @@
     if (r.tipo === "COMPLETO") return "";
     if (r.tipo === "NADA") return "No recibiste dinero. Los " + fmt(total) + " quedan como «No pagó».";
     if (r.tipo === "PARCIAL") return "Recibiste " + fmt(recibido) + ". Faltan " + fmt(r.falta) + ": quedan como «No pagó».";
-    return "Recibiste " + fmt(recibido) + ". " + fmt(r.favor) + " quedan a favor del pasajero y se descuentan de tus próximos viajes.";
+    return "Recibiste " + fmt(recibido) + ". " + fmt(r.favor) + " quedan abonados al próximo viaje del pasajero." + (r.favor * 2 > total ? " Es más de la mitad del viaje: revisa el monto." : "");
   }
   // El conductor NUNCA queda sin cerrar: sin red, la declaración se guarda en el teléfono y se reintenta.
   var COBROS_KEY = "rumbo_cobros_pendientes";
@@ -9810,7 +10091,10 @@
   function enviarCobro(c) {
     return apiPost({ accion: "declarar_cobro", pedido_id: c.pedido_id, recibido: c.recibido, motivo: c.motivo }).then(function (r) {
       guardarCobrosPendientes(leerCobrosPendientes().filter(function (x) { return x.pedido_id !== c.pedido_id; }));
-      if (!r || !r.ok) rbAlerta((r && r.error) || "No se pudo registrar el cobro.", "error"); else refrescarViajes();
+      if (!r || !r.ok) {
+        rbAlerta((r && r.error) || "No se pudo registrar el cobro.", "error");
+        if (r && /saldo de cancelación/.test(r.error || "")) document.getElementById("btnCobroNoPago").hidden = false;   // viaje con saldo de cancelación: «Pagó» / «No pagó»
+      } else refrescarViajes();
     }, function () { /* sin red: queda guardado */ });
   }
   function declararCobro(id, recibido, motivo) {
@@ -9846,7 +10130,7 @@
       if (!si) return;
       document.getElementById("modalRecibido").hidden = true;
       if (r.falta > 0) { abrirNoPago(id, r.falta, cobroForma, recibido); return; }   // falta dinero: el motivo
-      declararCobro(id, recibido, ""); cerrarTrasCobro(id);
+      abrirNoPago(id, r.favor, cobroForma, recibido, r.favor);   // de más: también pregunta el motivo
     });
   }
   document.getElementById("btnCobroOtro").addEventListener("click", function () { if (cobroPedidoId) abrirRecibido(cobroPedidoId, cobroValor); });
@@ -9883,7 +10167,7 @@
   function notaCierreViaje(res) {
     var base = res.peaje_extra > 0 ? "Incluye peajes tomados que detectó el GPS: " + fmt(res.peaje_extra) + ".\n"
       : res.peaje_extra < 0 ? "Sin peaje.\n"
-      : res.ajuste > 0 ? "Subió por tiempo y km reales.\n" : "";
+      : res.ajuste > 0 ? "Incluye ajuste por tiempo y distancia reales.\n" : "";
     return base + (res.aviso_pago ? res.aviso_pago + "\n" : "");
   }
   function esErrorOcupado(e) { return /ocupado|tiempo|timeout|reintenta/i.test(String(e || "")); }
@@ -9909,7 +10193,7 @@
       var conDeuda = fp !== "MERCADOPAGO" && Number(res.total_con_saldo) > Number(aCobrar);
       var extraDeuda = conDeuda ? Number(res.total_con_saldo) - Number(aCobrar) : 0;
       if (conDeuda) aCobrar = Number(res.total_con_saldo);
-      var queHacer = fp === "EFECTIVO" ? "Cóbrale " + fmt(aCobrar) + " en efectivo." : fp === "TRANSFERENCIA" ? "El pasajero te transferirá " + fmt(aCobrar) + ". Cuando llegue, toca «Pagó»." : fp === "POR_ELEGIR" ? "El pasajero elegirá cómo pagar. Si es en efectivo, cóbrale " + fmt(aCobrar) + "." : "El pasajero paga con tarjeta: tu ganancia queda en tu billetera.";
+      var queHacer = fp === "EFECTIVO" ? "Cóbrale en efectivo." : fp === "TRANSFERENCIA" ? "El pasajero te transferirá " + fmt(aCobrar) + ". Cuando llegue, toca «Pagó»." : fp === "POR_ELEGIR" ? "El pasajero elegirá cómo pagar. Si es en efectivo, cóbrale " + fmt(aCobrar) + "." : "El pasajero paga con tarjeta: tu ganancia queda en tu billetera.";
       var ped = (pedidosEnCursoActuales || []).filter(function (x) { return x.pedido_id === pedidoId; })[0];
       var nota = notaCierreViaje(res);
       if (conDeuda) nota += "Incluye deuda anterior " + fmt(extraDeuda) + ".";
@@ -10547,7 +10831,26 @@
     { featureType: "water", elementType: "geometry", stylers: [{ color: "#05121F" }] },
     { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
   ]);
-  var MAPA_SIEMPRE_OSCURO = true;
+  /* Mapa de DÍA (Alberto, 12-dic-2026: «que día sea celeste. Clarito, no blanco»): celeste claro, calles casi blancas, agua
+     celeste más fuerte; de noche sigue el azul de la marca (ESTILO_MAPA_MARCA). Con Map ID el mismo celeste es el estilo
+     «Rumbo celeste» del modo claro en Cloud Console. */
+  var ESTILO_MAPA_CELESTE = ESTILO_MAPA.concat([
+    { elementType: "geometry", stylers: [{ color: "#D9EAF5" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#2C4A63" }] },
+    { elementType: "labels.text.stroke", stylers: [{ color: "#D9EAF5" }] },
+    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#9DB9CE" }] },
+    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#D9EAF5" }] },
+    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#C4E2D6" }] },
+    { featureType: "poi.park", elementType: "labels", stylers: [{ visibility: "off" }] },
+    { featureType: "road", elementType: "geometry", stylers: [{ color: "#F3F8FB" }] },
+    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#3E5A72" }] },
+    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#FAFCFE" }] },
+    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#B9D9EC" }] },
+    { featureType: "water", elementType: "geometry", stylers: [{ color: "#9FCBE6" }] },
+    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#3E6A8A" }] }
+  ]);
+  var MAPA_SIEMPRE_OSCURO = false;   // 12-dic: día celeste y noche azul (por la altura del sol); true = siempre azul
+  var MAPA_ID = "7a5ffe48e08ab3422a7f2937";   // Map ID vector «Rumbo apps (vector)» (12-dic, proyecto de la clave Maps JS): estilo «Rumbo azul» en modo oscuro, con giro. Vacío = mapa de antes, sin giro.
   function alturaDelSol(fecha, lat, lng) {
     var rad = Math.PI / 180;
     var dia = (fecha.getTime() - Date.UTC(fecha.getUTCFullYear(), 0, 1)) / 86400000;   // día del año, con fracción
@@ -10560,12 +10863,15 @@
     return 90 - Math.acos(Math.max(-1, Math.min(1, cz))) / rad;
   }
   function esDeNoche(fecha, lat, lng) { return alturaDelSol(fecha, lat, lng) < -3; }
-  function estiloMapaActual() { return MAPA_SIEMPRE_OSCURO ? ESTILO_MAPA_MARCA : esDeNoche(new Date(), -33.45, -70.66) ? ESTILO_MAPA_NOCHE : ESTILO_MAPA; }
+  function estiloMapaActual() { return MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66) ? ESTILO_MAPA_MARCA : ESTILO_MAPA_CELESTE; }
+  // Con Map ID el día/noche se elige al crear el mapa (Google no lo deja cambiar después): «Rumbo celeste» en claro, «Rumbo azul» en oscuro.
+  function esquemaMapa() { return MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66) ? "DARK" : "LIGHT"; }
   function refrescarEstiloMapas() {
     var noche = MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66), est = estiloMapaActual();
     document.body.classList.toggle("mapa-noche", noche);
+    if (recargarPorCambioDeModo(esquemaCreado, esquemaMapa(), conductorOcupadoParaRecargar())) { location.reload(); return; }
     try {
-      if (typeof mapaEspera !== "undefined" && mapaEspera) mapaEspera.setOptions({ styles: est });
+      if (!MAPA_ID && typeof mapaEspera !== "undefined" && mapaEspera) mapaEspera.setOptions({ styles: est });
       Object.keys(mapasPorPedido).forEach(function (id) { if (mapasPorPedido[id].mapa) mapasPorPedido[id].mapa.setOptions({ styles: est }); });
     } catch (e) {}
   }
@@ -10591,8 +10897,10 @@
   // 'color' (#RRGGBB) pinta la carrocería; sin color, el azul de siempre.
   function svgAuto(rumbo, color, tipo) {
     var r = Math.round((rumbo || 0) / 5) * 5;
-    var c = color || "#16333F", techo = tonoDeColor(c, -0.16), brillo = tonoDeColor(c, 0.38), sombra = tonoDeColor(c, -0.28);
-    var vidrio = "#1E2A35", brilloVidrio = "#5C7A91";
+    // 13-dic-2026 (Alberto): todos los autos del mismo gris (el que ya existía); el color del conductor no tiñe el dibujo.
+    var COLOR_UNICO = "#8E949B";
+    var c = COLOR_UNICO || color || "#16333F", techo = tonoDeColor(c, 0.12), brillo = tonoDeColor(c, 0.38), sombra = tonoDeColor(c, -0.28);
+    var vidrio = "#070C12", brilloVidrio = "#5C7A91", canto = tonoDeColor(c, -0.62), flanco = tonoDeColor(c, -0.34);   // vidrios más oscuros y canto oscuro en vez de la línea blanca
     // Medidas por tipo de carrocería: x, y, ancho, alto, radio; luego ventanas (de adelante hacia atrás).
     var F = {
       sedan:  { x: 16.5, y: 5,  w: 23, h: 46, rx: 10.5, cap: [15, 18.2], par: [18.2, 25.2], techo: [25.2, 37], luneta: [37.8, 42.6], faro: 8.2, trasera: 46.8 },
@@ -10606,29 +10914,65 @@
     var i0 = x0 + 3.4, i1 = x1 - 3.4;                       // ancho de los vidrios
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">' +
       '<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">' +
-        '<stop offset="0" stop-color="' + sombra + '"/><stop offset=".3" stop-color="' + brillo + '"/>' +
-        '<stop offset=".62" stop-color="' + c + '"/><stop offset="1" stop-color="' + sombra + '"/></linearGradient></defs>' +
+        '<stop offset="0" stop-color="' + flanco + '"/><stop offset=".16" stop-color="' + sombra + '"/><stop offset=".34" stop-color="' + brillo + '"/>' +
+        '<stop offset=".62" stop-color="' + c + '"/><stop offset=".86" stop-color="' + sombra + '"/><stop offset="1" stop-color="' + flanco + '"/></linearGradient>' +
+        // 12-dic (Alberto: «más 3D, más profundidad, más definición»): luz de adelante hacia atrás, brillo en el techo,
+        // vidrio con degradado y sombra difuminada. Misma silueta y medidas que antes.
+        '<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".36"/>' +
+        '<stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".32"/></linearGradient>' +
+        '<radialGradient id="t" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".32"/>' +
+        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="vd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#121D29"/><stop offset="1" stop-color="' + vidrio + '"/></linearGradient>' +
+        '<linearGradient id="lz" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>' +
+        '<filter id="s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>' +
+      '<g transform="translate(2.2 3.2) rotate(' + r + ' 28 28)"><rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="#000000" opacity=".62" filter="url(#s)"/></g>' +
       '<g transform="rotate(' + r + ' 28 28)">' +
-      '<ellipse cx="29.5" cy="30" rx="' + (F.w / 2 + 2) + '" ry="' + (F.h / 2 + 1.5) + '" fill="rgba(0,0,0,0.26)"/>' +
+      // luces encendidas siempre: un haz muy sutil hacia adelante (el frente es arriba)
+      '<path d="M' + (x0 + 3.8) + ' ' + F.faro + ' L' + (x0 + 1.6) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x0 + 9.2) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x0 + 7) + ' ' + F.faro + ' Z" fill="url(#lz)"/>' +
+      '<path d="M' + (x1 - 7) + ' ' + F.faro + ' L' + (x1 - 9.2) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x1 - 1.6) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x1 - 3.8) + ' ' + F.faro + ' Z" fill="url(#lz)"/>' +
       // ruedas asomando a los lados
       '<rect x="' + (x0 - 1.6) + '" y="' + (F.y + 6.5) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x0 - 1.1) + '" y="' + (F.y + 8) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x1 - 1.8) + '" y="' + (F.y + 6.5) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x1 + 0.6) + '" y="' + (F.y + 8) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x0 - 1.6) + '" y="' + (F.y + F.h - 15) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x0 - 1.1) + '" y="' + (F.y + F.h - 13.5) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x1 - 1.8) + '" y="' + (F.y + F.h - 15) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x1 + 0.6) + '" y="' + (F.y + F.h - 13.5) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       // espejos
-      '<rect x="' + (x0 - 3.6) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="#FFFFFF" stroke-width="1.1"/>' +
-      '<rect x="' + (x1 - 1.4) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="#FFFFFF" stroke-width="1.1"/>' +
+      '<rect x="' + (x0 - 3.6) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="' + canto + '" stroke-width=".8"/>' +
+      '<rect x="' + (x1 - 1.4) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="' + canto + '" stroke-width=".8"/>' +
+      // faldón: la parte baja de la carrocería asoma bajo el cuerpo (da altura)
+      '<rect x="' + (x0 - 0.5) + '" y="' + (F.y + 0.5) + '" width="' + (F.w + 1) + '" height="' + (F.h + 0.4) + '" rx="' + (F.rx + 0.4) + '" fill="' + tonoDeColor(c, -0.66) + '"/>' +
       // carrocería con volumen
-      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#g)" stroke="#FFFFFF" stroke-width="2.2"/>' +
+      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#g)" stroke="' + canto + '" stroke-width="1.5"/>' +
+      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#v)"/>' +
+      '<path d="M' + (x0 + 2.6) + ' ' + (F.y + F.rx) + ' Q' + (x0 + 1.5) + ' ' + (F.y + F.h / 2) + ' ' + (x0 + 2.6) + ' ' + (F.y + F.h - F.rx) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/>' +
+      '<path d="M' + (x0 + 4.6) + ' ' + (F.cap[0] + 1.2) + ' L' + (x0 + 4.6) + ' ' + (F.cap[1] - 0.6) + ' M' + (x1 - 4.6) + ' ' + (F.cap[0] + 1.2) + ' L' + (x1 - 4.6) + ' ' + (F.cap[1] - 0.6) + '" stroke="#FFFFFF" stroke-opacity=".28" stroke-width=".7" stroke-linecap="round"/>' +
+      '<rect x="' + (x0 + 1.9) + '" y="' + (F.y + 1.9) + '" width="' + (F.w - 3.8) + '" height="' + (F.h - 3.8) + '" rx="' + (F.rx - 1.9) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width=".8"/>' +
       // luz sobre el capó
       '<path d="M' + (x0 + 2.4) + ' ' + F.cap[1] + ' Q' + cx + ' ' + (F.cap[0] - 3) + ' ' + (x1 - 2.4) + ' ' + F.cap[1] + ' L' + (x1 - 2.4) + ' ' + (F.cap[1] + 0.6) + ' Q' + cx + ' ' + (F.cap[0] + 0.5) + ' ' + (x0 + 2.4) + ' ' + (F.cap[1] + 0.6) + ' Z" fill="#FFFFFF" opacity=".35"/>' +
+      // pasos de rueda: la sombra donde la rueda se mete bajo el cuerpo
+      '<ellipse cx="' + (x0 + 1.7) + '" cy="' + (F.y + 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/><ellipse cx="' + (x1 - 1.7) + '" cy="' + (F.y + 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/>' +
+      '<ellipse cx="' + (x0 + 1.7) + '" cy="' + (F.y + F.h - 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/><ellipse cx="' + (x1 - 1.7) + '" cy="' + (F.y + F.h - 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/>' +
+      // parrilla delantera
+      '<rect x="' + (cx - 3.4) + '" y="' + (F.y + 1.1) + '" width="6.8" height="1.2" rx=".6" fill="#0B1118" opacity=".6"/>' +
       // parabrisas
-      '<path d="M' + i0 + ' ' + F.par[1] + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + ' Q' + cx + ' ' + (F.techo[0] - 2.2) + ' ' + (i0 + 1.4) + ' ' + F.techo[0] + ' Z" fill="' + vidrio + '"/>' +
+      '<path d="M' + i0 + ' ' + F.par[1] + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + ' Q' + cx + ' ' + (F.techo[0] - 2.2) + ' ' + (i0 + 1.4) + ' ' + F.techo[0] + ' Z" fill="url(#vd)"/>' +
+      '<path d="M' + (i0 + 0.6) + ' ' + (F.par[1] - 0.2) + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + (i1 - 0.6) + ' ' + (F.par[1] - 0.2) + '" fill="none" stroke="#9FB8CC" stroke-opacity=".55" stroke-width=".6"/>' +
       '<path d="M' + (i0 + 2) + ' ' + (F.par[1] + 1.2) + ' L' + (i0 + 6) + ' ' + (F.par[0] + 1.6) + ' L' + (i0 + 8) + ' ' + (F.par[0] + 1.6) + ' L' + (i0 + 4) + ' ' + (F.par[1] + 1.2) + ' Z" fill="' + brilloVidrio + '" opacity=".55"/>' +
       // techo
-      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="' + techo + '"/>' +
+      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="' + techo + '" stroke="#000000" stroke-opacity=".16" stroke-width=".7"/>' +
+      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="url(#t)"/>' +
+      '<ellipse cx="' + (cx - 2.4) + '" cy="' + (F.techo[0] + 3.2) + '" rx="3.4" ry="1.5" fill="#FFFFFF" opacity=".42"/>' +
+      '<rect x="' + (i0 + 1.6) + '" y="' + (F.techo[1] - 2.6) + '" width="' + (i1 - i0 - 3.2) + '" height="1.4" rx=".7" fill="#000000" opacity=".16"/>' +
       // luneta trasera
-      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' Q' + cx + ' ' + (F.luneta[0] + 2.2) + ' ' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + ' Q' + cx + ' ' + (F.luneta[1] + 2.4) + ' ' + (i0 - 0.4) + ' ' + F.luneta[1] + ' Z" fill="' + vidrio + '"/>';
+      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' Q' + cx + ' ' + (F.luneta[0] + 2.2) + ' ' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + ' Q' + cx + ' ' + (F.luneta[1] + 2.4) + ' ' + (i0 - 0.4) + ' ' + F.luneta[1] + ' Z" fill="url(#vd)"/>' +
+      '<path d="M' + (i1 - 5.2) + ' ' + (F.luneta[1] - 0.4) + ' L' + (i1 - 2.4) + ' ' + (F.luneta[0] + 1.2) + ' L' + (i1 - 1.4) + ' ' + (F.luneta[0] + 1.2) + ' L' + (i1 - 4.2) + ' ' + (F.luneta[1] - 0.4) + ' Z" fill="' + brilloVidrio + '" opacity=".45"/>';
+    // pilares oscuros: separan con claridad los vidrios del techo (2 delanteros y 2 traseros) y la tapa del maletero
+    s += '<path d="M' + i0 + ' ' + F.par[1] + ' L' + (i0 + 1.4) + ' ' + F.techo[0] + ' M' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + '" stroke="#0B1118" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".85"/>' +
+      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' L' + (i0 - 0.4) + ' ' + F.luneta[1] + ' M' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + '" stroke="#0B1118" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".85"/>' +
+      '<path d="M' + (i0 + 0.4) + ' ' + (F.luneta[1] + 1.5) + ' Q' + cx + ' ' + (F.luneta[1] + 3.3) + ' ' + (i1 - 0.4) + ' ' + (F.luneta[1] + 1.5) + '" fill="none" stroke="#000000" stroke-opacity=".3" stroke-width=".6"/>';
     if (tipo === "suv") {   // barras del techo
       s += '<rect x="' + (i0 + 1.8) + '" y="' + (F.techo[0] + 1) + '" width="1.1" height="' + (F.techo[1] - F.techo[0] - 2) + '" rx=".5" fill="#202225"/>' +
            '<rect x="' + (i1 - 2.9) + '" y="' + (F.techo[0] + 1) + '" width="1.1" height="' + (F.techo[1] - F.techo[0] - 2) + '" rx=".5" fill="#202225"/>';
@@ -10638,14 +10982,17 @@
            '<path d="M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 5) + ' H' + (x1 - 4.4) + ' M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 9) + ' H' + (x1 - 4.4) + ' M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 13) + ' H' + (x1 - 4.4) + '" stroke="#3B424A" stroke-width=".9"/>';
     }
     // focos y luces traseras
-    s += '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/>' +
+    s += '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="3.1" ry="2.1" fill="#23282F"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="3.1" ry="2.1" fill="#23282F"/>' +
+      '<rect x="' + (x0 + 2.1) + '" y="' + (F.trasera - 0.5) + '" width="6" height="2.9" rx="1.4" fill="#23282F"/><rect x="' + (x1 - 8.1) + '" y="' + (F.trasera - 0.5) + '" width="6" height="2.9" rx="1.4" fill="#23282F"/>' +
+      '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/>' +
+      '<circle cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" r=".8" fill="#FFFFFF"/><circle cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" r=".8" fill="#FFFFFF"/>' +
       '<rect x="' + (x0 + 2.6) + '" y="' + F.trasera + '" width="5" height="1.9" rx=".95" fill="#EF4444"/><rect x="' + (x1 - 7.6) + '" y="' + F.trasera + '" width="5" height="1.9" rx=".95" fill="#EF4444"/>' +
       '</g></svg>';
     return s;
   }
   function iconoAuto(rumbo, color, tipo) {
     var svg = svgAuto(rumbo, color, tipo);
-    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(56, 56), anchor: new google.maps.Point(28, 28) };
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(62, 62), anchor: new google.maps.Point(31, 31) };
   }
 
   function iconoPersona() {
@@ -10661,7 +11008,8 @@
     if (antes && google.maps.geometry) {
       var ahora = new google.maps.LatLng(pos.lat, pos.lng);
       if (google.maps.geometry.spherical.computeDistanceBetween(antes, ahora) > 4) {
-        marcador.setIcon(iconoAuto(google.maps.geometry.spherical.computeHeading(antes, ahora), colorMiAuto, tipoMiAuto));
+        marcador.__rumbo = google.maps.geometry.spherical.computeHeading(antes, ahora);
+        marcador.setIcon(iconoAuto(rumboEnPantalla(marcador.__rumbo, marcador.getMap && marcador.getMap() === mapaEspera ? giroDe(mapaEspera) : 0), colorMiAuto, tipoMiAuto));   // con el mapa girado, el auto sigue apuntando a la calle
       }
     }
     marcador.setPosition(pos);
@@ -11169,8 +11517,314 @@
     } catch (e) { watchLocalId = null; }
   }
 
+  /* Mapa que sigue al auto (Alberto, 12-dic-2026): con un viaje en curso el mapa acompaña al auto con zoom de calle; el
+     conductor puede acercar o alejar a mano y se respeta. Si arrastra el mapa deja de seguirlo y aparece «Centrar».
+     Girar (dos dedos y botón «N») necesita un Map ID vector de Google: con MAPA_ID vacío el mapa queda como hoy.
+     Plan completo: diseno/PLAN-MAPA-PROPIO.md. */
+  var seguirAuto = true, zoomSeguirPendiente = true;
+  var esquemaCreado = "";   // modo claro/oscuro con que nació el mapa (Google no lo cambia después)
+  // Día → noche con la app abierta (13-dic): si el modo del mapa ya no es el que toca y el conductor está libre, se recarga una vez.
+  function recargarPorCambioDeModo(creado, actual, ocupado) { return !!MAPA_ID && !!creado && creado !== actual && !ocupado; }
+  function conductorOcupadoParaRecargar() {
+    return !!(MODO !== "conductor" || viajeMapa.id || (pedidosEnCursoActuales && pedidosEnCursoActuales.length) || document.body.classList.contains("con-tarjeta") ||
+      document.querySelector(".oferta-precio") || document.querySelector(".modal-fondo:not([hidden])") || document.querySelector(".modal-opc:not([hidden])"));
+  }
+  function opcionesMapaGiro(base) {
+    var o = {};
+    for (var k in base) o[k] = base[k];
+    if (MAPA_ID) { delete o.styles; o.mapId = MAPA_ID; o.renderingType = "VECTOR"; o.headingInteractionEnabled = true; o.colorScheme = esquemaMapa(); esquemaCreado = o.colorScheme; }   // día «Rumbo celeste» (modo claro), noche «Rumbo azul» (modo oscuro)
+    return o;
+  }
+  function rumboEnPantalla(rumbo, giroMapa) { var r = (Number(rumbo) || 0) - (Number(giroMapa) || 0); return ((r % 360) + 360) % 360; }
+  function giroDe(m) { return m && m.getHeading ? m.getHeading() || 0 : 0; }
+  function seguirAutoEnMapa(pos) {
+    if (!mapaEspera || !seguirAuto || !pos) return;
+    if (zoomSeguirPendiente) { zoomSeguirPendiente = false; mapaEspera.setZoom(17); centrarEnZonaVisible(pos, false); return; }
+    centrarEnZonaVisible(pos, true);
+  }
+  function pintarControlesMapa() {
+    var c = document.getElementById("btnMapaCentrar"), n = document.getElementById("btnMapaNorte");
+    if (c) c.hidden = seguirAuto || !viajeMapa.id;
+    if (n) n.hidden = !(MAPA_ID && Math.round(giroDe(mapaEspera)) % 360);
+    if (typeof pintarBotonCalor === "function") pintarBotonCalor();
+  }
+  function reiniciarSeguirAuto() { seguirAuto = true; zoomSeguirPendiente = true; pintarControlesMapa(); }
+  function activarControlesMapa() {
+    mapaEspera.addListener("dragstart", function () { seguirAuto = false; pintarControlesMapa(); });
+    mapaEspera.addListener("heading_changed", function () {
+      pintarControlesMapa();
+      try { if (marcadorEspera && marcadorEspera.__rumbo != null) marcadorEspera.setIcon(iconoAuto(rumboEnPantalla(marcadorEspera.__rumbo, giroDe(mapaEspera)), colorMiAuto, tipoMiAuto)); } catch (e) {}
+    });
+    document.getElementById("btnMapaCentrar").onclick = function () {
+      reiniciarSeguirAuto();
+      if (miPosicionConductor) seguirAutoEnMapa(miPosicionConductor);
+    };
+    document.getElementById("btnMapaNorte").onclick = function () { mapaEspera.setHeading(0); };
+    pintarControlesMapa();
+  }
+
+  /* Mapa de calor de demanda (Alberto, 12-13 dic-2026), solo mientras el conductor espera viajes. BALDOSAS cuadradas de esquinas redondeadas,
+     por barrio, TRANSLÚCIDAS (se ven las calles), 4 niveles: 1 Baja (gris azulado), 2 Media (amarillo), 3 Alta (naranja de la marca),
+     4 Muy alta (terracota oscuro; de noche más vivo y con borde claro). Demanda normal = nada. Sin dibujos sobre las baldosas: el nivel se
+     reconoce también por el grosor del borde. El nombre del barrio lo escribe el propio mapa. La tarjeta de arriba dice cuál es la zona más
+     solicitada y a cuántos km; tocarla lleva el mapa a esa zona.
+     Contrato (accion «mapa_calor»): { ok, paso_m (300 si no viene), celdas: [{ lat, lng, nivel | n }], zonas: [{ nombre, nivel, lat, lng }] }.
+     Las celdas son centros de baldosas de lado «paso_m», agregadas por zona (nunca pedidos ni pasajeros sueltos; el servidor muestra una
+     zona solo con ≥ 3 pasajeros distintos). Sin datos o sin esa acción en el servidor, no se dibuja nada. */
+  var capaCalor = [];
+  var calorVisible = leerLocalSeguro("rumbo_calor") !== "0";   // botón «ver / no ver» del mapa de calor; se recuerda en el teléfono
+  var COLORES_CALOR = { LIGHT: ["", "#8FA3B5", "#E6AE12", "#EF6D19", "#8F2A0A"], DARK: ["", "#A9B9C9", "#F5C542", "#EF6D19", "#C4451C"] };
+  var OPACIDAD_CALOR = { LIGHT: [0, 0.28, 0.32, 0.3, 0.46], DARK: [0, 0.4, 0.4, 0.46, 0.7] };
+  var ANCHO_BORDE_CALOR = [0, 1, 1.5, 2, 2.6];
+  var NOMBRE_NIVEL_CALOR = ["", "Baja", "Media", "Alta", "Muy alta"];
+  // El servidor puede mandar «nivel» 1-4; si no, se deduce de la cantidad de pedidos de la zona.
+  function nivelCalor(c) {
+    if (!c) return 0;
+    if (c.nivel != null && isFinite(Number(c.nivel))) return Math.max(0, Math.min(4, Math.floor(Number(c.nivel))));
+    var n = Number(c.n) || 0;
+    return n >= 10 ? 4 : n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0;
+  }
+  // Baldosa: cuadrado de ~94 % del lado (deja un hueco entre baldosas) con las esquinas cortadas (8 vértices).
+  function baldosaCalor(centro, ladoM) {
+    var h = ladoM * 0.94 / 2, c = h * 0.35, dLat = 1 / 111320, dLng = 1 / (111320 * Math.cos(centro.lat * Math.PI / 180));
+    return [[-h + c, -h], [h - c, -h], [h, -h + c], [h, h - c], [h - c, h], [-h + c, h], [-h, h - c], [-h, -h + c]].map(function (p) {
+      return { lat: centro.lat + p[1] * dLat, lng: centro.lng + p[0] * dLng };
+    });
+  }
+  function kmEntre(a, b) {
+    var rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  // La zona más solicitada: la de mayor nivel (si empatan, la más cercana al conductor). Con nivel < 2 no se muestra tarjeta.
+  function zonaTopCalor(zonas, yo) {
+    if (!Array.isArray(zonas)) return null;
+    var mejor = null, mejorKm = 0;
+    zonas.forEach(function (z) {
+      var nv = nivelCalor(z), lat = Number(z && z.lat), lng = Number(z && z.lng);
+      if (nv < 2 || !isFinite(lat) || !isFinite(lng)) return;
+      var km = yo ? kmEntre(yo, { lat: lat, lng: lng }) : 0;
+      if (!mejor || nv > nivelCalor(mejor) || (nv === nivelCalor(mejor) && km < mejorKm)) { mejor = z; mejorKm = km; }
+    });
+    return mejor;
+  }
+  function textoTarjetaCalor(zona, km) {
+    var nombre = String(zona.nombre || "Zona"), aviso = "Orientativo, no garantiza viajes ni ingresos";
+    return { titulo: "★ " + nombre + " · demanda " + NOMBRE_NIVEL_CALOR[nivelCalor(zona)].toLowerCase(),
+      detalle: (km != null && isFinite(km) ? "A " + (Math.round(km * 10) / 10).toString().replace(".", ",") + " km · " : "") + aviso };
+  }
+  function pintarTarjetaCalor(zona, km) {
+    var tj = document.getElementById("calorCard");
+    if (!tj) return;
+    if (!zona) { tj.hidden = true; tj.removeAttribute("data-lat"); return; }
+    var t = textoTarjetaCalor(zona, km), esq = esquemaMapa(), col = COLORES_CALOR[esq];
+    document.getElementById("calorTitulo").textContent = t.titulo;
+    document.getElementById("calorDetalle").textContent = t.detalle;
+    document.getElementById("calorLeyenda").innerHTML = [1, 2, 3, 4].map(function (n) { return '<span><i style="background:' + col[n] + '"></i>' + NOMBRE_NIVEL_CALOR[n] + '</span>'; }).join("");
+    tj.setAttribute("data-lat", zona.lat); tj.setAttribute("data-lng", zona.lng);
+    tj.hidden = false;
+  }
+  // Zoom (13-dic: «cómo se ve en la ciudad completa y más cerca de barrios»): de lejos las baldosas se juntan en bloques más grandes
+  // para que se lea como zonas continuas; de cerca vuelve el detalle. La baldosa nunca mide menos de ~12 px en pantalla.
+  var LAT0_CALOR = -33.45, LNG0_CALOR = -70.65;   // origen fijo de la cuadrícula: los bloques no se corren al refrescar
+  function factorAgrupacionCalor(zoom, lat, lado) {
+    var z = Number(zoom), la = Number(lat), l = Number(lado);
+    if (!isFinite(z) || !isFinite(la) || !(l > 0)) return 1;
+    var mpp = 156543.03 * Math.cos(la * Math.PI / 180) / Math.pow(2, z);
+    return Math.max(1, Math.ceil(mpp * 12 / l));
+  }
+  function agruparCeldasCalor(celdas, lado, k) {
+    if (!(k > 1)) return { celdas: celdas, lado: lado };
+    var kx = 111320 * Math.cos(LAT0_CALOR * Math.PI / 180), ky = 111320, ancho = lado * k, bloques = {}, out = [];
+    celdas.forEach(function (c) {
+      var nv = nivelCalor(c), lat = Number(c && c.lat), lng = Number(c && c.lng);
+      if (!nv || !isFinite(lat) || !isFinite(lng)) return;
+      var bx = Math.floor((lng - LNG0_CALOR) * kx / ancho), by = Math.floor((lat - LAT0_CALOR) * ky / ancho), id = bx + ":" + by;
+      if (!bloques[id]) { bloques[id] = { lat: LAT0_CALOR + (by + 0.5) * ancho / ky, lng: LNG0_CALOR + (bx + 0.5) * ancho / kx, nivel: 0 }; out.push(bloques[id]); }
+      if (nv > bloques[id].nivel) bloques[id].nivel = nv;
+    });
+    return { celdas: out, lado: ancho };
+  }
+  var calorDatos = null, calorK = 1;
+  function repintarCalorPorZoom() {
+    if (!calorDatos || factorAgrupacionCalor(mapaEspera && mapaEspera.getZoom ? mapaEspera.getZoom() : 14, calorDatos.lat, calorDatos.paso) === calorK) return;
+    pintarMapaCalor(calorDatos.celdas, calorDatos.paso, calorDatos.zonas);
+  }
+  function pintarMapaCalor(celdas, pasoM, zonas) {
+    capaCalor.forEach(function (p) { p.setMap(null); });
+    capaCalor = [];
+    calorDatos = null;
+    if (typeof pintarTarjetaCalor === "function") pintarTarjetaCalor(null);
+    if ((MODO !== "conductor" && MODO !== "admin") || !calorVisible || !mapaEspera || viajeMapa.id || !Array.isArray(celdas) || !celdas.length) return;
+    var lado = Number(pasoM) > 0 ? Number(pasoM) : 300, esq = esquemaMapa(), col = COLORES_CALOR[esq] || COLORES_CALOR.LIGHT, op = OPACIDAD_CALOR[esq] || OPACIDAD_CALOR.LIGHT;
+    var lat0 = Number(celdas[0] && celdas[0].lat);
+    calorDatos = { celdas: celdas, paso: lado, zonas: zonas, lat: isFinite(lat0) ? lat0 : LAT0_CALOR };
+    calorK = factorAgrupacionCalor(mapaEspera.getZoom ? mapaEspera.getZoom() : 14, calorDatos.lat, lado);
+    var grupo = agruparCeldasCalor(celdas, lado, calorK);
+    lado = grupo.lado;
+    grupo.celdas.forEach(function (c) {
+      var lat = Number(c && c.lat), lng = Number(c && c.lng), nv = nivelCalor(c);
+      if (!nv || !isFinite(lat) || !isFinite(lng)) return;   // demanda normal: el mapa común, sin color
+      capaCalor.push(new google.maps.Polygon({ map: mapaEspera, paths: baldosaCalor({ lat: lat, lng: lng }, lado), fillColor: col[nv], fillOpacity: op[nv],
+        strokeColor: esq === "DARK" && nv === 4 ? "#FFE3D3" : tonoDeColor(col[nv], -0.28), strokeOpacity: 0.95, strokeWeight: ANCHO_BORDE_CALOR[nv], clickable: false, zIndex: 0 }));
+    });
+    var top = zonaTopCalor(zonas, miPosicionConductor);
+    if (top) pintarTarjetaCalor(top, miPosicionConductor ? kmEntre(miPosicionConductor, { lat: Number(top.lat), lng: Number(top.lng) }) : null);
+  }
+  // Tocar la tarjeta: el mapa va a esa zona (deja de seguir al auto; «Centrar» vuelve).
+  function irAZonaCalor() {
+    var tj = document.getElementById("calorCard"), la = Number(tj && tj.getAttribute("data-lat")), ln = Number(tj && tj.getAttribute("data-lng"));
+    if (!isFinite(la) || !isFinite(ln) || !mapaEspera) return;
+    seguirAuto = false; pintarControlesMapa(); mapaEspera.panTo({ lat: la, lng: ln });
+  }
+  /* Eventos con bandera (Alberto, 13-dic-2026): el administrador carga eventos (recital, fiesta, partido…) y aparecen como bandera en el
+     mapa del conductor y del administrador; al tocarla, un pop-up con quién se presenta y los horarios. Información referencial: no promete
+     demanda ni ingresos. Contrato con el servidor (acciones eventos, eventos_admin, evento_guardar, evento_borrar): diseno/CONTRATO-EVENTOS.md.
+     Se muestra desde 3 h antes de las puertas hasta 2 h después del término. Naranja = evento que junta gente; azul petróleo = aviso de calle. */
+  var TIPOS_EVENTO = [
+    { id: "recital", nombre: "Recital / concierto", grupo: "Música y espectáculos" },
+    { id: "festival", nombre: "Festival", grupo: "Música y espectáculos" },
+    { id: "teatro", nombre: "Teatro / espectáculo", grupo: "Música y espectáculos" },
+    { id: "fiesta", nombre: "Fiesta / discoteca", grupo: "Fiestas" },
+    { id: "privado", nombre: "Evento privado grande", grupo: "Fiestas" },
+    { id: "partido", nombre: "Partido / evento deportivo", grupo: "Deporte" },
+    { id: "maraton", nombre: "Maratón / ciclismo", grupo: "Deporte" },
+    { id: "feria", nombre: "Feria / exposición", grupo: "Ferias y empresas" },
+    { id: "congreso", nombre: "Congreso / evento de empresa", grupo: "Ferias y empresas" },
+    { id: "popular", nombre: "Fiesta popular / desfile", grupo: "Masivos" },
+    { id: "fuegos", nombre: "Fuegos artificiales / año nuevo", grupo: "Masivos" },
+    { id: "marcha", nombre: "Marcha / manifestación", grupo: "Avisos de calle", aviso: true },
+    { id: "corte", nombre: "Corte de calle / obras", grupo: "Avisos de calle", aviso: true },
+    { id: "otro", nombre: "Otro", grupo: "Otros" }
+  ];
+  var capaEventos = [], eventoActual = null;
+  function validarEvento(ev) {
+    ev = ev || {};
+    var hora = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!TIPOS_EVENTO.some(function (x) { return x.id === ev.tipo; })) return "Elige el tipo de evento.";
+    var n = String(ev.nombre || "").trim();
+    if (n.length < 3) return "Escribe el nombre del evento (mínimo 3 letras).";
+    if (n.length > 80) return "El nombre es muy largo (máximo 80 letras).";
+    var la = Number(ev.lat), ln = Number(ev.lng);
+    if (!isFinite(la) || !isFinite(ln) || la < -56 || la > -17 || ln < -76 || ln > -66) return "Elige el lugar en el buscador para ubicar la bandera.";
+    var f = String(ev.fecha || ""), p = f.split("-");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return "Elige la fecha del evento.";
+    var q = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    if (q.getUTCMonth() !== Number(p[1]) - 1 || q.getUTCDate() !== Number(p[2])) return "Elige la fecha del evento.";
+    if (!hora.test(String(ev.hora_inicio || ""))) return "Escribe la hora de inicio.";
+    if (ev.hora_puertas && !hora.test(String(ev.hora_puertas))) return "Revisa la hora de puertas.";
+    if (ev.hora_termino && !hora.test(String(ev.hora_termino))) return "Revisa la hora de término.";
+    if (String(ev.quien || "").length > 120) return "«Quién se presenta» es muy largo (máximo 120 letras).";
+    if (String(ev.lugar || "").length > 120) return "El lugar es muy largo (máximo 120 letras).";
+    if (String(ev.nota || "").length > 240) return "La nota es muy larga (máximo 240 letras).";
+    return "";
+  }
+  // Ventana en que se ve la bandera: desde 3 h antes de las puertas (o del inicio) hasta 2 h después del término.
+  function ventanaEvento(ev) {
+    var f = String(ev.fecha || "").split("-"), y = Number(f[0]), m = Number(f[1]) - 1, d = Number(f[2]);
+    var hm = function (s) { var r = /^(\d{2}):(\d{2})$/.exec(String(s || "")); return r ? [Number(r[1]), Number(r[2])] : null; };
+    var ini = hm(ev.hora_inicio) || [0, 0], pue = hm(ev.hora_puertas), ter = hm(ev.hora_termino);
+    var inicio = new Date(y, m, d, ini[0], ini[1]), abre = pue ? new Date(y, m, d, pue[0], pue[1]) : inicio;
+    if (abre > inicio) abre = new Date(abre.getTime() - 24 * 3600000);   // puertas «después» del inicio = la noche anterior
+    var fin = ter ? new Date(y, m, d, ter[0], ter[1]) : new Date(inicio.getTime() + 3 * 3600000);
+    if (fin <= inicio) fin = new Date(fin.getTime() + 24 * 3600000);   // termina pasada la medianoche
+    return { desde: new Date(abre.getTime() - 3 * 3600000), hasta: new Date(fin.getTime() + 2 * 3600000) };
+  }
+  function eventoVigente(ev, ahora) {
+    if (!ev || ev.activo === false || /^(no|false|0)$/i.test(String(ev.activo))) return false;
+    var w = ventanaEvento(ev);
+    return ahora >= w.desde && ahora <= w.hasta;
+  }
+  function filasEvento(ev) {
+    var f = [];
+    if (ev.hora_puertas) f.push(["Entrada (puertas)", ev.hora_puertas]);
+    if (ev.hora_inicio) f.push(["Inicio", ev.hora_inicio]);
+    if (ev.hora_termino) f.push(["Término aprox.", ev.hora_termino]);
+    return f;
+  }
+  function tipoEvento(id) { return TIPOS_EVENTO.filter(function (x) { return x.id === id; })[0] || { id: "otro", nombre: "Evento", grupo: "Otros" }; }
+  // Bandera: naranja de la marca (evento que junta gente) o azul petróleo (aviso de calle), con borde blanco.
+  function banderaEvento(tipo) {
+    var color = tipoEvento(tipo).aviso ? "#11304A" : "#EF6D19", w = 46, h = 54;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 46 54"><ellipse cx="14" cy="50" rx="9" ry="3" fill="#000" opacity=".28"/>' +
+      '<rect x="12.5" y="6" width="3" height="43" rx="1.5" fill="#11304A" stroke="#fff" stroke-width="1.2"/>' +
+      '<path d="M15.5 8 H41 L35 17 L41 26 H15.5 Z" fill="' + color + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="14" cy="6" r="3.6" fill="#11304A" stroke="#fff" stroke-width="1.2"/><path d="M22 12.5 h13 M22 21.5 h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(w, h), anchor: new google.maps.Point(14, 50) };
+  }
+  function pintarBanderas(eventos) {
+    capaEventos.forEach(function (m) { m.setMap(null); });
+    capaEventos = [];
+    if ((MODO !== "conductor" && MODO !== "admin") || !calorVisible || !mapaEspera || (MODO === "conductor" && viajeMapa.id) || !Array.isArray(eventos)) return;
+    var ahora = new Date(), vigentes = eventos.filter(function (e) { return e && isFinite(Number(e.lat)) && isFinite(Number(e.lng)) && eventoVigente(e, ahora); });
+    eventos.forEach(function (ev) {
+      var la = Number(ev && ev.lat), ln = Number(ev && ev.lng);
+      if (!isFinite(la) || !isFinite(ln) || !eventoVigente(ev, ahora)) return;
+      var m = new google.maps.Marker({ map: mapaEspera, position: { lat: la, lng: ln }, icon: banderaEvento(ev.tipo), title: String(ev.nombre || "Evento"), zIndex: 6 });
+      m.addListener("click", function () { abrirEvento(ev, eventosCercanos(vigentes, ev)); });
+      capaEventos.push(m);
+    });
+  }
+  function cargarEventos() {
+    if ((MODO !== "conductor" && MODO !== "admin") || !calorVisible || (MODO === "conductor" && viajeMapa.id)) { pintarBanderas([]); return; }
+    api({ accion: "eventos" }).then(function (res) { pintarBanderas(res && res.ok ? res.eventos : []); }).catch(function () { pintarBanderas([]); });
+  }
+  // Pop-up del evento: tipo, nombre, quién se presenta, lugar, horarios y una nota; «Ir al lugar» abre la navegación.
+  // Eventos en el mismo recinto (≤150 m), por hora de inicio: sus banderas quedan una sobre otra, así que el pop-up los recorre («1 de N»).
+  function eventosCercanos(lista, ev) {
+    var o = { lat: Number(ev.lat), lng: Number(ev.lng) };
+    return lista.filter(function (x) { return x === ev || distM({ lat: Number(x.lat), lng: Number(x.lng) }, o) <= 150; })
+      .sort(function (a, b) { return String(a.hora_inicio || "") < String(b.hora_inicio || "") ? -1 : 1; });
+  }
+  var eventoGrupo = [], eventoPos = 0;
+  function abrirEvento(ev, grupo) {
+    if (grupo) { eventoGrupo = grupo; eventoPos = Math.max(0, grupo.indexOf(ev)); }
+    var tp = tipoEvento(ev.tipo), el = function (id) { return document.getElementById(id); };
+    eventoActual = ev;
+    el("eventoPag").hidden = eventoGrupo.length < 2;
+    el("eventoPagTxt").textContent = (eventoPos + 1) + " de " + eventoGrupo.length;
+    el("eventoTipo").textContent = tp.nombre; el("eventoTipo").className = "evento-tipo" + (tp.aviso ? " aviso" : "");
+    el("eventoNombre").textContent = String(ev.nombre || "");
+    el("eventoQuien").textContent = String(ev.quien || ""); el("eventoQuien").hidden = !ev.quien;
+    el("eventoLugar").textContent = String(ev.lugar || "");
+    el("eventoFilas").innerHTML = filasEvento(ev).map(function (f) { return '<div class="evento-fila"><span>' + escapar(f[0]) + '</span><span>' + escapar(f[1]) + '</span></div>'; }).join("");
+    el("eventoNota").textContent = String(ev.nota || ""); el("eventoNota").hidden = !ev.nota;
+    el("modalEvento").hidden = false;
+  }
+  function siguienteEvento() { if (eventoGrupo.length > 1) { eventoPos = (eventoPos + 1) % eventoGrupo.length; abrirEvento(eventoGrupo[eventoPos]); } }
+  function cerrarEvento() { document.getElementById("modalEvento").hidden = true; eventoActual = null; }
+  function irAlEvento() {
+    if (!eventoActual) return;
+    abrirNavegacion([{ coord: { lat: Number(eventoActual.lat), lng: Number(eventoActual.lng) }, dir: String(eventoActual.lugar || "") }], 0);
+  }
+
+  // Botón «ver / no ver» (Alberto, 13-dic): lo usan el conductor y el administrador; el estado se guarda en el teléfono.
+  function pintarBotonCalor() {
+    var b = document.getElementById("btnMapaCalor");
+    if (!b) return;
+    b.hidden = !(MODO === "admin" || (MODO === "conductor" && !viajeMapa.id));
+    b.classList.toggle("on", calorVisible);
+    b.setAttribute("aria-pressed", calorVisible ? "true" : "false");
+    b.setAttribute("aria-label", calorVisible ? "Ocultar demanda y eventos" : "Ver demanda y eventos");
+  }
+  function alternarMapaCalor() {
+    calorVisible = !calorVisible;
+    guardarLocalSeguro("rumbo_calor", calorVisible ? "1" : "0");
+    pintarBotonCalor();
+    if (calorVisible) { cargarMapaCalor(); cargarEventos(); } else { pintarMapaCalor([]); pintarBanderas([]); }   // el botón controla la demanda y las banderas de eventos
+  }
+  function cargarMapaCalor() {
+    if ((MODO !== "conductor" && MODO !== "admin") || !calorVisible || (MODO === "conductor" && viajeMapa.id)) { pintarMapaCalor([]); return; }
+    api({ accion: "mapa_calor" }).then(function (res) { pintarMapaCalor(res && res.ok ? res.celdas : [], res && res.paso_m, res && res.zonas); }).catch(function () { pintarMapaCalor([]); });
+  }
+
   /* El mapa ocupa toda la pantalla, pero arriba lo tapa la barra y abajo la ventana: el auto
      se centra en la parte que SÍ se ve (entre ambas), no en el centro del mapa. */
+  // Con el mapa girado, un corrimiento en pantalla (dx a la derecha, dy hacia abajo) es otro en el mapa: se gira por el ángulo del mapa.
+  function desvioGirado(dx, dy, giroMapa) {
+    var a = (Number(giroMapa) || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return { x: dx * c - dy * s, y: dx * s + dy * c };
+  }
   function centrarEnZonaVisible(pos, suave) {
     if (!mapaEspera || !window.google) return;
     var cs = getComputedStyle(document.body);
@@ -11181,7 +11835,8 @@
     var destino = new google.maps.LatLng(pos.lat, pos.lng);
     if (proy && desvio) {
       var p = proy.fromLatLngToPoint(destino), escala = Math.pow(2, mapaEspera.getZoom());
-      destino = proy.fromPointToLatLng(new google.maps.Point(p.x, p.y + desvio / escala));
+      var dg = desvioGirado(0, desvio, giroDe(mapaEspera));
+      destino = proy.fromPointToLatLng(new google.maps.Point(p.x + dg.x / escala, p.y + dg.y / escala));
     }
     if (suave) mapaEspera.panTo(destino); else mapaEspera.setCenter(destino);
   }
@@ -11190,6 +11845,7 @@
     if (!mapaEspera || !miPosicionConductor || !googleMapsListo) return;
     if (!marcadorEspera) marcadorEspera = new google.maps.Marker({ map: mapaEspera, title: "Tú", icon: iconoMio(0), zIndex: 2 });
     moverAuto(marcadorEspera, miPosicionConductor);
+    if (viajeMapa.id) seguirAutoEnMapa(miPosicionConductor);
     if (!centradoEsperaInicial) {
       centradoEsperaInicial = true;
       mapaEspera.setZoom(14);
@@ -11377,7 +12033,15 @@
         else texto.textContent = "No se pudo cargar el mapa. Revisa tu conexión.";
         return;
       }
-      mapaEspera = new google.maps.Map(lienzo, { zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() });
+      mapaEspera = new google.maps.Map(lienzo, opcionesMapaGiro({ zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() }));
+      activarControlesMapa();
+      mapaEspera.addListener("idle", repintarCalorPorZoom);
+      document.getElementById("btnMapaCalor").onclick = alternarMapaCalor; pintarBotonCalor();
+      document.getElementById("calorCard").onclick = irAZonaCalor; document.getElementById("calorCard").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") irAZonaCalor(); };
+      cargarMapaCalor(); setInterval(cargarMapaCalor, 120000);
+      cargarEventos(); setInterval(cargarEventos, 300000);
+      document.getElementById("eventoIr").onclick = irAlEvento; document.getElementById("eventoCerrar").onclick = cerrarEvento; document.getElementById("eventoSig").onclick = siguienteEvento;
+      document.getElementById("modalEvento").addEventListener("click", function (e) { if (e.target === this) cerrarEvento(); });
       aviso.classList.add("oculto");
       if (MODO === "admin") { pintarFlota(); return; }   // el administrador ve la flota, no su propio auto
       pintarMiPosicionEspera();   // si ya hay posición, se ve de inmediato

@@ -29,16 +29,16 @@
   :root {
     --f-dinero: "IBM Plex Sans", "Montserrat", system-ui, sans-serif;
     --f-texto: Carlito, Calibri, "Montserrat", system-ui, sans-serif;   /* textos largos: términos y condiciones, ayudas, explicaciones */
-    --bg: #F2F4F5;
-    --bg-grad-1: #F2F4F5;
-    --bg-grad-2: #F2F4F5;
+    --bg: #E8EDF0;
+    --bg-grad-1: #E8EDF0;
+    --bg-grad-2: #E8EDF0;
     --surface: #FFFFFF;
     --surface-2: #F4F8F9;
     --border: #DCE6E9;
     --border-strong: #C4D3D9;
     --text: #101A20;
     --text-2: #55666D;
-    --text-3: #66717D;
+    --text-3: #5C6772;
     /* Naranja de la marca (el del logo) y su versión oscura para texto sobre claro (contraste AA). */
     --naranja: #EF6D19; --naranja-texto: #C2410C; --naranja-soft: #FFF1E6;
     --primary: #11304A;
@@ -54,8 +54,8 @@
     --accent-soft: #E6F4ED;
     --danger: #B3392B;
     --danger-soft: #FBEDEB;
-    --shadow-sm: none;
-    --shadow-md: none;
+    --shadow-sm: 0 2px 4px rgba(17,48,74,.16);
+    --shadow-md: none;   /* las hojas y ventanas llevan su propia sombra; solo las tarjetas (--shadow-sm) se elevan */
     --r-card: 8px;
     --r-input: 8px;
     --r-btn: 8px;
@@ -1348,14 +1348,21 @@
     padding: 11px 0; font-size: 16px; border-bottom: 1px solid var(--borde);
   }
   .desglose-fila dd, .desglose-fila span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .desglose-fila.ajuste span:last-child { color: var(--danger); font-weight: 600; }
+  .desglose-fila.ajuste span:last-child { color: var(--text-2); font-weight: 500; }
   .desglose-fila.final {
     border-bottom: none; margin-top: 6px; padding: 14px 16px; border-radius: 14px;
     background: var(--primary); color: var(--primary-ink);
   }
   .desglose-fila.final span { font-size: 16px; font-weight: 600; }
   .desglose-fila.final span:last-child { font-size: 22px; font-weight: 700; }
-  .desglose-motivo { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+  /* Controles del mapa de seguimiento (12-dic): «N» y «Centrar», a la izquierda (a la derecha va la burbuja del chat). */
+  .mapa-ctrl { position: fixed; left: 16px; bottom: calc(var(--nav-h, 0px) + var(--hoja-vis, 0px) + 14px); z-index: 30; display: flex; flex-direction: column; gap: 10px; }
+  .mapa-ctrl-btn { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid #D5DEE5; border-radius: 8px; background: #fff; color: #11304A; box-shadow: 0 2px 4px rgba(10, 34, 54, .18); cursor: pointer; }
+  .mapa-ctrl-btn[hidden] { display: none; }
+  .mapa-ctrl-btn svg { width: 24px; height: 24px; }
+  .mapa-ctrl-btn:focus-visible { outline: 3px solid #14B8C4; outline-offset: 2px; }
+  .desglose-motivo { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  #cardDesgloseFinal .card-title { font-size: 15px; font-weight: 500; color: var(--text-2); }
 
   /* ---------- Marca: dorado envejecido (solo detalles; los colores base no cambian) ---------- */
   .brand-mark { width: 50px; height: 50px; }
@@ -1740,6 +1747,7 @@
   body.pas-pantalla .fin-total { margin: 2px 0 8px; font-size: 30px; letter-spacing: -.02em; }
   .fin-viaje:has(~ #cardPago:not([style*="display: none"])) #finSub { display: none; }
   body.viaje-terminado #segHoja .estado-box { display: none; }
+  body.viaje-terminado #segHoja #segCab { display: none; }   /* sin estado ni ETA quedaba una franja navy vacía */
   body.pas-pantalla .pago-card { padding: 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; box-shadow: none; }
   body.pas-pantalla .pago-titulo { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #5B6B7A; }
   body.pas-pantalla .pago-op { min-height: 56px; border-radius: 8px; border-width: 1.5px; }
@@ -1750,6 +1758,7 @@
      de 2 columnas (círculo + texto); la foto del auto ocupa las 2 y Vehículo/Patente van de lado a lado. El círculo admite luego una foto circular adentro (img) sin cambiar el markup. */
   body.pas-pantalla .conductor-banner { display: grid !important; grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; align-items: center; }
   body.pas-pantalla .conductor-banner > img { grid-column: 1 / -1; }
+  body.pas-pantalla #tarjetaConductorAsignado:empty, body.pas-pantalla #tarjetaConductorAsignado[style*="display:none"], body.pas-pantalla #tarjetaConductorAsignado[style*="display: none"] { display: none !important; }   /* el grid !important de arriba la dibujaba vacía (barra blanca) */
   body.pas-pantalla .conductor-banner .cond-av { display: grid; grid-column: 1; grid-row: 2; overflow: hidden; }
   body.pas-pantalla .conductor-banner .cond-av img { display: block; width: 100%; height: 100%; max-height: none; margin: 0; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
   body.pas-pantalla .conductor-banner > div:last-child { display: contents; }
@@ -1823,6 +1832,76 @@
   .badge-gris { color: #4E5A6C !important; }
   .btn.btn-chico:not(.btn-centrar), .btn.btn-secundario { background: #fff !important; background-image: none !important; border: 1px solid #11304A !important; color: #11304A !important; box-shadow: none !important; }
   .btn.btn-chico:not(.btn-centrar):active, .btn.btn-secundario:active { background: #EEF3F6 !important; }
+  /* SOLIDEZ 11-dic-2026 (Alberto: «Sí, está bien lo de diseño»; un cambio a la vez, pruebas en pruebas/t_solidez.js). Último bloque: manda.
+     Paleta: azul #11304A se queda; turquesa #1B7396 solo en bloques grandes con texto blanco; #0EA5B0 en puntos, chips e íconos chicos. */
+  /* 2 · Bloque navy en la cabecera de la hoja «Confirma tu viaje»: título 24 px y cifra 40 px en blanco. */
+  #hojaPaso2 { padding-top: 0; }
+  #hojaPaso2 .hoja-asa { background: #11304A; margin: 0 -16px; }
+  #hojaPaso2 .hoja-asa span { background: rgba(255, 255, 255, .5); }
+  #hojaPaso2 .wiz-cabeza { background: #11304A; margin: 0 -16px; padding: 0 16px 8px; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  #hojaPaso2 .wiz-titulo { font-size: 24px; font-weight: 700; color: #fff; margin: 0; }
+  #hojaPaso2 .wiz-cuerpo { margin: 0 -16px; padding: 0 16px; }   /* el cuerpo desplaza: el bloque navy sale de borde a borde solo si su margen negativo cae dentro del relleno del cuerpo */
+  #hojaPaso2 .wiz-atras { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 8px; min-height: 52px; font-size: 15px; }
+  #hojaPaso2 #tarjetaPrecio.precio-card { display: block; margin: 0 -16px 12px; padding: 0 16px 20px; background: #11304A; border: 0; border-radius: 0; box-shadow: none; color: #fff; }
+  #hojaPaso2 .precio-card .precio-valor { display: block; padding: 0; font-size: 40px; line-height: 1.1; color: #fff; }
+  #hojaPaso2 .precio-card .precio-valor::before { display: block; margin: 0 0 2px; font-size: 15px; font-weight: 400; color: #C9D8E3; }
+  #hojaPaso2 .precio-card .pv-num { font-size: 40px; }
+  #hojaPaso2 .precio-card .pv-un { font-size: 18px; color: #C9D8E3; }
+  #hojaPaso2 .precio-card .precio-incluye, #hojaPaso2 .precio-card .precio-resumen, #hojaPaso2 .precio-card .precio-nota { color: #C9D8E3; }
+  #hojaPaso2 .precio-card .precio-fila { color: #C9D8E3; }
+  #hojaPaso2 .precio-card .precio-fila b { color: #fff; }
+  #hojaPaso2 .precio-card:has(.precio-fila:not([hidden])) .precio-valor { border-top-color: rgba(255, 255, 255, .3); }
+  #hojaPaso2 { background: var(--bg); }
+  #hojaPaso2 .precio-card dt, #hojaPaso2 .precio-card dd, #hojaPaso2 .precio-card .precio-label { color: #C9D8E3; }
+  #hojaPaso2 .precio-card .aviso-bloqueo-deuda { margin-top: 12px; background: #fff; }
+  .card .card, .card.plegable { box-shadow: none; }   /* sin elevación apilada: el contenedor y la tarjeta que lleva dentro no suman sombra */
+  /* 2 · «En viaje» (pasajero): el título del estado va en el bloque navy; las tarjetas de abajo se despegan del fondo. */
+  body.pas-pantalla #segHoja { background: var(--bg); }
+  body.pas-pantalla #segHoja > .hoja-asa { background: #11304A; margin: 0 -14px; }
+  body.pas-pantalla #segHoja > .hoja-asa span { background: rgba(255, 255, 255, .5); }
+  body.pas-pantalla #segHoja .seg-cab { background: #11304A; margin: 0 -14px 14px; padding: 0 16px 16px; }
+  body.pas-pantalla #segHoja .seg-cab .estado-box { font-size: 24px; color: #fff; }
+  /* 3 · Rótulos en navy, peso 600, 15 px o más (antes gris liviano). */
+  .ruta-punto small { color: #11304A; font-weight: 600; }
+  body.pas-pantalla .conductor-banner .nombre::before, body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond)::before { color: #11304A; font-weight: 600; }
+  body.pas-pantalla .conductor-banner .patente::first-line { color: #11304A; font-weight: 600; }
+  /* 4 · Íconos de trazo 1,5 en cuadro de 48 px; en «En viaje», tres tarjetas de acceso (Compartir, Chat, Ayuda) con lo que ya existe. */
+  body.pas-pantalla #segHoja #accionesSeg { grid-template-columns: repeat(3, 1fr); justify-items: stretch; gap: 10px; }
+  body.pas-pantalla #segHoja #accionesSeg .btn { flex-direction: column; justify-content: center; gap: 6px; width: 100%; min-height: 88px; margin: 0; padding: 8px 4px; background: #fff; border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); color: #11304A; font-size: 15px; font-weight: 600; }
+  body.pas-pantalla #segHoja #accionesSeg .btn svg { box-sizing: border-box; width: 48px; height: 48px; padding: 12px; background: #E6EEF2; border-radius: 8px; stroke-width: 1.5; }
+  .pago-fila > svg.ico { box-sizing: content-box; width: 24px; height: 24px; padding: 12px; background: #E6EEF2; color: #11304A; border-radius: 8px; flex: none; }
+  /* 5 · Botones de 52 px: secundarios con contorno de 2 px. */
+  .btn.btn-secundario { border: 2px solid #11304A !important; min-height: 52px; }
+  /* 6 · Avance del viaje en 5 segmentos con «Paso N de 5» (16 px). */
+  body.pas-pantalla #segHoja .pasos { counter-reset: paso; position: relative; padding: 14px 12px 40px; gap: 6px; }
+  body.pas-pantalla #segHoja .pasos li { counter-increment: paso; position: static; border-top: 6px solid #C4D3D9; border-radius: 3px; }
+  body.pas-pantalla #segHoja .pasos li::before, body.pas-pantalla #segHoja .pasos .paso-punto { display: none; }
+  body.pas-pantalla #segHoja .pasos li.hecho, body.pas-pantalla #segHoja .pasos li.actual { border-top-color: #0EA5B0; }
+  body.pas-pantalla #segHoja .pasos li .paso-txt { display: none; }
+  body.pas-pantalla #segHoja .pasos li.actual .paso-txt { display: block; position: absolute; left: 12px; right: 12px; bottom: 10px; text-align: left; font-size: 0; }
+  body.pas-pantalla #segHoja .pasos li.actual .paso-txt::before { content: "Paso " counter(paso) " de 5"; font-size: 16px; font-weight: 700; color: #11304A; }
+  /* Páginas de los menús (Mi cuenta, Mis viajes, Mensajes…): la barra de título es el mismo bloque navy, título de 24 px en blanco. */
+  .modal-opc.pagina .modal-opc-hoja { padding-top: 0; }
+  .modal-opc.pagina .pagina-cab { background: #11304A; margin: 0 -16px 0; padding: 16px; border-top: env(safe-area-inset-top, 0px) solid #11304A; min-height: 0; }
+  .modal-opc.pagina .pagina-cab h3 { font-size: 24px; color: #fff; }
+  .modal-opc.pagina .pagina-cab button { background: rgba(255, 255, 255, .16); color: #fff; }
+  #vistaCuenta .cuenta-cab { background: #11304A; margin: 0 -16px 0; padding: 16px; border-top: env(safe-area-inset-top, 0px) solid #11304A; min-height: 0; }
+  #vistaCuenta .cuenta-cab h2 { font-size: 24px; color: #fff; }
+  .modal-opc.pagina .pagina-cab + :not(:has(.menu-hero)):not(.menu-hero), #vistaCuenta .cuenta-cab + :not(:has(.menu-hero)):not(.menu-hero) { margin-top: 16px !important; }   /* sin héroe navy debajo, el contenido respira; con héroe, un solo bloque sin franja blanca */
+  #vistaCuenta .cuenta-cab button { background: rgba(255, 255, 255, .16); color: #fff; }
+  /* NARANJA de marca como ACENTO (Alberto, 11-dic): detalles y avisos; el navy y el botón principal no cambian.
+     Texto naranja sobre blanco: --naranja-texto (#C2410C, 5,2:1). Sobre el fondo suave --naranja-tinte el #C2410C da 4,47:1 (no alcanza AA); ahí va #9A3412 (6,3:1). */
+  #hojaPaso2 .wiz-titulo::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--naranja); }
+  body.pas-pantalla #segHoja .seg-cab .estado-box { padding-bottom: 11px; background: linear-gradient(var(--naranja), var(--naranja)) left bottom / 40px 3px no-repeat; }   /* línea naranja de 40×3 px (no ::after: el título es flex y la línea quedaba al costado) */
+  .modal-opc.pagina .pagina-cab h3::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--naranja); }
+  #vistaCuenta .cuenta-cab h2::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--naranja); }
+  body.pas-pantalla #segHoja .pasos li.hecho { border-top-color: #0EA5B0; }
+  body.pas-pantalla #segHoja .pasos li.actual { border-top-color: var(--naranja); }
+  .cambio-banner { background: var(--naranja-tinte); border-color: var(--naranja); color: #9A3412; }
+  #finTotal { color: var(--naranja-texto); }
+  body.pas-pantalla #segHoja .eta { background: var(--naranja-tinte); color: #9A3412; }
+  /* 7 · Patente como placa. */
+  body.pas-pantalla .conductor-banner .patente .placa { font: 700 24px "IBM Plex Mono", ui-monospace, Consolas, monospace; letter-spacing: 3px; color: #101A20; background: #fff; border: 2px solid #101A20; border-radius: 6px; padding: 2px 12px; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2073,7 +2152,7 @@
    <!-- Nueva versión de los T&C (12-nov-2026, abogado): sin aceptarla no se piden viajes. -->
    <div class="rb-pop tyc-nuevo" id="tycNuevo" hidden role="dialog" aria-modal="true" aria-labelledby="tycNuevoTx">
      <div class="rb-pop-caja">
-       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-12-04-tyc8). Cambios principales: nuevo orden y redacción; el valor del viaje puede ajustarse por tráfico, dentro del límite informado antes de pedirlo (cláusula 4.3); los datos de cada viaje se conservan hasta un año (capítulo 6); para registrarte y pedir viajes se exige cédula de identidad chilena, incluida la de extranjeros emitida en Chile (cláusula 3.1); un viaje no pagado queda como deuda y se cobra en el viaje siguiente (cláusula 4.11). Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
+       <p id="tycNuevoTx">Actualizamos los Términos y Condiciones de Rumbo Móvil (versión 2026-12-13-tyc9). Cambios principales: el valor del viaje puede cambiar por motivos informados; los peajes van incluidos en el valor. Para seguir pidiendo viajes debes leerlos y aceptarlos.</p>
        <div class="tyc-nuevo-acc"><button type="button" class="btn btn-secundario" id="tycNuevoVer">Ver términos</button><button type="button" class="btn btn-primario" id="tycNuevoAcepto">Acepto</button></div>
      </div>
    </div>
@@ -2082,7 +2161,7 @@
        <div class="pagina-cab"><button type="button" data-cierra="modalTyc" aria-label="Volver">&#8249;</button><h3 id="modalTycTit">Términos y condiciones</h3></div>
        <div class="tyc-cuerpo" id="tycCuerpo" tabindex="0">
 <!--TYC-PASAJERO-INICIO-->
-<p>Versión: 2026-12-04-tyc8 · 4 de diciembre de 2026.</p>
+<p>Versión: 2026-12-13-tyc9 · 13 de diciembre de 2026.</p>
 <h4>1. Relación contractual</h4>
 <p>1.1. <strong>Partes.</strong> Estos Términos y Condiciones (los "Términos") regulan el acceso y el uso de la aplicación Rumbo Móvil y de los servicios que se ofrecen por su intermedio (los "Servicios"), puestos a disposición por <strong>BTo Innova SpA</strong>, RUT 78.533.592-9, nombre comercial "BTo Innova soluciones", domiciliada en Ñuñoa, Santiago ("Rumbo").</p>
 <p>1.2. <strong>Aceptación.</strong> El Pasajero acepta estos Términos al crear su cuenta, mediante dos casillas: (a) la casilla de aceptación, con la que acepta estos Términos y autoriza el tratamiento de los datos personales que en ella se enumeran; y (b) la casilla de autorización expresa de sus datos sensibles y del registro de su recorrido, conforme a las cláusulas 6.6 a 6.8. Rumbo conserva registro de la fecha, la hora y la versión aceptadas.</p>
@@ -2100,7 +2179,7 @@
 <h4>2. Los Servicios</h4>
 <p>2.1. <strong>Objeto.</strong> Rumbo pone a disposición del Pasajero una plataforma tecnológica para solicitar y programar Viajes con Conductores independientes registrados en la Aplicación, y gestiona el cobro de cada Viaje como agente de cobro del Conductor.</p>
 <p>2.2. <strong>Prestación del Viaje.</strong> Cada Viaje es prestado directamente por el Conductor al Pasajero, en forma independiente y bajo su responsabilidad. El Pasajero contrata el Viaje al solicitarlo y el Conductor se obliga a prestarlo al aceptarlo.</p>
-<p>2.3. <strong>Asignación.</strong> Si el Pasajero ingresa mediante el código QR de un Conductor, su solicitud se ofrece en primer lugar a ese Conductor; si este no estuviere disponible o no respondiere, se ofrece a otro Conductor disponible. En las Reservas, si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo puede reasignar la Reserva a otro Conductor, con aviso al Pasajero y sin modificar el precio.</p>
+<p>2.3. <strong>Asignación.</strong> Si el Pasajero ingresa mediante el código QR de un Conductor, su solicitud se ofrece en primer lugar a ese Conductor; si este no estuviere disponible o no respondiere, se ofrece a otro Conductor disponible. En las Reservas, el Conductor dispone de 5 minutos desde que se le ofrece la Reserva para aceptarla; si no la acepta, la Reserva queda anulada para ese Conductor y se ofrece a otro. Además, si según su ubicación el Conductor asignado no alcanza a llegar a tiempo, Rumbo puede reasignar la Reserva a otro Conductor, con aviso al Pasajero y sin modificar el precio.</p>
 <p>2.4. <strong>Licencia.</strong> Rumbo otorga al Pasajero una licencia de uso personal, revocable, no exclusiva e intransferible para utilizar la Aplicación conforme a estos Términos.</p>
 <p>2.5. <strong>Restricciones.</strong> Se prohíbe reproducir, modificar, descompilar o explotar de cualquier otra forma no autorizada la Aplicación.</p>
 <p>2.6. <strong>Titularidad.</strong> Los derechos de propiedad intelectual e industrial sobre Rumbo Móvil (código fuente, diseños, marcas, logotipos y textos) pertenecen a BTo Innova SpA o se encuentran licenciados a su favor.</p>
@@ -2110,28 +2189,24 @@
 <p>3.3. <strong>Comunicaciones.</strong> La comunicación entre el Pasajero y el Conductor se realiza por el chat de la Aplicación; el Conductor accede solo a los datos necesarios para el Viaje. Se prohíbe acordar Viajes o pagos al margen de la Aplicación, y toda propuesta en ese sentido debe reportarse a Rumbo.</p>
 <p>3.4. <strong>Calificaciones.</strong> Al término del Viaje, el Pasajero puede calificar al Conductor.</p>
 <p>3.5. <strong>Daños.</strong> El Pasajero responde de los daños que cause al vehículo.</p>
-<p>3.6. <strong>Viajes para otra persona.</strong> El Pasajero puede solicitar un Viaje para otra persona, con su nombre y teléfono, aunque esa persona no esté registrada. La Aplicación permite al Pasajero enviarle por WhatsApp un enlace para seguir el Viaje, ver el PIN de inicio y escribir al Conductor, con una invitación a registrarse; el enlace deja de mostrar esos datos cuando el Viaje termina, se cancela o queda sin Conductor. El Pasajero declara estar autorizado por esa persona para entregar su nombre y teléfono y le informa estos Términos. El Pasajero que solicita el Viaje es responsable de lo que ocurra en él: su pago, la conducta de quien viaja y los daños que cause. Los datos de esa persona se usan para ese Viaje y forman parte de su expediente; si después se registra con el mismo teléfono, Rumbo anota que fue invitada por el Pasajero y por el Conductor que realizó ese Viaje.</p>
+<p>3.6. <strong>Viajes para otra persona.</strong> El Pasajero puede solicitar un Viaje para otra persona, con su nombre y teléfono, aunque esa persona no esté registrada. La Aplicación permite enviarle por WhatsApp un enlace para seguir el Viaje, ver el PIN de inicio y escribir al Conductor, con una invitación a registrarse. El enlace deja de mostrar esos datos cuando el Viaje termina, se cancela o queda sin Conductor. El Pasajero declara estar autorizado por esa persona para entregar su nombre y teléfono, y le informa estos Términos. El Pasajero que solicita el Viaje es responsable de su pago, de la conducta de quien viaja y de los daños que cause. Los datos de esa persona se usan para ese Viaje y forman parte de su expediente. Si después se registra con el mismo teléfono, Rumbo anota que fue invitada por el Pasajero y por el Conductor que realizó ese Viaje.</p>
 <h4>4. Precio y pago</h4>
-<p>4.1. <strong>Cotización.</strong> Antes de solicitar el Viaje, el Pasajero conoce su valor en pesos chilenos. El valor considera la distancia y el tiempo estimados del trayecto, el día y la hora del Viaje, los peajes de autopista cuando el trayecto los contemple, que se informan en forma destacada, y, en los Viajes desde o hacia el aeropuerto, el regreso del vehículo. Cada Viaje incluye un cargo por uso de la Aplicación, comprendido en el precio total informado.</p>
+<p>4.1. <strong>Cotización.</strong> Antes de solicitar el Viaje, el Pasajero conoce su valor en pesos chilenos, que incluye los peajes cuando el trayecto los contemple.</p>
 <p>4.2. <strong>Ruta.</strong> El trayecto y la ruta efectivos, incluido el uso de autopistas, se acuerdan entre el Pasajero y el Conductor a bordo del vehículo.</p>
-<p>4.3. <strong>Valor final.</strong></p>
-<p>a) Se cobra el valor cotizado cuando el Viaje se realiza conforme a lo estimado.</p>
-<p>b) Dentro y fuera de la ciudad, el valor final puede reajustarse al término del Viaje, según el tiempo y la distancia efectivamente recorridos, cuando el tráfico o las detenciones del vehículo prolongan el Viaje por sobre la duración estimada; el recorrido es sustancialmente más largo que el estimado; o el Pasajero cambia el destino, el punto de recogida o las paradas. El tiempo y la distancia se miden con la ubicación del vehículo durante el Viaje, y toda detención prolongada, incluidas las que pide el Pasajero, se considera tiempo del Viaje. El reajuste por estas causas no puede exceder el límite máximo informado previamente en la Aplicación.</p>
-<p>d) Se agregan, además, la espera que exceda el tiempo contratado o el tiempo sin costo en la recogida, y los peajes de autopistas efectivamente utilizadas no incluidas en la Cotización, conforme a la tarifa vigente y verificados con la ubicación del Viaje.</p>
-<p>c) Si el Pasajero modifica el destino o agrega paradas, se le informa el nuevo valor. Cuando el aumento sea relevante, el cambio requiere su aceptación expresa.</p>
-<p>4.4. <strong>Espera.</strong> La espera en el punto de recogida dispone de un tiempo sin costo. Excedido ese tiempo, se cobra conforme a la tarifa vigente informada en la Aplicación.</p>
-<p>4.5. <strong>Peajes.</strong> Los peajes se cobran aparte del valor del Viaje, según los efectivamente utilizados; el peaje no utilizado no se cobra. El valor informado en la Cotización es aproximado y se ajusta al valor cobrado por la concesionaria. La diferencia conocida después del Viaje se cobra o se restituye en la tarjeta con que el Pasajero pagó. Si pagó en efectivo o por transferencia, la diferencia en su contra no se cobra.</p>
+<p>4.3. <strong>Valor final.</strong> El valor informado puede cambiar durante el Viaje por motivos que se informan al Pasajero, como un cambio de destino, de ruta o de paradas, la espera o el tráfico.</p>
+<p>4.4. <strong>Espera.</strong> La espera en el punto de recogida puede tener un costo, que se informa en la Aplicación.</p>
+<p>4.5. <strong>Peajes.</strong> Los peajes del recorrido están incluidos en el valor del Viaje.</p>
 <p>4.6. <strong>Alta demanda.</strong> En los horarios de mayor demanda, el valor del Viaje puede aumentar. El valor informado antes de solicitar el Viaje ya incluye el aumento y, una vez solicitado, se mantiene.</p>
-<p>4.7. <strong>Formas de pago.</strong> Antes de solicitar el Viaje, el Pasajero elige la forma de pago: tarjeta de crédito o débito, procesada por un proveedor de pagos externo; efectivo; o transferencia al Conductor. Puede cambiarla mientras el Viaje no esté pagado. Si la forma elegida no pudiera completarse, el Pasajero elegirá nuevamente al término del Viaje. En los pagos en cuotas, los intereses los cobra el banco o el emisor.</p>
+<p>4.7. <strong>Formas de pago.</strong> Antes de solicitar el Viaje, el Pasajero elige la forma de pago: tarjeta de crédito o débito, procesada por un proveedor de pagos externo; efectivo; o transferencia al Conductor. Puede cambiarla mientras el Viaje no esté pagado. Si la forma elegida no pudiera completarse, el Pasajero elegirá nuevamente al término del Viaje.</p>
 <p>4.8. <strong>Agente de cobro.</strong> En los pagos con tarjeta, Rumbo recauda el valor del Viaje por cuenta del Conductor; el pago efectuado a Rumbo se entiende efectuado al Conductor. En los pagos en efectivo o por transferencia, el pago se entiende recibido cuando el Conductor lo confirma. Pagado el Viaje con tarjeta, el Conductor no puede exigir un nuevo pago.</p>
 <p>4.9. <strong>Ayuda con el valor.</strong> Si el Pasajero necesita ayuda con el valor de un Viaje, puede solicitarla en "Ayuda", opción "Necesito ayuda con un viaje". Rumbo revisa el caso y, si corresponde, ajusta el cobro.</p>
-<p>4.10. <strong>Modificación de valores.</strong> Rumbo se reserva el derecho de modificar las tarifas y los valores del uso de la Aplicación, incluidos el cargo por uso y el cargo por cancelación. Los nuevos valores se informan previamente en la Aplicación y se aplican solo a los Viajes solicitados después de su publicación.</p>
-<p>4.11. <strong>Viajes no pagados.</strong> Si un Viaje terminado no se paga, incluido el caso en que quien viaja por otra persona desciende sin pagar (cláusula 3.6), el Conductor lo marca como "No pagó" en la Aplicación al terminar el Viaje, que termina igual, y Rumbo analiza el caso. Si Rumbo confirma la falta de pago, el precio total de ese Viaje, que incluye el cargo por uso de la Aplicación (cláusula 4.1), queda como deuda del Pasajero que lo solicitó, quien es informado en la Aplicación. El Pasajero puede solicitar un nuevo Viaje: al terminarlo, se le cobra el valor de ese Viaje más la deuda pendiente. Si ese Viaje tampoco se paga, la cuenta queda bloqueada para solicitar Viajes hasta que pague al menos una de las dos deudas. El Pasajero también puede pagar la deuda desde "Mi cuenta" con tarjeta; recibido el pago, el caso se cierra. Si la deuda no se paga dentro del mes calendario del Viaje, Rumbo la cubre y, desde ese momento, el Pasajero debe esa suma a Rumbo, que queda subrogado en los derechos del Conductor; el Pasajero consiente en ello al aceptar estos Términos. El Pasajero puede objetar la deuda en "Ayuda", opción "Necesito ayuda con un viaje".</p>
-<p>4.12. <strong>Monto declarado.</strong> En los Viajes pagados en efectivo o por transferencia, el Conductor declara en la Aplicación el monto recibido, y el Pasajero recibe aviso de ese monto. Si es menor que el precio, la diferencia se rige por la cláusula 4.11. Si es mayor, el exceso queda a favor del Pasajero que solicitó el Viaje y se aplica a su próximo Viaje. El Pasajero puede objetar el monto en "Ayuda", opción "Necesito ayuda con un viaje".</p>
+<p>4.10. <strong>Modificación de valores.</strong> Rumbo se reserva el derecho de modificar las tarifas y los valores del uso de la Aplicación, incluidos el cargo por uso de la Aplicación y el cargo por cancelación. Los nuevos valores se informan previamente en la Aplicación y se aplican solo a los Viajes solicitados después de su publicación.</p>
+<p>4.11. <strong>Viajes no pagados.</strong> Al terminar el Viaje, el Conductor registra el monto recibido (cláusula 4.12). El Viaje termina igual. Si Rumbo confirma la falta de pago, lo que falta por pagar queda como deuda del Pasajero que solicitó el Viaje, incluso si viaja por otra persona (cláusula 3.6). Rumbo analiza el caso e informa al Pasajero en la Aplicación. En su próximo Viaje, se cobra el valor de ese Viaje más la deuda pendiente. Si ese Viaje tampoco se paga, la cuenta queda bloqueada hasta que el Pasajero pague al menos una de las deudas. El Pasajero puede pagar la deuda desde "Mi cuenta" con tarjeta. Con el pago, el caso se cierra. Si la deuda no se paga dentro del mes calendario del Viaje, Rumbo la cubre. Desde ese momento el Pasajero debe esa suma a Rumbo, que queda subrogado en los derechos del Conductor. El Pasajero consiente en ello al aceptar estos Términos. El Pasajero puede objetar la deuda en "Ayuda", opción "Necesito ayuda con un viaje".</p>
+<p>4.12. <strong>Monto declarado.</strong> En los pagos en efectivo o por transferencia, el Conductor declara en la Aplicación el monto recibido, y el Pasajero recibe aviso de ese monto. Si es igual al precio, el Viaje queda pagado. Si es menor, o nada, la diferencia se rige por la cláusula 4.11. Si es mayor, el exceso queda como saldo a favor del Pasajero que solicitó el Viaje, sin intereses ni reajuste. Se descuenta del valor de su próximo Viaje. El Pasajero puede objetar el monto en "Ayuda", opción "Necesito ayuda con un viaje".</p>
 <h4>5. Cancelación y cambio de conductor</h4>
 <p>5.1. El Pasajero puede cancelar el Viaje desde la Aplicación en cualquier momento antes de su inicio con el PIN. Iniciado el Viaje, este termina con el valor que resulte de la cláusula 4.</p>
 <p>5.2. La cancelación es sin costo mientras no haya un Conductor asignado, cualquiera sea el tiempo transcurrido.</p>
-<p>5.3. Con un Conductor asignado, la cancelación es sin costo durante los primeros 3 minutos contados desde la asignación del vehículo. Pasado ese plazo, se cobra un cargo fijo de cancelación, cuyo monto se informa en la Aplicación antes de confirmar la cancelación. El cargo se cobra con la tarjeta registrada, solo cuando el Pasajero eligió pagar con tarjeta. Si el cargo no pudiera cobrarse en ese momento, no se acumula a Viajes siguientes ni impide el uso de la Aplicación.</p>
+<p>5.3. <strong>Cancelación con Conductor asignado.</strong> La cancelación es sin costo durante los primeros 3 minutos contados desde la asignación del vehículo. Pasado ese plazo, se cobra un cargo fijo de cancelación, cuyo monto se informa en la Aplicación antes de confirmar la cancelación. El cargo se cobra con la tarjeta registrada, solo cuando el Pasajero eligió pagar con tarjeta. Si el cargo no puede cobrarse en ese momento, no se acumula a Viajes siguientes ni impide el uso de la Aplicación.</p>
 <p>5.4. En las Reservas rige la misma regla: la cancelación es sin costo mientras no haya Conductor asignado o dentro de los 3 minutos siguientes a la asignación; pasado ese plazo, se cobra el cargo fijo de cancelación, aunque falte tiempo para la hora reservada.</p>
 <p>5.5. En lugar de cancelar, el Pasajero puede solicitar, sin costo, el cambio de conductor o de vehículo. El cambio mantiene el precio y la hora de la solicitud, y con cada nueva asignación vuelve a correr el plazo de 3 minutos de la cláusula 5.3.</p>
 <h4>6. Datos personales</h4>
@@ -2306,6 +2381,10 @@
     <div class="wiz-mapa">
       <div class="radar-buscando" id="radarBuscando" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
       <div id="mapaConductor"></div>
+      <div class="mapa-ctrl">
+        <button type="button" class="mapa-ctrl-btn" id="btnMapaNorte" aria-label="Norte arriba" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 9h-10z" fill="#EF6D19" stroke="none"/><path d="M8 21V14l8 7v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mapa-ctrl-btn" id="btnMapaCentrar" aria-label="Centrar en el auto" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      </div>
     </div>
     <div class="wiz-hoja seg-hoja" id="segHoja">
     <div class="hoja-asa" data-asa role="button" tabindex="0" aria-label="Subir o bajar la ventana"><span></span></div>
@@ -2413,6 +2492,8 @@
     <button type="button" class="btn btn-secundario" id="btnTerminarViaje" style="display:none;width:100%;margin-bottom:8px;">Terminar viaje</button>
     <div class="acciones-seg" id="accionesSeg" style="display:none;">
       <button type="button" class="btn" id="btnSegCompartir" aria-label="Compartir mi viaje en vivo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.3 10.8l6.4-3.4M8.3 13.2l6.4 3.4"/></svg><span>Compartir</span></button>
+      <button type="button" class="btn" id="btnSegChat" aria-label="Escribir al conductor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button>
+      <button type="button" class="btn" id="btnSegAyuda" aria-label="Pedir ayuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Ayuda</span></button>
     </div>
     <button type="button" class="btn" id="btnCambiarConductor" style="display:none;width:100%;margin-bottom:8px;">Cambiar conductor</button>
     <p class="aviso-sin-cambios" id="avisoSinCambios" hidden>Ya no puedes cambiar de conductor; puedes cancelar</p>
@@ -2420,8 +2501,8 @@
     <button type="button" class="btn btn-chico" id="btnCompartirViaje" style="display:none;width:100%;margin-bottom:16px;">Compartir mi viaje en vivo</button>
     <!-- Al terminar el viaje: si el monto final es mayor que lo cotizado
          (el conductor midió más tiempo o distancia reales), se explica acá. -->
-    <div class="card" id="cardDesgloseFinal" style="display:none;">
-      <div class="card-head"><span class="card-title">Resumen del cobro</span></div>
+    <div class="card plegable" id="cardDesgloseFinal" style="display:none;">
+      <div class="card-head" role="button" tabindex="0"><span class="card-title" id="desgloseTitulo">Resumen del cobro</span></div>
       <div class="desglose" id="desgloseFinal"></div>
       <p class="desglose-motivo" id="motivoDesglose" style="margin-bottom:0;">El viaje fue más largo de lo previsto.</p>
     </div>
@@ -3163,10 +3244,8 @@
   }
   // Precio héroe de la cotización: la cifra grande y «pesos» chico al lado (como la maqueta).
   function pintarPrecioHeroe(el, total) {
-    var pm = el.id === "total" ? document.getElementById("pedirMonto") : null;   // la barra inferior lleva el mismo monto
-    if (typeof total !== "number" || !isFinite(total)) { el.textContent = "—"; if (pm) pm.textContent = ""; return; }
+    if (typeof total !== "number" || !isFinite(total)) { el.textContent = "—"; return; }
     el.innerHTML = '<span class="pv-num">$' + Math.round(total).toLocaleString("es-CL") + '</span> <small class="pv-un">pesos</small>';
-    if (pm) pm.textContent = "$" + Math.round(total).toLocaleString("es-CL") + " pesos";
   }
 
   // Tope de espera: con mala señal una llamada colgada ya no deja "Calculando…"/"Enviando…" eternos (rechaza y cae en el catch).
@@ -3226,7 +3305,7 @@
   // Versión del texto que se le muestra al pasajero al marcar el
   // checkbox — si el texto cambia, subir este número: así, ante un
   // reclamo, se puede probar QUÉ decía el texto que aceptó (Ley 21.719).
-  var VERSION_POLITICA = "2026-12-04-tyc8";   // versión de los T&C y la política que se aceptan al registrarse
+  var VERSION_POLITICA = "2026-12-13-tyc9";   // versión de los T&C y la política que se aceptan al registrarse
 
   // El QR/link de cada conductor trae ?c=<conductor_id>. Se guarda en
   // localStorage para que, si el pasajero cierra y vuelve a abrir sin el
@@ -3559,7 +3638,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 106;
+  var APP_VERSION = 107;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -5075,6 +5154,8 @@
     };
   }
 
+  // Peaje sin cargo (11-dic-2026): el 5 % de la app va sobre la base SIN peaje; el peaje pasa tal cual. Igual que conCargoViaje del servidor.
+  function conCargoViaje(base, peaje, pct) { pct = Number(pct) || 0; base = Math.round(Number(base) || 0); var pj = Math.min(Math.max(0, Math.round(Number(peaje) || 0)), Math.max(0, base)); return Math.round((base - pj) / (1 - pct)) + pj; }
   var totalCotizadoActual = 0;
   var cotizacionVenceEn = 0;     // ms: hasta cuándo el servidor mantiene fijado el precio mostrado (calcular_ruta → cotizacion_vence_en)
   var recotizandoAuto = false;   // «Solicitar» detectó el precio por vencer y recotiza solo: sin diálogo, con aviso del precio nuevo
@@ -5089,7 +5170,7 @@
     // Precio al pasajero = viaje + cargo por uso de la app (lo informa el servidor; se compara al pedir).
     // Comisión por uso de la app: 5 % del TOTAL que paga el pasajero (peajes incluidos), en todos los viajes: total = viaje / (1 - 5 %).
     // Se redondea el viaje ANTES del cargo, igual que el servidor (conCargo(Math.round(total), pct)): sin 1 peso de diferencia.
-    var total = Math.round(cargoApp > 0 && cargoApp < 0.5 ? Math.round(d.total) / (1 - cargoApp) : Math.round(d.total));
+    var total = conCargoViaje(Math.round(d.total), d.peaje, cargoApp > 0 && cargoApp < 0.5 ? cargoApp : 0);
     totalCotizadoActual = total;   // es el que se le muestra: se manda al pedir para detectar cambios
 
     document.getElementById("outTipoTarifa").textContent = (d.fueraDeSantiago ? "Fuera de Santiago" : "En ciudad") + " · " + (d.nivel === "FUERTE" ? "Punta fuerte" : d.punta ? "Punta" : "Valle");
@@ -5109,14 +5190,14 @@
     document.getElementById("lblPeaje").textContent = "Peajes" + (idaYVuelta ? " (ida y vuelta, total)" : "");
     document.getElementById("outPeaje").textContent = peaje ? fmt(peaje) : "—";
     // El peaje de la ruta elegida (la más corta) YA está sumado al valor: se anuncia debajo de la cifra, sin cuentas ni porcentajes. NO se ofrece ninguna alternativa de peaje
-    // al pasajero (decisión de Alberto, 31-oct-2026); si no se usa, se descuenta del valor final.
+    // al pasajero (decisión de Alberto, 31-oct-2026). La pantalla solo informa; no promete descuento (11-dic).
     var inc = document.getElementById("precioIncluye"), desc = document.getElementById("precioDescuento"), pie = document.getElementById("pedirPeaje");
-    var fraseInc = peaje > 0 ? "Incluye " + fmt(peaje) + " de peaje. Se descuenta si no se usa." : "";
+    var fraseInc = peaje > 0 ? "Incluye " + fmt(peaje) + " de peaje." : "";   // solo informa; no promete descuento ni devolución (Alberto, 11-dic: no anticipar cobros)
     inc.hidden = !(peaje > 0); inc.textContent = fraseInc;
     desc.hidden = true; desc.textContent = "";   // una sola nota (antes salía dos veces: en la tarjeta y repetida abajo)
     pie.hidden = true; pie.textContent = "";
     var partesResumen = [textoKm(rutaActual.km), rutaActual.minutos + " min"];
-    document.getElementById("precioResumen").textContent = partesResumen.join(" · ") + (idaYVuelta ? " · ida y vuelta" : "");
+    document.getElementById("precioResumen").textContent = partesResumen.join(" · ");
     var pr = document.getElementById("precioReajuste"), tr = typeof textoReajusteMaximo === "function" ? textoReajusteMaximo(rutaActual.reajuste_maximo) : "";
     if (pr) { pr.textContent = tr; pr.hidden = !tr; }
 
@@ -6544,7 +6625,6 @@
     if (saldo > 0) filas.push(["Saldo pendiente por una cancelación", fmt(saldo)]);
     if (deuda > 0) filas.push(["Viaje anterior sin pagar", fmt(deuda)]);
     if (favor > 0) filas.push(["Saldo a favor", "−" + fmt(favor)]);
-    filas.push(["Total a pagar", fmt(favor > 0 && res.total_con_saldo != null ? Number(res.total_con_saldo) : viaje + saldo + deuda - favor)]);
     return { filas: filas,
              nota: deuda > 0 ? "Si no pagas este viaje, no podrás pedir otro hasta pagar una deuda."
                : !(saldo > 0) ? ""
@@ -6556,7 +6636,7 @@
     if (!d) return;
     var cont = document.getElementById("finSaldoFilas"); cont.innerHTML = "";
     d.filas.forEach(function (f, i) {
-      var fila = document.createElement("div"); fila.className = "fin-saldo-fila" + (i === d.filas.length - 1 ? " total" : "");
+      var fila = document.createElement("div"); fila.className = "fin-saldo-fila";
       var a = document.createElement("span"), b = document.createElement("span"); a.textContent = f[0]; b.textContent = f[1];
       fila.appendChild(a); fila.appendChild(b); cont.appendChild(fila);
     });
@@ -6836,6 +6916,7 @@
   // iniciar, la ruta completa. Cada 15 s como máximo para no pelear con el
   // dedo si el pasajero movió el mapa a mano.
   function ajustarVistaSeguimiento() {
+    if (seguirAuto || mapaMovidoAMano) return;   // 12-dic: el mapa sigue al auto; y si la persona lo movió, no se le pelea
     if (!mapa || viajeIniciadoActual || !posConductor || !miPosicionPasajero) return;
     if (Date.now() - ultimoAjusteVista < 15000) return;
     ultimoAjusteVista = Date.now();
@@ -6850,6 +6931,8 @@
     viajeIniciadoActual = false; conductorLlegoActual = false; ultimosMetros = null; etaReal = null; puntosRutaActuales = []; puntosPintados = ""; ultimoAjusteVista = 0;
     viajeMsActual = 0; paraAhoraActual = true; viajeFechaActual = ""; viajeHoraActual = "";
     faseViajeActual = ""; esperaIncluidaActual = 0;
+    seguirAuto = true; zoomSeguirPendiente = true; mapaMovidoAMano = false;   // el viaje nuevo vuelve a seguir al auto
+    try { if (mapa) pintarControlesMapa(); } catch (e) {}
     marcadoresPuntos.forEach(function (m) { m.setMap(null); });
     marcadoresPuntos = [];
     document.getElementById("etaConductor").style.display = "none";
@@ -6923,7 +7006,8 @@
     if (c.vehiculo_patente) {
       var p = document.createElement("div");
       p.className = "patente";
-      p.textContent = "Patente " + c.vehiculo_patente;
+      p.appendChild(document.createTextNode("Patente "));
+      var placa = document.createElement("span"); placa.className = "placa"; placa.textContent = c.vehiculo_patente; p.appendChild(placa);
       textos.appendChild(p);
     }
     tarjeta.appendChild(textos);
@@ -7106,8 +7190,10 @@
     var filas = [["Tarifa estimada", fmt(cotizado), ""]];
     if (esperaVal > 0) filas.push(["Espera en la recogida (" + Math.round(esperaMin) + " min)", "+ " + fmt(esperaVal), "ajuste"]);
     if (ajuste > 0) filas.push(["Ajuste por tiempo y distancia reales", "+ " + fmt(ajuste), "ajuste"]);
-    filas.push(["Total a pagar", fmt(total), "final"]);
     var motivos = ajuste > 0 ? motivosDelAumento(res) : ["Espera: " + Math.round(esperaMin) + " min."];
+    // Sutil, como el referente: una línea gris con lo que incluye; el detalle se abre al tocar (12-dic).
+    document.getElementById("desgloseTitulo").textContent = ajuste > 0 ? "Incluye ajuste por tiempo y distancia" : "Incluye espera en la recogida";
+    tarjeta.classList.remove("abierta");
     document.getElementById("motivoDesglose").textContent = motivos.join(" ");
     var cont = document.getElementById("desgloseFinal");
     cont.innerHTML = "";
@@ -7137,7 +7223,6 @@
     if (kc > 0 && kr > kc * (1 + tp)) m.push("Se calculó por " + textoKm(kc) + " y se recorrieron " + textoKm(kr) + ".");
     if (res.final_metodo === "TOPE") m.push("El ajuste tiene un tope de 30% sobre la tarifa estimada.");
     if (!m.length) m.push("El viaje duró más tiempo o recorrió más distancia de lo previsto.");
-    m.push("Por eso el monto final es mayor que la tarifa estimada.");
     return m;
   }
 
@@ -7167,7 +7252,7 @@
   function mostrarFinDeViaje(res) {
     document.body.classList.add("viaje-terminado");
     document.getElementById("cardFin").style.display = "block";
-    document.getElementById("finTotal").textContent = fmt(Number(res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total) || 0);
+    document.getElementById("finTotal").textContent = fmt(Number(res.deuda_no_pago > 0 || res.saldo_favor_usado > 0 ? totalDeCierre(res) : res.total) || 0);
     pintarFinSaldo(res);   // con saldo pendiente por una cancelación: viaje, saldo y total por separado
     var fp = res.forma_pago, pagado = res.estado_pago === "PAGADO";
     document.getElementById("finTitulo").textContent = pagado ? "Viaje finalizado" : "Has llegado a tu destino";
@@ -7246,11 +7331,11 @@
     });
     mostrar("pagoAltTransf", !!opc.transferencia);
     mostrar("pagoMpInfo", sel === "MERCADOPAGO");
-    document.getElementById("pagoMpTit").textContent = "Pagarás " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con tarjeta";
+    document.getElementById("pagoMpTit").textContent = "Pagarás con tarjeta";
     document.getElementById("pagoMpTxt").textContent = "Crédito o débito, también en cuotas. Toca «Pagar».";
     document.getElementById("pagoMpNota").textContent = "El interés de las cuotas lo cobra tu banco, no Rumbo.";
     mostrar("pagoEfectivoInfo", sel === "EFECTIVO");
-    document.getElementById("pagoEfectivoTit").textContent = "Pagarás " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " en efectivo";
+    document.getElementById("pagoEfectivoTit").textContent = "Pagarás en efectivo";
     document.getElementById("pagoEfectivoTxt").textContent = "Entrégaselo a tu conductor; él confirma el pago.";
     var tr = fp === "TRANSFERENCIA" && opc.transferencia;
     mostrar("pagoTransfInfo", !!tr);
@@ -7340,7 +7425,7 @@
     if (res.estado_pago === "PENDIENTE" && res.mp_link && !pagoCambiando) {
       box.className = "estado-box pendiente";
       box.textContent = "Llegaste. Paga tu viaje";
-      btnPagar.textContent = "Pagar " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con tarjeta";
+      btnPagar.textContent = "Pagar " + fmt((res.deuda_no_pago > 0 || res.saldo_favor_usado > 0 ? totalDeCierre(res) : res.total)) + " con tarjeta";
       btnPagar.href = res.mp_link;
       btnPagar.style.display = "flex";
       nota.style.display = "none";
@@ -7583,6 +7668,8 @@
   document.getElementById("chatTexto").addEventListener("input", ajustarAltoChat);
 
   document.getElementById("btnSegCompartir").addEventListener("click", function () { document.getElementById("btnCompartirViaje").click(); });
+  document.getElementById("btnSegChat").addEventListener("click", function () { document.getElementById("burbujaChat").click(); });
+  document.getElementById("btnSegAyuda").addEventListener("click", function () { document.querySelector('[data-menu=reclamos]').click(); });
   function abrirChat() {
     document.getElementById("cardChat").style.display = "block";
     // Los mensajes nuevos llegan con sincronizarViaje (sin temporizador aparte).
@@ -7772,7 +7859,26 @@
     { featureType: "water", elementType: "geometry", stylers: [{ color: "#05121F" }] },
     { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
   ]);
-  var MAPA_SIEMPRE_OSCURO = true;
+  /* Mapa de DÍA (Alberto, 12-dic-2026: «que día sea celeste. Clarito, no blanco»): celeste claro, calles casi blancas, agua
+     celeste más fuerte; de noche sigue el azul de la marca (ESTILO_MAPA_MARCA). Con Map ID el mismo celeste es el estilo
+     «Rumbo celeste» del modo claro en Cloud Console. */
+  var ESTILO_MAPA_CELESTE = ESTILO_MAPA.concat([
+    { elementType: "geometry", stylers: [{ color: "#D9EAF5" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#2C4A63" }] },
+    { elementType: "labels.text.stroke", stylers: [{ color: "#D9EAF5" }] },
+    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#9DB9CE" }] },
+    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#D9EAF5" }] },
+    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#C4E2D6" }] },
+    { featureType: "poi.park", elementType: "labels", stylers: [{ visibility: "off" }] },
+    { featureType: "road", elementType: "geometry", stylers: [{ color: "#F3F8FB" }] },
+    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#3E5A72" }] },
+    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#FAFCFE" }] },
+    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#B9D9EC" }] },
+    { featureType: "water", elementType: "geometry", stylers: [{ color: "#9FCBE6" }] },
+    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#3E6A8A" }] }
+  ]);
+  var MAPA_SIEMPRE_OSCURO = false;   // 12-dic: día celeste y noche azul (por la altura del sol); true = siempre azul
+  var MAPA_ID = "7a5ffe48e08ab3422a7f2937";   // Map ID vector «Rumbo apps (vector)» (12-dic, proyecto de la clave Maps JS): estilo «Rumbo azul» en modo oscuro, con giro. Vacío = mapa de antes, sin giro.
   function alturaDelSol(fecha, lat, lng) {
     var rad = Math.PI / 180;
     var dia = (fecha.getTime() - Date.UTC(fecha.getUTCFullYear(), 0, 1)) / 86400000;   // día del año, con fracción
@@ -7785,13 +7891,15 @@
     return 90 - Math.acos(Math.max(-1, Math.min(1, cz))) / rad;
   }
   function esDeNoche(fecha, lat, lng) { return alturaDelSol(fecha, lat, lng) < -3; }
-  function estiloMapaActual() { return MAPA_SIEMPRE_OSCURO ? ESTILO_MAPA_MARCA : esDeNoche(new Date(), -33.45, -70.66) ? ESTILO_MAPA_NOCHE : ESTILO_MAPA; }
+  function estiloMapaActual() { return MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66) ? ESTILO_MAPA_MARCA : ESTILO_MAPA_CELESTE; }
+  // Con Map ID el día/noche se elige al crear el mapa (Google no lo deja cambiar después): «Rumbo celeste» en claro, «Rumbo azul» en oscuro.
+  function esquemaMapa() { return MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66) ? "DARK" : "LIGHT"; }
   function refrescarEstiloMapas() {
     var noche = MAPA_SIEMPRE_OSCURO || esDeNoche(new Date(), -33.45, -70.66), est = estiloMapaActual();
     document.body.classList.toggle("mapa-noche", noche);
     try {
       if (typeof mapaCotizar !== "undefined" && mapaCotizar) mapaCotizar.setOptions({ styles: est });
-      if (typeof mapa !== "undefined" && mapa) mapa.setOptions({ styles: est });
+      if (!MAPA_ID && typeof mapa !== "undefined" && mapa) mapa.setOptions({ styles: est });
     } catch (e) {}
   }
   refrescarEstiloMapas();   // deja la marca de día/noche desde el arranque
@@ -7854,8 +7962,10 @@ function tipoDeAuto(marca, modelo) {
   }
 function svgAuto(rumbo, color, tipo) {
     var r = Math.round((rumbo || 0) / 5) * 5;
-    var c = color || "#16333F", techo = tonoDeColor(c, -0.16), brillo = tonoDeColor(c, 0.38), sombra = tonoDeColor(c, -0.28);
-    var vidrio = "#1E2A35", brilloVidrio = "#5C7A91";
+    // 13-dic-2026 (Alberto): todos los autos del mismo gris (el que ya existía); el color del conductor no tiñe el dibujo.
+    var COLOR_UNICO = "#8E949B";
+    var c = COLOR_UNICO || color || "#16333F", techo = tonoDeColor(c, 0.12), brillo = tonoDeColor(c, 0.38), sombra = tonoDeColor(c, -0.28);
+    var vidrio = "#070C12", brilloVidrio = "#5C7A91", canto = tonoDeColor(c, -0.62), flanco = tonoDeColor(c, -0.34);   // vidrios más oscuros y canto oscuro en vez de la línea blanca
     // Medidas por tipo de carrocería: x, y, ancho, alto, radio; luego ventanas (de adelante hacia atrás).
     var F = {
       sedan:  { x: 16.5, y: 5,  w: 23, h: 46, rx: 10.5, cap: [15, 18.2], par: [18.2, 25.2], techo: [25.2, 37], luneta: [37.8, 42.6], faro: 8.2, trasera: 46.8 },
@@ -7869,29 +7979,65 @@ function svgAuto(rumbo, color, tipo) {
     var i0 = x0 + 3.4, i1 = x1 - 3.4;                       // ancho de los vidrios
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">' +
       '<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">' +
-        '<stop offset="0" stop-color="' + sombra + '"/><stop offset=".3" stop-color="' + brillo + '"/>' +
-        '<stop offset=".62" stop-color="' + c + '"/><stop offset="1" stop-color="' + sombra + '"/></linearGradient></defs>' +
+        '<stop offset="0" stop-color="' + flanco + '"/><stop offset=".16" stop-color="' + sombra + '"/><stop offset=".34" stop-color="' + brillo + '"/>' +
+        '<stop offset=".62" stop-color="' + c + '"/><stop offset=".86" stop-color="' + sombra + '"/><stop offset="1" stop-color="' + flanco + '"/></linearGradient>' +
+        // 12-dic (Alberto: «más 3D, más profundidad, más definición»): luz de adelante hacia atrás, brillo en el techo,
+        // vidrio con degradado y sombra difuminada. Misma silueta y medidas que antes.
+        '<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".36"/>' +
+        '<stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".32"/></linearGradient>' +
+        '<radialGradient id="t" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".32"/>' +
+        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="vd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#121D29"/><stop offset="1" stop-color="' + vidrio + '"/></linearGradient>' +
+        '<linearGradient id="lz" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>' +
+        '<filter id="s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>' +
+      '<g transform="translate(2.2 3.2) rotate(' + r + ' 28 28)"><rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="#000000" opacity=".62" filter="url(#s)"/></g>' +
       '<g transform="rotate(' + r + ' 28 28)">' +
-      '<ellipse cx="29.5" cy="30" rx="' + (F.w / 2 + 2) + '" ry="' + (F.h / 2 + 1.5) + '" fill="rgba(0,0,0,0.26)"/>' +
+      // luces encendidas siempre: un haz muy sutil hacia adelante (el frente es arriba)
+      '<path d="M' + (x0 + 3.8) + ' ' + F.faro + ' L' + (x0 + 1.6) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x0 + 9.2) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x0 + 7) + ' ' + F.faro + ' Z" fill="url(#lz)"/>' +
+      '<path d="M' + (x1 - 7) + ' ' + F.faro + ' L' + (x1 - 9.2) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x1 - 1.6) + ' ' + Math.max(0.4, F.y - 6) + ' L' + (x1 - 3.8) + ' ' + F.faro + ' Z" fill="url(#lz)"/>' +
       // ruedas asomando a los lados
       '<rect x="' + (x0 - 1.6) + '" y="' + (F.y + 6.5) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x0 - 1.1) + '" y="' + (F.y + 8) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x1 - 1.8) + '" y="' + (F.y + 6.5) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x1 + 0.6) + '" y="' + (F.y + 8) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x0 - 1.6) + '" y="' + (F.y + F.h - 15) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x0 - 1.1) + '" y="' + (F.y + F.h - 13.5) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       '<rect x="' + (x1 - 1.8) + '" y="' + (F.y + F.h - 15) + '" width="3.4" height="8.5" rx="1.4" fill="#17181A"/>' +
+      '<rect x="' + (x1 + 0.6) + '" y="' + (F.y + F.h - 13.5) + '" width="1" height="5.5" rx=".5" fill="#5A5F66"/>' +
       // espejos
-      '<rect x="' + (x0 - 3.6) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="#FFFFFF" stroke-width="1.1"/>' +
-      '<rect x="' + (x1 - 1.4) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="#FFFFFF" stroke-width="1.1"/>' +
+      '<rect x="' + (x0 - 3.6) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="' + canto + '" stroke-width=".8"/>' +
+      '<rect x="' + (x1 - 1.4) + '" y="' + (F.par[0] + 1) + '" width="5" height="3.4" rx="1.5" fill="' + c + '" stroke="' + canto + '" stroke-width=".8"/>' +
+      // faldón: la parte baja de la carrocería asoma bajo el cuerpo (da altura)
+      '<rect x="' + (x0 - 0.5) + '" y="' + (F.y + 0.5) + '" width="' + (F.w + 1) + '" height="' + (F.h + 0.4) + '" rx="' + (F.rx + 0.4) + '" fill="' + tonoDeColor(c, -0.66) + '"/>' +
       // carrocería con volumen
-      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#g)" stroke="#FFFFFF" stroke-width="2.2"/>' +
+      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#g)" stroke="' + canto + '" stroke-width="1.5"/>' +
+      '<rect x="' + x0 + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" rx="' + F.rx + '" fill="url(#v)"/>' +
+      '<path d="M' + (x0 + 2.6) + ' ' + (F.y + F.rx) + ' Q' + (x0 + 1.5) + ' ' + (F.y + F.h / 2) + ' ' + (x0 + 2.6) + ' ' + (F.y + F.h - F.rx) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/>' +
+      '<path d="M' + (x0 + 4.6) + ' ' + (F.cap[0] + 1.2) + ' L' + (x0 + 4.6) + ' ' + (F.cap[1] - 0.6) + ' M' + (x1 - 4.6) + ' ' + (F.cap[0] + 1.2) + ' L' + (x1 - 4.6) + ' ' + (F.cap[1] - 0.6) + '" stroke="#FFFFFF" stroke-opacity=".28" stroke-width=".7" stroke-linecap="round"/>' +
+      '<rect x="' + (x0 + 1.9) + '" y="' + (F.y + 1.9) + '" width="' + (F.w - 3.8) + '" height="' + (F.h - 3.8) + '" rx="' + (F.rx - 1.9) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width=".8"/>' +
       // luz sobre el capó
       '<path d="M' + (x0 + 2.4) + ' ' + F.cap[1] + ' Q' + cx + ' ' + (F.cap[0] - 3) + ' ' + (x1 - 2.4) + ' ' + F.cap[1] + ' L' + (x1 - 2.4) + ' ' + (F.cap[1] + 0.6) + ' Q' + cx + ' ' + (F.cap[0] + 0.5) + ' ' + (x0 + 2.4) + ' ' + (F.cap[1] + 0.6) + ' Z" fill="#FFFFFF" opacity=".35"/>' +
+      // pasos de rueda: la sombra donde la rueda se mete bajo el cuerpo
+      '<ellipse cx="' + (x0 + 1.7) + '" cy="' + (F.y + 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/><ellipse cx="' + (x1 - 1.7) + '" cy="' + (F.y + 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/>' +
+      '<ellipse cx="' + (x0 + 1.7) + '" cy="' + (F.y + F.h - 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/><ellipse cx="' + (x1 - 1.7) + '" cy="' + (F.y + F.h - 10.8) + '" rx="1.9" ry="5.2" fill="#000000" opacity=".28"/>' +
+      // parrilla delantera
+      '<rect x="' + (cx - 3.4) + '" y="' + (F.y + 1.1) + '" width="6.8" height="1.2" rx=".6" fill="#0B1118" opacity=".6"/>' +
       // parabrisas
-      '<path d="M' + i0 + ' ' + F.par[1] + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + ' Q' + cx + ' ' + (F.techo[0] - 2.2) + ' ' + (i0 + 1.4) + ' ' + F.techo[0] + ' Z" fill="' + vidrio + '"/>' +
+      '<path d="M' + i0 + ' ' + F.par[1] + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + ' Q' + cx + ' ' + (F.techo[0] - 2.2) + ' ' + (i0 + 1.4) + ' ' + F.techo[0] + ' Z" fill="url(#vd)"/>' +
+      '<path d="M' + (i0 + 0.6) + ' ' + (F.par[1] - 0.2) + ' Q' + cx + ' ' + (F.par[0] - 1.6) + ' ' + (i1 - 0.6) + ' ' + (F.par[1] - 0.2) + '" fill="none" stroke="#9FB8CC" stroke-opacity=".55" stroke-width=".6"/>' +
       '<path d="M' + (i0 + 2) + ' ' + (F.par[1] + 1.2) + ' L' + (i0 + 6) + ' ' + (F.par[0] + 1.6) + ' L' + (i0 + 8) + ' ' + (F.par[0] + 1.6) + ' L' + (i0 + 4) + ' ' + (F.par[1] + 1.2) + ' Z" fill="' + brilloVidrio + '" opacity=".55"/>' +
       // techo
-      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="' + techo + '"/>' +
+      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="' + techo + '" stroke="#000000" stroke-opacity=".16" stroke-width=".7"/>' +
+      '<rect x="' + (i0 + 0.6) + '" y="' + F.techo[0] + '" width="' + (i1 - i0 - 1.2) + '" height="' + (F.techo[1] - F.techo[0]) + '" rx="3.4" fill="url(#t)"/>' +
+      '<ellipse cx="' + (cx - 2.4) + '" cy="' + (F.techo[0] + 3.2) + '" rx="3.4" ry="1.5" fill="#FFFFFF" opacity=".42"/>' +
+      '<rect x="' + (i0 + 1.6) + '" y="' + (F.techo[1] - 2.6) + '" width="' + (i1 - i0 - 3.2) + '" height="1.4" rx=".7" fill="#000000" opacity=".16"/>' +
       // luneta trasera
-      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' Q' + cx + ' ' + (F.luneta[0] + 2.2) + ' ' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + ' Q' + cx + ' ' + (F.luneta[1] + 2.4) + ' ' + (i0 - 0.4) + ' ' + F.luneta[1] + ' Z" fill="' + vidrio + '"/>';
+      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' Q' + cx + ' ' + (F.luneta[0] + 2.2) + ' ' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + ' Q' + cx + ' ' + (F.luneta[1] + 2.4) + ' ' + (i0 - 0.4) + ' ' + F.luneta[1] + ' Z" fill="url(#vd)"/>' +
+      '<path d="M' + (i1 - 5.2) + ' ' + (F.luneta[1] - 0.4) + ' L' + (i1 - 2.4) + ' ' + (F.luneta[0] + 1.2) + ' L' + (i1 - 1.4) + ' ' + (F.luneta[0] + 1.2) + ' L' + (i1 - 4.2) + ' ' + (F.luneta[1] - 0.4) + ' Z" fill="' + brilloVidrio + '" opacity=".45"/>';
+    // pilares oscuros: separan con claridad los vidrios del techo (2 delanteros y 2 traseros) y la tapa del maletero
+    s += '<path d="M' + i0 + ' ' + F.par[1] + ' L' + (i0 + 1.4) + ' ' + F.techo[0] + ' M' + i1 + ' ' + F.par[1] + ' L' + (i1 - 1.4) + ' ' + F.techo[0] + '" stroke="#0B1118" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".85"/>' +
+      '<path d="M' + (i0 + 1.4) + ' ' + F.luneta[0] + ' L' + (i0 - 0.4) + ' ' + F.luneta[1] + ' M' + (i1 - 1.4) + ' ' + F.luneta[0] + ' L' + (i1 + 0.4) + ' ' + F.luneta[1] + '" stroke="#0B1118" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".85"/>' +
+      '<path d="M' + (i0 + 0.4) + ' ' + (F.luneta[1] + 1.5) + ' Q' + cx + ' ' + (F.luneta[1] + 3.3) + ' ' + (i1 - 0.4) + ' ' + (F.luneta[1] + 1.5) + '" fill="none" stroke="#000000" stroke-opacity=".3" stroke-width=".6"/>';
     if (tipo === "suv") {   // barras del techo
       s += '<rect x="' + (i0 + 1.8) + '" y="' + (F.techo[0] + 1) + '" width="1.1" height="' + (F.techo[1] - F.techo[0] - 2) + '" rx=".5" fill="#202225"/>' +
            '<rect x="' + (i1 - 2.9) + '" y="' + (F.techo[0] + 1) + '" width="1.1" height="' + (F.techo[1] - F.techo[0] - 2) + '" rx=".5" fill="#202225"/>';
@@ -7901,15 +8047,18 @@ function svgAuto(rumbo, color, tipo) {
            '<path d="M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 5) + ' H' + (x1 - 4.4) + ' M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 9) + ' H' + (x1 - 4.4) + ' M' + (x0 + 4.4) + ' ' + (F.luneta[1] + 13) + ' H' + (x1 - 4.4) + '" stroke="#3B424A" stroke-width=".9"/>';
     }
     // focos y luces traseras
-    s += '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/>' +
+    s += '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="3.1" ry="2.1" fill="#23282F"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="3.1" ry="2.1" fill="#23282F"/>' +
+      '<rect x="' + (x0 + 2.1) + '" y="' + (F.trasera - 0.5) + '" width="6" height="2.9" rx="1.4" fill="#23282F"/><rect x="' + (x1 - 8.1) + '" y="' + (F.trasera - 0.5) + '" width="6" height="2.9" rx="1.4" fill="#23282F"/>' +
+      '<ellipse cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/><ellipse cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" rx="2.3" ry="1.5" fill="#FFF3C4"/>' +
+      '<circle cx="' + (x0 + 5.4) + '" cy="' + F.faro + '" r=".8" fill="#FFFFFF"/><circle cx="' + (x1 - 5.4) + '" cy="' + F.faro + '" r=".8" fill="#FFFFFF"/>' +
       '<rect x="' + (x0 + 2.6) + '" y="' + F.trasera + '" width="5" height="1.9" rx=".95" fill="#EF4444"/><rect x="' + (x1 - 7.6) + '" y="' + F.trasera + '" width="5" height="1.9" rx=".95" fill="#EF4444"/>' +
       '</g></svg>';
     return s;
   }
   var colorConductor = "", tipoConductor = "sedan", ultimoRumboAuto = 0;
   function iconoAuto(rumbo, color, tipo) {
-    var svg = svgAuto(rumbo, color, tipo);
-    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(56, 56), anchor: new google.maps.Point(28, 28) };
+    var svg = svgAuto(rumboEnPantalla(rumbo, typeof mapa !== "undefined" && mapa && mapa.getHeading ? mapa.getHeading() : 0), color, tipo);   // con el mapa girado, el auto sigue apuntando a la calle
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(62, 62), anchor: new google.maps.Point(31, 31) };
   }
   // Cuando llegan los datos del vehículo del conductor asignado, el auto del mapa pasa a ser el suyo.
   function aplicarVehiculoConductor(c) {
@@ -7974,12 +8123,49 @@ function svgAuto(rumbo, color, tipo) {
     pintarDistanciaConductor();
   }
 
+  /* Mapa que sigue al auto (Alberto, 12-dic-2026): durante el viaje el mapa acompaña al auto con zoom de calle; la persona
+     puede acercar o alejar a mano y se respeta. Si arrastra el mapa con el dedo deja de seguirlo y aparece «Centrar».
+     Girar (dos dedos y botón «N») necesita un Map ID vector de Google (Cloud Console): con MAPA_ID vacío el mapa queda
+     como hoy, azul por estilo y sin giro. Plan completo: diseno/PLAN-MAPA-PROPIO.md. */
+  var seguirAuto = true, zoomSeguirPendiente = true, mapaMovidoAMano = false;
+  function opcionesMapaGiro(base) {
+    var o = {};
+    for (var k in base) o[k] = base[k];
+    if (MAPA_ID) { delete o.styles; o.mapId = MAPA_ID; o.renderingType = "VECTOR"; o.headingInteractionEnabled = true; o.colorScheme = esquemaMapa(); }   // día «Rumbo celeste» (modo claro), noche «Rumbo azul» (modo oscuro)
+    return o;
+  }
+  function rumboEnPantalla(rumbo, giroMapa) { var r = (Number(rumbo) || 0) - (Number(giroMapa) || 0); return ((r % 360) + 360) % 360; }
+  function seguirAutoEnMapa(pos) {
+    if (!mapa || !seguirAuto || !pos) return;
+    if (zoomSeguirPendiente) { zoomSeguirPendiente = false; mapa.setZoom(17); centrarMapaVisible(mapa, pos, false); return; }
+    centrarMapaVisible(mapa, pos, true);
+  }
+  function pintarControlesMapa() {
+    var giro = mapa && mapa.getHeading ? Math.round(mapa.getHeading() || 0) % 360 : 0;
+    document.getElementById("btnMapaCentrar").hidden = seguirAuto;
+    document.getElementById("btnMapaNorte").hidden = !(MAPA_ID && giro);
+  }
+  function activarControlesMapa() {
+    mapa.addListener("dragstart", function () { seguirAuto = false; mapaMovidoAMano = true; pintarControlesMapa(); });
+    mapa.addListener("heading_changed", function () {
+      pintarControlesMapa();
+      try { if (marker) marker.setIcon(iconoAuto(ultimoRumboAuto, colorConductor, tipoConductor)); } catch (e) {}
+    });
+    document.getElementById("btnMapaCentrar").onclick = function () {
+      seguirAuto = true; zoomSeguirPendiente = true; mapaMovidoAMano = false; pintarControlesMapa();
+      if (posConductor) seguirAutoEnMapa(posConductor);
+    };
+    document.getElementById("btnMapaNorte").onclick = function () { mapa.setHeading(0); };
+    pintarControlesMapa();
+  }
+
   function crearMapaConductor() {
-    mapa = new google.maps.Map(document.getElementById("mapaConductor"), { clickableIcons: false,
+    mapa = new google.maps.Map(document.getElementById("mapaConductor"), opcionesMapaGiro({ clickableIcons: false,
       zoom: 13, center: { lat: -33.45, lng: -70.66 },
       disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
-    });
+    }));
     marker = new google.maps.Marker({ map: mapa, title: "Conductor", icon: iconoAuto(ultimoRumboAuto, colorConductor, tipoConductor), zIndex: 3 });
+    activarControlesMapa();
     dibujarRutaViaje();
     pintarPuntosRuta();
     pintarmeEnMapa();
@@ -7996,7 +8182,7 @@ function svgAuto(rumbo, color, tipo) {
     if (!puntos.length) return;
     lineaRuta = dibujarRutaNaranja(mapa, puntos, viajeIniciadoActual);
     lineaRuta.enCurso = viajeIniciadoActual; lineaRuta.cod = rutaViajeCodificada;
-    if (recolorear) return;
+    if (recolorear || (seguirAuto && posConductor)) return;   // siguiendo al auto no se vuelve a encuadrar la ruta entera
     var limites = new google.maps.LatLngBounds();
     puntos.forEach(function (pt) { limites.extend(pt); });
     encuadrarRuta(limites);
@@ -8018,7 +8204,7 @@ function svgAuto(rumbo, color, tipo) {
     moverAuto(marker, pos);
     posConductor = pos;
     pintarDistanciaConductor();
-    if (!lineaRuta) centrarMapaVisible(mapa, pos, false);
+    seguirAutoEnMapa(pos);
   }
 
   function actualizarUbicacionEnMapa() {
@@ -8030,7 +8216,7 @@ function svgAuto(rumbo, color, tipo) {
       moverAuto(marker, pos);
       posConductor = pos;
       pintarDistanciaConductor();
-      centrarMapaVisible(mapa, pos, true);
+      seguirAutoEnMapa(pos);
     });
   }
 
@@ -8253,6 +8439,11 @@ function svgAuto(rumbo, color, tipo) {
     var libre = window.innerHeight * 0.75 - top - 24;
     return { top: top + 32, bottom: Math.max(32, Math.min(vis + 32, libre)), left: ESCRITORIO.matches ? PANEL_ESC + 44 : 44, right: 44 };
   }
+  // Con el mapa girado, un corrimiento en pantalla (dx a la derecha, dy hacia abajo) es otro en el mapa: se gira por el ángulo del mapa.
+  function desvioGirado(dx, dy, giroMapa) {
+    var a = (Number(giroMapa) || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return { x: dx * c - dy * s, y: dx * s + dy * c };
+  }
   function centrarMapaVisible(m, pos, suave) {
     if (!m || !window.google) return;
     var cs = getComputedStyle(document.body);
@@ -8262,7 +8453,8 @@ function svgAuto(rumbo, color, tipo) {
     if (proy && desvio) {
       var p = proy.fromLatLngToPoint(destino), escala = Math.pow(2, m.getZoom());
       var dx = ESCRITORIO.matches ? -PANEL_ESC / 2 : 0;   // zona visible = a la derecha del panel
-      destino = proy.fromPointToLatLng(new google.maps.Point(p.x + dx / escala, p.y + desvio / escala));
+      var dg = desvioGirado(dx, desvio, m.getHeading ? m.getHeading() : 0);
+      destino = proy.fromPointToLatLng(new google.maps.Point(p.x + dg.x / escala, p.y + dg.y / escala));
     }
     if (suave) m.panTo(destino); else m.setCenter(destino);
   }
@@ -8438,7 +8630,7 @@ function svgAuto(rumbo, color, tipo) {
   function pintarPagoTarjetaGuardada(res) {
     var ver = !!(tarjetasInfo.activas && tarjetaGuardada && res && res.estado_pago === "PENDIENTE" && res.forma_pago === "MERCADOPAGO");
     document.getElementById("pagoGuardada").hidden = !ver;
-    if (ver) { document.getElementById("btnPagarGuardada").textContent = "Pagar " + fmt((res.deuda_no_pago > 0 ? totalDeCierre(res) : res.total)) + " con " + textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4; }
+    if (ver) { document.getElementById("btnPagarGuardada").textContent = "Pagar " + fmt((res.deuda_no_pago > 0 || res.saldo_favor_usado > 0 ? totalDeCierre(res) : res.total)) + " con " + textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4; }
   }
   // Medios de pago: la preferencia (la misma que usa la fila de pago al pedir).
   function pintarMediosPago() {
