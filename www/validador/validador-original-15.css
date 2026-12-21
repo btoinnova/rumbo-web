@@ -1,0 +1,54 @@
+/* Sube a 15 px lo que el original tenía menor (regla BTo: texto >= 15 px). Se carga DESPUÉS de validador-original.css. */
+.vo{--text-xs:15px;--text-sm:15px;--text-base:16px}
+.text-\[13px\]{font-size:15px}
+.meta{font-size:15px}
+.eyebrow{font-size:15px}
+.btn{font-size:15px}
+.input{font-size:15px}
+.notice{font-size:15px}
+.menu-item{font-size:15px}
+.segment > *{font-size:15px}
+.status{font-size:15px}
+.status.large{font-size:15px}
+.inspection-dates{font-size:15px}
+.inspection-state .status{font-size:15px}
+.inspection-details.btn{font-size:15px}
+.side-label{font-size:15px}
+.alert-number{font-size:15px}
+.sync-button{font-size:15px}
+.driver-text > span{font-size:15px}
+.side-item{font-size:15px}
+.car-trigger{font-size:15px}
+.avatar{font-size:15px}
+.car-trigger .plate-tag{font-size:15px}
+.bottom-nav > a{font-size:15px}
+.profiles.segment button{font-size:15px}
+.hero-actions .btn{font-size:15px}
+.compliance-problem .problem-detail{font-size:15px}
+.document-tabs button{font-size:15px}
+.document-tabs button span{font-size:15px}
+.active-filters{font-size:15px}
+.filter-form{font-size:15px}
+.doc-row{font-size:15px}
+.doc-label strong{font-size:15px}
+.doc-code{font-size:15px}
+.doc-validity{font-size:15px}
+.valid-until small{font-size:15px}
+.vault-footer{font-size:15px}
+.summary-eyebrow{font-size:15px}
+.summary-stats{font-size:15px}
+.filter-choices button{font-size:15px}
+.doc-tools .scan-trigger{font-size:15px}
+.doc-columns{font-size:15px}
+.valid-until{font-size:15px}
+.doc-row .status{font-size:15px}
+.doc-tools .filter-trigger, .doc-tools .scan-trigger{font-size:15px}
+.valid-until, .time-left{font-size:15px}
+.doc-search input{font-size:15px}
+.fleet-visual > div > span{font-size:15px}
+.fleet-detail .meta{font-size:15px}
+.fleet-actions .btn{font-size:15px}
+.fleet-actions button:last-child{font-size:15px}
+.scan-choice span span{font-size:15px}
+.scan-start .notice{font-size:15px}
+.share-title .plate-tag{font-size:15px}
