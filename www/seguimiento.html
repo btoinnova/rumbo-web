@@ -101,6 +101,8 @@
   #chatError { margin: 8px 0 0; font-size: 15px; color: var(--danger); }
   #chatError:empty { display: none; }
   .by { margin: 8px 0 24px; text-align: center; font-size: 14px; color: #4E5A6C; }
+  /* Lo que tiene el atributo hidden no se ve, aunque su clase (.btn, .card…) le ponga display (24-dic-2026). */
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
