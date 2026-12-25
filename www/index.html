@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#16333F">
+<script>try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.documentElement.classList.add("app-nativa");var vp=document.querySelector('meta[name="viewport"]');if(vp)vp.setAttribute("content",vp.getAttribute("content")+", maximum-scale=1, user-scalable=no");}}catch(e){}</script>
 <link rel="icon" type="image/png" href="img/favicon-pasajero-192.png?v=70">
 <link rel="apple-touch-icon" href="img/favicon-pasajero-192.png?v=70">
 <!-- Montserrat va DENTRO de la app (www/fonts, licencia SIL OFL de Google Fonts): sin internet el splash y la app no cambian de letra. -->
@@ -918,6 +919,31 @@
      Los botones de pestaña siguen en el DOM porque el código los usa. */
   .nav-inferior { display: none !important; }
   #tabCuenta { display: none; }
+  /* Barra de abajo del pasajero (Alberto, 25-dic: «el menú solo abajo»): Inicio · Mis viajes · Mensajes · Menú, como la del conductor. Solo en teléfono; el ☰ de arriba se oculta con la misma condición. */
+  #pasNav { display: none; }
+  /* Aviso propio en la franja (25-dic): baja sola, ~6 s, solo en el inicio. Fuera del flujo: no mueve el mapa. */
+  #avisoFranja { position: fixed; z-index: 35; top: 0; left: 0; right: 0; box-sizing: border-box; min-height: 48px; display: flex; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px; background: #11304A; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.35; border-bottom: 2px solid #14B8C4; transform: translateY(-110%); transition: transform .3s ease; cursor: pointer; }
+  #avisoFranja[hidden] { display: none; }
+  #avisoFranja.visible { transform: none; }
+  @media (prefers-reduced-motion: reduce) { #avisoFranja { transition: none; } }
+  /* Franja superior que se esconde (25-dic): solo teléfono; ver FRANJA_MS en el script. El botón de centrar el mapa sube con ella. */
+  @media (max-width: 899px) {
+    html body.pas-pantalla .topbar { transition: top .3s ease; }
+    html body.pas-pantalla.franja-oculta .topbar { top: calc(-1 * var(--franja-sube, 0px)); }
+    html body.pas-pantalla .btn-circ-mapa { transition: top .3s ease; }
+  }
+  @media (prefers-reduced-motion: reduce) { html body.pas-pantalla .topbar { transition: none; } html body.pas-pantalla .btn-circ-mapa { transition: none; } }
+  @media (max-width: 899px) {
+    html.app-nativa body:not(.cta-solo) #pasNav { display: flex; }   /* la barra de abajo es SOLO de la app nativa; en el navegador el menú va arriba (☰) */
+    html.app-nativa body:not(.cta-solo) #btnMenuP { display: none; }
+  }
+  #pasNav { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; box-sizing: border-box; gap: 2px; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #D5DEE5; }
+  #pasNav button { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #4E5A6C; cursor: pointer; }
+  #pasNav button.on { background: #E3F6F8; color: #08626A; }
+  #pasNav button:focus-visible { outline: 2px solid #08626A; outline-offset: -2px; }
+  #pasNav .ap-ic { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #pasNav .pn-punto { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 4px; border-radius: 9px; background: #C0392B; color: #fff; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
+  #pasNav .pn-punto[hidden] { display: none; }
   /* "Mi cuenta" y el menú viven ahora en el menú lateral (3 rayas arriba a la derecha). */
   .menu-wrap { display: none; }
   .btn-menu-cond {
@@ -1477,6 +1503,7 @@
     body.pas-pantalla #segHoja .hoja-asa { order: 0; }
     body.pas-pantalla #segHoja #cardFin, body.pas-pantalla #segHoja #cardPago, body.pas-pantalla #segHoja #btnPagarMp, body.pas-pantalla #segHoja #pagoGuardada, body.pas-pantalla #segHoja #notaPago { order: 1; }
     body.pas-pantalla #segHoja #segCab { order: 2; }
+    body.pas-pantalla #segHoja #selectorViajes { order: 3; margin: 12px 0 12px; }   /* segundo viaje: justo bajo el título del estado */
     body.pas-pantalla #segHoja #cambioBanner, body.pas-pantalla #segHoja #esperaRecogida { order: 3; }
     body.pas-pantalla #segHoja #avisoWeb { order: 60; margin-top: 12px; }   /* la invitación a instalar la app va al final de la hoja, no antes del conductor y el PIN */
     body.pas-pantalla #segHoja #estadoDetalle, body.pas-pantalla #segHoja #distanciaConductor, body.pas-pantalla #segHoja #avisoDerivado { order: 4; }
@@ -1945,7 +1972,7 @@
     html body.pas-pantalla .brand-movil { display: inline; }
     html body.pas-pantalla .brand-sub { display: inline-flex; align-items: center; padding: 0; border: 0; border-radius: 0; background: transparent; color: #5FD3DB; font-size: 15px; font-weight: 700; line-height: 1.2; }
     html body.pas-pantalla .btn-menu-cond { position: relative; width: 44px; height: 44px; border-radius: 8px; border: 0; background: transparent; color: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    html body.pas-pantalla .btn-circ-mapa { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px + 12px); right: 16px; z-index: 31; }
+    html body.pas-pantalla .btn-circ-mapa { position: fixed; top: calc(var(--topbar-h, calc(env(safe-area-inset-top, 0px) + 64px)) + 12px); right: 16px; z-index: 31; }
     /* Ventanas a pantalla completa: su cabecera (volver + título) es la misma barra. */
     html body.cta-solo #vistaCuenta { padding-top: 0; }   /* «Mi cuenta» y «Mis viajes»: la barra sube hasta el borde, sin franja arriba */
     html body .modal-opc.pagina .pagina-cab, html body .modal-opc.pagina .cuenta-cab, html body #vistaCuenta .cuenta-cab {
@@ -2025,6 +2052,130 @@
   #pinHojaNum i { font-style: normal; font-size: 30px; font-weight: 700; line-height: 1; color: #5FD3DB; font-variant-numeric: tabular-nums; }
   #estadoDetalle:empty { display: none; }
   #confianzaLinea[hidden] { display: none; }
+  /* Segundo viaje (24-dic): selector «Mi viaje» / «Viaje de Ana» arriba del seguimiento */
+  .selector-viajes { display: flex; gap: 8px; margin: 0 0 10px; }
+  .selector-viajes[hidden], #btnOtroViaje[hidden] { display: none; }
+  .selector-viajes .sv-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 12px; border: 1.5px solid #9FB0BF; border-radius: 999px; background: #fff; color: #11304A; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .selector-viajes .sv-btn[aria-pressed="true"] { background: #11304A; border-color: #11304A; color: #fff; }
+  .selector-viajes .sv-btn:focus-visible { outline: 3px solid #1B5FD1; outline-offset: 2px; }
+  /* APP NATIVA (25-dic-2026, orden de Alberto, informe aspecto-app #2 #3 #4 #10 #11 #12 #20): que la app instalada no se sienta página web. SOLO cuelga de html.app-nativa
+     (la marca el script del <head> únicamente dentro de Capacitor): la web no cambia. Prueba: pruebas/t_app_nativa.js */
+  html.app-nativa, html.app-nativa body { overscroll-behavior: none; }
+  html.app-nativa * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; scrollbar-width: none; }
+  html.app-nativa *::-webkit-scrollbar { display: none; }
+  html.app-nativa body { -webkit-user-select: none; user-select: none; }
+  html.app-nativa :is(input, textarea, [contenteditable="true"], .transf-dato, .transf-dato *) { -webkit-user-select: text; user-select: text; }
+  html.app-nativa img { -webkit-user-drag: none; }
+  html.app-nativa :is(button, a, [role="button"], summary, .btn, .chip-opc, .msg-fila, .rec-item, .viaje-fila, .menu-lateral-item, .menu-item, .prot-fila, .pago-fila, .pago-opcion, .pago-op, .check-fila, .ct-item, .flota-fila, .tarjeta-viaje, .bol-fila, .mv-item, .opcion-viaje, .hist-fila, .calor-card, .menu-grupo, .oferta-detalle summary):not(:disabled):active { opacity: .72; transition: opacity .08s ease, transform .08s ease; }
+  /* 25-dic-2026 (Alberto: «quita el fondo azul… que se vea siempre directo el mapa»): en la app instalada nunca se pinta la ciudad 3D azul detrás de las hojas ni en «buscando conductor»; se ve el mapa directo. La web conserva su fondo. */
+  html.app-nativa .fondo-ciudad, html.app-nativa body.fondo-inicio:not(.ver-mapa) .fondo-ciudad { display: none !important; }
+  html.app-nativa .radar-buscando::before { display: none; }
+  /* FIN APP NATIVA */
+  /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
+     hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
+     cajas en tono azul y botón de centrar de noche blanco. No cambia disposición, textos, orden ni funciones. Las ventanas y pantallas internas siguen claras y legibles.
+     Último bloque: manda. Prueba: pruebas/t_estilo_d3.js. Maqueta: diseno/informes/maquetas-25dic/MAQUETA-G2-D3c.png */
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) {
+    --surface: rgba(255, 255, 255, .09); --surface-2: rgba(255, 255, 255, .09); --border: rgba(255, 255, 255, .28); --border-strong: rgba(255, 255, 255, .4);
+    --text: #fff; --text-2: #E1EAF1; --text-3: #E1EAF1; --primary: #fff; --primary-soft: rgba(255, 255, 255, .09); --primary-soft-ink: #fff;
+    --ink: #fff; --sub: #E1EAF1; --linea: rgba(255, 255, 255, .28); --hielo: rgba(255, 255, 255, .09);
+    background: #11304A; color: #fff; border-color: transparent; box-shadow: 0 -4px 16px rgba(7, 24, 42, .35);
+  }
+  html body.pas-pantalla .hoja-asa { background: #11304A; }
+  html body.pas-pantalla .hoja-asa span { background: rgba(255, 255, 255, .4); }
+  html body.pas-pantalla .wiz-titulo, html body.pas-pantalla :is(#hojaPaso1, #hojaPunto) .wiz-titulo { color: #fff; }
+  html body.pas-pantalla .wiz-hoja .chip-opc { background: rgba(255, 255, 255, .09); border: 1.5px solid rgba(255, 255, 255, .28); color: #fff; }
+  html body.pas-pantalla .wiz-hoja .chip-opc .ico { color: #5FD3DB; }
+  html body.pas-pantalla .wiz-chips-fijos .chip-opc { background: rgba(255, 255, 255, .09); border: 1.5px solid rgba(255, 255, 255, .28); color: #5FD3DB; }
+  html body.pas-pantalla .wiz-hoja .ruta { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); }
+  html body.pas-pantalla .wiz-hoja .ruta-input-wrap input { color: #fff; }
+  html body.pas-pantalla .wiz-hoja .ruta-input-wrap input::placeholder { color: #C5D3DF; }
+  html body.pas-pantalla .wiz-hoja #origen { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .22); }
+  html body.pas-pantalla .wiz-hoja .ruta-linea { background: rgba(255, 255, 255, .4); }
+  html body.pas-pantalla .wiz-hoja .punto-origen { border-color: #5FD3DB; }
+  html body.pas-pantalla .wiz-hoja .punto-destino { background: #EF6D19; }
+  html body.pas-pantalla .wiz-hoja .btn-agregar-parada, html body.pas-pantalla .wiz-hoja .link-inline, html body.pas-pantalla .wiz-hoja .btn-link, html body.pas-pantalla .wiz-hoja .btn-nota-conductor, html body.pas-pantalla #hojaPunto .btn-nota-conductor { color: #5FD3DB; }
+  html body.pas-pantalla .wiz-hoja .btn-mi-ubicacion, html body.pas-pantalla .wiz-hoja .btn-borrar-direccion { color: #E1EAF1; }
+  html body.pas-pantalla .confianza-linea { color: #E1EAF1; }
+  html body.pas-pantalla .confianza-linea svg { color: #5FD3DB; }
+  html body.pas-pantalla .wiz-hoja .nota, html body.pas-pantalla .wiz-hoja .nota.pedir-peaje, html body.pas-pantalla .acepta-arriendo, html body.pas-pantalla .precio-resumen, html body.pas-pantalla .wiz-resumen li { color: #E1EAF1; }
+  html body.pas-pantalla .wiz-hoja .nota.error { color: #FFB4A8; }
+  html body.pas-pantalla #hojaPunto .punto-arrastra { color: #5FD3DB; }
+  html body.pas-pantalla #hojaPunto .punto-dir { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
+  html body.pas-pantalla #hojaPunto .campo-nota-conductor input { background: rgba(255, 255, 255, .09); color: #fff; border-color: rgba(255, 255, 255, .28); }
+  /* «Confirma tu viaje» */
+  html body.pas-pantalla #hojaPaso2 .hoja-asa, html body.pas-pantalla #hojaPaso2 .wiz-cabeza, html body.pas-pantalla #hojaPaso2 #tarjetaPrecio.precio-card, html body.pas-pantalla #segHoja > .hoja-asa, html body.pas-pantalla #segHoja .seg-cab { background: #11304A; }
+  html body.pas-pantalla #hojaPaso2 #chipPara { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #fff; box-shadow: none; }
+  html body.pas-pantalla #hojaPaso2 #chipPara .ico, html body.pas-pantalla #hojaPaso2 #chipPara .para-cambiar { color: #5FD3DB; }
+  html body.pas-pantalla #hojaPaso2 #chipPara .para-lbl { color: #E1EAF1; }
+  html body.pas-pantalla #hojaPaso2 #chipPara #chipParaTxt { color: #fff; }
+  html body.pas-pantalla .ruta-card, html body.pas-pantalla .precio-card:not(#tarjetaPrecio) { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); box-shadow: none; }
+  html body.pas-pantalla .ruta-punto, html body.pas-pantalla .ruta-punto small, html body.pas-pantalla .precio-fila b { color: #fff; }
+  html body.pas-pantalla .ruta-punto small, html body.pas-pantalla .precio-fila { color: #E1EAF1; }
+  html body.pas-pantalla .ruta-punto + .ruta-punto { border-top-color: rgba(255, 255, 255, .22); }
+  html body.pas-pantalla .ruta-punto i.sal { box-shadow: 0 0 0 4px rgba(95, 211, 219, .25); }
+  html body.pas-pantalla .ruta-punto i.des { box-shadow: 0 0 0 4px rgba(239, 109, 25, .3); }
+  html body.pas-pantalla #hojaPaso2 .wiz-pie, html body.pas-pantalla #hojaPaso1 .wiz-pie, html body.pas-pantalla #hojaPunto .wiz-pie { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); box-shadow: none; }
+  html body.pas-pantalla .pago-fila { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
+  html body.pas-pantalla .pago-fila > svg.ico { background: rgba(255, 255, 255, .14); color: #fff; }
+  html body.pas-pantalla .pago-fila .pago-cambiar { color: #5FD3DB; }
+  /* Botón principal: naranja de marca, letra blanca 19 px negrita. */
+  html body.pas-pantalla .btn.btn-primario:not(:disabled), html body.pas-pantalla button.btn-primario:not(:disabled) { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
+  html body.pas-pantalla .btn.btn-primario:not(:disabled):active, html body.pas-pantalla button.btn-primario:not(:disabled):active { background: #C94A06; box-shadow: none; }
+  html body.pas-pantalla .btn.btn-primario:disabled, html body.pas-pantalla button.btn-primario:disabled { font-size: 19px; font-weight: 800; }
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #C5D3DF; }
+  html body.pas-pantalla .wiz-pie .btn-primario { font-size: 19px; font-weight: 800; }
+  html body.pas-pantalla #btnVacioPedir { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
+  html body.pas-pantalla #btnPedir { font-size: 19px; }
+  /* Botones secundarios y de acción dentro de la hoja: caja azul con letra blanca. */
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) :is(.btn.btn-secundario, .btn.btn-chico:not(.btn-centrar), #btnCambiarConductor, #btnEditarViaje, #btnTerminarViaje) { background: rgba(255, 255, 255, .09) !important; border: 1.5px solid rgba(255, 255, 255, .5) !important; color: #fff !important; }
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn.btn-secundario:active { background: rgba(255, 255, 255, .18) !important; }
+  html body.pas-pantalla #hojaPaso2 .wiz-atras { color: #fff; border-color: rgba(255, 255, 255, .55); }
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn.btn-peligro { background: rgba(255, 255, 255, .09); border: 1.5px solid #FF9A8B; color: #FFB4A8; }
+  /* En viaje */
+  html body.pas-pantalla #segHoja .selector-viajes .sv-btn { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .4); color: #fff; }
+  html body.pas-pantalla #segHoja .selector-viajes .sv-btn[aria-pressed="true"] { background: #5FD3DB; border-color: #5FD3DB; color: #07182A; }
+  html body.pas-pantalla #segHoja .conductor-banner, html body.pas-pantalla #segHoja .pasos, html body.pas-pantalla #segHoja .card, html body.pas-pantalla #segHoja .aviso-sin-cambios { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); box-shadow: none; color: #fff; }
+  html body.pas-pantalla #segHoja .aviso-sin-cambios { color: #E1EAF1; }
+  html body.pas-pantalla #segHoja #avisoDerivado { background: rgba(255, 255, 255, .09); color: #E1EAF1; }
+  html body.pas-pantalla .conductor-banner .nombre, html body.pas-pantalla .conductor-banner .vehiculo { color: #fff; }
+  html body.pas-pantalla .conductor-banner .nombre::before, html body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond)::before, html body.pas-pantalla .conductor-banner .patente::first-line { color: #E1EAF1; }
+  html body.pas-pantalla .conductor-banner .nombre span { color: #fff !important; }
+  html body.pas-pantalla #pinInicio .pin-et, html body.pas-pantalla #segHoja .card-title, html body.pas-pantalla .fin-titulo, html body.pas-pantalla .fin-total, html body.pas-pantalla #cardCalificar .card-title { color: #fff; }
+  html body.pas-pantalla #pinInicioNum i { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #5FD3DB; }
+  html body.pas-pantalla #finTotal { color: #FFB07A; }
+  html body.pas-pantalla .pin-ayuda { color: #E1EAF1; }
+  html body.pas-pantalla #segHoja .pasos li { border-top-color: rgba(255, 255, 255, .3); }
+  html body.pas-pantalla #segHoja .pasos li.hecho { border-top-color: #5FD3DB; }
+  html body.pas-pantalla #segHoja .pasos li.actual { border-top-color: #EF6D19; }
+  html body.pas-pantalla #segHoja .pasos li.actual .paso-txt::before { color: #fff; }
+  html body.pas-pantalla #segHoja #accionesSeg .btn { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #fff; box-shadow: none; }
+  html body.pas-pantalla #segHoja #accionesSeg .btn svg { background: rgba(255, 255, 255, .14); color: #fff; }
+  html body.pas-pantalla #segHoja .pago-op { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .28); color: #fff; }
+  html body.pas-pantalla #segHoja .pago-op.activa { background: #5FD3DB; border-color: #5FD3DB; color: #07182A; }
+  html body.pas-pantalla #segHoja .pago-conf { background: rgba(255, 255, 255, .09); color: #fff; border-left-color: #5FD3DB; }
+  html body.pas-pantalla #segHoja .pago-conf .pago-nota { border-top-color: rgba(255, 255, 255, .22); }
+  html body.pas-pantalla #segHoja :is(textarea, input[type=text]) { background: rgba(255, 255, 255, .09); color: #fff; border-color: rgba(255, 255, 255, .28); }
+  html body.pas-pantalla #segHoja .estrella { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #C5D3DF; }
+  html body.pas-pantalla #segHoja .estrella.activa { color: #F5A623; }
+  html body.pas-pantalla #segHoja .transf-fila { border-bottom-color: rgba(255, 255, 255, .22); }
+  html body.pas-pantalla #segHoja .fin-saldo-fila.total { border-top-color: rgba(255, 255, 255, .28); }
+  html body.pas-pantalla .fin-viaje, html body.pas-pantalla .pago-card { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); }
+  html body.pas-pantalla .fin-viaje .fin-sub, html body.pas-pantalla .pago-titulo { color: #E1EAF1; }
+  html body.pas-pantalla .pago-titulo { font-weight: 700; color: #fff; }
+  html body.pas-pantalla #segHoja #avisoWeb .btn.btn-chico { background: #fff !important; border: 1.5px solid #11304A !important; color: #11304A !important; }
+  html body.pas-pantalla #avisoWebInstalar { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
+  html body.pas-pantalla #btnNuevoPedido { background: rgba(255, 255, 255, .09); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+  /* El chat y los avisos claros conservan su fondo claro con letra oscura. */
+  html body.pas-pantalla #segHoja :is(.ventana-chat, .chat-vista-previa) { --surface: #fff; --surface-2: #F4F8F9; --border: #DCE6E9; --border-strong: #C4D3D9; --text: #101A20; --text-2: #55666D; --text-3: #5C6772; --primary: #11304A; --primary-soft: #E6EEF2; --primary-soft-ink: #11304A; color: #101A20; }
+  /* Menú inferior: navy, junto con la hoja forma un solo bloque. «Inicio» (activo) en calipso. */
+  html body.pas-pantalla #pasNav { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
+  html body.pas-pantalla #pasNav button { color: #E1EAF1; font-size: 15px; }
+  html body.pas-pantalla #pasNav button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  html body.pas-pantalla #pasNav button:focus-visible { outline-color: #5FD3DB; }
+  /* Botón de centrar el mapa: de noche, blanco con ícono navy para que se vea sobre el mapa azul. */
+  html body.mapa-noche.pas-pantalla .btn-circ-mapa { background: #fff; color: #11304A; border-color: rgba(17, 48, 74, .2); }
+  /* FIN ESTILO D3 */
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2039,6 +2190,8 @@
 } catch (e) {}</script>
 </head>
 <body>
+<div id="avisoFranja" role="status" aria-live="polite" hidden><span id="avisoFranjaTxt"></span></div>
+<div id="franjaSonda" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none"></div>
 <div class="mapa-fondo" aria-hidden="true"></div>
 <div class="aviso-actualizar" id="avisoActualizar" hidden>
   <div class="actualizacion-card">
@@ -2595,6 +2748,7 @@
     </div>
     <div class="wiz-hoja seg-hoja" id="segHoja">
     <div class="hoja-asa" data-asa role="button" tabindex="0" aria-label="Subir o bajar la ventana"><span></span></div>
+    <div class="selector-viajes" id="selectorViajes" hidden role="group" aria-label="Tus viajes en curso"></div>
     <!-- Al terminar el viaje: pantalla propia y bien visible con el valor del viaje (no una línea chica en la ventana). -->
     <div class="fin-viaje" id="cardFin" style="display:none;" aria-live="polite">
       <div class="fin-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8 Q12 20 21 8"/></svg></div>
@@ -2709,6 +2863,7 @@
       <ol class="recorrido" id="listaRecorrido"></ol>
     </section>
     <button type="button" class="btn btn-chico" id="btnEditarViaje" style="display:none;width:100%;margin-bottom:8px;">Editar viaje</button>
+    <button type="button" class="btn btn-secundario" id="btnOtroViaje" hidden style="width:100%;margin-bottom:8px;">Pedir otro viaje para otra persona</button>
     <button type="button" class="btn btn-secundario" id="btnTerminarViaje" style="display:none;width:100%;margin-bottom:8px;">Terminar viaje</button>
     <div class="acciones-seg" id="accionesSeg" style="display:none;">
       <button type="button" class="btn" id="btnSegCompartir" aria-label="Compartir mi viaje en vivo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.3 10.8l6.4-3.4M8.3 13.2l6.4 3.4"/></svg><span>Compartir</span></button>
@@ -3173,6 +3328,12 @@
   </div>
 </aside>
 
+<nav id="pasNav" aria-label="Secciones del pasajero">
+  <button type="button" data-pn="inicio" class="on" aria-current="page"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Inicio</button>
+  <button type="button" data-pn="viajes"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg>Mis viajes</button>
+  <button type="button" data-pn="mensajes"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensajes<span class="pn-punto" id="pnPunto" hidden></span></button>
+  <button type="button" data-pn="menu" aria-haspopup="true"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button>
+</nav>
 <nav class="nav-inferior" role="tablist" aria-label="Secciones">
   <button class="nav-item activo" id="tabCotizar" type="button" role="tab" aria-selected="true" aria-controls="vistaCotizar">
     <svg class="ico" aria-hidden="true"><use href="#i-ruta"/></svg>
@@ -3980,7 +4141,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 112;
+  var APP_VERSION = 113;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -4131,6 +4292,7 @@
     viajeDesdeCache = g.pedido_id;
     mostrarVistaEstado(g.total, true);
     iniciarPolling();
+    registrarViajeActual(g.total);
     return true;
   }
   function restaurarViajeActivo() {
@@ -4141,6 +4303,7 @@
       if (res && res.requiere_login) { viajeInvalido(true); return; }
       if (!res || !res.ok) return;
       var v = res.viaje;
+      refrescarListaViajes();   // segundo viaje: la lista de viajes en curso (puede haber otro además del que se ve)
       // Lo mostrado desde el teléfono ya no coincide con el servidor (terminó, otro viaje): se descarta.
       if (viajeDesdeCache && pedidoActualId === viajeDesdeCache && (!v || v.pedido_id !== pedidoActualId)) viajeInvalido(false);
       if (!v || pedidoActualId) return;   // sin viaje activo, o ya está en pantalla y coincide
@@ -4159,8 +4322,104 @@
       mostrarVistaEstado(v.total);
       guardarViajeLocal(v.total);
       iniciarPolling();
+      registrarViajeActual(v.total);
     }).catch(function () { viajeRestauradoPara = ""; });   // sin red: se reintenta la próxima vez
   }
+  /* SEGUNDO VIAJE (Alberto, 24-dic-2026): hasta 2 viajes en curso, cada uno independiente (su precio, su pago). El 2.º solo «para otra persona».
+     La lista sale del servidor (mis_viajes_activos); en pantalla se sigue UN viaje a la vez (pedidoActualId) y un selector cambia entre ambos. */
+  var MAX_VIAJES_APP = 2;
+  var viajesLista = [];            // [{ pedido_id, token, total, info }]
+  var cambiandoViaje = false, pasandoAOtro = false, idCerrado = "";
+  function etiquetaViaje(v) {
+    var p = v && v.info && v.info.para;
+    return p && p.nombre ? "Viaje de " + String(p.nombre).trim().split(/\s+/)[0] : "Mi viaje";
+  }
+  function bloqueoPedirOtro(n, paraOtro) {
+    if (n >= 2) return "Ya tienes 2 viajes en curso. Termina uno para pedir otro.";
+    if (n === 1 && !paraOtro) return "Termina tu viaje en curso para pedir otro.";
+    return "";
+  }
+  function mezclarViaje(lista, v) {
+    var salida = [], visto = false;
+    lista.forEach(function (x) { if (x.pedido_id === v.pedido_id) { salida.push(v); visto = true; } else salida.push(x); });
+    if (!visto) salida.push(v);
+    return salida.slice(0, 2);
+  }
+  function viajeDeServidor(v) {
+    return { pedido_id: v.pedido_id, token: v.token_seguimiento || "", total: v.total,
+      info: { origen: v.origen, destino: v.destino, paradas: String(v.paradas || "").split("|").map(function (s) { return s.trim(); }).filter(Boolean), fecha: v.fecha, hora: v.hora, para: v.viajero || null } };
+  }
+  // Une lo que hay en pantalla con lo que dice el servidor: sale lo que terminó, se conserva el viaje en pantalla, entra lo que falta.
+  function reconciliarViajes(local, delServidor, idActual) {
+    var ids = {}; delServidor.forEach(function (v) { ids[v.pedido_id] = v; });
+    var salida = local.filter(function (x) { return ids[x.pedido_id] || x.pedido_id === idActual; });
+    delServidor.forEach(function (v) { if (!salida.some(function (x) { return x.pedido_id === v.pedido_id; })) salida.push(viajeDeServidor(v)); });
+    return salida.slice(0, 2);
+  }
+  function registrarViajeActual(total) {
+    if (!pedidoActualId) return;
+    viajesLista = mezclarViaje(viajesLista, { pedido_id: pedidoActualId, token: tokenSeguimientoActual, total: total, info: viajeActualInfo });
+    pintarSelectorViajes();
+  }
+  function quitarViajeDeLista(id) {
+    viajesLista = viajesLista.filter(function (x) { return x.pedido_id !== id; });
+    pintarSelectorViajes();
+  }
+  function pintarSelectorViajes() {
+    var barra = document.getElementById("selectorViajes"), otro = document.getElementById("btnOtroViaje");
+    if (!barra || !otro) return;
+    barra.textContent = "";
+    viajesLista.slice().sort(function (a, b) { return (a.info && a.info.para ? 1 : 0) - (b.info && b.info.para ? 1 : 0); }).forEach(function (v) {   // «Mi viaje» primero
+      var b = document.createElement("button"); b.type = "button"; b.className = "sv-btn"; b.textContent = etiquetaViaje(v);
+      b.setAttribute("aria-pressed", v.pedido_id === pedidoActualId ? "true" : "false");
+      b.addEventListener("click", function () { cambiarAViaje(v.pedido_id); });
+      barra.appendChild(b);
+    });
+    barra.hidden = viajesLista.length < 2;
+    otro.hidden = !(viajesLista.length === 1 && pedidoActualId && !viajeCerrado);
+  }
+  // Pasa a seguir otro viaje de la lista: usa el mismo reinicio de «Solicitar otro viaje» y vuelve a abrir el seguimiento del elegido.
+  function cambiarAViaje(id) {
+    var e = viajesLista.filter(function (x) { return x.pedido_id === id; })[0];
+    if (!e || e.pedido_id === pedidoActualId) return;
+    cambiandoViaje = true;
+    try { document.getElementById("btnNuevoPedido").click(); } finally { cambiandoViaje = false; }
+    pedidoActualId = e.pedido_id;
+    tokenSeguimientoActual = e.token || "";
+    document.getElementById("btnCompartirViaje").style.display = tokenSeguimientoActual ? "block" : "none";
+    viajeActualInfo = e.info || null;
+    historialChatSilencioso = true;
+    ultimoMensajeEn = "";
+    mostrarVistaEstado(e.total);
+    guardarViajeLocal(e.total);
+    iniciarPolling();
+    pintarSelectorViajes();
+  }
+  function refrescarListaViajes() {
+    var s = obtenerSesionPasajero();
+    if (!s || !s.token) return;
+    api({ accion: "mis_viajes_activos", pasajero_token: s.token }).then(function (res) {
+      if (!res || !res.ok || !res.viajes) return;
+      var vivos = res.viajes.filter(function (v) { return !reservaLejana(v.fecha, v.hora); });
+      viajesLista = reconciliarViajes(viajesLista, vivos, pedidoActualId);
+      pintarSelectorViajes();
+    }).catch(function () {});
+  }
+  setInterval(function () { if (viajesLista.length && !document.hidden) refrescarListaViajes(); }, 20000);
+  // «Solicitar otro viaje» (btnNuevoPedido): antes del reinicio se anota qué viaje se cierra; después, si queda otro en curso, se pasa a él.
+  document.getElementById("btnNuevoPedido").addEventListener("click", function () { idCerrado = pedidoActualId || ""; });
+  document.getElementById("btnOtroViaje").addEventListener("click", function () {
+    var actual = viajesLista.filter(function (x) { return x.pedido_id === pedidoActualId; })[0];
+    registrarViajeActual(actual ? actual.total : 0);
+    pasandoAOtro = true;   // se deja el viaje en curso en la lista; el reinicio lleva al inicio para pedir el segundo
+    document.getElementById("btnNuevoPedido").click();
+    document.getElementById("tabSeguimiento").disabled = false;
+    document.getElementById("badgeSeguimiento").classList.add("activo");
+    setParaQuien(true);
+    abrirModalOpc("modalPara");
+  });
+  document.getElementById("tabSeguimiento").addEventListener("click", function () { if (!pedidoActualId && viajesLista.length) cambiarAViaje(viajesLista[0].pedido_id); });
+
   // Al volver a la app sin viaje en pantalla se revisa de nuevo (como máximo cada 3 min): una reserva ya a 1 h o menos pasa a seguimiento.
   var ultimaRevisionActivo = 0;
   document.addEventListener("visibilitychange", function () {
@@ -6700,8 +6959,9 @@
     var sesion = obtenerSesionPasajero();
     // Con un viaje en curso no se pide otro encima: se perdería el seguimiento del actual.
     // Un viaje AGENDADO que aún no empieza (faltan más de 1 h) no cuenta: sigue en «Mis viajes» y se puede pedir otro para ahora.
-    if (pedidoActualId && !viajeCerrado && !esperaProgramada()) {
-      pedirTexto.textContent = "Termina tu viaje en curso para pedir otro.";
+    var textoBloqueo = (pedidoActualId && !viajeCerrado && !esperaProgramada()) ? "Termina tu viaje en curso para pedir otro." : bloqueoPedirOtro(viajesLista.length, esParaOtro);
+    if (textoBloqueo) {
+      pedirTexto.textContent = textoBloqueo;
       pedirTexto.className = "nota error";
       return;
     }
@@ -6825,6 +7085,8 @@
       mostrarVistaEstado(res.total);
       guardarViajeLocal(res.total);
       iniciarPolling();
+      registrarViajeActual(res.total);
+      refrescarListaViajes();
     }).catch(function (err) {
       pedirTexto.textContent = /Sin conexión/.test(textoErrorRed(err)) ? textoErrorRed(err) : "Intenta solicitar de nuevo (" + err.message + ").";
       pedirTexto.className = "nota error";
@@ -7540,7 +7802,7 @@
     puntosRutaActuales.forEach(function (pt, i) {
       var esOrigen = i === 0, esDestino = i === ultimo;
       var icono = esDestino ? iconoDestinoMarca() : {
-        path: google.maps.SymbolPath.CIRCLE, scale: esOrigen ? 9 : 11,
+        path: google.maps.SymbolPath.CIRCLE, scale: esOrigen ? 12 : 11,
         fillColor: esOrigen ? "#EF6D19" : "#B45309", fillOpacity: 1,
         strokeColor: "#FFFFFF", strokeWeight: 2.5
       };
@@ -8115,6 +8377,7 @@
     mostrarCalificacion(res);
     viajeCerrado = true;                                            // terminó y se cobró
     borrarViajeLocal();                                             // ya no hay viaje activo que recuperar
+    quitarViajeDeLista(pedidoActualId);                             // sale de «viajes en curso»
     document.getElementById("btnNuevoPedido").style.display = "";   // recién ahora se puede empezar otro
   }
 
@@ -8584,8 +8847,14 @@
     return { setMap: function (m) { capas.forEach(function (l) { l.setMap(m); }); } };
   }
   // Marcadores de la marca: punto naranja = de dónde sales, rombo turquesa = adónde vas.
-  function iconoOrigenMarca() { return { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: "#EF6D19", fillOpacity: 1, strokeColor: "#FFFFFF", strokeWeight: 3 }; }
-  function iconoDestinoMarca() { return { path: "M 0 -11 L 11 0 L 0 11 L -11 0 Z", scale: 1, fillColor: "#14B8C4", fillOpacity: 1, strokeColor: "#FFFFFF", strokeWeight: 3 }; }
+  function iconoOrigenMarca() { return { path: google.maps.SymbolPath.CIRCLE, scale: 12, fillColor: "#EF6D19", fillOpacity: 1, strokeColor: "#FFFFFF", strokeWeight: 4 }; }   // 25-dic: más grande (antes 9) para encontrarlo de una mirada
+  // Pin de gota del «Punto de encuentro» (25-dic, Alberto: que se encuentre con solo una mirada): 48×64, naranja de marca con aro blanco y sombra; la punta es la posición real.
+  function iconoPinPunto() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="64" viewBox="0 0 48 64"><ellipse cx="24" cy="60" rx="11" ry="3.5" fill="#000" fill-opacity=".3"/><path d="M24 3C12.5 3 4 11.5 4 22.5 4 37 24 59 24 59S44 37 44 22.5C44 11.5 35.5 3 24 3z" fill="#EF6D19" stroke="#fff" stroke-width="3"/><circle cx="24" cy="22.5" r="8.5" fill="#fff"/></svg>';
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(48, 64), anchor: new google.maps.Point(24, 60) };
+  }
+  function restaurarIconoOrigen() { try { var m = marcadoresCotizar && marcadoresCotizar.origen; if (m && window.google) { m.setIcon(iconoOrigenMarca()); m.setZIndex(2); } } catch (e) {} }
+  function iconoDestinoMarca() { return { path: "M 0 -11 L 11 0 L 0 11 L -11 0 Z", scale: 1.4, fillColor: "#14B8C4", fillOpacity: 1, strokeColor: "#FFFFFF", strokeWeight: 3 }; }
 
   // Auto visto desde arriba (frente hacia arriba = norte), girado 'rumbo'
   // grados. Como imagen SVG para poder tener sombra, vidrios y focos.
@@ -9055,6 +9324,13 @@ function svgAuto(rumbo, color, tipo) {
     document.getElementById("tabSeguimiento").disabled = true;
     mostrarPestana("cotizar");
   });
+  // Después del reinicio: si se terminó el viaje visible y queda otro en curso, se pasa a él; si se está pidiendo el segundo, se deja la lista como está.
+  document.getElementById("btnNuevoPedido").addEventListener("click", function () {
+    if (cambiandoViaje) return;
+    if (pasandoAOtro) { pasandoAOtro = false; return; }
+    quitarViajeDeLista(idCerrado);
+    if (viajesLista.length) cambiarAViaje(viajesLista[0].pedido_id);
+  });
 
   actualizarBotonAgregarParada();
   elegirEspera(0); // pinta el texto explicativo de "No requiere" desde el arranque
@@ -9099,8 +9375,8 @@ function svgAuto(rumbo, color, tipo) {
     return mejor;
   }
   function medidasActuales() {
-    var nav = document.querySelector(".nav-inferior"), tb = document.querySelector(".topbar");
-    return medidasHoja(window.innerHeight, nav ? nav.offsetHeight : 0, tb ? tb.offsetHeight : 60);
+    var nav = document.querySelector("#pasNav"), tb = document.querySelector(".topbar");
+    return medidasHoja(window.innerHeight, nav ? nav.offsetHeight : 0, tb ? altoFranja(tb) : 60);
   }
   var ESCRITORIO = window.matchMedia("(min-width: 900px)");   // panel lateral: sin alturas ni asa
   var PANEL_ESC = 420;                                        // ancho del panel + márgenes, para encuadrar el mapa
@@ -9128,11 +9404,90 @@ function svgAuto(rumbo, color, tipo) {
     var otro = cu.scrollHeight - (l.hidden ? 0 : l.offsetHeight + 8);   // lo demás del cuerpo
     l.hidden = otro + (confianzaAlto || 40) > cu.clientHeight + 1;
   }
+
+  /* FRANJA SUPERIOR QUE SE ESCONDE (Alberto, 25-dic-2026): en teléfono, a los ~5 s la franja sube y el mapa gana ese espacio (queda la zona de la barra de estado).
+     Vuelve al reabrir la app y al cambiar de pantalla, y se vuelve a esconder. Se esconde con «top» negativo (no transform) para que lo flotante que vive dentro siga fijo. */
+  var FRANJA_MS = 5000, franjaTimer = null, franjaClave = "";
+  function franjaPermitida(e) { return !!e.nativa && !e.escritorio && e.pas && !e.ctaSolo && !e.aviso; }
+  function franjaEstado() { var c = document.body.classList; return { nativa: document.documentElement.classList.contains("app-nativa"), escritorio: !!(window.matchMedia && matchMedia("(min-width: 900px)").matches), pas: c.contains("pas-pantalla"), ctaSolo: c.contains("cta-solo"), aviso: !!(document.getElementById("cardInstalarApp") && document.getElementById("cardInstalarApp").style.display !== "none") }; }
+  // AVISOS PROPIOS de la franja: UNA sola lista; vacía = no baja nada. Formato: { texto: "…" } (corto, de Rumbo para quien lo usa; nunca de terceros). Los textos los propone Marketing y los aprueba Alberto.
+  var AVISOS_FRANJA = [];
+  var AVISO_FRANJA_MS = 6000, avisoFranjaMostrado = false, avisoFranjaTimer = null, ocultaDesde = 0;
+  function avisoFranjaPermitido(e) { return !!e.hayAvisos && !e.yaMostrado && !e.escritorio && e.pas && !e.ctaSolo && e.paso === 1 && !e.enSeguimiento && !e.panelAbierto && !!e.franjaOculta; }
+  function panelAbiertoP() {
+    var m = document.getElementById("menuLateral");
+    if (m && m.classList.contains("abierto")) return true;
+    if ([].some.call(document.querySelectorAll(".modal-opc"), function (x) { return !x.hidden; })) return true;
+    var pr = document.getElementById("proteccionPanel"), em = document.getElementById("emgPanel");
+    if ((pr && !pr.hidden) || (em && !em.hidden)) return true;
+    var c = document.body.classList;
+    return c.contains("escribiendo-direccion") || (document.getElementById("wiz") && document.getElementById("wiz").classList.contains("teclado"));
+  }
+  function mostrarAvisoFranja() {
+    var a = AVISOS_FRANJA[Math.floor(Math.random() * AVISOS_FRANJA.length)];
+    if (!a || !a.texto) return;
+    avisoFranjaMostrado = true;
+    var el = document.getElementById("avisoFranja");
+    document.getElementById("avisoFranjaTxt").textContent = String(a.texto);
+    el.hidden = false;
+    setTimeout(function () { el.classList.add("visible"); }, 20);
+    clearTimeout(avisoFranjaTimer);
+    avisoFranjaTimer = setTimeout(cerrarAvisoFranja, AVISO_FRANJA_MS);
+  }
+  function cerrarAvisoFranja() {
+    var el = document.getElementById("avisoFranja");
+    clearTimeout(avisoFranjaTimer);
+    el.classList.remove("visible");
+    setTimeout(function () { el.hidden = true; }, 350);
+  }
+  document.getElementById("avisoFranja").addEventListener("click", cerrarAvisoFranja);
+  setInterval(function () {   // de vez en cuando: ya con la franja escondida un rato y estando en el inicio
+    var oculta = document.body.classList.contains("franja-oculta");
+    if (!oculta) { ocultaDesde = 0; return; }
+    if (!ocultaDesde) ocultaDesde = Date.now();
+    if (Date.now() - ocultaDesde < 8000) return;
+    var e = franjaEstado();
+    if (avisoFranjaPermitido({ hayAvisos: AVISOS_FRANJA.length > 0, yaMostrado: avisoFranjaMostrado, escritorio: e.escritorio, pas: e.pas, ctaSolo: e.ctaSolo, paso: pasoPedir, enSeguimiento: document.body.classList.contains("en-seguimiento"), panelAbierto: panelAbiertoP(), franjaOculta: oculta })) mostrarAvisoFranja();
+  }, 2000);
+  function altoSeguroSup() {
+    var p = document.getElementById("franjaSonda");
+    if (!p) { p = document.createElement("div"); p.id = "franjaSonda"; p.style.cssText = "position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none"; document.body.appendChild(p); }
+    return p.offsetHeight || 0;
+  }
+  function altoFranja(tb) {
+    var h = tb.offsetHeight;
+    return document.body.classList.contains("franja-oculta") ? Math.max(0, h - (parseFloat(document.body.style.getPropertyValue("--franja-sube")) || 0)) : h;
+  }
+  function franjaReajustar() {
+    aplicarHojaP();
+    try { if (pasoPedir === 3 && mapaCotizar && puntoInicial) centrarMapaVisible(mapaCotizar, puntoNuevo || puntoInicial, false); else reencuadrarMapaCotizar(); } catch (e) {}
+  }
+  function franjaMostrar() {
+    clearTimeout(franjaTimer);
+    var b = document.body, estaba = b.classList.contains("franja-oculta");
+    b.classList.remove("franja-oculta");
+    if (estaba) franjaReajustar();
+    var splash = Math.max(0, (window.__splashVis || 0) + 4000 - Date.now());   // los 5 s cuentan desde que se ve la app, no desde que arrancó el splash
+    if (franjaPermitida(franjaEstado())) franjaTimer = setTimeout(franjaEsconder, FRANJA_MS + splash);
+  }
+  function franjaEsconder() {
+    var tb = document.querySelector("header.topbar"), b = document.body;
+    if (!tb || !franjaPermitida(franjaEstado())) return;
+    b.style.setProperty("--franja-sube", Math.max(0, tb.offsetHeight - altoSeguroSup()) + "px");
+    b.classList.add("franja-oculta");
+    franjaReajustar();
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) franjaMostrar(); });
+  new MutationObserver(function () {   // cambió de pantalla (inicio, pantalla interna, entrar a la cuenta): la franja reaparece y vuelve a esconderse
+    var e = franjaEstado(), k = Object.keys(e).map(function (x) { return e[x]; }).join();
+    if (k !== franjaClave) { franjaClave = k; franjaMostrar(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  franjaMostrar();
   function aplicarHojaP() {
     var b = document.body;
     if (!b.classList.contains("pas-pantalla")) return;
-    var nav = document.querySelector(".nav-inferior"), tb = document.querySelector(".topbar");
-    var barra = nav ? nav.offsetHeight : 0, arriba = tb ? tb.offsetHeight : 60;
+    var nav = document.querySelector("#pasNav"), tb = document.querySelector(".topbar");
+    var barra = nav ? nav.offsetHeight : 0, arriba = tb ? altoFranja(tb) : 60;
     var m = medidasHoja(window.innerHeight, barra, arriba);
     HOJA_ESTADOS.forEach(function (e) { b.classList.toggle("hoja-" + e, e === hojaEstado && !ESCRITORIO.matches); });
     b.style.setProperty("--nav-h", barra + "px");
@@ -9504,6 +9859,16 @@ function svgAuto(rumbo, color, tipo) {
     document.getElementById("btnMenuP").setAttribute("aria-expanded", si ? "true" : "false");
   }
   document.getElementById("btnMenuP").addEventListener("click", function () { abrirMenuP(true); });
+  // Barra de abajo: solo acciona lo que ya existe (menú lateral, Mis viajes, Mensajes, inicio).
+  document.getElementById("pasNav").addEventListener("click", function (ev) {
+    var x = ev.target.closest("[data-pn]");
+    if (!x) return;
+    var que = x.getAttribute("data-pn"), ir = function (cual) { var it = document.querySelector('#menuLateral [data-menu="' + cual + '"]'); if (it) it.click(); };
+    if (que === "menu") document.getElementById("btnMenuP").click();
+    else if (que === "viajes") ir("viajes");
+    else if (que === "mensajes") ir("mensajes");
+    else if (que === "inicio") { if (document.body.classList.contains("cta-solo")) cerrarPantallaCuenta(); else mostrarPestana(document.getElementById("tabSeguimiento").disabled ? "cotizar" : "seguimiento"); }
+  });
   document.getElementById("btnCerrarMenuP").addEventListener("click", function () { abrirMenuP(false); });
   document.getElementById("menuLateralFondo").addEventListener("click", function () { abrirMenuP(false); });
   [].forEach.call(document.querySelectorAll("#menuLateral .menu-lateral-item"), function (b) {
@@ -9584,6 +9949,7 @@ function svgAuto(rumbo, color, tipo) {
     var sinLeer = mensajesCache.filter(function (n) { return !mensajeLeido(n); }).length, txt = sinLeer > 9 ? "9+" : String(sinLeer);
     var punto = document.getElementById("puntoMensajesP"), btn = document.getElementById("btnMenuP");
     if (punto) { punto.hidden = sinLeer === 0; punto.textContent = txt; }
+    var pn = document.getElementById("pnPunto"); if (pn) { pn.hidden = sinLeer === 0; pn.textContent = txt; }   // el aviso también va en la barra de abajo
     btn.classList.toggle("con-mensajes", sinLeer > 0);
     if (sinLeer > 0) btn.setAttribute("data-n", txt); else btn.removeAttribute("data-n");
     btn.setAttribute("aria-label", sinLeer > 0 ? "Abrir el menú, " + sinLeer + (sinLeer === 1 ? " mensaje sin leer" : " mensajes sin leer") : "Abrir el menú");
@@ -9672,6 +10038,21 @@ function svgAuto(rumbo, color, tipo) {
   }
   setInterval(function () { if (!document.hidden) cargarMensajesP(false); }, 120000);
   setTimeout(function () { cargarMensajesP(false); }, 2500);
+  // App nativa (informe #12): en el teléfono el :hover queda «pegado» tras tocar. Se quitan las reglas :hover de las hojas de estilo, solo dentro de Capacitor.
+  function quitarHoverDeHojas(hojas) {
+    function limpiar(reglas, hoja) {
+      for (var i = reglas.length - 1; i >= 0; i--) {
+        var r = reglas[i];
+        if (r.cssRules && r.type !== 1) { limpiar(r.cssRules, r); continue; }
+        if (!r.selectorText || r.selectorText.indexOf(":hover") < 0) continue;
+        var quedan = r.selectorText.split(",").filter(function (s) { return s.indexOf(":hover") < 0; });
+        if (quedan.length) { r.selectorText = quedan.join(","); continue; }
+        try { (hoja.deleteRule ? hoja : r.parentRule || hoja).deleteRule(i); } catch (e) {}
+      }
+    }
+    for (var h = 0; h < hojas.length; h++) { try { limpiar(hojas[h].cssRules, hojas[h]); } catch (e) {} }
+  }
+  if (document.documentElement.classList.contains("app-nativa")) quitarHoverDeHojas(document.styleSheets);
   // Botón «atrás» del teléfono (lo llama MainActivity): cierra lo de arriba y devuelve true; false = no hay nada que cerrar.
   window.rumboAtras = function () {
     var pop = document.querySelector(".rb-pop:not([hidden])");
@@ -9695,6 +10076,7 @@ function svgAuto(rumbo, color, tipo) {
     if (modal) { cerrarModalOpc(modal.id); return true; }
     if (document.getElementById("menuLateral").classList.contains("abierto")) { abrirMenuP(false); return true; }
     if (document.body.classList.contains("cta-solo") || document.body.classList.contains("cta-viajes") || document.body.classList.contains("cta-cuenta")) { document.getElementById("btnVolverCuenta").click(); return true; }
+    if (pasoPedir === 3) { volverDePuntoEncuentro(); return true; }   // «Punto de encuentro»: Atrás vuelve a «Confirma tu viaje» (antes minimizaba la app)
     if (pasoPedir === 2) { irAPaso(1); return true; }
     return false;
   };
@@ -9716,6 +10098,7 @@ function svgAuto(rumbo, color, tipo) {
   function cerrarPantallaCuenta() {
     document.body.classList.remove("cta-solo", "cta-viajes", "cta-cuenta");
     mostrarPestana(document.getElementById("tabSeguimiento").disabled ? "cotizar" : "seguimiento");
+    setTimeout(function () { try { aplicarHojaP(); } catch (e) {} }, 0);   // la barra de abajo vuelve a verse: se miden de nuevo las hojas
   }
   document.getElementById("btnVolverCuenta").addEventListener("click", cerrarPantallaCuenta);
 
@@ -9784,6 +10167,7 @@ function svgAuto(rumbo, color, tipo) {
     }));
   }
   function irAPaso(n) {
+    if (n !== 3) restaurarIconoOrigen();
     pasoPedir = n;
     if (document.body) document.body.classList.remove("ver-mapa");   // cada pantalla nueva parte con el fondo
     document.getElementById("hojaPaso1").style.display = n === 1 ? "flex" : "none";
@@ -9796,6 +10180,7 @@ function svgAuto(rumbo, color, tipo) {
     ajustarWiz();
     actualizarFondoCiudad();
     if (n === 2) reencuadrarRutaCotizar();   // la ruta queda a la vista sobre la hoja
+    if (n === 1) franjaMostrar();   // volver al inicio: la franja reaparece (y se esconde de nuevo)
     else if (n === 1) setTimeout(reencuadrarMapaCotizar, 80);   // «¿A dónde vas?»: lo mismo con la altura de su hoja
   }
 
@@ -9828,6 +10213,7 @@ function svgAuto(rumbo, color, tipo) {
     document.getElementById("cajaNotaConductor").hidden = !conTexto;
     document.getElementById("btnNotaConductor").setAttribute("aria-expanded", conTexto ? "true" : "false");
     m.setDraggable(true);
+    try { m.setIcon(iconoPinPunto()); m.setZIndex(6); } catch (e) {}   // el pin del punto de encuentro: grande y reconocible
     google.maps.event.clearListeners(m, "dragend");
     google.maps.event.addListener(m, "dragend", function () {
       var q = m.getPosition(), c = { lat: q.lat(), lng: q.lng() };

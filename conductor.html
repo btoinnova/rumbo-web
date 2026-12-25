@@ -9,6 +9,7 @@
 <title>Rumbo Driver</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#16333F">
+<script>try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.documentElement.classList.add("app-nativa");var vp=document.querySelector('meta[name="viewport"]');if(vp)vp.setAttribute("content",vp.getAttribute("content")+", maximum-scale=1, user-scalable=no");}}catch(e){}</script>
 <link rel="icon" type="image/png" href="img/favicon-conductor-192.png?v=70">
 <link rel="apple-touch-icon" href="img/favicon-conductor-192.png?v=70">
 <!-- Montserrat va DENTRO de la app (www/fonts, licencia SIL OFL de Google Fonts): sin internet el splash y la app no cambian de letra. -->
@@ -1772,7 +1773,7 @@
   .ap-k span { font-size: 14px; font-weight: 600; color: #B7C6D2; white-space: nowrap; }
   .ap-k.at { border-color: rgba(239, 109, 25, .55); } .ap-k.at .ap-ic { stroke: #EF6D19; }
   .ap-k.am .ap-ic { stroke: #FFD479; }
-  body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) .admin-nav { display: grid; }
+  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) .admin-nav { display: grid; }
   .admin-nav { position: fixed; z-index: 35; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; grid-template-columns: repeat(3, 1fr); padding: 8px 12px max(14px, env(safe-area-inset-bottom)); background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5); }
   .admin-nav[hidden] { display: none !important; }
   .admin-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4E5A6C; cursor: pointer; }
@@ -2365,7 +2366,7 @@
     html body.modo-admin.cond-pantalla .brand-sub { color: #FFD479; }
     html body.cond-pantalla:not(.modo-admin) .btn-menu-cond, html body.modo-admin.cond-pantalla .btn-menu-cond { width: 44px; height: 44px; border-radius: 8px; border: 0; background: transparent; color: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
     html body.cond-pantalla:not(.modo-admin) .btn-menu-cond .menu-punto, html body.modo-admin.cond-pantalla .btn-menu-cond .menu-punto { top: 6px; right: 6px; }
-    html body.cond-pantalla:not(.modo-admin) .tablero-mapa .btn-centrar { top: calc(env(safe-area-inset-top, 0px) + 64px + 12px); right: 16px; }
+    html body.cond-pantalla:not(.modo-admin) .tablero-mapa .btn-centrar { top: calc(var(--topbar-h, calc(env(safe-area-inset-top, 0px) + 64px)) + 12px); right: 16px; transition: top .3s ease; }   /* sube con la franja cuando se esconde */
     /* Ventanas a pantalla completa: cubren la barra y su cabecera (volver + título) es la misma barra. */
     html body .adm-pantalla { top: 0; padding-top: 0; z-index: 40; }
     html body.cond-pantalla .adm-pantalla .ajustes-cab, html body.modo-admin .adm-pantalla .ajustes-cab {
@@ -2401,7 +2402,7 @@
   /* BARRA INFERIOR DEL CONDUCTOR (24-dic-2026, mejoras antes de compilar): Inicio · Ganancias · Mensajes · Menú. Solo teléfono, solo conductor, solo sin pantallas abiertas.
      Su alto entra en --nav-h (aplicarHoja): la hoja con «Conectar» y el viaje en curso quedan encima, nada se tapa. */
   .cond-nav { display: none; }
-  body.cond-pantalla:not(.modo-admin):not(.adm-abierta):not(.aj-solo) .cond-nav { display: grid; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin):not(.adm-abierta):not(.aj-solo) .cond-nav { display: grid; }   /* la barra de abajo es SOLO de la app nativa; en el navegador el menú va arriba (☰) */
   .cond-nav { position: fixed; z-index: 35; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; grid-template-columns: repeat(4, 1fr); gap: 2px; box-sizing: border-box; padding: 8px 8px max(12px, env(safe-area-inset-bottom)); background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5); }
   .cond-nav button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4E5A6C; cursor: pointer; }
   .cond-nav button .ap-ic { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -2409,6 +2410,18 @@
   .cond-nav button:focus-visible { outline: 2px solid #08626A; outline-offset: -2px; }
   .cn-punto { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 4px; border-radius: 9px; background: #C0392B; color: #fff; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
   .cn-punto[hidden] { display: none; }
+  /* Menú solo abajo (Alberto, 25-dic): el ☰ de arriba se oculta cuando la barra de abajo se ve (sigue en el DOM: la barra lo acciona con .click()). Con la barra oculta (pantallas internas, escritorio) el ☰ se queda. */
+  @media (max-width: 899px) {
+    html.app-nativa body.cond-pantalla:not(.modo-admin):not(.adm-abierta):not(.aj-solo) #btnMenuCond { display: none; }
+  }
+  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) #btnMenuCond { display: none; }
+  .admin-nav button { position: relative; }
+  /* Franja superior que se esconde (25-dic): solo teléfono; ver FRANJA_MS en el script. */
+  @media (max-width: 899px) {
+    html body.cond-pantalla .topbar { transition: top .3s ease; }
+    html body.cond-pantalla.franja-oculta .topbar { top: calc(-1 * var(--franja-sube, 0px)); }
+  }
+  @media (prefers-reduced-motion: reduce) { html body.cond-pantalla .topbar { transition: none; } }
   @media (min-width: 900px) { body .cond-nav { display: none !important; } }
   /* Ganancias en una sola página: títulos de sección grandes y el saldo a la vista. */
   .gan-tit { margin: 22px 16px 8px; font-size: 20px; font-weight: 700; line-height: 1.2; }
@@ -2444,6 +2457,42 @@
   .prot-txt b { display: block; font-size: 18px; font-weight: 600; }
   .prot-txt small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: #4E5A6C; }
   .prot-flecha { font-size: 24px; color: #6C7A8A; }
+  /* APP NATIVA (25-dic-2026, orden de Alberto, informe aspecto-app #2 #3 #4 #10 #11 #12 #20): que la app instalada no se sienta página web. SOLO cuelga de html.app-nativa
+     (la marca el script del <head> únicamente dentro de Capacitor): la web no cambia. Prueba: pruebas/t_app_nativa.js */
+  html.app-nativa, html.app-nativa body { overscroll-behavior: none; }
+  html.app-nativa * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; scrollbar-width: none; }
+  html.app-nativa *::-webkit-scrollbar { display: none; }
+  html.app-nativa body { -webkit-user-select: none; user-select: none; }
+  html.app-nativa :is(input, textarea, [contenteditable="true"], .transf-dato, .transf-dato *) { -webkit-user-select: text; user-select: text; }
+  html.app-nativa img { -webkit-user-drag: none; }
+  html.app-nativa :is(button, a, [role="button"], summary, .btn, .chip-opc, .msg-fila, .rec-item, .viaje-fila, .menu-lateral-item, .menu-item, .prot-fila, .pago-fila, .pago-opcion, .pago-op, .check-fila, .ct-item, .flota-fila, .tarjeta-viaje, .bol-fila, .mv-item, .opcion-viaje, .hist-fila, .calor-card, .menu-grupo, .oferta-detalle summary):not(:disabled):active { opacity: .72; transition: opacity .08s ease, transform .08s ease; }
+  /* FIN APP NATIVA */
+  /* ESTILO D3 PANEL (25-dic-2026, orden de Alberto: «todas en D3»): conductor y admin con los mismos colores del pasajero. SOLO colores: hoja y barra inferior en un bloque navy,
+     botón principal naranja con letra blanca de 19 px negrita (3,58:1: texto grande), ítem activo en calipso, cajas en tono azul. «Desconectar» sigue rojo. Las ventanas y
+     pantallas internas siguen claras y legibles. Último bloque: manda. Prueba: pruebas/t_estilo_d3_panel.js */
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) {
+    --surface: rgba(255, 255, 255, .09); --surface-2: rgba(255, 255, 255, .09); --border: rgba(255, 255, 255, .28); --border-strong: rgba(255, 255, 255, .4);
+    --text: #fff; --text-2: #E1EAF1; --text-3: #E1EAF1; --primary: #fff; --primary-soft: rgba(255, 255, 255, .09); --primary-soft-ink: #fff;
+    --ink: #fff; --sub: #E1EAF1; --linea: rgba(255, 255, 255, .28); --hielo: rgba(255, 255, 255, .09);
+    background: #11304A; color: #fff; border-color: transparent; box-shadow: 0 -4px 16px rgba(7, 24, 42, .35);
+  }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .hoja-asa { background: #11304A; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .hoja-asa span { background: rgba(255, 255, 255, .4); }
+  html body.cond-pantalla .cond-nav, html body.cond-pantalla .admin-nav { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
+  html body.cond-pantalla .cond-nav button, html body.cond-pantalla .admin-nav button { color: #E1EAF1; font-size: 15px; }
+  html body.cond-pantalla .cond-nav button.on, html body.cond-pantalla .admin-nav button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  html body.cond-pantalla .cond-nav button:focus-visible, html body.cond-pantalla .admin-nav button:focus-visible { outline-color: #5FD3DB; }
+  html body.cond-pantalla .btn.btn-primario:not(:disabled), html body.cond-pantalla button.btn-primario:not(:disabled) { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
+  html body.cond-pantalla .btn.btn-primario:not(:disabled):active { background: #C94A06; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #C5D3DF; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.btn.btn-secundario, .btn.btn-chico, .btn.btn-suave) { background: rgba(255, 255, 255, .09) !important; border: 1.5px solid rgba(255, 255, 255, .5) !important; color: #fff !important; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .link-inline { color: #5FD3DB; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .nota { color: #E1EAF1; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .kpi-card { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); box-shadow: none; color: #fff; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.kpi-valor, .kpi-cabeza svg) { color: #fff; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.kpi-etiqueta, .kpi-nota, .kpi-cabeza) { color: #E1EAF1; }
+  html body.cond-pantalla .pestana-conexion { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
+  /* FIN ESTILO D3 PANEL */
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2458,6 +2507,7 @@
 } catch (e) {}</script>
 </head>
 <body>
+<div id="franjaSonda" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none"></div>
 <div class="aviso-actualizar" id="avisoActualizar" hidden>
   <div class="actualizacion-card">
     <div class="actualizacion-ico">⬆️</div>
@@ -3592,7 +3642,7 @@
 <nav class="admin-nav" id="adminNav" hidden aria-label="Secciones del administrador">
   <button type="button" data-av="panel" class="on" aria-current="page"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Panel</button>
   <button type="button" data-av="mapa"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Mapa</button>
-  <button type="button" data-av="mas" aria-haspopup="true"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
+  <button type="button" data-av="mas" aria-haspopup="true"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más<span class="cn-punto" id="anPunto" hidden></span></button>
 </nav>
 <!-- Sección de seguridad (24-dic-2026, como el referente 1): escudo azul sobre el mapa → lista con ícono, título, subtítulo y flecha. «Emergencias» va primero. -->
 <button type="button" id="btnProteccion" aria-label="Seguridad" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="26" height="26" fill="#1B5FD1" stroke="#1B5FD1" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V6z"/><path d="M12 7.2l4 1.6v2.9c0 2.5-1.6 4.5-4 5.5-2.4-1-4-3-4-5.5V8.8z" fill="#fff" stroke="none"/></svg></button>
@@ -3952,7 +4002,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 107;
+  var APP_VERSION = 108;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4294,11 +4344,51 @@
   }
   // Alto de la barra de abajo (el administrador no tiene: todo va por el menú lateral).
   function altoBarraInferior() { var n = document.getElementById(MODO === "admin" ? "adminNav" : "condNav"); return n ? (n.offsetHeight || 0) : 0; }   // la barra de abajo: conductor Inicio · Ganancias · Mensajes · Menú; administrador Panel · Mapa · Más
+
+  /* FRANJA SUPERIOR QUE SE ESCONDE (Alberto, 25-dic-2026): en teléfono, a los ~5 s la franja sube y el mapa gana ese espacio (queda la zona de la barra de estado).
+     Vuelve al reabrir la app y al cambiar de pantalla, y se vuelve a esconder. Se esconde con «top» negativo (no transform) para que lo flotante que vive dentro siga fijo. */
+  var FRANJA_MS = 5000, franjaTimer = null, franjaClave = "";
+  function franjaPermitida(e) { return !!e.nativa && !e.escritorio && e.cond && !e.admAbierta && !e.ajSolo && !e.altaPendiente; }
+  function franjaEstado() { var c = document.body.classList; return { nativa: document.documentElement.classList.contains("app-nativa"), escritorio: !!(window.matchMedia && matchMedia("(min-width: 900px)").matches), cond: c.contains("cond-pantalla"), admAbierta: c.contains("adm-abierta"), ajSolo: c.contains("aj-solo"), altaPendiente: c.contains("alta-pendiente") }; }
+  function altoSeguroSup() {
+    var p = document.getElementById("franjaSonda");
+    if (!p) { p = document.createElement("div"); p.id = "franjaSonda"; p.style.cssText = "position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none"; document.body.appendChild(p); }
+    return p.offsetHeight || 0;
+  }
+  function altoFranja(tb) {
+    var h = tb.offsetHeight;
+    return document.body.classList.contains("franja-oculta") ? Math.max(0, h - (parseFloat(document.body.style.getPropertyValue("--franja-sube")) || 0)) : h;
+  }
+  function franjaReajustar() {
+    aplicarHoja();
+    try { if (miPosicionConductor && mapaEspera) centrarEnZonaVisible(miPosicionConductor, true); } catch (e) {}
+  }
+  function franjaMostrar() {
+    clearTimeout(franjaTimer);
+    var b = document.body, estaba = b.classList.contains("franja-oculta");
+    b.classList.remove("franja-oculta");
+    if (estaba) franjaReajustar();
+    var splash = Math.max(0, (window.__splashVis || 0) + 4000 - Date.now());   // los 5 s cuentan desde que se ve la app, no desde que arrancó el splash
+    if (franjaPermitida(franjaEstado())) franjaTimer = setTimeout(franjaEsconder, FRANJA_MS + splash);
+  }
+  function franjaEsconder() {
+    var tb = document.querySelector("#pantallaApp .topbar"), b = document.body;
+    if (!tb || !franjaPermitida(franjaEstado())) return;
+    b.style.setProperty("--franja-sube", Math.max(0, tb.offsetHeight - altoSeguroSup()) + "px");
+    b.classList.add("franja-oculta");
+    franjaReajustar();
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) franjaMostrar(); });
+  new MutationObserver(function () {   // cambió de pantalla (inicio, pantalla interna, entrar a la cuenta): la franja reaparece y vuelve a esconderse
+    var e = franjaEstado(), k = Object.keys(e).map(function (x) { return e[x]; }).join();
+    if (k !== franjaClave) { franjaClave = k; franjaMostrar(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  franjaMostrar();
   function aplicarHoja() {
     if (!document.body.classList.contains("cond-pantalla")) return;
     var barra = altoBarraInferior();
     var tb = document.querySelector("#pantallaApp .topbar");
-    var arriba = tb ? tb.offsetHeight : 60;
+    var arriba = tb ? altoFranja(tb) : 60;
     var m = medidasHoja(window.innerHeight, barra, arriba);
     var compu = !!(window.matchMedia && matchMedia("(min-width: 900px)").matches);   // web de computador: panel lateral, siempre con todo a la vista
     var estado = compu ? "alto" : hojaEstado;
@@ -4328,7 +4418,7 @@
       activo = true; movio = false; y0 = ev.clientY; t0 = Date.now();
       var barra = altoBarraInferior();
       var tb = document.querySelector("#pantallaApp .topbar");
-      m = medidasHoja(window.innerHeight, barra, tb ? tb.offsetHeight : 60);
+      m = medidasHoja(window.innerHeight, barra, tb ? altoFranja(tb) : 60);
       vis0 = m[hojaEstado];
       document.body.classList.add("arrastrando");
       try { asa.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -4400,6 +4490,21 @@
     });
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") abrirMenuCond(false); });
+  // App nativa (informe #12): en el teléfono el :hover queda «pegado» tras tocar. Se quitan las reglas :hover de las hojas de estilo, solo dentro de Capacitor.
+  function quitarHoverDeHojas(hojas) {
+    function limpiar(reglas, hoja) {
+      for (var i = reglas.length - 1; i >= 0; i--) {
+        var r = reglas[i];
+        if (r.cssRules && r.type !== 1) { limpiar(r.cssRules, r); continue; }
+        if (!r.selectorText || r.selectorText.indexOf(":hover") < 0) continue;
+        var quedan = r.selectorText.split(",").filter(function (s) { return s.indexOf(":hover") < 0; });
+        if (quedan.length) { r.selectorText = quedan.join(","); continue; }
+        try { (hoja.deleteRule ? hoja : r.parentRule || hoja).deleteRule(i); } catch (e) {}
+      }
+    }
+    for (var h = 0; h < hojas.length; h++) { try { limpiar(hojas[h].cssRules, hojas[h]); } catch (e) {} }
+  }
+  if (document.documentElement.classList.contains("app-nativa")) quitarHoverDeHojas(document.styleSheets);
   // Botón «atrás» del teléfono (lo llama MainActivity): cierra lo de arriba y devuelve true; false = no hay nada que cerrar.
   window.rumboAtras = function () {
     var pop = document.querySelector(".rb-pop:not([hidden])");
@@ -6301,7 +6406,7 @@
     var p = document.getElementById("adm-" + id);
     if (!p) return;
     var tb = document.querySelector("#pantallaApp .topbar");
-    document.body.style.setProperty("--topbar-h", (tb ? tb.offsetHeight : 96) + "px");
+    document.body.style.setProperty("--topbar-h", (tb ? altoFranja(tb) : 96) + "px");
     [].forEach.call(document.querySelectorAll(".adm-pantalla"), function (x) { x.hidden = x !== p; });
     
     document.body.classList.add("adm-abierta");
@@ -6568,8 +6673,9 @@
   function pintarContadorNotif() {
     var sinLeer = notifCache.filter(function (n) { return !notifLeida(n); }).length, txt = sinLeer > 9 ? "9+" : String(sinLeer);
     var punto = document.getElementById("puntoItemNotif"), btn = document.getElementById("btnMenuCond");
-    var cnp = document.getElementById("cnPunto");
+    var cnp = document.getElementById("cnPunto"), anp = document.getElementById("anPunto");
     if (cnp) { cnp.hidden = sinLeer === 0; cnp.textContent = txt; }
+    if (anp) { anp.hidden = sinLeer === 0; anp.textContent = txt; }   // administrador: el aviso va en «Más»
     if (punto) { punto.hidden = sinLeer === 0; punto.textContent = txt; }
     if (btn) {
       btn.classList.toggle("con-mensajes", sinLeer > 0);
