@@ -2008,7 +2008,13 @@
   .prot-txt b { display: block; font-size: 18px; font-weight: 600; }
   .prot-txt small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: #4E5A6C; }
   .prot-flecha { font-size: 24px; color: #6C7A8A; }
-  #hojaPunto .wiz-cuerpo { overflow-y: auto; padding-bottom: 12px; }
+  #hojaPunto .wiz-cuerpo { flex: 0 1 auto; overflow-y: auto; padding-bottom: 4px; }   /* mide lo que contiene: la hoja del punto es baja y deja ver el mapa (24-dic) */
+  #hojaPunto .punto-dir { padding: 10px 14px; font-size: 17px; }
+  #hojaPunto .wiz-pie { padding-top: 8px; padding-bottom: 4px; }
+  #hojaPunto .punto-arrastra { margin: 8px 2px 0; font-size: 15px; font-weight: 600; color: #08626A; }
+  #hojaPunto .btn-nota-conductor { display: block; width: 100%; min-height: 44px; margin-top: 0; padding: 0 2px; border: 0; background: none; text-align: left; font: inherit; font-size: 15px; font-weight: 600; color: #08626A; cursor: pointer; }
+  #hojaPunto .btn-nota-conductor:focus-visible { outline: 3px solid #1B5FD1; outline-offset: 2px; }
+  #hojaPunto .campo-nota-conductor[hidden] { display: none; }
   /* PIN con el formato C dentro de la hoja (Alberto, 24-dic-2026): escudo + «Tu PIN» + cifras grandes a la derecha, sobre petróleo. */
   #pinHoja { display: grid; grid-template-columns: 28px 1fr auto; grid-template-areas: "ico et num" "ico ay num"; align-items: center; column-gap: 12px; row-gap: 0; margin: 0 0 12px; padding: 12px 16px; border: 0; border-radius: 14px; background: #11304A; color: #fff; }
   #pinHoja[hidden] { display: none; }
@@ -2018,6 +2024,7 @@
   #pinHojaNum { grid-area: num; display: flex; gap: 4px; margin: 0; letter-spacing: 0; }
   #pinHojaNum i { font-style: normal; font-size: 30px; font-weight: 700; line-height: 1; color: #5FD3DB; font-variant-numeric: tabular-nums; }
   #estadoDetalle:empty { display: none; }
+  #confianzaLinea[hidden] { display: none; }
 </style>
 <script>try {
   // __splashVis = cuándo se hace visible el splash del HTML (para que dure 4 s completos DESDE ahí, no desde que arrancó la app).
@@ -2184,6 +2191,13 @@
         <!-- Direcciones recientes a la mano: aparecen bajo los campos mientras se enfoca uno vacío (el chip de arriba
              queda fuera de pantalla cuando sube el teclado). -->
         <div class="recientes-rapidos" id="recientesRapidos" style="display:none;" role="group" aria-label="Direcciones recientes"></div>
+        <!-- «Agregar parada» a la vista junto a la ruta (24-dic, Alberto): cambia el precio, igual que ida y vuelta. -->
+        <div class="wiz-opciones" role="group" aria-label="Opciones del viaje">
+          <button class="btn-agregar-parada" id="btnAgregarParada" type="button">
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>
+            Agregar parada
+          </button>
+        </div>
         <p class="confianza-linea" id="confianzaLinea" aria-live="off">
           <svg class="ico ico-sm" aria-hidden="true"><use id="confianzaIco" href="#i-etiqueta"/></svg><span id="confianzaTxt">Ve el precio de tu viaje antes de pedirlo</span>
         </p>
@@ -2235,12 +2249,6 @@
         </section>
         <div class="ruta-card" id="rutaCard" aria-label="Ruta del viaje"></div>
         <ul class="wiz-resumen" id="wizResumen" aria-label="Resumen del viaje"></ul>
-        <div class="wiz-opciones" role="group" aria-label="Opciones del viaje">
-          <button class="btn-agregar-parada" id="btnAgregarParada" type="button">
-            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>
-            Agregar parada
-          </button>
-        </div>
       </div>
       <div class="wiz-pie">
         <div class="bloqueo-pas" id="bloqueoPas" role="alert" hidden>
@@ -2270,8 +2278,9 @@
       <h2 class="wiz-titulo">Punto de encuentro</h2>
       <div class="wiz-cuerpo">
         <div class="punto-dir" id="puntoDir" aria-live="polite">—</div>
-        <p class="nota" style="margin:8px 2px 0;">Mueve el pin si prefieres que te recojan en otro lugar.</p>
-        <div class="campo-nota-conductor" style="margin-top:10px;"><label class="sr-only" for="notaConductor">Nota para tu conductor</label><input type="text" id="notaConductor" maxlength="140" placeholder="Nota para tu conductor (opcional)" autocomplete="off"><p class="nota" style="margin:4px 2px 10px;">Indicaciones para el encuentro. El contacto es por el chat.</p></div>
+        <p class="nota punto-arrastra">Arrastra el pin para moverlo.</p>
+        <button type="button" class="btn-nota-conductor" id="btnNotaConductor" aria-expanded="false" aria-controls="cajaNotaConductor">+ Nota para tu conductor (opcional)</button>
+        <div class="campo-nota-conductor" id="cajaNotaConductor" hidden style="margin-top:4px;"><label class="sr-only" for="notaConductor">Nota para tu conductor</label><input type="text" id="notaConductor" maxlength="140" placeholder="Nota para tu conductor (opcional)" autocomplete="off"><p class="nota" style="margin:4px 2px 10px;">Indicaciones para el encuentro. El contacto es por el chat.</p></div>
       </div>
       <div class="wiz-pie">
         <button class="btn btn-primario" id="btnPuntoConfirmar" type="button">Confirmar punto de encuentro</button>
@@ -3436,10 +3445,24 @@
   var lineaCotizar = null, puntosRutaCotizar = null;
   // Re-encuadra la ruta con el alto actual de la hoja (24-dic): en «Confirma tu viaje» la hoja ya no la tapa.
   function reencuadrarRutaCotizar() {
-    if (!mapaCotizar || !puntosRutaCotizar || !window.google || !google.maps) return;
+    if (!mapaCotizar || !puntosRutaCotizar || !window.google || !google.maps || pasoPedir === 3) return;   // en el punto de encuentro nada le quita el zoom de calle
     var limites = new google.maps.LatLngBounds();
     puntosRutaCotizar.forEach(function (q) { limites.extend(q); });
-    setTimeout(function () { try { mapaCotizar.fitBounds(limites, paddingMapa()); } catch (e) {} }, 80);
+    setTimeout(function () { if (pasoPedir === 3) return; try { mapaCotizar.fitBounds(limites, paddingMapa()); } catch (e) {} }, 80);
+  }
+
+  // El mapa SIEMPRE muestra la ruta actual completa, sobre la hoja (Alberto, 24-dic): se llama al agregar, quitar o reordenar paradas, con ida y vuelta y al cambiar de pantalla.
+  // Con la ruta ya dibujada se encuadra ella junto a todos los marcadores (paradas incluidas); sin ruta, los marcadores. Única excepción: el zoom de calle del punto de encuentro.
+  function reencuadrarMapaCotizar() {
+    if (!mapaCotizar || !window.google || !google.maps || pasoPedir === 3) return;
+    try {
+      if (puntosRutaCotizar && puntosRutaCotizar.length) {
+        var limites = new google.maps.LatLngBounds();
+        puntosRutaCotizar.forEach(function (q) { limites.extend(q); });
+        Object.keys(marcadoresCotizar).forEach(function (k) { if (k !== "yo" && marcadoresCotizar[k]) limites.extend(marcadoresCotizar[k].getPosition()); });
+        mapaCotizar.fitBounds(limites, paddingMapa());
+      } else ajustarEncuadreCotizar();
+    } catch (e) {}
   }
 
   function crearMapaCotizar() {
@@ -3507,7 +3530,7 @@
   function ajustarEncuadreCotizar() {
     var puntos = Object.keys(marcadoresCotizar).filter(function (k) { return k !== "yo"; })
       .map(function (k) { return marcadoresCotizar[k]; }).filter(Boolean).map(function (m) { return m.getPosition(); });
-    if (!puntos.length) return;
+    if (!puntos.length || pasoPedir === 3) return;
     if (puntos.length === 1) { mapaCotizar.setZoom(14); centrarMapaVisible(mapaCotizar, { lat: puntos[0].lat(), lng: puntos[0].lng() }, false); return; }
     var limites = new google.maps.LatLngBounds();
     puntos.forEach(function (p) { limites.extend(p); });
@@ -3527,7 +3550,7 @@
     pintarMarcadorCotizar("destino", puntos[puntos.length - 1]);
     var limites = new google.maps.LatLngBounds();
     puntos.forEach(function (p) { limites.extend(p); });
-    mapaCotizar.fitBounds(limites, paddingMapa());
+    if (pasoPedir !== 3) mapaCotizar.fitBounds(limites, paddingMapa());
   }
 
   function limpiarMapaCotizar() {
@@ -3957,7 +3980,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 111;
+  var APP_VERSION = 112;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -6346,6 +6369,7 @@
     if (!vuelta) elegirEspera(0);
     actualizarBotonAgregarParada();
     calcularTotal();
+    reencuadrarMapaCotizar();
   }
   document.getElementById("tipoIdaVuelta").addEventListener("click", function () { setTipoRegreso(true); });
   document.getElementById("tipoSoloIda").addEventListener("click", function () { setTipoRegreso(false); });
@@ -6404,10 +6428,12 @@
       quitarMarcadorCotizar(id);
       renumerarParadas();
       actualizarBotonAgregarParada();
+      reencuadrarMapaCotizar();
     });
     if (googleMapsListo) configurarAutocompleteInput(fila.querySelector("input"), id);
     renumerarParadas();
     actualizarBotonAgregarParada();
+    reencuadrarMapaCotizar();
   }
 
   // Al borrar una parada del medio (ej. la 2 de 3), las que quedan se
@@ -6456,9 +6482,11 @@
     document.getElementById("destino").dispatchEvent(new Event("input"));   // actualiza el botón de borrar
     // El orden cambió: el precio calculado ya no vale.
     if (lineaCotizar) { lineaCotizar.setMap(null); lineaCotizar = null; }
+    puntosRutaCotizar = null;   // la ruta vieja ya no vale: el mapa se encuadra con los marcadores en el orden nuevo
     rutaActual = null;
     document.getElementById("tarjetaPrecio").style.display = "none";
     document.getElementById("btnPedir").disabled = true;
+    reencuadrarMapaCotizar();
   }
   function permitirReordenar(input) {
     var fila = input.parentElement, timer = null, activo = false, actual = -1, x0 = 0, y0 = 0;
@@ -9085,6 +9113,21 @@ function svgAuto(rumbo, color, tipo) {
     document.body.style.setProperty("--hoja-vis", vis + "px");
     HOJAS_PAS.forEach(function (id) { var h = document.getElementById(id); if (h) h.style.height = vis + "px"; });
   }
+  // Alto natural de la hoja del punto de encuentro: lo que ocupan asa + título + cuerpo (sin estirar) + pie + relleno inferior.
+  function alturaHojaPunto() {
+    var h = document.getElementById("hojaPunto"), cu = h.querySelector(".wiz-cuerpo"), pie = h.querySelector(".wiz-pie");
+    var hr = h.getBoundingClientRect(), cr = cu.getBoundingClientRect(), cs = getComputedStyle(h);
+    return Math.ceil((cr.top - hr.top) + cu.scrollHeight + pie.offsetHeight + (parseFloat(cs.paddingBottom) || 0));
+  }
+  // Paso 1: «Ve el precio de tu viaje…» solo se muestra si cabe ENTERA sobre el pie; si no, no se asoma cortada (24-dic).
+  var confianzaAlto = 0;
+  function ajustarConfianzaLinea() {
+    var l = document.getElementById("confianzaLinea"), cu = document.querySelector("#hojaPaso1 .wiz-cuerpo");
+    if (!l || !cu || document.getElementById("hojaPaso1").style.display === "none") return;
+    if (!l.hidden) confianzaAlto = l.offsetHeight + 8;
+    var otro = cu.scrollHeight - (l.hidden ? 0 : l.offsetHeight + 8);   // lo demás del cuerpo
+    l.hidden = otro + (confianzaAlto || 40) > cu.clientHeight + 1;
+  }
   function aplicarHojaP() {
     var b = document.body;
     if (!b.classList.contains("pas-pantalla")) return;
@@ -9101,8 +9144,9 @@ function svgAuto(rumbo, color, tipo) {
     if (hojaEstado === "medio" && document.getElementById("vistaEstado").style.display !== "none") visHoja = Math.min(visHoja, 470);   // seguimiento: la hoja media solo muestra ETA, conductor y vehículo; el resto del alto es para ver el auto y la ruta
     if (hojaEstado === "medio" && pasoPedir === 1 && document.getElementById("hojaPaso1").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 500));   // paso 1 a media altura (24-dic): deja ver el mapa, pero el destino y «Ver precio» entran completos
     if (hojaEstado === "medio" && pasoPedir === 2 && document.getElementById("hojaPaso2").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 600));   // «Confirma tu viaje» (24-dic): precio y pago a la vista, y el mapa con la ruta arriba
-    if (hojaEstado === "medio" && pasoPedir === 3) visHoja = Math.min(m.H, Math.max(visHoja, 460));   // punto de encuentro: dirección y botones completos
+    if (hojaEstado === "medio" && pasoPedir === 3) visHoja = Math.min(m.H, alturaHojaPunto());   // punto de encuentro (24-dic, 2.ª versión): hoja del alto de su contenido (dirección, Confirmar y Volver completos) y el resto es mapa; sin piso de 460 px
     fijarAlturaHoja(visHoja);
+    setTimeout(ajustarConfianzaLinea, 330);   // tras la animación de altura
     if (window.__ajustarBurbuja) window.__ajustarBurbuja();
     try {
       if (window.google && google.maps) {
@@ -9752,6 +9796,7 @@ function svgAuto(rumbo, color, tipo) {
     ajustarWiz();
     actualizarFondoCiudad();
     if (n === 2) reencuadrarRutaCotizar();   // la ruta queda a la vista sobre la hoja
+    else if (n === 1) setTimeout(reencuadrarMapaCotizar, 80);   // «¿A dónde vas?»: lo mismo con la altura de su hoja
   }
 
   document.getElementById("filaLugares").addEventListener("click", function () { if (pasoPedir === 1) { hojaEstado = "alto"; ajustarWiz(); } });   // Casa / Trabajo / Recientes muestran direcciones: la hoja sube
@@ -9779,6 +9824,9 @@ function svgAuto(rumbo, color, tipo) {
     puntoInicial = { lat: pos.lat(), lng: pos.lng() }; puntoNuevo = null;
     puntoDirInicial = document.getElementById("origen").value.trim();
     document.getElementById("puntoDir").textContent = puntoDirInicial || "—";
+    var notaIn = document.getElementById("notaConductor"), conTexto = !!(notaIn.value || "").trim();   // la nota empieza plegada (abierta si ya trae texto)
+    document.getElementById("cajaNotaConductor").hidden = !conTexto;
+    document.getElementById("btnNotaConductor").setAttribute("aria-expanded", conTexto ? "true" : "false");
     m.setDraggable(true);
     google.maps.event.clearListeners(m, "dragend");
     google.maps.event.addListener(m, "dragend", function () {
@@ -9794,7 +9842,7 @@ function svgAuto(rumbo, color, tipo) {
       });
     });
     irAPaso(3);
-    try { mapaCotizar.setZoom(17); mapaCotizar.panTo(pos); } catch (e) {}
+    try { mapaCotizar.setZoom(18); centrarMapaVisible(mapaCotizar, puntoInicial, false); } catch (e) {}   // zoom de calle (nombres de calles, para ver de qué lado queda el pin; se puede seguir acercando y moviendo); el pin queda centrado en la zona VISIBLE sobre la hoja (no en el centro de toda la pantalla)
   }
   function confirmarPuntoEncuentro() {
     var m = marcadoresCotizar && marcadoresCotizar.origen;
@@ -9820,6 +9868,13 @@ function svgAuto(rumbo, color, tipo) {
     document.getElementById("btnPuntoConfirmar").disabled = false;
     irAPaso(2);
   }
+  document.getElementById("btnNotaConductor").addEventListener("click", function () {
+    var caja = document.getElementById("cajaNotaConductor"), abrir = caja.hidden;
+    caja.hidden = !abrir; this.setAttribute("aria-expanded", abrir ? "true" : "false");
+    aplicarHojaP();   // la hoja se vuelve a medir y el pin se recentra en la zona visible
+    if (puntoInicial && mapaCotizar) { try { centrarMapaVisible(mapaCotizar, puntoNuevo || puntoInicial, false); } catch (e) {} }
+    if (abrir) { try { document.getElementById("notaConductor").focus(); } catch (e) {} }
+  });
   document.getElementById("btnPuntoConfirmar").addEventListener("click", confirmarPuntoEncuentro);
   document.getElementById("btnPuntoVolver").addEventListener("click", volverDePuntoEncuentro);
   function abrirModalOpc(id) { document.getElementById(id).hidden = false; }
