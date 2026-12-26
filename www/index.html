@@ -2102,7 +2102,7 @@
   html.app-nativa #filaLugares .chip-opc > .ico:not(.ico-nat) { display: none; }
   html.app-nativa #filaLugares .chip-opc .ico-nat { display: block; width: 24px; height: 24px; }
   /* 25-dic-2026 (Alberto): botones de «agregar» = solo el signo + de la app (i-plus), con aria-label y táctil ≥ 48 px. La web conserva el texto. */
-  html.app-nativa .btn-mas, html.app-nativa .lugar-accion-btn[data-acc="agregar"], html.app-nativa #btnAgregarTarjeta[data-acc="agregar"] { font-size: 0 !important; line-height: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+  html.app-nativa .btn-mas, html.app-nativa .lugar-accion-btn[data-acc="agregar"], html.app-nativa #btnAgregarTarjeta[data-acc="agregar"] { font-size: 0 !important; line-height: 0; gap: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
   html.app-nativa .btn-mas::before, html.app-nativa .lugar-accion-btn[data-acc="agregar"]::before, html.app-nativa #btnAgregarTarjeta[data-acc="agregar"]::before { content: ""; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; }
   html.app-nativa .btn-mas.tiene-ico::before { display: none; }
   html.app-nativa .btn-mas.tiene-ico .ico { width: 24px; height: 24px; }
@@ -4188,7 +4188,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 114;
+  var APP_VERSION = 115;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {

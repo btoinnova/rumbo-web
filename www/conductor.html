@@ -2470,7 +2470,7 @@
   html.app-nativa .gm-bundled-control { display: none !important; }
   html.app-nativa body.cond-pantalla:not(.con-tarjeta) .mapa-ctrl { bottom: calc(var(--nav-h, 0px) + env(safe-area-inset-bottom) + var(--hoja-vis, 0px) + 12px); }
   /* 25-dic-2026 (Alberto): botones de «agregar» = solo el signo + de la app (i-plus), con aria-label y táctil ≥ 48 px. La web conserva el texto. */
-  html.app-nativa .btn-mas { font-size: 0 !important; line-height: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+  html.app-nativa .btn-mas { font-size: 0 !important; line-height: 0; gap: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
   html.app-nativa .btn-mas::before { content: ""; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; }
   /* FIN APP NATIVA */
   /* CONDUCTOR OPCIÓN C (25-dic-2026, elegida por Alberto; láminas MAQUETA-C1/C2): SOLO app nativa del conductor. Hoja compacta, rombo naranja «Iniciar» en el borde derecho (rojo al conectarse)
@@ -2514,8 +2514,6 @@
   .hm-est i { width: 10px; height: 10px; border-radius: 50%; background: #9AA6B2; }
   .hm-est b { font-weight: 700; }
   body.cond-conectado .hm-est i { background: #2FA36B; }
-  .hm-sub { display: none; font-size: 15px; color: #E1EAF1; padding: 0 4px 0 30px; white-space: nowrap; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin).cond-conectado .hm-sub { display: block; }
   html.app-nativa body.cond-pantalla:not(.modo-admin).hoja-alto .tablero .hv-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 8px; font-size: 18px; color: #fff; }
   html.app-nativa body.cond-pantalla:not(.modo-admin).hoja-alto .tablero .hv-vacio:not([hidden]) { display: block; padding: 8px 4px; font-size: 16px; color: #E1EAF1; }
   html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista h4 { display: none; }
@@ -2539,9 +2537,9 @@
   html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista .mv-ruta { margin-top: 4px; font-size: 15px; line-height: 1.3; color: #E1EAF1; overflow-wrap: anywhere; }
   /* «Desconectar» de la hoja subida (elección de Alberto, 25-dic): botón fantasma coral y angosto, con un rombito + símbolo de encendido y la palabra DENTRO del botón; abajo al centro; sin tapar los viajes. */
   html.app-nativa body.cond-pantalla:not(.modo-admin):not(.con-tarjeta):not(.cond-pedido):not(.adm-abierta) .pestana-conexion { display: flex; justify-content: center; align-items: flex-start; height: 84px; margin: 12px -14px -12px; padding: 16px 0 calc(0px + env(safe-area-inset-bottom)) 0; background: transparent; border-top: 0; pointer-events: none; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar { position: relative; display: block; flex: none; width: 224px; min-height: 0; height: 52px; box-sizing: border-box; padding: 0 20px 0 56px; border: 2px solid #CF3F36; border-radius: 12px; background: #CF3F36; background-image: none; box-shadow: 0 4px 10px rgba(7, 24, 42, .4); color: #fff; font-size: 18px; font-weight: 800; line-height: 48px; text-align: left; white-space: nowrap; pointer-events: auto; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::before { content: ""; position: absolute; left: 16px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 5px; background: #fff; transform: rotate(45deg); }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::after { content: ""; display: block; position: absolute; left: 19px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #CF3F36; animation: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M6.3 6.8a8 8 0 1011.4 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M6.3 6.8a8 8 0 1011.4 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; width: 224px; min-height: 0; height: 52px; box-sizing: border-box; padding: 0 12px; border: 2px solid #CF3F36; border-radius: 12px; background: #CF3F36; background-image: none; box-shadow: 0 4px 10px rgba(7, 24, 42, .4); color: #fff; font-size: 18px; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; pointer-events: auto; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::before { content: ""; display: block; flex: none; width: 34px; height: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='5' fill='%23fff' transform='rotate(45 17 17)'/%3E%3Cg transform='translate(8 8) scale(.75)' fill='none' stroke='%23CF3F36' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M6.3 6.8a8 8 0 1011.4 0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::after { display: none; }
   html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar:active:not(:disabled) { transform: none; background: #B5352D; box-shadow: none; }
   html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar:focus-visible { outline: 3px solid #5FD3DB; outline-offset: 3px; }
   /* FIN CONDUCTOR OPCIÓN C */
@@ -2949,7 +2947,6 @@
       </div>
       <div class="hoja-min" id="hojaMin">
         <div class="hm-fila"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="hm-t">Tus viajes de hoy</span><span class="hm-est"><i></i><b id="hmEstTxt">Fuera de línea</b></span></div>
-        <div class="hm-sub" id="hmSub">Arriba: tus viajes y «Desconectar»</div>
       </div>
       <div class="hv-cab" id="hvCab"><strong>Viajes de hoy</strong><span class="hm-est"><i></i><b id="hvEstTxt">Fuera de línea</b></span></div>
       <div class="hv-vacio" id="hvVacio" hidden>Aún no hay viajes hoy.</div>
@@ -4135,7 +4132,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 110;
+  var APP_VERSION = 111;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4452,7 +4449,7 @@
      pantalla de fondo; la ventana tiene 3 alturas: baja (solo el título), media y
      alta (casi toda la pantalla). Se arrastra desde el asa de arriba, o se toca
      el asa para pasar a la siguiente altura. Las medidas son puras (se prueban). */
-  var HOJA_COMPACTA_PX = 132;   // alto de «medio» con la hoja compacta (conductor nativo sin pedido ni viaje)
+  var HOJA_COMPACTA_PX = 110;   // alto de «medio» con la hoja compacta (conductor nativo sin pedido ni viaje)
   var HOJA_ESTADOS = ["bajo", "medio", "alto"];
   var hojaEstado = "medio";
   function medidasHoja(altoVentana, altoBarra, altoTopbar, compacta) {
