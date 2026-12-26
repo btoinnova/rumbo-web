@@ -983,8 +983,9 @@
   /* Pantallas del menú (Mis lugares, Ayuda, Términos, Medios de pago): página completa con flecha atrás, no hoja desplegable. */
   .modal-opc.pagina { align-items: stretch; background: var(--bg); z-index: 70; }
   .modal-opc.pagina .modal-opc-hoja { max-width: none; width: 100%; max-height: none; height: 100%; border-radius: 0; background: var(--bg); padding-top: calc(12px + env(safe-area-inset-top)); }
-  /* Sin scroll de página: la pantalla es fija y solo el contenido largo (términos, lista de lugares recientes) se desplaza dentro de su zona. */
-  .modal-opc.pagina .modal-opc-hoja { display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  /* Las páginas se desplazan cuando el contenido no cabe (25-dic-2026: «Mis lugares frecuentes» y «Seguridad» quedaban recortadas con overflow: hidden). Los listados con altura propia (términos, mensajes, reclamos) siguen desplazándose por dentro. */
+  .modal-opc.pagina .modal-opc-hoja { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .modal-opc.pagina .modal-opc-hoja > * { flex-shrink: 0; }
   .modal-opc.pagina .tyc-cuerpo { flex: 1 1 auto; max-height: none; min-height: 0; }
   .modal-opc.pagina #listaOtrosLugares, .modal-opc.pagina #listaReclamosP { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .lugar-tarjeta .lugar-accion-btn { margin-left: auto; }
@@ -1015,6 +1016,30 @@
 
   /* Mis lugares: Casa, Trabajo y "Otros" (los más usados). */
   .lugares-fila { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+  .ico-nat { display: none; }
+  /* «Mis viajes» opción A (25-dic-2026): Recientes por día / Frecuentes; solo la ve la app nativa. */
+  #mvA { display: none; }
+  .mv-tabs { display: flex; gap: 6px; margin: 4px 0 4px; padding: 4px; border-radius: 12px; background: #E3E9EE; }
+  .mv-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 16px; font-weight: 700; color: #3B4C5E; cursor: pointer; }
+  .mv-tabs button[aria-selected="true"] { background: #fff; color: #0A2236; box-shadow: 0 1px 3px rgba(10, 34, 54, .18); }
+  .mv-dia { margin: 16px 2px 8px; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #3B4C5E; }
+  .mv-tv { display: flex; gap: 12px; padding: 12px 12px 12px 14px; margin-bottom: 8px; border-radius: 12px; background: #fff; border: 1px solid #D5DEE5; box-shadow: 0 1px 3px rgba(10, 34, 54, .14); cursor: pointer; }
+  .mv-tv:active { background: #E3F6F8; }
+  .mv-rt { flex: none; display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+  .mv-rt i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #14B8C4; }
+  .mv-rt s { flex: 1; width: 2px; background: #C5D0D9; margin: 3px 0; }
+  .mv-rt b { width: 12px; height: 12px; border-radius: 3px; background: #EF6D19; }
+  .mv-dr { flex: 1; min-width: 0; }
+  .mv-ad + .mv-ad { margin-top: 8px; }
+  .mv-calle { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; color: #0A2236; overflow-wrap: anywhere; }
+  .mv-comuna { display: block; font-size: 15px; line-height: 1.25; color: #3B4C5E; }
+  .mv-meta { margin-top: 8px; font-size: 15px; color: #3B4C5E; }
+  .mv-rg { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .mv-mn { font-size: 17px; font-weight: 800; color: #0A2236; text-align: right; }
+  .mv-rep { width: 48px; height: 48px; padding: 0; border-radius: 12px; border: 1.5px solid #14B8C4; background: #E3F6F8; color: #08626A; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .mv-rep svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mv-vez { font-size: 15px; font-weight: 700; color: #08626A; }
+  .mv-vacio { margin: 16px 2px; font-size: 16px; color: #3B4C5E; }
   .chip-opc.guardado { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .lugar-item { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .lugar-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -2070,6 +2095,21 @@
   /* 25-dic-2026 (Alberto: «quita el fondo azul… que se vea siempre directo el mapa»): en la app instalada nunca se pinta la ciudad 3D azul detrás de las hojas ni en «buscando conductor»; se ve el mapa directo. La web conserva su fondo. */
   html.app-nativa .fondo-ciudad, html.app-nativa body.fondo-inicio:not(.ver-mapa) .fondo-ciudad { display: none !important; }
   html.app-nativa .radar-buscando::before { display: none; }
+  /* 25-dic-2026 (Alberto): Casa / Trabajo / Recientes solo con el icono de la app (casa, maletín, reloj), sin la palabra; el nombre queda en aria-label. La web conserva icono + palabra. */
+  html.app-nativa #filaLugares { gap: 12px; }
+  html.app-nativa #filaLugares .chip-opc { min-height: 48px; min-width: 64px; justify-content: center; padding: 0 14px; }
+  html.app-nativa #filaLugares .chip-opc > span { display: none; }
+  html.app-nativa #filaLugares .chip-opc > .ico:not(.ico-nat) { display: none; }
+  html.app-nativa #filaLugares .chip-opc .ico-nat { display: block; width: 24px; height: 24px; }
+  /* 25-dic-2026 (Alberto): botones de «agregar» = solo el signo + de la app (i-plus), con aria-label y táctil ≥ 48 px. La web conserva el texto. */
+  html.app-nativa .btn-mas, html.app-nativa .lugar-accion-btn[data-acc="agregar"], html.app-nativa #btnAgregarTarjeta[data-acc="agregar"] { font-size: 0 !important; line-height: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+  html.app-nativa .btn-mas::before, html.app-nativa .lugar-accion-btn[data-acc="agregar"]::before, html.app-nativa #btnAgregarTarjeta[data-acc="agregar"]::before { content: ""; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html.app-nativa .btn-mas.tiene-ico::before { display: none; }
+  html.app-nativa .btn-mas.tiene-ico .ico { width: 24px; height: 24px; }
+  /* Menú: «Mis lugares frecuentes» muestra la dirección completa (antes se cortaba con «…»). */
+  html.app-nativa .modal-opc.pagina .lugar-info span { white-space: normal; overflow: visible; text-overflow: clip; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+  html.app-nativa #mvA { display: block; }
+  html.app-nativa body.cta-viajes #listaViajes, html.app-nativa body.cta-viajes #bloqueReservas > h3:last-of-type { display: none; }
   /* FIN APP NATIVA */
   /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
      hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
@@ -2250,6 +2290,9 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-ruta" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v5a4 4 0 0 0 4 4h5.5"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20v-4h4"/></symbol>
   <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
@@ -2306,9 +2349,9 @@
       <div class="wiz-cuerpo">
         <!-- Lugares guardados: Casa y Trabajo, y "Otros" con tus direcciones más usadas. -->
         <div class="lugares-fila" id="filaLugares" role="group" aria-label="Tus lugares">
-          <button type="button" class="chip-opc" id="chipCasa" data-lugar="casa"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg><span id="chipCasaTxt">Casa</span></button>
-          <button type="button" class="chip-opc" id="chipTrabajo" data-lugar="trabajo"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-ruta"/></svg><span id="chipTrabajoTxt">Trabajo</span></button>
-          <button type="button" class="chip-opc" id="chipOtros" data-lugar="otros"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg><span>Recientes</span></button>
+          <button type="button" class="chip-opc" id="chipCasa" data-lugar="casa" aria-label="Casa"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg><svg class="ico ico-sm ico-nat" aria-hidden="true"><use href="#i-casa"/></svg><span id="chipCasaTxt">Casa</span></button>
+          <button type="button" class="chip-opc" id="chipTrabajo" data-lugar="trabajo" aria-label="Trabajo"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-ruta"/></svg><svg class="ico ico-sm ico-nat" aria-hidden="true"><use href="#i-maletin"/></svg><span id="chipTrabajoTxt">Trabajo</span></button>
+          <button type="button" class="chip-opc" id="chipOtros" data-lugar="otros" aria-label="Recientes"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg><svg class="ico ico-sm ico-nat" aria-hidden="true"><use href="#i-reloj"/></svg><span>Recientes</span></button>
         </div>
         <button type="button" class="btn-direcciones-recientes" id="btnDireccionesRecientes" style="display:none;">
           <svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg>
@@ -2346,7 +2389,7 @@
         <div class="recientes-rapidos" id="recientesRapidos" style="display:none;" role="group" aria-label="Direcciones recientes"></div>
         <!-- «Agregar parada» a la vista junto a la ruta (24-dic, Alberto): cambia el precio, igual que ida y vuelta. -->
         <div class="wiz-opciones" role="group" aria-label="Opciones del viaje">
-          <button class="btn-agregar-parada" id="btnAgregarParada" type="button">
+          <button class="btn-agregar-parada btn-mas tiene-ico" id="btnAgregarParada" type="button" aria-label="Agregar parada">
             <svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>
             Agregar parada
           </button>
@@ -2656,7 +2699,7 @@
        <h3 id="modalEditarTit">Editar viaje</h3>
        <div class="campo ruta-input-wrap"><label class="campo-label" for="edOrigen">Salida</label><input type="text" id="edOrigen" autocomplete="off"></div>
        <div id="edParadas"></div>
-       <button type="button" class="btn btn-chico" id="edAgregarParada" style="margin:0 0 10px;">+ Agregar parada</button>
+       <button type="button" class="btn btn-chico btn-mas" id="edAgregarParada" aria-label="Agregar parada" style="margin:0 0 10px;">+ Agregar parada</button>
        <div class="campo ruta-input-wrap"><label class="campo-label" for="edDestino">Destino</label><input type="text" id="edDestino" autocomplete="off"></div>
        <div class="ed-precio" id="edPrecio" style="display:none;"></div>
        <p class="nota" id="edMsg" style="margin:6px 0;"></p>
@@ -3060,6 +3103,10 @@
         <span class="card-title">Mis viajes</span>
       </div>
       <div id="heroMisViajes"></div>
+      <div id="mvA">
+        <div class="mv-tabs" id="mvTabs" role="tablist" aria-label="Tus viajes"><button type="button" role="tab" data-mv="recientes" aria-selected="true">Recientes</button><button type="button" role="tab" data-mv="frecuentes" aria-selected="false">Frecuentes</button></div>
+        <div id="mvLista"></div>
+      </div>
       <div id="bloqueReservas" hidden>
         <h3 class="lugares-sub" style="margin-top:0;">Reservas</h3>
         <div id="listaReservas"></div>
@@ -3134,13 +3181,13 @@
     <div class="pagina-cab"><button type="button" data-cierra="modalLugares" aria-label="Volver">&#8249;</button><h3 id="modalLugaresTit">Mis lugares frecuentes</h3></div>
     <div class="menu-hero"><span class="mh-pastilla"><i></i>Un toque y listo</span><p class="mh-sub">Pide a casa o al trabajo sin escribir la dirección.</p></div>
     <div class="lugar-item lugar-tarjeta" data-fila="casa" data-cual="casa">
-      <div class="lugar-info"><strong>Casa</strong><span id="lugarCasaDir">Sin guardar</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="casa">Agregar</button>
+      <div class="lugar-info"><strong>Casa</strong><span id="lugarCasaDir">Sin guardar</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="casa" data-acc="agregar" aria-label="Agregar casa">Agregar</button>
     </div>
     <div class="lugar-item lugar-tarjeta" data-fila="trabajo" data-cual="trabajo">
-      <div class="lugar-info"><strong>Trabajo</strong><span id="lugarTrabajoDir">Sin guardar</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="trabajo">Agregar</button>
+      <div class="lugar-info"><strong>Trabajo</strong><span id="lugarTrabajoDir">Sin guardar</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="trabajo" data-acc="agregar" aria-label="Agregar trabajo">Agregar</button>
     </div>
     <div class="lugar-item lugar-tarjeta" data-fila="otro" data-cual="otro">
-      <div class="lugar-info"><strong>Otros</strong><span>Mamá, gimnasio, oficina…</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="otro">Agregar</button>
+      <div class="lugar-info"><strong>Otros</strong><span>Mamá, gimnasio, oficina…</span></div><button type="button" class="btn btn-chico lugar-accion-btn" data-cual="otro" data-acc="agregar" aria-label="Agregar otro lugar">Agregar</button>
     </div>
     <div id="listaOtrosNombrados"></div>
     <div class="campo" id="lugarEditor" hidden style="margin:10px 0 14px;">
@@ -3283,7 +3330,7 @@
         <p class="nota" id="tarjetaResumen" style="margin:0 0 10px;font-size:16px;"></p>
         <button type="button" class="btn btn-chico" id="btnQuitarTarjeta">Quitar tarjeta</button>
       </div>
-      <button type="button" class="btn btn-primario" id="btnAgregarTarjeta" style="width:100%;">Agregar tarjeta</button>
+      <button type="button" class="btn btn-primario" id="btnAgregarTarjeta" data-acc="agregar" aria-label="Agregar tarjeta" style="width:100%;">Agregar tarjeta</button>
       <div id="tarjetaForm" hidden>
         <label class="campo-label">Número de tarjeta</label><div class="mp-campo" id="mpNumero"></div>
         <div style="display:flex;gap:12px;">
@@ -4141,7 +4188,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 113;
+  var APP_VERSION = 114;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -5226,6 +5273,7 @@
     cont.innerHTML = '<p class="nota" style="margin:0;">Aquí verás tus viajes terminados.</p><button type="button" class="btn btn-medio" id="btnVacioPedir" style="margin-top:12px;">Pedir un viaje</button>';
     document.getElementById("bloqueReservas").hidden = true;
     document.getElementById("heroMisViajes").innerHTML = "";
+    mvCargado = false; pintarMisViajesA();
     api({ accion: "mis_viajes_pasajero", pasajero_token: sesion.token }).then(function (res) {
       // Sesión cerrada en otro teléfono (el servidor guarda 5 por cuenta): antes la lista quedaba vacía sin avisar y parecía que se habían borrado los viajes.
       if (res && res.requiere_login) { salirDeCuentaPasajero(); rbAlerta("Tu sesión se cerró. Ingresa de nuevo."); return; }
@@ -5246,6 +5294,7 @@
         document.getElementById("bloqueReservas").hidden = false;
       }
       if (res.ok) document.getElementById("heroMisViajes").innerHTML = heroMisViajesPas(res.reservas || [], res.viajes || []);
+      if (res.ok) { misViajesDatos = res.viajes || []; mvCargado = true; pintarMisViajesA(); }   // pantalla A (solo la ve la app nativa)
       if (!res.ok || !res.viajes.length) return;
       cont.innerHTML = "";
       res.viajes.forEach(function (v) {
@@ -5284,6 +5333,91 @@
     }).catch(function () { /* si falla, se queda el mensaje por defecto */ });
   }
 
+  // ---- «Mis viajes» opción A (solo app nativa): datos reales del historial, nada inventado. ----
+  var misViajesDatos = [], mvCargado = false, mvTab = "recientes";
+  // «La Escuela 702, 7600189 Las Condes, Región Metropolitana, Chile» → calle y número en una línea, comuna en la otra.
+  function partirDireccion(d) {
+    var partes = String(d || "").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^chile$/i.test(x) && !/^regi[oó]n\b/i.test(x); });
+    return { calle: partes[0] || "", comuna: (partes[1] || "").replace(/^\d{5,7}\s*/, "").trim() };
+  }
+  function etiquetaDiaViaje(d, hoy) {
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), b = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime();
+    var dias = Math.round((b - a) / 86400000);
+    if (dias === 0) return "Hoy";
+    if (dias === 1) return "Ayer";
+    return d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
+  }
+  // Destinos que se repiten (2 o más veces), los más usados primero; cada uno con su viaje más reciente para poder repetirlo.
+  function frecuentesDeViajes(viajes) {
+    var mapa = {};
+    viajes.forEach(function (v) {
+      var p = partirDireccion(v.destino), k = (p.calle + "|" + p.comuna).toLowerCase();
+      if (!p.calle) return;
+      var f = new Date(v.inicio || v.fecha || 0).getTime() || 0;
+      var m = mapa[k] || (mapa[k] = { calle: p.calle, comuna: p.comuna, veces: 0, viaje: v, t: -1 });
+      m.veces++;
+      if (f >= m.t) { m.t = f; m.viaje = v; }
+    });
+    return Object.keys(mapa).map(function (k) { return mapa[k]; }).filter(function (m) { return m.veces >= 2; })
+      .sort(function (a, b) { return (b.veces - a.veces) || (b.t - a.t); }).slice(0, 8);
+  }
+  function pintarMisViajesA() {
+    var cont = document.getElementById("mvLista");
+    if (!cont) return;
+    cont.textContent = "";
+    [].forEach.call(document.querySelectorAll("#mvTabs [role=tab]"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-mv") === mvTab ? "true" : "false"); });
+    if (!mvCargado) return;
+    var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+    var dir = function (d) { var p = partirDireccion(d), a = el("div", "mv-ad"); a.appendChild(el("span", "mv-calle", p.calle)); if (p.comuna) a.appendChild(el("span", "mv-comuna", p.comuna)); return a; };
+    var boton = function (v, rotulo) {
+      var b = el("button", "mv-rep"); b.type = "button"; b.setAttribute("aria-label", rotulo || "Repetir este viaje");
+      b.innerHTML = '<svg aria-hidden="true"><use href="#i-repetir"/></svg>';
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); cerrarPantallaCuenta(); repetirViaje(v); });
+      return b;
+    };
+    var viajes = misViajesDatos.slice().sort(function (a, b) { return (new Date(b.inicio || b.fecha || 0)) - (new Date(a.inicio || a.fecha || 0)); });
+    if (mvTab === "frecuentes") {
+      var fr = frecuentesDeViajes(viajes);
+      if (!fr.length) { cont.appendChild(el("p", "mv-vacio", "Aún no tienes lugares frecuentes. Aparecen cuando repites un destino.")); return; }
+      fr.forEach(function (m) {
+        var fila = el("div", "mv-tv"), dr = el("div", "mv-dr"), rg = el("div", "mv-rg");
+        dr.appendChild(dir(m.viaje.destino)); dr.appendChild(el("div", "mv-meta", m.veces + " viajes"));
+        rg.appendChild(boton(m.viaje, "Repetir viaje a " + m.calle));
+        fila.appendChild(dr); fila.appendChild(rg);
+        fila.addEventListener("click", function () { abrirDetalleViaje(m.viaje); });
+        cont.appendChild(fila);
+      });
+      return;
+    }
+    if (!viajes.length) {
+      cont.appendChild(el("p", "mv-vacio", "Aún no tienes viajes terminados."));
+      var pedir = el("button", "btn btn-medio", "Pedir un viaje"); pedir.type = "button";
+      pedir.addEventListener("click", function () { cerrarPantallaCuenta(); mostrarPestana("cotizar"); });
+      cont.appendChild(pedir); return;
+    }
+    var hoy = new Date(), ultimo = "";
+    viajes.forEach(function (v) {
+      var d = new Date(v.inicio || v.fecha || ""), valida = !isNaN(d.getTime());
+      var dia = valida ? etiquetaDiaViaje(d, hoy) : "";
+      if (dia !== ultimo) { ultimo = dia; if (dia) cont.appendChild(el("div", "mv-dia", dia)); }
+      var fila = el("div", "mv-tv"), rt = el("div", "mv-rt"), dr = el("div", "mv-dr"), rg = el("div", "mv-rg");
+      rt.appendChild(el("i")); rt.appendChild(el("s")); rt.appendChild(el("b"));
+      dr.appendChild(dir(v.origen)); dr.appendChild(dir(v.destino));
+      var hora = valida ? d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "", quien = String(v.conductor || "").trim().split(/\s+/)[0];
+      var meta = [hora, quien].filter(Boolean).join(" · "); if (meta) dr.appendChild(el("div", "mv-meta", meta));
+      if (Number(v.monto) > 0) rg.appendChild(el("span", "mv-mn", fmt(Number(v.monto))));
+      rg.appendChild(boton(v));
+      fila.setAttribute("role", "button"); fila.tabIndex = 0;
+      fila.appendChild(rt); fila.appendChild(dr); fila.appendChild(rg);
+      fila.addEventListener("click", function () { abrirDetalleViaje(v); });
+      fila.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abrirDetalleViaje(v); } });
+      cont.appendChild(fila);
+    });
+  }
+  document.getElementById("mvTabs").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-mv]"); if (!b) return;
+    mvTab = b.getAttribute("data-mv"); pintarMisViajesA();
+  });
   // «mié 28 oct 2026 · 08:05»: cuándo se hizo el viaje (la hora de inicio; si falta, la del cierre).
   function diaYHoraViaje(v) {
     var d = new Date(v.inicio || v.fecha || "");
@@ -6330,7 +6464,10 @@
       document.getElementById(c[1]).textContent = guardado ? v.direccion : "Sin guardar";
       var fila = document.querySelector('.lugar-tarjeta[data-cual="' + c[0] + '"]');
       fila.classList.toggle("guardado", guardado);
-      fila.querySelector(".lugar-accion-btn").textContent = guardado ? "Quitar" : "Agregar";
+      var ba = fila.querySelector(".lugar-accion-btn");
+      ba.textContent = guardado ? "Quitar" : "Agregar";
+      ba.dataset.acc = guardado ? "quitar" : "agregar";   // el + solo vale en «Agregar» (app nativa)
+      ba.setAttribute("aria-label", (guardado ? "Quitar " : "Agregar ") + c[0]);
     });
     var cont = document.getElementById("listaOtrosLugares");
     cont.innerHTML = "";
@@ -9643,6 +9780,8 @@ function svgAuto(rumbo, color, tipo) {
     var g = !!tarjetaGuardada;
     document.getElementById("tarjetaGuardada").hidden = !g;
     document.getElementById("btnAgregarTarjeta").textContent = g ? "Cambiar tarjeta" : "Agregar tarjeta";
+    document.getElementById("btnAgregarTarjeta").dataset.acc = g ? "cambiar" : "agregar";   // el + solo vale en «Agregar» (app nativa)
+    document.getElementById("btnAgregarTarjeta").setAttribute("aria-label", g ? "Cambiar tarjeta" : "Agregar tarjeta");
     if (g) document.getElementById("tarjetaResumen").textContent = textoMarca(tarjetaGuardada.marca) + " ···· " + tarjetaGuardada.ultimos4 + " · vence " + tarjetaGuardada.vence;
   }
   function montarCamposTarjeta(ids, conTodo) {

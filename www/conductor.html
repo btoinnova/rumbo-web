@@ -2469,27 +2469,28 @@
   /* 25-dic-2026 (capturas del teléfono): sin los +/− de web de Google (el pellizco del mapa sigue) y el botón de 4 cuadros sobre la hoja ENTERA: el panel se apoya sobre la barra de abajo, que antes no se sumaba. */
   html.app-nativa .gm-bundled-control { display: none !important; }
   html.app-nativa body.cond-pantalla:not(.con-tarjeta) .mapa-ctrl { bottom: calc(var(--nav-h, 0px) + env(safe-area-inset-bottom) + var(--hoja-vis, 0px) + 12px); }
+  /* 25-dic-2026 (Alberto): botones de «agregar» = solo el signo + de la app (i-plus), con aria-label y táctil ≥ 48 px. La web conserva el texto. */
+  html.app-nativa .btn-mas { font-size: 0 !important; line-height: 0; min-width: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+  html.app-nativa .btn-mas::before { content: ""; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat; }
   /* FIN APP NATIVA */
   /* CONDUCTOR OPCIÓN C (25-dic-2026, elegida por Alberto; láminas MAQUETA-C1/C2): SOLO app nativa del conductor. Hoja compacta, rombo naranja «Iniciar» en el borde derecho (rojo al conectarse)
      y burbuja arriba al centro (carrusel: viajes · ganado con ojo · meta). La web no cambia. Prueba: pruebas/t_cond_opcion_c.js */
-  .burbuja-cond { display: none; position: fixed; left: 68px; right: 68px; top: calc(var(--topbar-h, 64px) + 12px); z-index: 19; height: 100px; box-sizing: border-box; border-radius: 14px; background: #11304A; border: 1px solid rgba(255, 255, 255, .28); color: #fff; box-shadow: 0 4px 12px rgba(7, 24, 42, .35); overflow: hidden; transition: top .3s ease; }
-  .burbuja-cond::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #5FD3DB; z-index: 2; }
-  .bc-pistas { display: flex; height: 100%; margin-right: 52px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .burbuja-cond { display: none; position: fixed; left: 68px; right: 68px; top: calc(var(--topbar-h, 64px) + 12px); z-index: 19; height: 52px; box-sizing: border-box; border-radius: 12px; background: #11304A; color: #fff; box-shadow: 0 3px 8px rgba(7, 24, 42, .3); overflow: hidden; transition: top .3s ease; }
+  .burbuja-cond::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #9AA6B2; z-index: 2; }
+  .bc-pistas { display: flex; height: 100%; margin-right: 48px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .bc-pistas::-webkit-scrollbar { display: none; }
-  .bc-pag { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 8px 20px 18px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
-  .bc-l { font-size: 15px; line-height: 1.2; color: #E1EAF1; }
-  .bc-v { font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; overflow-wrap: anywhere; }
-  .bc-v small { font-size: 15px; font-weight: 700; color: #E1EAF1; letter-spacing: 0; }
-  .bc-v-m { font-size: 17px; line-height: 1.1; }
-  .bc-barra { display: block; height: 8px; margin: 3px 0; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; }
-  .bc-barra b { display: block; height: 100%; width: 0; border-radius: 4px; background: #5FD3DB; }
-  .bc-barra[hidden] { display: none; }
-  .bc-lado { position: absolute; right: 0; top: 0; bottom: 0; width: 52px; padding: 0; border: 0; border-left: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .09); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .bc-pag { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; display: flex; align-items: center; gap: 10px; padding: 0 4px 3px 14px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+  .bc-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: #5FD3DB; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bc-v { flex: 1; min-width: 0; font-size: 19px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+  .bc-v small { font-size: 15px; font-weight: 700; color: #E1EAF1; }
+  .bc-lado { position: absolute; right: 2px; top: 50%; margin-top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .bc-lado[hidden] { display: none; }
   .bc-lado svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .bc-lado:focus-visible, .bc-pag:focus-visible { outline: 3px solid #5FD3DB; outline-offset: -3px; }
-  .bc-puntos { position: absolute; left: 5px; right: 52px; bottom: 7px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-  .bc-puntos i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .4); }
-  .bc-puntos i.on { width: 18px; border-radius: 4px; background: #5FD3DB; }
+  .bc-puntos { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 3px; display: flex; gap: 4px; pointer-events: none; }
+  .bc-puntos i { flex: 1; position: relative; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, .25); }
+  .bc-puntos i.on { background: rgba(95, 211, 219, .9); }
+  .bc-puntos b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: #fff; }
   .rombo-cond { display: none; position: fixed; right: 24px; bottom: calc(var(--nav-h, 0px) + env(safe-area-inset-bottom) + var(--hoja-vis, 0px) - 34px); width: 70px; height: 70px; padding: 0; border: 0; border-radius: 16px; background: #E8590C; transform: rotate(45deg); z-index: 32; box-shadow: 0 6px 14px rgba(7, 24, 42, .45); cursor: pointer; transition: bottom .28s cubic-bezier(.2, .8, .2, 1); }
   .rombo-cond span { display: grid; place-items: center; transform: rotate(-45deg); color: #fff; font-size: 17px; font-weight: 800; line-height: 1.05; }
   .rombo-cond span svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
@@ -2499,11 +2500,69 @@
   html.app-nativa body.cond-pantalla:not(.modo-admin):not(.con-tarjeta):not(.cond-pedido):not(.adm-abierta):not(.aj-solo) :is(.burbuja-cond, .rombo-cond) { display: block; }
   html.app-nativa body.cond-pantalla:not(.modo-admin):not(.con-tarjeta):not(.cond-pedido):not(.adm-abierta):not(.aj-solo) .rombo-cond { display: grid; place-items: center; }
   html.app-nativa body.cond-pantalla.hoja-alto :is(.burbuja-cond, .rombo-cond) { display: none !important; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .pestana-conexion { display: none !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin):not(.cond-conectado) .pestana-conexion { display: none !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin).cond-conectado.hoja-medio .pestana-conexion, html.app-nativa body.cond-pantalla:not(.modo-admin).cond-conectado.hoja-bajo .pestana-conexion { display: none !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .rombo-cond.desconectar { display: none !important; }
+  /* Conectado: «Desconectar» sale de la vista; vive en la hoja y aparece al subirla. La pista y el asa más visible dicen cómo. */
+  /* Hoja mínima (opciones 1+3 de Alberto): por defecto solo «Tus viajes de hoy» con flecha y el estado en texto chico; arriba, el encabezado «Viajes de hoy», la lista y, conectado, «Desconectar». */
+  .hoja-min, .hv-cab, .hv-vacio { display: none; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin):not(.hoja-alto) .tablero .hoja-min { display: block; padding: 2px 4px 8px; }
+  .hm-fila { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 36px; white-space: nowrap; }
+  .hm-fila svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #5FD3DB; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hm-t { font-size: 18px; font-weight: 800; color: #fff; white-space: nowrap; }
+  .hm-est { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: #E1EAF1; white-space: nowrap; flex: none; }
+  .hm-est i { width: 10px; height: 10px; border-radius: 50%; background: #9AA6B2; }
+  .hm-est b { font-weight: 700; }
+  body.cond-conectado .hm-est i { background: #2FA36B; }
+  .hm-sub { display: none; font-size: 15px; color: #E1EAF1; padding: 0 4px 0 30px; white-space: nowrap; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin).cond-conectado .hm-sub { display: block; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin).hoja-alto .tablero .hv-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 8px; font-size: 18px; color: #fff; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin).hoja-alto .tablero .hv-vacio:not([hidden]) { display: block; padding: 8px 4px; font-size: 16px; color: #E1EAF1; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista h4 { display: none; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .buscando { display: none !important; }
+  .burbuja-cond::before { background: #9AA6B2; }
+  body.cond-conectado .burbuja-cond::before { background: #2FA36B; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin).cond-conectado .hoja-asa span { width: 64px; background: rgba(255, 255, 255, .7); }
   html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .kpi-fila { display: none; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .buscando { padding-right: 100px; }
   html.app-nativa body.cond-pantalla.con-tarjeta:not(.modo-admin) #btnProteccion { top: calc(var(--topbar-h, 64px) + var(--tvtop-h, 0px) + 12px); }   /* viaje en curso: el escudo no tapa el avatar de «Recoger a» */
+  html.app-nativa body.cond-pantalla.hoja-alto .mapa-ctrl { display: none; }   /* con la hoja arriba el mapa no se ve: el botón de 4 cuadros no queda cortado contra el borde */
+  /* Los 4 controles flotantes con la MISMA forma (Alberto, 25-dic): cuadrado redondeado 12 px, 48 px, navy y ícono claro. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #btnProteccion, html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero-mapa .btn-centrar, html.app-nativa .mapa-ctrl-btn { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 12px; background-color: #11304A; border: 1px solid rgba(255, 255, 255, .28); color: #fff; box-shadow: 0 3px 8px rgba(7, 24, 42, .3); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #btnProteccion svg { fill: #5FD3DB; stroke: #5FD3DB; }
+  html.app-nativa .mapa-ctrl-btn:not(.on) { background-color: rgba(17, 48, 74, .82); color: #E1EAF1; }
+  html.app-nativa .mapa-ctrl-btn.on { color: #5FD3DB; border-color: rgba(255, 255, 255, .28); }
+  /* Hoja subida (devolución de Alberto, 25-dic): el escudo vuelve a su sitio sobre el mapa; las filas del día son tarjetas D3 con origen → destino. */
+  html.app-nativa body.cond-pantalla.hoja-alto:not(.modo-admin) #btnProteccion { left: 12px; right: auto; top: calc(var(--topbar-h, 64px) + 12px); width: 48px; height: 48px; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista .mv-item { margin: 0 0 8px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px; background: rgba(255, 255, 255, .09); color: #fff; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista .mv-fila { font-size: 17px; color: #fff; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista .mv-fila :is(strong, span) { color: #fff; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tablero .hoy-lista .mv-ruta { margin-top: 4px; font-size: 15px; line-height: 1.3; color: #E1EAF1; overflow-wrap: anywhere; }
+  /* «Desconectar» de la hoja subida (elección de Alberto, 25-dic): botón fantasma coral y angosto, con un rombito + símbolo de encendido y la palabra DENTRO del botón; abajo al centro; sin tapar los viajes. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin):not(.con-tarjeta):not(.cond-pedido):not(.adm-abierta) .pestana-conexion { display: flex; justify-content: center; align-items: flex-start; height: 84px; margin: 12px -14px -12px; padding: 16px 0 calc(0px + env(safe-area-inset-bottom)) 0; background: transparent; border-top: 0; pointer-events: none; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar { position: relative; display: block; flex: none; width: 224px; min-height: 0; height: 52px; box-sizing: border-box; padding: 0 20px 0 56px; border: 2px solid #CF3F36; border-radius: 12px; background: #CF3F36; background-image: none; box-shadow: 0 4px 10px rgba(7, 24, 42, .4); color: #fff; font-size: 18px; font-weight: 800; line-height: 48px; text-align: left; white-space: nowrap; pointer-events: auto; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::before { content: ""; position: absolute; left: 16px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 5px; background: #fff; transform: rotate(45deg); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar::after { content: ""; display: block; position: absolute; left: 19px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #CF3F36; animation: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M6.3 6.8a8 8 0 1011.4 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M6.3 6.8a8 8 0 1011.4 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar:active:not(:disabled) { transform: none; background: #B5352D; box-shadow: none; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .btn-conexion.desconectar:focus-visible { outline: 3px solid #5FD3DB; outline-offset: 3px; }
   /* FIN CONDUCTOR OPCIÓN C */
+  /* ADMIN OPCIÓN B (25-dic-2026, elegida por Alberto; MAQUETA-C4): barra Panel · Mapa · Operación · Dinero · Más. SOLO app nativa; la web conserva Panel · Mapa · Más. Prueba: pruebas/t_admin_barra_b.js */
+  .admin-nav [data-av="oper"], .admin-nav [data-av="din"] { display: none; }
+  html.app-nativa .admin-nav [data-av="oper"], html.app-nativa .admin-nav [data-av="din"] { display: flex; }
+  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) .admin-nav { grid-template-columns: repeat(5, 1fr); padding-left: 4px; padding-right: 4px; gap: 0; }
+  html.app-nativa .admin-nav button { padding: 0 2px; }
+  .admin-nav .cn-punto { left: calc(50% + 4px); }
+  .adm-sheet-capa { position: fixed; inset: 0; z-index: 80; }
+  .adm-sheet-capa[hidden] { display: none; }
+  .adm-sheet-fondo { position: absolute; inset: 0; background: rgba(2, 10, 20, .6); }
+  .adm-sheet { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h, 0px) + env(safe-area-inset-bottom)); width: 100%; max-width: 560px; max-height: calc(100vh - var(--nav-h, 0px) - 96px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 10px 0 8px; border-radius: 20px 20px 0 0; background: #11304A; color: #fff; box-shadow: 0 -4px 16px rgba(0, 0, 0, .4); }
+  .adm-sheet-asa { width: 44px; height: 5px; margin: 0 auto 8px; border-radius: 3px; background: rgba(255, 255, 255, .35); }
+  .adm-sheet h3 { margin: 0; padding: 0 16px 8px; font-size: 19px; font-weight: 800; color: #fff; }
+  .adm-sheet-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-top: 1px solid rgba(255, 255, 255, .18); background: none; color: #fff; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+  .adm-sheet-fila:active { background: rgba(95, 211, 219, .18); }
+  .adm-sheet-fila:focus-visible { outline: 3px solid #5FD3DB; outline-offset: -3px; }
+  .adm-sheet-fila .chev { color: #5FD3DB; font-size: 22px; }
+  .adm-sheet-fila .bdg { min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 6px; border-radius: 11px; background: #E8590C; color: #fff; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  /* FIN ADMIN OPCIÓN B */
   /* ESTILO D3 PANEL (25-dic-2026, orden de Alberto: «todas en D3»): conductor y admin con los mismos colores del pasajero. SOLO colores: hoja y barra inferior en un bloque navy,
      botón principal naranja con letra blanca de 19 px negrita (3,58:1: texto grande), ítem activo en calipso, cajas en tono azul. «Desconectar» sigue rojo. Las ventanas y
      pantallas internas siguen claras y legibles. Último bloque: manda. Prueba: pruebas/t_estilo_d3_panel.js */
@@ -2787,12 +2846,12 @@
   <!-- Opción C (25-dic-2026): solo app nativa del conductor. Burbuja arriba al centro (carrusel) y rombo de Iniciar/Desconectar en el borde de la hoja. -->
   <div class="burbuja-cond" id="burbujaCond" hidden>
     <div class="bc-pistas" id="bcPistas" role="group" aria-label="Resumen de tu día">
-      <button type="button" class="bc-pag" data-bc="ganancias"><span class="bc-l" id="bcL0">Viajes hoy</span><span class="bc-v" id="bcV0">—</span></button>
-      <button type="button" class="bc-pag" data-bc="ganancias"><span class="bc-l" id="bcL1">Ganado hoy</span><span class="bc-v" id="bcV1">—</span></button>
-      <button type="button" class="bc-pag" data-bc="meta"><span class="bc-l" id="bcL2">Tu meta de hoy</span><span class="bc-barra" id="bcBarra"><b></b></span><span class="bc-v bc-v-m" id="bcV2"></span></button>
+      <button type="button" class="bc-pag" data-bc="ganancias" id="bcB0"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17l1.5-5h11L19 17M4 17h16v3H4z"/></svg><span class="bc-v" id="bcV0">—</span></button>
+      <button type="button" class="bc-pag" data-bc="ganancias" id="bcB1"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></svg><span class="bc-v" id="bcV1">—</span></button>
+      <button type="button" class="bc-pag" data-bc="meta" id="bcB2"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="bc-v" id="bcV2"></span></button>
     </div>
-    <button type="button" class="bc-lado" id="bcLado" aria-label="Ver ganancias"></button>
-    <div class="bc-puntos" id="bcPuntos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button type="button" class="bc-lado" id="bcLado" aria-label="Mostrar los montos" hidden></button>
+    <div class="bc-puntos" id="bcPuntos" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b id="bcAvance"></b></i></div>
   </div>
   <button type="button" class="rombo-cond" id="romboCond" aria-label="Iniciar"><span>Iniciar</span></button>
   <div class="cond-mapa" id="condMapa">
@@ -2888,6 +2947,12 @@
         <div class="radar" aria-hidden="true"><i></i><i></i><i></i><span class="radar-auto"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg></span></div>
         <div class="buscando-txt"><strong><span id="buscTitulo">Buscando viajes</span><b>.</b><b>.</b><b>.</b></strong><span id="buscSub"></span></div>
       </div>
+      <div class="hoja-min" id="hojaMin">
+        <div class="hm-fila"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="hm-t">Tus viajes de hoy</span><span class="hm-est"><i></i><b id="hmEstTxt">Fuera de línea</b></span></div>
+        <div class="hm-sub" id="hmSub">Arriba: tus viajes y «Desconectar»</div>
+      </div>
+      <div class="hv-cab" id="hvCab"><strong>Viajes de hoy</strong><span class="hm-est"><i></i><b id="hvEstTxt">Fuera de línea</b></span></div>
+      <div class="hv-vacio" id="hvVacio" hidden>Aún no hay viajes hoy.</div>
       <div class="hoy-lista" id="tabViajesHoy"></div>
     </div>
 
@@ -3561,7 +3626,7 @@
         Los pedidos agendados en estos horarios pasan al siguiente conductor de tu red.
       </p>
       <div id="listaBloqueos"></div>
-      <button class="btn btn-chico" id="btnAgregarBloqueo" type="button" style="margin-top:4px;">
+      <button class="btn btn-chico btn-mas" id="btnAgregarBloqueo" type="button" aria-label="Agregar bloqueo" style="margin-top:4px;">
         + Agregar bloqueo
       </button>
     </section>
@@ -3701,9 +3766,15 @@
   <div class="tv-asa" id="itAsa" role="button" tabindex="0" aria-label="Cerrar el itinerario"><span></span></div>
 </div>
 
+<div class="adm-sheet-capa" id="admSheetCapa" hidden>
+  <div class="adm-sheet-fondo" id="admSheetFondo"></div>
+  <div class="adm-sheet" id="admSheet" role="dialog" aria-modal="true" aria-labelledby="admSheetTit"><div class="adm-sheet-asa" aria-hidden="true"></div><h3 id="admSheetTit"></h3><div id="admSheetLista"></div></div>
+</div>
 <nav class="admin-nav" id="adminNav" hidden aria-label="Secciones del administrador">
   <button type="button" data-av="panel" class="on" aria-current="page"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Panel</button>
   <button type="button" data-av="mapa"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Mapa</button>
+  <button type="button" data-av="oper" aria-haspopup="dialog"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Operación<span class="cn-punto" id="anOper" hidden></span></button>
+  <button type="button" data-av="din" aria-haspopup="dialog"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></svg>Dinero</button>
   <button type="button" data-av="mas" aria-haspopup="true"><svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más<span class="cn-punto" id="anPunto" hidden></span></button>
 </nav>
 <!-- Sección de seguridad (24-dic-2026, como el referente 1): escudo azul sobre el mapa → lista con ícono, título, subtítulo y flecha. «Emergencias» va primero. -->
@@ -3805,7 +3876,7 @@
     <p class="nota" style="margin:0 0 10px;">Corrige direcciones o agrega paradas.</p>
     <div class="campo"><label class="campo-label" for="edcOrigen">Salida</label><input type="text" id="edcOrigen" autocomplete="off"></div>
     <div id="edcParadas" style="margin-top:8px;"></div>
-    <button class="btn btn-chico" id="edcAgregar" type="button" style="margin:0 0 10px;">+ Agregar parada</button>
+    <button class="btn btn-chico btn-mas" id="edcAgregar" type="button" aria-label="Agregar parada" style="margin:0 0 10px;">+ Agregar parada</button>
     <div class="campo"><label class="campo-label" for="edcDestino">Destino</label><input type="text" id="edcDestino" autocomplete="off"></div>
     <div class="ed-precio" id="edcPrecio" style="display:none;"></div>
     <p class="nota" id="edcMsg" style="margin:6px 0;"></p>
@@ -4064,7 +4135,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 109;
+  var APP_VERSION = 110;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4381,7 +4452,7 @@
      pantalla de fondo; la ventana tiene 3 alturas: baja (solo el título), media y
      alta (casi toda la pantalla). Se arrastra desde el asa de arriba, o se toca
      el asa para pasar a la siguiente altura. Las medidas son puras (se prueban). */
-  var HOJA_COMPACTA_PX = 150;   // alto de «medio» con la hoja compacta (conductor nativo sin pedido ni viaje)
+  var HOJA_COMPACTA_PX = 132;   // alto de «medio» con la hoja compacta (conductor nativo sin pedido ni viaje)
   var HOJA_ESTADOS = ["bajo", "medio", "alto"];
   var hojaEstado = "medio";
   function medidasHoja(altoVentana, altoBarra, altoTopbar, compacta) {
@@ -4452,6 +4523,13 @@
     var b = document.body;
     return document.documentElement.classList.contains("app-nativa") && MODO === "conductor" && !b.classList.contains("cond-pedido") && !b.classList.contains("con-tarjeta");
   }
+  // App nativa del conductor: la hoja subida deja 72 px de mapa arriba para el escudo, el botón de centrar y la burbuja (no se montan sobre su borde).
+  function ajustarMedidasNativas(m, barra, arriba) {
+    if (!(document.documentElement.classList.contains("app-nativa") && MODO === "conductor")) return m;
+    var tope = Math.max(m.bajo, window.innerHeight - barra - arriba - 72);
+    m.H = Math.min(m.H, tope); m.alto = Math.min(m.alto, tope); m.medio = Math.min(m.medio, tope);
+    return m;
+  }
   function aplicarHoja() {
     if (!document.body.classList.contains("cond-pantalla")) return;
     var barra = altoBarraInferior();
@@ -4459,7 +4537,7 @@
     var arriba = tb ? altoFranja(tb) : 60;
     var compacta = hojaCompactaAhora();
     document.body.classList.toggle("hoja-compacta", compacta);
-    var m = medidasHoja(window.innerHeight, barra, arriba, compacta);
+    var m = ajustarMedidasNativas(medidasHoja(window.innerHeight, barra, arriba, compacta), barra, arriba);
     var compu = !!(window.matchMedia && matchMedia("(min-width: 900px)").matches);   // web de computador: panel lateral, siempre con todo a la vista
     var estado = compu ? "alto" : hojaEstado;
     var vis = compu ? 0 : m[estado], b = document.body;
@@ -4490,6 +4568,7 @@
       var tb = document.querySelector("#pantallaApp .topbar");
       m = medidasHoja(window.innerHeight, barra, tb ? altoFranja(tb) : 60);
       if (hojaCompactaAhora()) m.medio = Math.min(m.medio, HOJA_COMPACTA_PX);
+      m = ajustarMedidasNativas(m, barra, tb ? altoFranja(tb) : 60);
       vis0 = m[hojaEstado];
       document.body.classList.add("arrastrando");
       try { asa.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -4585,6 +4664,7 @@
       if (btn) btn.click();
       return true;
     }
+    if (admSheetAbierta()) { cerrarAdmSheet(); return true; }   // «atrás» cierra la hoja de Operación / Dinero
     if (document.querySelector("#emgPanel:not([hidden])")) { cerrarEmergencia(); return true; }
     if (document.querySelector("#proteccionPanel:not([hidden])")) { cerrarProteccion(); return true; }   // «atrás» cierra el panel de emergencia
     if (!document.getElementById("modalCobro").hidden) { document.getElementById("btnCobroListo").click(); return true; }   // «atrás» en el cobro = Listo (sigue a calificar)
@@ -6605,7 +6685,7 @@
     });
     p.insertAdjacentHTML("beforeend",
       '<div class="adm-scroll">' +
-        '<div id="evLista"><button class="btn btn-ok" type="button" id="evNuevo" style="width:100%;margin-bottom:12px;">Nuevo evento</button><div id="evItems"><p class="vacio">Cargando...</p></div></div>' +
+        '<div id="evLista"><button class="btn btn-ok btn-mas" type="button" id="evNuevo" aria-label="Nuevo evento" style="width:100%;margin-bottom:12px;">Nuevo evento</button><div id="evItems"><p class="vacio">Cargando...</p></div></div>' +
         '<div class="ev-form" id="evForm" hidden>' +
           '<h3 class="msg-sub" id="evFormTitulo">Nuevo evento</h3>' +
           '<label class="campo-label" for="evTipo">Tipo de evento</label><select id="evTipo">' + opts + '</select>' +
@@ -8265,7 +8345,7 @@
       var e = EST_DOC_AUTO[x.estado] || ["gr", x.estado], txt = x.estado === "POR_VENCER" && x.vence ? "Vence " + fechaLarga(x.vence) : e[1];
       return '<div class="veh-dfila"><span>' + x.nombre + '</span><b class="veh-est ' + e[0] + '">' + escapar(txt) + '</b></div>';
     }).join("") + '</div>';
-    h += '<div class="veh-acciones"><button type="button" class="btn btn-primario" id="btnVehAgregar"' + (lista.length >= max ? " disabled" : "") + '>Agregar vehículo</button>' +
+    h += '<div class="veh-acciones"><button type="button" class="btn btn-primario btn-mas" id="btnVehAgregar" aria-label="Agregar vehículo"' + (lista.length >= max ? " disabled" : "") + '>Agregar vehículo</button>' +
       (actual && dueno ? '<button type="button" class="btn btn-secundario" data-veh-compartir="' + escapar(actual.vehiculo_id) + '">Compartir</button>' : "") + '</div>';
     if (actual) h += '<button type="button" class="veh-link mal" data-veh-quitar="' + escapar(actual.vehiculo_id) + '">' + (dueno ? "Quitar " : "Dejar ") + escapar(actual.patente) + '</button>';
     return h;
@@ -9042,7 +9122,7 @@
       h += i === 0 ? '<span></span>' : '<button type="button" class="v1-x" data-v1del="' + i + '" aria-label="Quitar el tramo ' + (i + 1) + '">&times;</button>';
       h += '</div>';
     });
-    h += '<div class="v1-acc"><button type="button" class="btn btn-secundario" data-v1add="1">Agregar tramo</button><button type="button" class="btn btn-secundario" data-v1copy="1">Copiar a los demás días</button></div>';
+    h += '<div class="v1-acc"><button type="button" class="btn btn-secundario btn-mas" data-v1add="1" aria-label="Agregar tramo">Agregar tramo</button><button type="button" class="btn btn-secundario" data-v1copy="1">Copiar a los demás días</button></div>';
     cont.innerHTML = h;
     cont.dataset.tipo = tipo;
   }
@@ -12997,7 +13077,21 @@
 
   // Resumen del DÍA en la hoja (lo ganado hoy, viajes de hoy y su lista). Máximo una consulta cada 2 minutos: el sondeo repinta la lista seguido.
   // Usa la misma respuesta de «Mis ganancias» (mis_viajes_conductor): resumen.hoy e historial; no calcula dinero nuevo.
-  var viajesHoyCant = 0, resumenHoyListo = false;
+  var viajesHoyCant = 0, resumenHoyListo = false, viajesHoyLista = [];
+  // Lista «Viajes de hoy» (pura, se prueba). En la app nativa el monto respeta el ojo de la burbuja: cerrado = «$••••••».
+  function htmlViajesHoyCond(lista) {
+    if (!lista.length) return "";
+    var nat = document.documentElement.classList.contains("app-nativa");
+    return '<h4>Viajes de hoy</h4>' + lista.map(function (v) {
+      var m = nat && !ojoVisibleCond() ? "$••••••" : fmt(v.monto);
+      return '<div class="mv-item"><div class="mv-fila"><strong>' + escapar(v.hora) + '</strong><span>' + escapar(m) + '</span></div><div class="mv-ruta">' + escapar(v.origen || "") + ' → ' + escapar(v.destino || "") + '</div></div>';
+    }).join("");
+  }
+  function pintarViajesHoyCond() {
+    var c = document.getElementById("tabViajesHoy"); if (!c) return;
+    c.innerHTML = htmlViajesHoyCond(viajesHoyLista);
+    var v = document.getElementById("hvVacio"); if (v) v.hidden = !resumenHoyListo || viajesHoyLista.length > 0;
+  }
   function cargarResumenMes() {
     if (Date.now() - ultimoResumenMes < 120000) return;
     ultimoResumenMes = Date.now();
@@ -13010,10 +13104,11 @@
       viajesHoyCant = r.resumen.hoy.viajes || 0;
       resumenHoyListo = true; gananciaHoyNum = Number(r.resumen.hoy.ganancia) || 0; pintarBurbujaCond();
       var hoyViajes = (r.historial || []).filter(function (v) { var f = new Date(v.fecha); return !isNaN(f.getTime()) && f.getFullYear() + "-" + ("0" + (f.getMonth() + 1)).slice(-2) + "-" + ("0" + f.getDate()).slice(-2) === hoyTxt; });
-      document.getElementById("tabViajesHoy").innerHTML = hoyViajes.length ? '<h4>Viajes de hoy</h4>' + hoyViajes.map(function (v) {
-        var f = new Date(v.fecha), hora = ("0" + f.getHours()).slice(-2) + ":" + ("0" + f.getMinutes()).slice(-2);
-        return '<div class="mv-item"><div class="mv-fila"><strong>' + escapar(hora) + '</strong><span>' + escapar(fmt(v.monto)) + '</span></div><div class="mv-ruta">' + escapar(v.origen) + ' → ' + escapar(v.destino) + '</div></div>';
-      }).join("") : "";
+      viajesHoyLista = hoyViajes.map(function (v) {
+        var f = new Date(v.fecha);
+        return { hora: ("0" + f.getHours()).slice(-2) + ":" + ("0" + f.getMinutes()).slice(-2), monto: v.monto, origen: v.origen, destino: v.destino };
+      });
+      pintarViajesHoyCond();
     }).catch(function () { ultimoResumenMes = 0; });
   }
   // Monto de una tarjeta: «$6.420» grande y «pesos» debajo (la palabra completa no cabía y se cortaba como «$6.420 pe…»).
@@ -13040,7 +13135,6 @@
     if (!rotar) { if (buscTimer) { clearInterval(buscTimer); buscTimer = null; } return; }
     var frases = function () {
       var f = ["Los pasajeros cercanos ya pueden verte.", "Mantén la app abierta para no perder pedidos.", "En línea. Buscando tu próximo viaje."];
-      if (document.documentElement.classList.contains("app-nativa")) f.push("Toca el rombo para desconectarte.");
       if (viajesHoyCant > 0) f.splice(1, 0, viajesHoyCant + (viajesHoyCant === 1 ? " viaje completado." : " viajes completados."));
       return f;
     };
@@ -13103,15 +13197,16 @@
   // Textos de la burbuja (pura, se prueba). Lo visible es siempre motivante: lo logrado y cuánto queda, nunca un reproche. «oculto» = ojo cerrado (por defecto): ningún monto a la vista.
   function textosBurbujaCond(o) {
     var oc = "$••••••", gan = o.ganado == null ? null : Number(o.ganado) || 0, meta = Number(o.meta) || 0;
+    var corto = function (n) { return fmt(n).replace(/ pesos$/, ""); };
     var r = {
-      viajes: { l: "Viajes hoy", v: o.viajes == null ? "—" : o.viajes + (o.viajes === 1 ? " viaje" : " viajes") },
+      viajes: { l: "Viajes hoy", v: o.viajes == null ? "—" : o.viajes + (o.viajes === 1 ? " viaje hoy" : " viajes hoy") },
       ganado: { l: "Ganado hoy", v: gan == null ? "—" : (o.ojo ? fmt(gan) : oc + " pesos") },
-      meta: { l: "Tu meta de hoy", v: "Fíjala y sigue tu avance", pct: 0, barra: false }
+      meta: { l: "Tu meta de hoy", v: "Fija tu meta de hoy", pct: 0, barra: false }
     };
     if (meta > 0 && gan != null) {
       r.meta.pct = Math.min(100, Math.round(gan * 100 / meta)); r.meta.barra = true;
-      if (gan >= meta) { r.meta.l = "Meta de hoy"; r.meta.v = "¡Meta lograda!"; }
-      else { r.meta.l = "Vas por tu meta de hoy"; r.meta.v = "Quedan " + (o.ojo ? fmt(meta - gan) : oc + " pesos"); }
+      if (gan >= meta) { r.meta.v = "¡Meta lograda!"; }
+      else { r.meta.v = o.ojo ? corto(gan) + " de " + corto(meta) : "$•••• de $••••"; }   // lo logrado primero; nunca «te falta»
     }
     return r;
   }
@@ -13129,18 +13224,31 @@
     var b = document.getElementById("burbujaCond");
     if (!b) return;
     var t = textosBurbujaCond({ viajes: resumenHoyListo ? viajesHoyCant : null, ganado: gananciaHoyNum, meta: metaDeHoyCond(), ojo: ojoVisibleCond() });
-    document.getElementById("bcL0").textContent = t.viajes.l; ponerValorBurbuja(document.getElementById("bcV0"), t.viajes.v);
-    document.getElementById("bcL1").textContent = t.ganado.l; ponerValorBurbuja(document.getElementById("bcV1"), t.ganado.v);
-    document.getElementById("bcL2").textContent = t.meta.l; ponerValorBurbuja(document.getElementById("bcV2"), t.meta.v);
-    var br = document.getElementById("bcBarra"); br.hidden = !t.meta.barra; br.firstElementChild.style.width = t.meta.pct + "%";
+    [["0", t.viajes], ["1", t.ganado], ["2", t.meta]].forEach(function (x) {
+      ponerValorBurbuja(document.getElementById("bcV" + x[0]), x[1].v);
+      document.getElementById("bcB" + x[0]).setAttribute("aria-label", x[1].l + ": " + x[1].v.replace(/\$••+/g, "monto oculto"));
+    });
+    document.getElementById("bcAvance").style.width = t.meta.pct + "%";
     pintarLadoBurbujaCond();
+    ajustarTextoBurbujaCond();
+  }
+  // El texto nunca pasa bajo el ojo: si no cabe en una línea, la letra baja hasta 15 px (se mide cuando la burbuja es visible).
+  function ajustarTextoBurbujaCond() {
+    [].forEach.call(document.querySelectorAll("#burbujaCond .bc-v"), function (el) {
+      el.style.fontSize = ""; el.style.whiteSpace = ""; el.style.lineHeight = "";
+      if (!el.clientWidth) return;
+      var px = 19;
+      while (el.scrollWidth > el.clientWidth && px > 15) { px -= 1; el.style.fontSize = px + "px"; }
+      if (el.scrollWidth > el.clientWidth) { el.style.whiteSpace = "normal"; el.style.lineHeight = "1.05"; }   // monto larguísimo: 2 líneas a 15 px, nunca cortado ni bajo el ojo
+    });
   }
   function pintarLadoBurbujaCond() {
     var lado = document.getElementById("bcLado"), pts = document.querySelectorAll("#bcPuntos i");
     [].forEach.call(pts, function (p, i) { p.classList.toggle("on", i === bcIdx); });
     var ojoA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     var ojoC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6A10 10 0 0112 5.5c6.4 0 10 6.5 10 6.5a17 17 0 01-3.2 4M6.6 7.2A17 17 0 002 12s3.6 6.5 10 6.5a10 10 0 004.4-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
-    if (bcIdx === 0) { lado.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; lado.setAttribute("aria-label", "Ver ganancias"); lado.removeAttribute("aria-pressed"); return; }
+    lado.hidden = bcIdx === 0;   // la página de viajes no lleva ojo (no muestra dinero)
+    if (bcIdx === 0) return;
     var ver = ojoVisibleCond();
     lado.innerHTML = ver ? ojoA : ojoC;
     lado.setAttribute("aria-label", ver ? "Ocultar los montos" : "Mostrar los montos"); lado.setAttribute("aria-pressed", ver ? "true" : "false");
@@ -13171,11 +13279,11 @@
       });
     });
     document.getElementById("bcLado").addEventListener("click", function () {
-      if (bcIdx === 0) { var g = document.querySelector('.cond-nav [data-cn="ganancias"]'); if (g) g.click(); return; }
-      guardarLocalSeguro("rumbo_cond_ojo", ojoVisibleCond() ? "0" : "1"); pintarBurbujaCond();
+      guardarLocalSeguro("rumbo_cond_ojo", ojoVisibleCond() ? "0" : "1"); pintarBurbujaCond(); pintarViajesHoyCond();
     });
     b.hidden = false;
     pintarBurbujaCond();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(function () { ajustarTextoBurbujaCond(); }).observe(pistas);
   })();
   function pintarEstadoTablero() {
     if (!disponibilidadCargada) { cargarDisponibilidad(); return; }
@@ -13184,7 +13292,10 @@
     pintarTiempoDisponible();
     bc.textContent = conectadoManual ? "Desconectar" : "Iniciar";
     bc.className = "btn-conexion" + (conectadoManual ? " desconectar" : "");
+    bc.setAttribute("aria-label", conectadoManual ? "Desconectar" : "Iniciar");
     pintarRomboCond();
+    document.body.classList.toggle("cond-conectado", !!conectadoManual);
+    ["hmEstTxt", "hvEstTxt"].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = conectadoManual ? "En línea" : "Fuera de línea"; });
     pintarBuscando();
     badge.hidden = false;
     if (jornadaActual && jornadaActual.agotada) {
@@ -13559,6 +13670,7 @@
     var set = function (id, v) { document.getElementById(id).textContent = v === null || v === undefined ? "—" : String(v); };
     set("apEnLinea", r.enLinea); set("apEnCurso", r.enCurso); set("apSinConductor", r.sinConductor);
     set("apViajesHoy", adminStats.viajesHoy); set("apDocs", adminStats.docs); set("apReclamos", adminStats.reclamos);
+    pintarPuntoOperacion();
     document.getElementById("apSinConductorK").classList.toggle("at", r.sinConductor > 0);
     document.getElementById("apDocsK").classList.toggle("am", adminStats.docs > 0);
     document.getElementById("apReclamosK").classList.toggle("am", adminStats.reclamos > 0);
@@ -13602,6 +13714,38 @@
       uno({ accion: "registro_pedidos", mes: hoy.slice(0, 7) }, function (res) { adminStats.viajesHoy = viajesHoyAdmin(res.pedidos, hoy); })
     ]).then(function () { adminStatsCargando = false; pintarPanelAdmin(); });
   }
+  // ---- Admin opción B: hojas «Operación» y «Dinero». Se arman con los ítems que EXISTEN en el menú (los de superadmin no están en las otras cuentas). ----
+  var ADM_GRUPOS = { oper: ["conductores", "documentos", "vehiculos", "reclamos", "pedidos", "rutas", "eventos", "bajas", "nopago"], din: ["informes", "liquidaciones", "pagos", "mp"] };
+  var ADM_TITULOS = { oper: "Operación", din: "Dinero" };
+  function admSheetAbierta() { var c = document.getElementById("admSheetCapa"); return !!c && !c.hidden; }
+  function cerrarAdmSheet() {
+    var c = document.getElementById("admSheetCapa"); if (c) c.hidden = true;
+    [].forEach.call(document.querySelectorAll("#adminNav [data-av]"), function (x) { x.classList.remove("on-hoja"); });
+  }
+  function pintarPuntoOperacion() {
+    var n = (Number(adminStats.docs) || 0) + (Number(adminStats.reclamos) || 0);
+    var p = document.getElementById("anOper"); if (!p) return;
+    p.hidden = n <= 0; p.textContent = n > 9 ? "9+" : String(n);
+  }
+  function abrirAdmSheet(grupo) {
+    var lista = document.getElementById("admSheetLista"); lista.textContent = "";
+    document.getElementById("admSheetTit").textContent = ADM_TITULOS[grupo];
+    ADM_GRUPOS[grupo].forEach(function (k) {
+      var it = document.querySelector('#menuLateral .menu-lateral-item[data-adm="' + k + '"]');
+      if (!it) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "adm-sheet-fila";
+      var t = document.createElement("span"); t.textContent = (it.firstChild && it.firstChild.nodeType === 3 ? it.firstChild.textContent : it.textContent).trim(); b.appendChild(t);
+      var n = k === "documentos" ? Number(adminStats.docs) : k === "reclamos" ? Number(adminStats.reclamos) : 0;
+      var d = document.createElement("span");
+      if (n > 0) { d.className = "bdg"; d.textContent = n > 9 ? "9+" : String(n); } else { d.className = "chev"; d.setAttribute("aria-hidden", "true"); d.textContent = "›"; }
+      b.appendChild(d);
+      b.addEventListener("click", function () { cerrarAdmSheet(); it.click(); });
+      lista.appendChild(b);
+    });
+    document.getElementById("admSheetCapa").hidden = false;
+    var primero = lista.firstChild; if (primero) { try { primero.focus(); } catch (e) {} }
+  }
+  document.getElementById("admSheetFondo").addEventListener("click", cerrarAdmSheet);
   function aplicarVistaAdmin(v) {
     if (MODO !== "admin") return;
     adminVista = v === "mapa" ? "mapa" : "panel";
@@ -13653,7 +13797,9 @@
   document.getElementById("adminNav").addEventListener("click", function (ev) {
     var x = ev.target.closest("[data-av]");
     if (!x) return;
-    if (x.dataset.av === "mas") document.getElementById("btnMenuCond").click(); else aplicarVistaAdmin(x.dataset.av);
+    if (x.dataset.av === "mas") document.getElementById("btnMenuCond").click();
+    else if (x.dataset.av === "oper" || x.dataset.av === "din") abrirAdmSheet(x.dataset.av);
+    else aplicarVistaAdmin(x.dataset.av);
   });
   document.getElementById("adminPanel").addEventListener("click", function (ev) {
     var k = ev.target.closest(".ap-k");
