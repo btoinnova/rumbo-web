@@ -2146,13 +2146,27 @@
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta-linea { background: rgba(27, 42, 58, .35); }
   html.app-nativa body.pas-pantalla .wiz-hoja .punto-origen { border-color: #0E8F99; }
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta :is(.btn-mi-ubicacion, .btn-borrar-direccion) { color: #11304A; }
+  /* PARADAS sobre el marfil (27-dic, teléfono de Alberto): texto, rombo, flechas y X ilegibles (blanco sobre marfil). Todo ≥ AA. */
+  html.app-nativa body.pas-pantalla .wiz-hoja .parada-input-wrap input { color: #1B2A3A; border-color: #0E8F99; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .parada-input-wrap input::placeholder { color: #4A4A40; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .punto-parada { background: #11304A; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .ruta .btn-quitar-parada { color: #11304A; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .parada-mango .mg-flecha { color: #11304A; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .parada-mango .mg-flecha::before { background: #E8EEF3; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .parada-mango .mango-mano { color: #11304A; }
   html.app-nativa body.pas-pantalla #filaLugares .chip-opc .ico-nat, html.app-nativa body.pas-pantalla #filaLugares .chip-opc .ico-nat * { color: #fff; stroke: #fff; }
   html.app-nativa body.pas-pantalla #filaLugares .chip-opc::after { background: #5FD3DB; opacity: 1; }
   /* HOJA A (27-dic, Alberto): hoja inicial traslúcida leve; el mapa no estorba la lectura */
   html.app-nativa body.pas-pantalla #hojaPaso1 .hoja-asa { background: transparent; }
   html.app-nativa body.pas-pantalla #hojaPaso1 .wiz-pie { background: transparent; border-top-color: rgba(255, 255, 255, .14); }
   html.app-nativa body.pas-pantalla #hojaPaso1 { background: rgba(17, 48, 74, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .18); }
-  html.app-nativa body.pas-pantalla #hojaPaso1 .btn-agregar-parada, html.app-nativa body.pas-pantalla #hojaPaso1 .btn-intercambiar { color: #A6EEF3; }   /* calipso más claro: contraste AA sobre la hoja traslúcida */
+  /* BARRA DE ABAJO AZUL EN TODA PANTALLA (27-dic, Alberto): Mis viajes y Mi cuenta la mostraban blanca; el azul D3 no depende de la pantalla. */
+  html.app-nativa #pasNav { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
+  html.app-nativa #pasNav button { color: #E1EAF1; font-size: 15px; }
+  html.app-nativa #pasNav button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  html.app-nativa #pasNav button:focus-visible { outline-color: #5FD3DB; }
+  /* «Mis viajes» (y toda pantalla con bloque azul arriba): la tarjeta no pone relleno ni borde de arriba; era la rayita blanca bajo el encabezado. */
+  html.app-nativa body.cta-solo #vistaCuenta .card:has(.menu-hero) { padding-top: 0; border-top-width: 0; }
   /* «Ahora» y «Solo ida / Ida y vuelta»: sin burbuja, línea corta abajo como los atajos (zona de toque ≥ 48 px) */
   html.app-nativa body.pas-pantalla .wiz-chips-fijos .chip-opc { position: relative; background: transparent; border: 0; box-shadow: none; border-radius: 0; min-height: 48px; padding: 0 10px 8px; color: #fff; }
   html.app-nativa body.pas-pantalla .wiz-chips-fijos .chip-opc .ico { color: #5FD3DB; }
@@ -2174,6 +2188,7 @@
   html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn-mas.btn-mas::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23fff'/%3E%3Cpath d='M14 8.5v11M8.5 14h11' fill='none' stroke='%2311304A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important; }   /* sobre la hoja azul petróleo el cuadrito va blanco con el + petróleo (petróleo sobre petróleo no se vería) */
   html.app-nativa .btn-mas.btn-mas.btn-mas-texto { font-size: 15px !important; font-weight: 600; line-height: 1.2; gap: 8px; width: auto; min-width: 48px; padding: 0 12px 0 0 !important; justify-content: flex-start; color: #11304A !important; }   /* «+ Agregar parada»: el signo chico CON su texto (un «+» solo no se entendía) */
   html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn-mas.btn-mas.btn-mas-texto { color: #5FD3DB !important; }   /* sobre la hoja azul el texto va calipso (el petróleo no se vería) */
+  html.app-nativa body.pas-pantalla #hojaPaso1 .btn-agregar-parada.btn-mas.btn-mas.btn-mas-texto, html.app-nativa body.pas-pantalla #hojaPaso1 .btn-intercambiar { color: #A6EEF3 !important; }   /* calipso más claro: contraste AA sobre la hoja traslúcida */
   html.app-nativa .btn-mas.tiene-ico.btn-mas .ico { display: none; }
   html.app-nativa .btn-mas.tiene-ico.btn-mas::before { display: block; }
   html.app-nativa .btn-x.btn-x, html.app-nativa .lugar-accion-btn[data-acc="quitar"].lugar-accion-btn { background: transparent !important; border: 0 !important; box-shadow: none !important; }   /* doble clase: gana a «.btn.btn-chico:not(.btn-centrar)» (borde y fondo !important) */
@@ -3842,7 +3857,7 @@
     var cont = document.getElementById("mapaCotizar");
     if (!cont || mapaCotizar) return;
     mapaCotizar = new google.maps.Map(cont, { clickableIcons: false,
-      zoom: 12, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
+      zoom: 12, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual()
     });
     mostrarMiUbicacionCotizar();
   }
@@ -4369,7 +4384,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 118;
+  var APP_VERSION = 119;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -9572,7 +9587,7 @@ function svgAuto(rumbo, color, tipo) {
   function crearMapaConductor() {
     mapa = new google.maps.Map(document.getElementById("mapaConductor"), opcionesMapaGiro({ clickableIcons: false,
       zoom: 13, center: { lat: -33.45, lng: -70.66 },
-      disableDefaultUI: true, zoomControl: true, styles: estiloMapaActual()
+      disableDefaultUI: true, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual()
     }));
     mapa.setOptions({ draggable: false, keyboardShortcuts: false, disableDoubleClickZoom: true, scrollwheel: false, zoomControl: false, gestureHandling: "greedy", headingInteractionEnabled: false, tiltInteractionEnabled: false });   // igual que el enlace: el mapa se mueve solo
     marker = new google.maps.Marker({ map: mapa, title: "Conductor", icon: iconoAuto(ultimoRumboAuto, colorConductor, tipoConductor), zIndex: 3 });
@@ -9911,6 +9926,15 @@ function svgAuto(rumbo, color, tipo) {
     if (k !== franjaClave) { franjaClave = k; franjaMostrar(); }
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   franjaMostrar();
+  // Alto que necesita la hoja del paso 1 para mostrar TODO su contenido (ruta con paradas, opciones, chips): nada queda cortado; si no cabe en la pantalla, el cuerpo se desplaza.
+  function alturaNaturalPaso1() {
+    var h = document.getElementById("hojaPaso1"), cu = h && h.querySelector(".wiz-cuerpo");
+    if (!h || !cu || !h.clientHeight || h.style.display === "none") return 0;
+    var r = document.createRange(); r.selectNodeContents(cu);
+    var cs = getComputedStyle(cu), l = document.getElementById("confianzaLinea");
+    var contenido = r.getBoundingClientRect().height + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) - (l && !l.hidden ? l.offsetHeight + 8 : 0);
+    return Math.ceil(h.clientHeight - cu.clientHeight + contenido) + 14;   // + bordes y márgenes de la última fila
+  }
   function aplicarHojaP() {
     var b = document.body;
     if (!b.classList.contains("pas-pantalla")) return;
@@ -9925,7 +9949,7 @@ function svgAuto(rumbo, color, tipo) {
     b.style.setProperty("--seg-top-h", segAlto + "px");
     var visHoja = m[hojaEstado];
     if (hojaEstado === "medio" && document.getElementById("vistaEstado").style.display !== "none") visHoja = Math.min(visHoja, 470);   // seguimiento: la hoja media solo muestra ETA, conductor y vehículo; el resto del alto es para ver el auto y la ruta
-    if (hojaEstado === "medio" && pasoPedir === 1 && document.getElementById("hojaPaso1").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 500));   // paso 1 a media altura (24-dic): deja ver el mapa, pero el destino y «Ver precio» entran completos
+    if (hojaEstado === "medio" && pasoPedir === 1 && document.getElementById("hojaPaso1").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 500, alturaNaturalPaso1()));   // paso 1 a media altura (24-dic): deja ver el mapa, pero el destino y «Ver precio» entran completos
     if (hojaEstado === "medio" && pasoPedir === 2 && document.getElementById("hojaPaso2").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 600));   // «Confirma tu viaje» (24-dic): precio y pago a la vista, y el mapa con la ruta arriba
     if (hojaEstado === "medio" && pasoPedir === 3) visHoja = Math.min(m.H, alturaHojaPunto());   // punto de encuentro (24-dic, 2.ª versión): hoja del alto de su contenido (dirección, Confirmar y Volver completos) y el resto es mapa; sin piso de 460 px
     fijarAlturaHoja(visHoja);
@@ -9939,6 +9963,7 @@ function svgAuto(rumbo, color, tipo) {
     } catch (e) {}
   }
   function ponerHojaP(estado) { hojaEstado = estado; aplicarHojaP(); }
+  try { new ResizeObserver(function () { aplicarHojaP(); }).observe(document.querySelector("#hojaPaso1 .ruta")); } catch (e) {}   // agregar/quitar parada, ida y vuelta: la hoja crece o baja con la ruta
   try { ESCRITORIO.addEventListener("change", aplicarHojaP); } catch (e) {}
 
   [].forEach.call(document.querySelectorAll("[data-asa]"), function (asa) {

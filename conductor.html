@@ -2569,6 +2569,10 @@
   html.app-nativa .chip-bono.visible { transform: none; }
   html.app-nativa .chip-bono button { display: none; }
   html.app-nativa .chip-bono:not([hidden]) ~ .calor-card { top: calc(var(--topbar-h, 60px) + 8px); }
+  /* BARRA DE ABAJO AZUL EN TODA PANTALLA (27-dic, Alberto): el azul D3 no depende de la pantalla ni del rol. */
+  html.app-nativa :is(.cond-nav, .admin-nav) { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
+  html.app-nativa :is(.cond-nav, .admin-nav) button { color: #E1EAF1; font-size: 15px; }
+  html.app-nativa :is(.cond-nav, .admin-nav) button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
   /* FIN HOJA FLOTANTE */
   /* FIN APP NATIVA */
   /* ESCUDO ABAJO (26-dic-2026, Alberto: «el escudo en todos debe ir abajo… deja la burbuja sola arriba»): el escudo y la mira de centrar bajan a la pila de controles del mapa, sobre la hoja/menú inferior. Nativa y web angosta (<900 px). */
@@ -4294,7 +4298,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 116;
+  var APP_VERSION = 117;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -8098,7 +8102,8 @@
           if (!chipBonoOcultaDesde) chipBonoOcultaDesde = Date.now();
           if (Date.now() - chipBonoOcultaDesde < 8000) return;
           clearInterval(chipBonoEspera); clearTimeout(chipBonoOcultaT);
-          var ch = document.getElementById("chipBono"); ch.hidden = false;
+          var ch = document.getElementById("chipBono"); document.body.appendChild(ch);   // fuera de #condMapa (contexto z-index 1): así queda POR ENCIMA de la barra y la burbuja
+          ch.hidden = false;
           setTimeout(function () { ch.classList.add("visible"); }, 20);
           clearTimeout(chipBonoReloj); chipBonoReloj = setTimeout(ocultarChipBono, 6000);
         }, 2000);
