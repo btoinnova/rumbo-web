@@ -2562,6 +2562,11 @@
   html.app-nativa .nav-acciones .btn { flex: 1; min-height: 44px; }
   html.app-nativa .nav-acciones .btn[hidden] { display: none; }
   /* FIN GIROS EN EL ENCABEZADO */
+  /* AVISO DE PREMIOS EN LA FRANJA (27-dic, Alberto: «como los mensajes de publicidad»): baja desde arriba con la franja «rumbo» ya escondida, igual que #avisoFranja del pasajero; ya no flota detrás de la burbuja. */
+  html.app-nativa .chip-bono { position: fixed; z-index: 35; top: 0; left: 0; right: 0; margin: 0; box-sizing: border-box; min-height: 48px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px; border-radius: 0; background: #11304A; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.35; border-bottom: 2px solid #14B8C4; transform: translateY(-110%); transition: transform .3s ease; cursor: pointer; }
+  html.app-nativa .chip-bono.visible { transform: none; }
+  html.app-nativa .chip-bono button { display: none; }
+  html.app-nativa .chip-bono:not([hidden]) ~ .calor-card { top: calc(var(--topbar-h, 60px) + 8px); }
   /* FIN HOJA FLOTANTE */
   /* FIN APP NATIVA */
   /* ESCUDO ABAJO (26-dic-2026, Alberto: «el escudo en todos debe ir abajo… deja la burbuja sola arriba»): el escudo y la mira de centrar bajan a la pila de controles del mapa, sobre la hoja/menú inferior. Nativa y web angosta (<900 px). */
@@ -4291,7 +4296,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 115;
+  var APP_VERSION = 116;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -9209,8 +9214,14 @@
     return [b.logrado, b.proximo].filter(Boolean).join(" · ");
   }
   function chipBonoVisible(conBono, enViaje) { return !!conBono && !enViaje; }
-  var chipBonoReloj = null;
-  function ocultarChipBono() { clearTimeout(chipBonoReloj); var ch = document.getElementById("chipBono"); if (ch) ch.hidden = true; }
+  var chipBonoReloj = null, chipBonoEspera = null, chipBonoOcultaT = null, chipBonoOcultaDesde = 0;
+  function chipBonoEnFranja() { return document.documentElement.classList.contains("app-nativa") && !(window.matchMedia && matchMedia("(min-width: 900px)").matches); }   // app instalada: el aviso baja desde la franja de arriba
+  function ocultarChipBono() {
+    clearTimeout(chipBonoReloj); clearInterval(chipBonoEspera); clearTimeout(chipBonoOcultaT);
+    var ch = document.getElementById("chipBono"); if (!ch) return;
+    ch.classList.remove("visible");
+    if (chipBonoEnFranja() && !ch.hidden) chipBonoOcultaT = setTimeout(function () { ch.hidden = true; }, 350); else ch.hidden = true;
+  }
   function mostrarChipBono() {
     if (MODO !== "conductor") return;
     if (!chipBonoVisible(true, pedidosEnCursoActuales.length > 0)) return;
@@ -9220,11 +9231,26 @@
       var txt = textoChipBono(res);
       if (!txt) return;
       document.getElementById("chipBonoTexto").textContent = txt;
+      if (chipBonoEnFranja()) {   // como los avisos del pasajero: espera 8 s con la franja «rumbo» escondida, dura 6 s, un toque lo cierra
+        clearInterval(chipBonoEspera); chipBonoOcultaDesde = 0;
+        chipBonoEspera = setInterval(function () {
+          if (pedidosEnCursoActuales.length > 0) { clearInterval(chipBonoEspera); return; }
+          if (!document.body.classList.contains("franja-oculta")) { chipBonoOcultaDesde = 0; return; }
+          if (!chipBonoOcultaDesde) chipBonoOcultaDesde = Date.now();
+          if (Date.now() - chipBonoOcultaDesde < 8000) return;
+          clearInterval(chipBonoEspera); clearTimeout(chipBonoOcultaT);
+          var ch = document.getElementById("chipBono"); ch.hidden = false;
+          setTimeout(function () { ch.classList.add("visible"); }, 20);
+          clearTimeout(chipBonoReloj); chipBonoReloj = setTimeout(ocultarChipBono, 6000);
+        }, 2000);
+        return;
+      }
       document.getElementById("chipBono").hidden = false;
       clearTimeout(chipBonoReloj); chipBonoReloj = setTimeout(ocultarChipBono, 12000);
     }).catch(function () {});
   }
   document.getElementById("chipBonoCerrar").addEventListener("click", ocultarChipBono);
+  document.getElementById("chipBono").addEventListener("click", ocultarChipBono);
   /* ---------------------------------------------------------------
      MIS BOLETAS (24-dic-2026, orden de Alberto: «las boletas deben estar disponibles»). Contrato: diseno/CONTRATO-MIS-BOLETAS.md.
      Conductor: lista por mes y detalle con «Ver PDF». Admin (bloque solo admin): lista del mes y registro de folio, fecha y PDF.
