@@ -2539,6 +2539,10 @@
     border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5);
   }
   html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .hoja-asa { border-radius: 20px 20px 0 0; }
+  /* TRASLÚCIDA (27-dic, Alberto): igual que la pestaña del pasajero: azul 17,48,74 con alfa .72 y blur 6 px; se ve el mapa detrás. */
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: rgba(17, 48, 74, .72) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .hoja-asa { background: transparent; }
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .link-inline { color: #A6EEF3; }   /* calipso más claro: contraste AA sobre la hoja traslúcida */
   html.app-nativa .pedido-emergente { bottom: var(--nav-h, 0px); }
   html.app-nativa .pe-hoja { border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5); margin: 0 8px 8px; width: calc(100% - 16px); max-height: calc(100dvh - var(--nav-h, 0px) - 16px); overflow: hidden; }
   /* GIROS EN EL ENCABEZADO (26-dic, Alberto): al haber viaje, la banda del próximo giro ES el encabezado (flecha grande, distancia, calle o «salida» como la dice Google y el giro siguiente). */
@@ -4287,7 +4291,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 114;
+  var APP_VERSION = 115;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
