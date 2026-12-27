@@ -258,18 +258,24 @@
   /* Pestaña para mover una parada intermedia: pegada al borde derecho del campo y de color turquesa suave para reconocerla (el campo mantiene su ancho).
      Solo la manito es la pestaña: se agarra y se arrastra. Las flechitas grises, fuera de la pestaña, solo indican hacia dónde se puede mover. */
   .ruta:has(.parada-mango), .wiz-hoja .ruta:has(.parada-mango) { padding-right: 22px; }
-  .parada-input-wrap .parada-mango { position: absolute; right: -17px; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; touch-action: none; }
+  .parada-input-wrap .parada-mango { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: row; align-items: center; touch-action: none; }
   .parada-mango .mango-mano { position: relative; display: flex; align-items: center; justify-content: center; width: 18px; height: 34px; margin: 3px 0;
     border: 1px solid #0EA5B0; border-left: 0; border-radius: 0 10px 10px 0; background: #D4F0F2; color: var(--primary); cursor: grab; box-shadow: 0 1px 2px rgba(17,48,74,.10);
     transition: background .12s, color .12s, box-shadow .12s; }
   .parada-mango .mango-mano::after { content: ""; position: absolute; inset: -5px -8px -5px -2px; }   /* zona táctil de 44 px aunque se vea chica */
   .parada-mango .mango-mano svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .parada-mango .mg-flecha { display: flex; align-items: center; justify-content: center; width: 18px; height: 10px; color: var(--text-3); }
-  .parada-mango .mg-flecha svg { width: 12px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .parada-mango .mg-flecha.oculta { visibility: hidden; }
+  .parada-mango .mg-flecha { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #11304A; cursor: pointer; }   /* 44×44 de zona táctil; el chip visible es el ::before de 30 px */
+  .parada-mango .mg-flecha + .mg-flecha { margin-top: 0; }
+  .parada-mango .mg-flecha::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 8px; background: #E8EEF3; }
+  .parada-mango .mg-flecha:focus-visible { outline: 3px solid #11304A; outline-offset: 1px; }
+  .parada-mango .mg-flecha svg { position: relative; width: 16px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .parada-mango .mg-flecha.oculta { visibility: hidden; pointer-events: none; }   /* el que no sirve en ese momento NO aparece (Alberto, 26-dic); su hueco se conserva para que el otro no salte */
+  html body.pas-pantalla .wiz-hoja .parada-mango .mg-flecha { color: #5FD3DB; }
+  html body.pas-pantalla .wiz-hoja .parada-mango .mg-flecha::before { background: rgba(255, 255, 255, .12); }
+  .parada-input-wrap .parada-mango { gap: 0; }
   .fila-arrastrando .mango-mano { background: #0EA5B0; color: #07182A; cursor: grabbing; box-shadow: 0 3px 8px rgba(17,48,74,.30); }
   .fila-arrastrando .mg-flecha { color: var(--text); }
-  .parada-input-wrap.con-mango input { padding-right: 40px; }
+  .parada-input-wrap.con-mango input { padding-right: 132px; }   /* sitio para ▲▼ y la × dentro del campo (fuera se cortaba contra el borde de la tarjeta) */
   .parada-input-wrap.con-mango .btn-quitar-parada { right: 8px; }
   .parada-quitar-celda { display: flex; }
   .parada-input-wrap, .ruta-input-wrap { position: relative; }
@@ -936,6 +942,7 @@
   @media (max-width: 899px) {
     html.app-nativa body:not(.cta-solo) #pasNav { display: flex; }   /* la barra de abajo es SOLO de la app nativa; en el navegador el menú va arriba (☰) */
     html.app-nativa body:not(.cta-solo) #btnMenuP { display: none; }
+    html.app-nativa body:not(.cta-solo) #menuLateral [data-menu=viajes], html.app-nativa body:not(.cta-solo) #menuLateral [data-menu=mensajes] { display: none; }   /* ya están en la barra de abajo (26-dic-2026) */
   }
   #pasNav { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; box-sizing: border-box; gap: 2px; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #D5DEE5; }
   #pasNav button { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #4E5A6C; cursor: pointer; }
@@ -1449,6 +1456,23 @@
     box-shadow: 0 0 0 1px var(--border); border-top: 6px solid var(--acento, #0EA5B0); max-height: 80vh; overflow-y: auto; }
   .rb-pop-caja.error { border-top-color: #B3392B; }
   .rb-pop-caja.ok { border-top-color: #0B7A4B; }
+  .rb-pop-texto .rb-linea { display: block; }
+  /* Aviso de cambio de ruta: lista en orden, legible de un vistazo (conductor manejando). Lo nuevo va marcado. */
+  .cr-lista { list-style: none; margin: 0 0 14px; padding: 0 0 0 18px; border-left: 3px solid #C9D3DC; }
+  .cr-fila { position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; padding: 8px 10px; margin: 0 0 4px; border-radius: 8px; }
+  .cr-fila::before { content: ""; position: absolute; left: -26px; top: 18px; width: 11px; height: 11px; border-radius: 50%; background: #C9D3DC; }
+  .cr-rot { flex: 0 0 100%; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #4E5A6C; }
+  .cr-dir { flex: 1 1 0; min-width: 0; font-size: 19px; font-weight: 700; line-height: 1.25; color: #11304A; }
+  .cr-nueva { background: #E3F6F7; }
+  .cr-nueva::before { background: #0E8F98; }
+  .cr-pil { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: #11304A; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+  .cr-quitada .cr-dir { text-decoration: line-through; color: #4E5A6C; font-weight: 500; }
+  .cr-quitada::before { background: #B3261E; }
+  .cambio-precio { margin: 0 0 12px; }
+  .cambio-precio .cp-rot { display: block; font-size: 14px; font-weight: 600; color: #4E5A6C; }
+  .cambio-precio .cp-nuevo { margin: 2px 0 0; font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #11304A; }
+  .rb-pop-texto .rb-linea-monto { margin: 2px 0 8px; font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #11304A; }
+  .rb-pop-texto .rb-linea-chica { font-size: 14px; font-weight: 500; line-height: 1.5; color: #4E5A6C; }
   .rb-pop-texto { margin: 0 0 18px; font: 500 16px/1.45 "IBM Plex Sans", system-ui, sans-serif; white-space: pre-line; word-wrap: break-word; }
   .rb-pop-campo { width: 100%; box-sizing: border-box; margin: 0 0 18px; padding: 11px 12px; font: 16px "IBM Plex Sans", system-ui, sans-serif;
     border: 1px solid #C9D3DE; border-radius: var(--r-input); }
@@ -1830,6 +1854,8 @@
   body.pas-pantalla .conductor-banner .nombre { grid-column: 2; grid-row: 2; min-width: 0; }
   body.pas-pantalla .conductor-banner .vehiculo:not(.cab-cond), body.pas-pantalla .conductor-banner .patente { grid-column: 1 / -1; }
   /* Editar viaje, fila de parada (16-nov-2026): «#modalEditarViaje .btn { width: 100% }» le ganaba a «.ed-fila .btn»: «Quitar» ocupaba todo el ancho, aplastaba el campo a un cuadro chico y se salía por la derecha. */
+  #modalEditarViaje .ed-pie { position: sticky; bottom: 0; z-index: 3; margin: auto -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #F3F7FA; border-top: 1px solid #D5DEE5; }   /* UN solo botón, siempre a la vista sobre el teclado */
+  #modalEditarViaje .menu-hero { margin-top: 16px; }
   #modalEditarViaje .ed-fila.parada-input-wrap { display: flex; align-items: center; gap: 8px; padding: 0; }
   #modalEditarViaje .ed-fila.parada-input-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
   #modalEditarViaje .ed-fila.parada-input-wrap .btn { flex: none; width: auto; min-height: 52px; padding: 0 14px; }
@@ -2017,6 +2043,7 @@
   .wiz-opciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
   .wiz-opciones .chip-opc { min-height: 48px; padding: 10px 16px; font-size: 15px; font-weight: 700; border: 2px solid var(--acento); background: var(--primary-soft); color: var(--primary); border-radius: 999px; }
   .wiz-opciones .btn-agregar-parada { margin: 0; }
+  .wiz-opciones .btn-intercambiar { font-size: 15px; font-weight: 600; }
   /* Pantalla «Seguridad» (24-dic-2026) */
   .seg-intro { margin: 16px 16px 8px; font-size: 17px; color: var(--text-2); }
   .seg-lista { list-style: none; margin: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -2038,7 +2065,7 @@
   .emg-fila b { font-size: 24px; font-weight: 700; }
   .emg-fila span { font-size: 17px; font-weight: 600; }
   .emg-fila em { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #11304A; color: #fff; font-style: normal; font-size: 16px; font-weight: 700; }
-  .seg-emg { margin: 0 16px; width: calc(100% - 32px); }
+  .seg-emg { margin: 16px 16px 0; width: calc(100% - 32px); }
   /* PIN con escudo (24-dic-2026, «que se sienta seguro»): a simple vista, en tono sereno. */
   .seg-top .pin-et::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314B8C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat; }
   .punto-dir { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-size: 18px; font-weight: 700; line-height: 1.3; color: #11304A; }
@@ -2110,7 +2137,35 @@
   html.app-nativa .modal-opc.pagina .lugar-info span { white-space: normal; overflow: visible; text-overflow: clip; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
   html.app-nativa #mvA { display: block; }
   html.app-nativa body.cta-viajes #listaViajes, html.app-nativa body.cta-viajes #bloqueReservas > h3:last-of-type { display: none; }
+  /* Quitar = solo X (26-dic-2026, Alberto): texto oculto, 48 px, trazo 2; la web conserva «Quitar» */
+  html.app-nativa .btn-x, html.app-nativa .lugar-accion-btn[data-acc="quitar"] { font-size: 0 !important; line-height: 0; gap: 0; width: 48px; min-width: 48px; height: 48px; min-height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  html.app-nativa .btn-x::before, html.app-nativa .lugar-accion-btn[data-acc="quitar"]::before { content: ""; display: block; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23CF3F36'/%3E%3Cpath d='M8.5 8.5l9 9M17.5 8.5l-9 9' fill='none' stroke='%23fff' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html.app-nativa .btn-mas.btn-mas, html.app-nativa .lugar-accion-btn[data-acc="agregar"].lugar-accion-btn, html.app-nativa #btnAgregarTarjeta[data-acc="agregar"]#btnAgregarTarjeta { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #11304A !important; }   /* «+» = cuadrito petróleo chico (28 px, sin calipso) dibujado en ::before; el botón entero queda invisible y táctil de 48 px */
+  html.app-nativa .btn-mas.btn-mas::before, html.app-nativa .lugar-accion-btn[data-acc="agregar"].lugar-accion-btn::before, html.app-nativa #btnAgregarTarjeta[data-acc="agregar"]#btnAgregarTarjeta::before { content: ""; display: block; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%2311304A'/%3E%3Cpath d='M14 8.5v11M8.5 14h11' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat !important; -webkit-mask: none !important; mask: none !important; }
+  html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn-mas.btn-mas::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23fff'/%3E%3Cpath d='M14 8.5v11M8.5 14h11' fill='none' stroke='%2311304A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important; }   /* sobre la hoja azul petróleo el cuadrito va blanco con el + petróleo (petróleo sobre petróleo no se vería) */
+  html.app-nativa .btn-mas.btn-mas.btn-mas-texto { font-size: 15px !important; font-weight: 600; line-height: 1.2; gap: 8px; width: auto; min-width: 48px; padding: 0 12px 0 0 !important; justify-content: flex-start; color: #11304A !important; }   /* «+ Agregar parada»: el signo chico CON su texto (un «+» solo no se entendía) */
+  html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn-mas.btn-mas.btn-mas-texto { color: #5FD3DB !important; }   /* sobre la hoja azul el texto va calipso (el petróleo no se vería) */
+  html.app-nativa .btn-mas.tiene-ico.btn-mas .ico { display: none; }
+  html.app-nativa .btn-mas.tiene-ico.btn-mas::before { display: block; }
+  html.app-nativa .btn-x.btn-x, html.app-nativa .lugar-accion-btn[data-acc="quitar"].lugar-accion-btn { background: transparent !important; border: 0 !important; box-shadow: none !important; }   /* doble clase: gana a «.btn.btn-chico:not(.btn-centrar)» (borde y fondo !important) */
+  html.app-nativa .btn-x:focus-visible, html.app-nativa .lugar-accion-btn[data-acc="quitar"]:focus-visible { outline: 3px solid #11304A; outline-offset: 2px; }
   /* FIN APP NATIVA */
+  /* ESCUDO ABAJO (26-dic-2026, Alberto): en el viaje el escudo va abajo, sobre la hoja, como los controles del mapa. Nativa y web angosta (<900 px). */
+  @media (max-width: 899px) {
+    body.en-seguimiento #btnProteccion { top: auto; right: auto; left: 16px; bottom: calc(var(--nav-h, 0px) + var(--hoja-vis, 0px) + 14px); }
+    body.en-seguimiento.hoja-alto #btnProteccion { top: auto; right: auto; left: 16px; bottom: calc(var(--nav-h, 0px) + 14px); z-index: 58; }
+    body.en-seguimiento .mapa-ctrl { left: 72px; }
+  }
+  /* FIN ESCUDO ABAJO */
+  /* COLORES A (26-dic-2026, Alberto eligió «A»): pantallas internas = fondo claro, principal NARANJO #C84B0B con letra blanca (4,7:1; uno por pantalla), secundarios con borde, «Emergencia» roja #B3261E, destructivos rojos. La pantalla principal (D3) no se toca. App y web iguales. */
+  .modal-opc .btn-primario, body.cta-solo #vistaCuenta .btn-primario, body.cta-solo #vistaCuenta #btnEscanearConductor.btn-principal { background: #C84B0B !important; background-image: none !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+  .modal-opc .btn-primario:active, body.cta-solo #vistaCuenta .btn-primario:active, body.cta-solo #vistaCuenta #btnEscanearConductor.btn-principal:active { background: #A93E09 !important; }
+  .modal-opc .btn-medio, body.cta-solo #vistaCuenta .btn-medio { background: #fff; color: #11304A; border: 2px solid #11304A; box-shadow: none; }
+  .modal-opc .btn-medio:active, body.cta-solo #vistaCuenta .btn-medio:active { background: #EEF3F6; }
+  .modal-opc #segBtnEmergencia.btn-medio { background: #B3261E; color: #fff; border: 2px solid #B3261E; }
+  .modal-opc #segBtnEmergencia.btn-medio:active { background: #8F1E18; }
+  .modal-opc .btn-peligro, body.cta-solo #vistaCuenta .btn-peligro { background: #fff !important; color: #B3261E !important; border: 2px solid #B3261E !important; box-shadow: none !important; }
+  /* FIN COLORES A */
   /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
      hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
      cajas en tono azul y botón de centrar de noche blanco. No cambia disposición, textos, orden ni funciones. Las ventanas y pantallas internas siguen claras y legibles.
@@ -2119,7 +2174,9 @@
     --surface: rgba(255, 255, 255, .09); --surface-2: rgba(255, 255, 255, .09); --border: rgba(255, 255, 255, .28); --border-strong: rgba(255, 255, 255, .4);
     --text: #fff; --text-2: #E1EAF1; --text-3: #E1EAF1; --primary: #fff; --primary-soft: rgba(255, 255, 255, .09); --primary-soft-ink: #fff;
     --ink: #fff; --sub: #E1EAF1; --linea: rgba(255, 255, 255, .28); --hielo: rgba(255, 255, 255, .09);
-    background: #11304A; color: #fff; border-color: transparent; box-shadow: 0 -4px 16px rgba(7, 24, 42, .35);
+    background: #11304A; color: #fff; border-color: transparent;
+    /* RELIEVE (Alberto, 26-dic-2026: «un pequeño relieve, un poquito más oscuro, para que se note que sobresale»): borde superior oscuro de 2 px + sombra corta hacia arriba; solo box-shadow externo, no cambia colores ni medidas. */
+    box-shadow: 0 -2px 0 #07182A, 0 -4px 7px rgba(7, 24, 42, .5), 0 -10px 18px rgba(7, 24, 42, .25);
   }
   html body.pas-pantalla .hoja-asa { background: #11304A; }
   html body.pas-pantalla .hoja-asa span { background: rgba(255, 255, 255, .4); }
@@ -2306,6 +2363,7 @@
     <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
     <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-intercambiar" viewBox="0 0 24 24"><path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></symbol>
     <symbol id="i-mano" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-1V5a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-1.2a6 6 0 0 1-5-2.7L4.6 13.6a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol>
 </svg>
 
@@ -2389,9 +2447,13 @@
         <div class="recientes-rapidos" id="recientesRapidos" style="display:none;" role="group" aria-label="Direcciones recientes"></div>
         <!-- «Agregar parada» a la vista junto a la ruta (24-dic, Alberto): cambia el precio, igual que ida y vuelta. -->
         <div class="wiz-opciones" role="group" aria-label="Opciones del viaje">
-          <button class="btn-agregar-parada btn-mas tiene-ico" id="btnAgregarParada" type="button" aria-label="Agregar parada">
+          <button class="btn-agregar-parada btn-mas btn-mas-texto tiene-ico" id="btnAgregarParada" type="button" aria-label="Agregar parada">
             <svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>
             Agregar parada
+          </button>
+          <button class="btn-agregar-parada btn-intercambiar" id="btnIntercambiar" type="button" aria-label="Intercambiar salida y destino">
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-intercambiar"/></svg>
+            Intercambiar
           </button>
         </div>
         <p class="confianza-linea" id="confianzaLinea" aria-live="off">
@@ -2409,7 +2471,7 @@
         </div>
         <p class="nota" id="buscarAutoTexto" style="margin:0 2px 8px;"></p>
         <button class="btn btn-primario" id="buscarAuto" type="button">
-          Ver precio
+          Solicitar
           <svg class="ico ico-sm" aria-hidden="true"><use href="#i-flecha"/></svg>
         </button>
       </div>
@@ -2694,25 +2756,24 @@
      </div>
    </div>
 
-   <div class="modal-opc" id="modalEditarViaje" hidden role="dialog" aria-labelledby="modalEditarTit">
+   <div class="modal-opc pagina" id="modalEditarViaje" hidden role="dialog" aria-labelledby="modalEditarTit">
      <div class="modal-opc-hoja">
-       <h3 id="modalEditarTit">Editar viaje</h3>
+       <div class="pagina-cab"><button type="button" data-cierra="modalEditarViaje" aria-label="Volver">&#8249;</button><h3 id="modalEditarTit">Editar viaje</h3></div>
+       <div class="menu-hero" id="edPrecio" style="display:none;"><span class="mh-pastilla"><i></i>Precio del viaje</span><p class="mh-cifra" id="edValor"></p></div>
        <div class="campo ruta-input-wrap"><label class="campo-label" for="edOrigen">Salida</label><input type="text" id="edOrigen" autocomplete="off"></div>
        <div id="edParadas"></div>
-       <button type="button" class="btn btn-chico btn-mas" id="edAgregarParada" aria-label="Agregar parada" style="margin:0 0 10px;">+ Agregar parada</button>
+       <button type="button" class="btn btn-chico btn-mas btn-mas-texto" id="edAgregarParada" aria-label="Agregar parada" style="margin:0 0 10px;">Agregar parada</button>
        <div class="campo ruta-input-wrap"><label class="campo-label" for="edDestino">Destino</label><input type="text" id="edDestino" autocomplete="off"></div>
-       <div class="ed-precio" id="edPrecio" style="display:none;"></div>
        <p class="nota" id="edMsg" style="margin:6px 0;"></p>
-       <button type="button" class="btn btn-secundario" id="edCalcular" style="margin-bottom:8px;">Calcular nuevo precio</button>
-       <button type="button" class="btn btn-primario" id="edEnviar" disabled style="margin-bottom:8px;">Enviar cambio</button>
-       <button type="button" class="btn btn-secundario" data-cierra="modalEditarViaje">Cancelar</button>
+       <div class="ed-pie"><button type="button" class="btn btn-primario" id="edEnviar">Actualizar viaje</button></div>
      </div>
    </div>
 
    <div class="modal-opc" id="modalCambioConductor" hidden role="dialog" aria-labelledby="modalCambioTit">
      <div class="modal-opc-hoja">
        <h3 id="modalCambioTit">Tu conductor propone un cambio</h3>
-       <p class="nota" id="cambioConductorTxt" style="margin:0 0 12px;"></p>
+       <div id="cambioConductorRuta"></div>
+       <div class="cambio-precio"><span class="cp-rot">Precio del viaje</span><p class="cp-nuevo" id="cambioConductorNuevo"></p></div>
        <button type="button" class="btn btn-primario" id="btnAceptarCambio" style="margin-bottom:8px;">Aceptar el cambio</button>
        <button type="button" class="btn btn-secundario" id="btnRechazarCambio">Mantener el viaje</button>
      </div>
@@ -3977,7 +4038,7 @@
       if (!r || !r.ok) { nom.textContent = ""; nota.textContent = ""; return; }
       nom.textContent = r.nombre || "Aún no tienes uno";
       nota.textContent = r.nombre ? "Tus próximos viajes se le ofrecen primero a " + r.nombre + "." : "Escanea el QR de un conductor para elegirlo.";
-      btn.textContent = r.nombre ? "Cambiar conductor" : "Escanear QR del conductor";
+      btn.textContent = r.nombre ? "Cambiar conductor" : "Escanear QR del conductor"; btn.classList.toggle("btn-principal", !r.nombre);
     }).catch(function () { nom.textContent = ""; nota.textContent = ""; });
   }
   // Id del conductor dentro de lo que lee el QR: el link con ?c=<id> o el «rumbo-c:<id>» de la app. null si no es de Rumbo.
@@ -4114,7 +4175,7 @@
       armar();
       actual = cola.shift(); abierto = true;
       caja.className = "rb-pop-caja " + (actual.tipo || "info");
-      texto.textContent = actual.texto;
+      if (actual.lineas) { texto.textContent = ""; actual.lineas.forEach(function (l) { var s = document.createElement("span"); s.className = "rb-linea " + (l[1] || ""); s.textContent = l[0]; texto.appendChild(s); }); } else texto.textContent = actual.texto;   // «lineas»: cada renglón con su estilo (monto grande, detalle chico)
       // Texto «vivo»: se recalcula cada segundo mientras el pop-up está abierto (p. ej. el costo de cancelar cambia al cruzar los 3 minutos).
       if (actual.vivo) tVivo = setInterval(function () { if (actual && actual.vivo) { var n = actual.vivo(); if (n !== texto.textContent) texto.textContent = n; } }, 1000);
       var conNo = actual.tipoDlg !== "alerta";
@@ -4140,7 +4201,7 @@
       },
       confirmar: function (t, o) {
         o = o || {};
-        return new Promise(function (res) { poner({ tipoDlg: "confirmar", texto: String(t), tipo: o.tipo || "info", si: o.si, no: o.no, vivo: o.vivo, fin: res }); });
+        return new Promise(function (res) { poner({ tipoDlg: "confirmar", texto: String(t), lineas: o.lineas, tipo: o.tipo || "info", si: o.si, no: o.no, vivo: o.vivo, fin: res }); });
       },
       pedir: function (t, o) {
         o = o || {};
@@ -4188,7 +4249,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 115;
+  var APP_VERSION = 116;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -4385,6 +4446,13 @@
     if (n >= 2) return "Ya tienes 2 viajes en curso. Termina uno para pedir otro.";
     if (n === 1 && !paraOtro) return "Termina tu viaje en curso para pedir otro.";
     return "";
+  }
+  // Con un viaje en curso lo permitido es pedirlo PARA OTRA PERSONA: se ofrece el camino en vez de solo rechazar (Alberto, 26-dic-2026).
+  function ofrecerParaOtro(el) {
+    var viejo = document.getElementById("btnOfrecerParaOtro"); if (viejo) viejo.remove();
+    var b = document.createElement("button"); b.type = "button"; b.id = "btnOfrecerParaOtro"; b.className = "btn btn-chico"; b.textContent = "Pedirlo para otra persona";
+    b.addEventListener("click", function () { b.remove(); setParaQuien(true); abrirModalOpc("modalPara"); });
+    el.insertAdjacentElement("afterend", b);
   }
   function mezclarViaje(lista, v) {
     var salida = [], visto = false;
@@ -6455,7 +6523,7 @@
       var d = document.createElement("span"); d.textContent = o.direccion;
       info.appendChild(n); info.appendChild(d);
       info.addEventListener("click", function () { aplicarLugar(o); cerrarModalOpc("modalLugares"); });
-      var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico"; q.textContent = "Quitar";
+      var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar " + o.nombre);
       q.addEventListener("click", function () { var x = leerLugares(); x.otros = (x.otros || []).filter(function (_, k) { return k !== i; }); guardarLugares(x); renderLugares(); });
       f.appendChild(info); f.appendChild(q); cn.appendChild(f);
     });
@@ -6487,7 +6555,7 @@
       info.setAttribute("role", "button"); info.tabIndex = 0;
       info.addEventListener("click", function () { aplicarLugar(d); cerrarModalOpc("modalLugares"); });
       info.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); aplicarLugar(d); cerrarModalOpc("modalLugares"); } });
-      var quitar = document.createElement("button"); quitar.type = "button"; quitar.className = "btn btn-chico"; quitar.textContent = "×";
+      var quitar = document.createElement("button"); quitar.type = "button"; quitar.className = "btn btn-chico btn-x"; quitar.textContent = "×";
       quitar.setAttribute("aria-label", "Quitar esta dirección");
       quitar.addEventListener("click", function () { borrarDireccionReciente(d.direccion); pintarChipsDirecciones(); renderLugares(); });
       fila.appendChild(quitar);
@@ -6811,14 +6879,16 @@
         '<button type="button" class="btn-quitar-parada" aria-label="Quitar parada">' +
           '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-cerrar"/></svg>' +
         '</button>' +
-        '<div class="parada-mango" aria-hidden="true">' +
-          '<span class="mg-flecha mg-arriba"><svg><use href="#i-arriba"/></svg></span>' +
-          '<span class="mango-mano"><svg><use href="#i-mano"/></svg></span>' +
-          '<span class="mg-flecha mg-abajo"><svg><use href="#i-abajo"/></svg></span>' +
+        '<div class="parada-mango">' +
+          '<button type="button" class="mg-flecha mg-arriba" aria-label="Subir parada"><svg><use href="#i-arriba"/></svg></button>' +
+          '<button type="button" class="mg-flecha mg-abajo" aria-label="Bajar parada"><svg><use href="#i-abajo"/></svg></button>' +
         '</div>' +
       '</div>';
     contenedor.appendChild(fila);
     permitirReordenar(fila.querySelector("input"));
+    var inpFila = fila.querySelector("input");   // subir / bajar con un toque (Alberto, 26-dic): misma función que el arrastre
+    fila.querySelector(".mg-arriba").addEventListener("click", function () { var i = slotsRuta().indexOf(inpFila); if (i > 0) { moverSlot(i, i - 1); renumerarParadas(); } });
+    fila.querySelector(".mg-abajo").addEventListener("click", function () { var i = slotsRuta().indexOf(inpFila); if (i >= 0 && i < slotsRuta().length - 1) { moverSlot(i, i + 1); renumerarParadas(); } });
     fila.querySelector(".btn-quitar-parada").addEventListener("click", function () {
       fila.remove();
       quitarMarcadorCotizar(id);
@@ -6923,6 +6993,24 @@
     fila.addEventListener("contextmenu", function (e) { if (activo) e.preventDefault(); });
   }
   permitirReordenar(document.getElementById("destino"));
+  // «Intercambiar»: la salida pasa a destino y el destino a salida (textos, coordenadas del autocompletado y marcadores del mapa), y el precio calculado se invalida.
+  function intercambiarOrigenDestino() {
+    var o = document.getElementById("origen"), d = document.getElementById("destino");
+    var mo = marcadoresCotizar.origen, md = marcadoresCotizar.destino;
+    var po = mo && mo.getPosition ? mo.getPosition() : null, pd = md && md.getPosition ? md.getPosition() : null;
+    var a = { v: o.value, ll: llValida(o) }, b = { v: d.value, ll: llValida(d) };
+    function poner(el, x) { el.value = x.v; if (x.ll) { el.dataset.ll = x.ll; el.dataset.llTxt = x.v; } else { delete el.dataset.ll; delete el.dataset.llTxt; } }
+    poner(o, b); poner(d, a);
+    if (pd) pintarMarcadorCotizar("origen", pd); else quitarMarcadorCotizar("origen");
+    if (po) pintarMarcadorCotizar("destino", po); else quitarMarcadorCotizar("destino");
+    o.dispatchEvent(new Event("input")); d.dispatchEvent(new Event("input"));
+    if (lineaCotizar) { lineaCotizar.setMap(null); lineaCotizar = null; }
+    puntosRutaCotizar = null; rutaActual = null;
+    document.getElementById("tarjetaPrecio").style.display = "none";
+    document.getElementById("btnPedir").disabled = true;
+    reencuadrarMapaCotizar();
+  }
+  document.getElementById("btnIntercambiar").addEventListener("click", intercambiarOrigenDestino);
 
   document.getElementById("buscarAuto").addEventListener("click", async function () {
     var auto = recotizandoAuto; recotizandoAuto = false;
@@ -6940,6 +7028,13 @@
       textoEl.textContent = "Escribe el nombre de quien viaja.";
       textoEl.className = "nota error";
       enfocarEn("modalPara", document.getElementById("nombreTercero"));
+      return;
+    }
+    // Con un viaje en curso no se llega hasta «Solicitar» para recién ahí rechazar: se avisa antes y se ofrece lo permitido (otra persona).
+    var tb = (pedidoActualId && !viajeCerrado && !esperaProgramada()) ? "Termina tu viaje en curso para pedir otro." : bloqueoPedirOtro(viajesLista.length, esParaOtro);
+    if (tb) {
+      textoEl.textContent = tb; textoEl.className = "nota error";
+      if (!esParaOtro) ofrecerParaOtro(textoEl);
       return;
     }
     // Sin fecha u hora se asume "ahora". Y SIEMPRE se le confirma para
@@ -7225,8 +7320,10 @@
       registrarViajeActual(res.total);
       refrescarListaViajes();
     }).catch(function (err) {
-      pedirTexto.textContent = /Sin conexión/.test(textoErrorRed(err)) ? textoErrorRed(err) : "Intenta solicitar de nuevo (" + err.message + ").";
+      var net = /Sin conexión/.test(textoErrorRed(err));
+      pedirTexto.textContent = net ? textoErrorRed(err) : err.message;   // si el servidor rechaza, se dice tal cual qué pasó
       pedirTexto.className = "nota error";
+      if (!net && /viaje en curso/i.test(err.message)) ofrecerParaOtro(pedirTexto);
       btn.disabled = false;
     });
     }
@@ -7460,9 +7557,26 @@
     try { localStorage.setItem("rumbo_cambio_visto_" + pedidoActualId, en); } catch (e) {}
   }
 
-  function textoDireccionesCambio(c) {
-    var par = c.paradas ? String(c.paradas).split("|").filter(Boolean) : [];
-    return (c.origen ? "Salida: " + direccionCorta(c.origen) + ". " : "") + (par.length ? "Paradas: " + par.map(direccionCorta).join(", ") + ". " : "") + "Destino: " + direccionCorta(c.destino) + ".";
+  // Ruta del cambio propuesto, en orden y por filas; lo agregado o cambiado va marcado.
+  function filasRutaCambio(c, antes, L) {
+    L = L || String;
+    var lista = function (x) { return Array.isArray(x) ? x : String(x || "").split("|").filter(Boolean); };
+    var conAntes = !!(antes && antes.destino), par = lista(c.paradas), resto = conAntes ? lista(antes.paradas).slice() : [], f = [];
+    var sal = c.origen || (antes && antes.origen) || "";
+    if (sal) f.push({ rot: "Salida", dir: L(sal), nuevo: conAntes && !!c.origen && !!antes.origen && c.origen !== antes.origen });
+    par.forEach(function (x, i) {
+      var k = resto.indexOf(x), nueva = false;
+      if (k >= 0) resto.splice(k, 1); else nueva = conAntes;
+      f.push({ rot: "Parada " + (i + 1), dir: L(x), nuevo: nueva });
+    });
+    f.push({ rot: "Destino", dir: L(c.destino), nuevo: conAntes && c.destino !== antes.destino });
+    resto.forEach(function (x) { f.push({ rot: "Se quitó", dir: L(x), quitada: true }); });
+    return f;
+  }
+  function htmlRutaCambio(f) {
+    return '<ol class="cr-lista">' + f.map(function (r) {
+      return '<li class="cr-fila' + (r.nuevo ? " cr-nueva" : "") + (r.quitada ? " cr-quitada" : "") + '"><span class="cr-rot">' + escapar(r.rot) + '</span><span class="cr-dir">' + escapar(r.dir) + '</span>' + (r.nuevo ? '<span class="cr-pil">' + (r.rot === "Destino" ? "NUEVO" : "NUEVA") + '</span>' : "") + '</li>';
+    }).join("") + "</ol>";
   }
 
   /* En el navegador (sin la app) no llegan los avisos push: se le sugiere instalar la app mientras tiene un viaje en curso.
@@ -7497,7 +7611,8 @@
     if (c && c.estado === "PENDIENTE" && c.por === "PASAJERO") {
       cambioAvisoTexto = "Esperando que tu conductor acepte el cambio · nuevo valor " + fmt(c.total); cambioAvisoClase = "espera";
     } else if (c && c.estado === "PENDIENTE" && c.por === "CONDUCTOR") {
-      document.getElementById("cambioConductorTxt").textContent = textoDireccionesCambio(c) + " Valor: " + fmt(c.total_anterior) + " → " + fmt(c.total) + ".";
+      document.getElementById("cambioConductorRuta").innerHTML = htmlRutaCambio(filasRutaCambio(c, viajeActualInfo, direccionCorta));
+      document.getElementById("cambioConductorNuevo").textContent = fmt(c.total);
       if (document.getElementById("modalCambioConductor").hidden) { try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {} }
       abrirModalOpc("modalCambioConductor");
       cambioAvisoTexto = "Tu conductor propone un cambio: respóndele"; cambioAvisoClase = "espera";
@@ -7507,7 +7622,7 @@
       if (cambioAvisoClase === "espera") { cambioAvisoTexto = ""; cambioAvisoClase = ""; }
       if (c && c.en && leerCambioVisto() !== c.en) {
         var msg = "";
-        if (c.estado === "APLICADO" && c.por === "CONDUCTOR") msg = "Tu conductor cambió el viaje. Destino: " + direccionCorta(c.destino) +" · valor " + fmt(c.total_anterior) + " → " + fmt(c.total);
+        if (c.estado === "APLICADO" && c.por === "CONDUCTOR") msg = "Tu conductor cambió el viaje. Destino: " + direccionCorta(c.destino) +" · Precio del viaje " + fmt(c.total);
         else if (c.estado === "ACEPTADO" && c.por === "PASAJERO") msg = "Tu conductor aceptó el cambio. Nuevo valor " + fmt(c.total);
         else if (c.estado === "RECHAZADO" && c.por === "PASAJERO") msg = "Tu viaje sigue como estaba.";
         else if (c.estado === "ACEPTADO" && c.por === "CONDUCTOR") msg = "Aceptaste el cambio. Nuevo valor " + fmt(c.total);
@@ -7538,15 +7653,41 @@
     var fila = document.createElement("div"); fila.className = "ed-fila parada-input-wrap";
     var id = "edp" + Date.now() + Math.floor(Math.random() * 1000);
     var inp = document.createElement("input"); inp.type = "text"; inp.id = id; inp.value = valor || ""; inp.placeholder = "Parada intermedia"; inp.setAttribute("autocomplete", "off");
-    var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico"; q.textContent = "Quitar"; q.style.flex = "none";
+    var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar parada"); q.style.flex = "none";
     q.addEventListener("click", function () { fila.remove(); edInvalidarPrecio(); });
     fila.appendChild(inp); fila.appendChild(q); cont.appendChild(fila);
     inp.addEventListener("input", edInvalidarPrecio);
     if (googleMapsListo) configurarAutocompleteInput(inp, null);
   }
+  // «Precio del viaje»: UN solo monto. Al abrir, el vigente; tras calcular, el nuevo (sin flecha ni diferencia).
+  var edTotalVigente = 0;
+  function edPintarPrecio(v) {
+    var pr = document.getElementById("edPrecio");
+    if (!(Number(v) > 0)) { pr.style.display = "none"; return; }
+    document.getElementById("edValor").textContent = fmt(Number(v));
+    pr.style.display = "";
+  }
   function edInvalidarPrecio() {
-    document.getElementById("edEnviar").disabled = true;
-    document.getElementById("edPrecio").style.display = "none";
+    document.getElementById("edEnviar").disabled = false;
+    edPintarPrecio(edTotalVigente);
+  }
+  // Qué cambió respecto del viaje vigente (para el pop-up de confirmación).
+  function textoCambioViaje(a, b) {
+    var pj = function (p) { return Array.isArray(p) ? p.map(function (x) { return String(x || "").trim(); }).filter(Boolean).join("|") : String(p || "").trim(); };
+    var c = [];
+    if (String(a.origen || "").trim() !== String(b.origen || "").trim()) c.push("la salida");
+    if (String(a.destino || "").trim() !== String(b.destino || "").trim()) c.push("el destino");
+    if (pj(a.paradas) !== pj(b.paradas)) c.push("las paradas");
+    return c.length ? "Cambió: " + c.join(", ").replace(/, ([^,]*)$/, " y $1") + "." : "";
+  }
+  // Texto del pop-up (Marketing/Abogado, 26-dic): el precio FINAL de todo el viaje, el anterior y qué cambió. No se envía nada hasta «Confirmar cambio».
+  function lineasPopupPrecio(r, antes, resumen) {
+    var l = [["El nuevo precio de tu viaje es", ""], [fmt(Number(r.total_nuevo)), "rb-linea-monto"]];
+    if (resumen) l.push([resumen, "rb-linea-chica"]);
+    return l;
+  }
+  function textoPopupPrecio(r, antes, resumen) {
+    return "El nuevo precio de tu viaje es " + fmt(Number(r.total_nuevo)) + (resumen ? "\n" + resumen : "");
   }
   function edDatos() {
     var paradas = [].map.call(document.querySelectorAll("#edParadas input"), function (i) { return i.value.trim(); }).filter(Boolean);
@@ -7561,6 +7702,8 @@
     document.getElementById("edParadas").innerHTML = "";
     (viajeActualInfo.paradas || []).filter(function (p) { return String(p || "").trim(); }).forEach(filaEditar);   // una parada vacía no cuenta
     document.getElementById("edMsg").textContent = puedeSalida ? "" : "Tu conductor ya llegó: la salida queda fija.";
+    var vig = viajesLista.filter(function (x) { return x.pedido_id === pedidoActualId; })[0];
+    edTotalVigente = vig ? Number(vig.total) || 0 : 0;
     edInvalidarPrecio();
     if (googleMapsListo) [o, d].forEach(function (i) { if (!edAutocompletado[i.id]) { edAutocompletado[i.id] = true; configurarAutocompleteInput(i, null); } });
     [o, d].forEach(function (i) { i.oninput = edInvalidarPrecio; });
@@ -7814,32 +7957,30 @@
     }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
   document.getElementById("edAgregarParada").addEventListener("click", function () { filaEditar(""); edInvalidarPrecio(); });
-  document.getElementById("edCalcular").addEventListener("click", function () {
+  // UN solo botón (Alberto, 26-dic): calcula, muestra el nuevo precio en un pop-up y solo envía el cambio si el pasajero lo confirma.
+  document.getElementById("edEnviar").addEventListener("click", function () {
     var msg = document.getElementById("edMsg"), btn = this, d = edDatos();
     if (!d.destino) { msg.textContent = "Escribe el destino."; msg.className = "nota error"; return; }
     btn.disabled = true; msg.textContent = "Calculando…"; msg.className = "nota";
     edEnviarAccion({ solo_calcular: true }).then(function (r) {
-      btn.disabled = false;
-      if (!r.ok) { msg.textContent = r.error || "No se pudo calcular."; msg.className = "nota error"; return; }
+      if (!r.ok) { btn.disabled = false; msg.textContent = r.error || "No se pudo calcular."; msg.className = "nota error"; return; }
+      if (!(Number(r.total_nuevo) > 0)) { btn.disabled = false; msg.textContent = "No se pudo calcular el nuevo precio. Intenta de nuevo."; msg.className = "nota error"; return; }
       msg.textContent = ""; msg.className = "nota";
-      var dif = r.diferencia, pr = document.getElementById("edPrecio");
-      pr.innerHTML = '<div class="ed-fila"><span>Valor</span><b id="edValor"></b></div>';   // fila corta «Valor $6.758 → $6.758» (con la diferencia solo si cambia)
-      document.getElementById("edValor").textContent = pesosCorto(r.total_actual) + " → " + pesosCorto(r.total_nuevo) + (dif === 0 ? "" : dif > 0 ? " (+" + pesosCorto(dif) + ")" : " (−" + pesosCorto(-dif) + ")");
-      pr.style.display = "block";
-      document.getElementById("edEnviar").disabled = false;
-    }).catch(function (err) { btn.disabled = false; msg.textContent = TEXTO_SIN_CONEXION; msg.className = "nota error"; });
-  });
-  document.getElementById("edEnviar").addEventListener("click", function () {
-    var msg = document.getElementById("edMsg"), btn = this;
-    btn.disabled = true; msg.textContent = "Enviando…"; msg.className = "nota";
-    edEnviarAccion({}).then(function (r) {
-      if (!r.ok) { btn.disabled = false; msg.textContent = r.error || "Intenta enviar el cambio de nuevo."; msg.className = "nota error"; return; }
-      cerrarModalOpc("modalEditarViaje");
-      cambioAvisoTexto = r.aplicado ? "Cambio guardado · nuevo valor " + fmt(r.total) : "Esperando que tu conductor acepte el cambio · nuevo valor " + fmt(r.total);
-      cambioAvisoClase = r.aplicado ? "ok" : "espera";
-      var b = document.getElementById("cambioBanner"); b.textContent = cambioAvisoTexto; b.className = "cambio-banner " + cambioAvisoClase; b.style.display = "block";
-      if (!r.aplicado) document.getElementById("btnEditarViaje").style.display = "none";
-      sincronizarViaje();
+      var antes = Number(r.total_actual) > 0 ? Number(r.total_actual) : edTotalVigente;
+      // el encabezado sigue con el precio VIGENTE hasta que se confirme el cambio
+      return rbConfirmar(textoPopupPrecio(r, antes, textoCambioViaje(viajeActualInfo || {}, d)), { si: "Confirmar cambio", no: "Volver", lineas: lineasPopupPrecio(r, antes, textoCambioViaje(viajeActualInfo || {}, d)) }).then(function (si) {
+        if (!si) { btn.disabled = false; edPintarPrecio(edTotalVigente); return; }   // «Volver»: el viaje queda intacto
+        msg.textContent = "Enviando…";
+        return edEnviarAccion({}).then(function (r2) {
+          if (!r2.ok) { btn.disabled = false; msg.textContent = r2.error || "Intenta enviar el cambio de nuevo."; msg.className = "nota error"; return; }
+          cerrarModalOpc("modalEditarViaje");
+          cambioAvisoTexto = r2.aplicado ? "Cambio guardado · nuevo valor " + fmt(r2.total) : "Esperando que tu conductor acepte el cambio · nuevo valor " + fmt(r2.total);
+          cambioAvisoClase = r2.aplicado ? "ok" : "espera";
+          var b = document.getElementById("cambioBanner"); b.textContent = cambioAvisoTexto; b.className = "cambio-banner " + cambioAvisoClase; b.style.display = "block";
+          if (!r2.aplicado) document.getElementById("btnEditarViaje").style.display = "none";
+          sincronizarViaje();
+        });
+      });
     }).catch(function (err) { btn.disabled = false; msg.textContent = TEXTO_SIN_CONEXION; msg.className = "nota error"; });
   });
   function responderCambioConductor(acepta) {
