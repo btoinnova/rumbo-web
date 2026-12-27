@@ -66,7 +66,7 @@
     --naranja-tinte: #FDEBDD;
     --ambar: #FFD479; --ambar-tinte: #FFF1D0; --ambar-texto: #7A4B00;
     --ok-tinte: #DDF5E8; --ok-texto: #0B6B3A; --alerta: #C2362B; --alerta-tinte: #FBE6E3;
-    --hielo: #F2F4F5; --ink: #0A2236; --sub: #4E5A6C; --sub-noche: #B7C6D2; --linea: #D9DFE3;
+    --hielo: #F2F4F5; --ink: #0A2236; --sub: #4E5A6C; --sub-noche: #E1EAF1; --linea: #D9DFE3;
     --r-hoja: 28px; --r-campo: 16px; --r-chip: 99px;
     --sombra-hoja: 0 -18px 50px -10px rgba(0,0,0,.55); --sombra-card: 0 10px 30px -14px rgba(7,24,42,.35);
     --luz-turq: 0 10px 30px -8px rgba(20,184,196,.55), 0 2px 0 rgba(255,255,255,.35) inset;
@@ -940,9 +940,9 @@
   }
   @media (prefers-reduced-motion: reduce) { html body.pas-pantalla .topbar { transition: none; } html body.pas-pantalla .btn-circ-mapa { transition: none; } }
   @media (max-width: 899px) {
-    html.app-nativa body:not(.cta-solo) #pasNav { display: flex; }   /* la barra de abajo es SOLO de la app nativa; en el navegador el menú va arriba (☰) */
-    html.app-nativa body:not(.cta-solo) #btnMenuP { display: none; }
-    html.app-nativa body:not(.cta-solo) #menuLateral [data-menu=viajes], html.app-nativa body:not(.cta-solo) #menuLateral [data-menu=mensajes] { display: none; }   /* ya están en la barra de abajo (26-dic-2026) */
+    html.app-nativa #pasNav { display: flex; }   /* la barra de abajo es SOLO de la app nativa y NUNCA desaparece (ni en Mi cuenta ni en Mis viajes; Alberto, 26-dic); en el navegador el menú va arriba (☰) */
+    html.app-nativa #btnMenuP { display: none; }
+    html.app-nativa #menuLateral [data-menu=viajes], html.app-nativa #menuLateral [data-menu=mensajes] { display: none; }   /* ya están en la barra de abajo (26-dic-2026) */
   }
   #pasNav { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; box-sizing: border-box; gap: 2px; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #D5DEE5; }
   #pasNav button { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #4E5A6C; cursor: pointer; }
@@ -1452,6 +1452,7 @@
   .rb-pop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
     padding: 24px; background: rgba(11,34,54,0.55); }
   .rb-pop[hidden] { display: none; }
+  body:has(#wiz.paso2) .rb-pop:not(.tyc-nuevo) { align-items: flex-start; padding-top: calc(var(--topbar-h, 72px) + 12px); }   /* en «Confirma tu viaje» el aviso sale arriba: no tapa el precio */
   .rb-pop-caja { width: 100%; max-width: 360px; background: #fff; color: #11304A; border-radius: var(--r-card); padding: 22px 20px 16px;
     box-shadow: 0 0 0 1px var(--border); border-top: 6px solid var(--acento, #0EA5B0); max-height: 80vh; overflow-y: auto; }
   .rb-pop-caja.error { border-top-color: #B3392B; }
@@ -1767,6 +1768,9 @@
     .acepta-arriendo { font-size: 15px; margin: 0 0 10px; color: #5B6B7A; }
     #btnPedir { display: flex; align-items: center; gap: 8px; height: 52px; min-height: 52px; padding: 0 16px; border-radius: 8px; font-size: 17px; }
     #btnPedir .pedir-monto { margin-right: auto; font-size: 18px; font-weight: 700; }
+    .pedir-precio { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 2px 8px; font-size: 16px; font-weight: 600; color: #E1EAF1; }
+    .pedir-precio b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+    .pedir-precio[hidden] { display: none; }
     #btnPedir .pedir-monto:empty { display: none; }
     .viaje-monto { flex: none; font-size: 20px; font-weight: 700; color: #11304A; white-space: nowrap; }
     /* En viaje (pasajero): conductor, vehículo y patente en filas; avance en tarjeta; acciones en chips uniformes; «Cancelar viaje» al final */
@@ -2149,6 +2153,20 @@
   html.app-nativa .btn-mas.tiene-ico.btn-mas::before { display: block; }
   html.app-nativa .btn-x.btn-x, html.app-nativa .lugar-accion-btn[data-acc="quitar"].lugar-accion-btn { background: transparent !important; border: 0 !important; box-shadow: none !important; }   /* doble clase: gana a «.btn.btn-chico:not(.btn-centrar)» (borde y fondo !important) */
   html.app-nativa .btn-x:focus-visible, html.app-nativa .lugar-accion-btn[data-acc="quitar"]:focus-visible { outline: 3px solid #11304A; outline-offset: 2px; }
+  /* Barra de abajo siempre visible (26-dic): Mi cuenta / Mis viajes y las ventanas-página terminan sobre ella. */
+  html.app-nativa body.cta-solo #vistaCuenta { padding-bottom: calc(var(--nav-h, 72px) + env(safe-area-inset-bottom, 0px) + 16px); }
+  html.app-nativa .modal-opc.pagina { bottom: var(--nav-h, 72px); }
+  /* Botón de centrar el mapa abajo, sobre la hoja, como en el conductor (26-dic). */
+  html.app-nativa body.pas-pantalla .btn-circ-mapa { top: auto; right: auto; left: 16px; bottom: calc(var(--nav-h, 0px) + var(--hoja-vis, 0px) + 14px); }
+  html.app-nativa body.pas-pantalla.hoja-alto .btn-circ-mapa { display: none; }
+  /* HOJA FLOTANTE (26-dic, Alberto): la ventana flota con margen a los lados y abajo, 4 esquinas redondeadas y un borde calipso suave que la separa del mapa. El borde de ARRIBA no se mueve (la altura baja lo que sube el margen); la barra de abajo queda visible. */
+  html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) {
+    width: calc(100% - 16px); bottom: calc(var(--nav-h, 0px) + 8px); height: calc(var(--hoja-vis, 0px) - 8px) !important;
+    border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5);
+  }
+  html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .hoja-asa { border-radius: 20px 20px 0 0; }
+  html.app-nativa body.escribiendo :is(#pasNav, .cond-nav, .admin-nav) { display: none !important; }   /* con el teclado abierto la barra de abajo no queda encima */
+  /* FIN HOJA FLOTANTE */
   /* FIN APP NATIVA */
   /* ESCUDO ABAJO (26-dic-2026, Alberto): en el viaje el escudo va abajo, sobre la hoja, como los controles del mapa. Nativa y web angosta (<900 px). */
   @media (max-width: 899px) {
@@ -2166,6 +2184,47 @@
   .modal-opc #segBtnEmergencia.btn-medio:active { background: #8F1E18; }
   .modal-opc .btn-peligro, body.cta-solo #vistaCuenta .btn-peligro { background: #fff !important; color: #B3261E !important; border: 2px solid #B3261E !important; box-shadow: none !important; }
   /* FIN COLORES A */
+  /* MI CUENTA SECCIONES (26-dic-2026): menú corto + una pantalla por sección; colores acordados (naranjo: Editar/Guardar y el primer «Subir» pendiente; Cerrar sesión con borde; Eliminar rojo). */
+  body.cta-cuenta #vistaCuenta > :is(#cardSesion, #cardConductorFrecuente, #cardIdentidad, #cardClavePasajero, #cardPrivacidad) { display: none !important; }
+  body.cta-cuenta.cta-sec-datos #vistaCuenta > #cardSesion { display: block !important; }
+  body.cta-cuenta.cta-sec-conductor #vistaCuenta > #cardConductorFrecuente { display: block !important; }
+  body.cta-cuenta.cta-sec-identidad #vistaCuenta > #cardIdentidad { display: block !important; }
+  body.cta-cuenta.cta-sec-clave #vistaCuenta > #cardClavePasajero { display: block !important; }
+  body.cta-cuenta.cta-sec-privacidad #vistaCuenta > #cardPrivacidad { display: block !important; }
+  body.cta-sec #ctaMenu { display: none; }
+  body.cta-sec #cardSaldoFavor, body.cta-sec #cardDeuda { display: none !important; }
+  body.cta-cuenta #vistaCuenta .card.plegable > .card-head { display: none; }
+  body.cta-cuenta .confianza { display: none; }
+  body.cta-solo .btn-circ-mapa { display: none !important; }
+  body.cta-viajes #ctaMenu { display: none !important; }   /* «Mis viajes» no muestra el menú de Mi cuenta (es un div: la regla de arriba solo oculta section) */
+  html body.pas-pantalla.cta-solo .topbar { display: none; }   /* la regla «body.cta-solo .topbar» perdía contra «html body.pas-pantalla .topbar» (display:flex) y la franja tapaba el título y la flecha de Mi cuenta */
+  .cta-perfil { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; }
+  .cta-nom { display: block; font-size: 20px; color: #11304A; }
+  .cta-tel { display: block; font-size: 15px; color: #4E5A6C; }
+  .cta-lista { margin: 8px 0 0; background: #fff; border: 1px solid #D9DFE3; border-radius: 12px; overflow: hidden; }
+  .cta-fila { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 14px; background: #fff; border: 0; border-bottom: 1px solid #E6ECF0; text-align: left; font: inherit; color: #11304A; cursor: pointer; }
+  .cta-fila:last-child { border-bottom: 0; }
+  .cta-fila:focus-visible { outline: 3px solid #11304A; outline-offset: -3px; }
+  .cta-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #E3F6F8; display: flex; align-items: center; justify-content: center; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: #11304A; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .cta-tx { flex: 1; min-width: 0; }
+  .cta-tx b { display: block; font-size: 17px; font-weight: 700; }
+  .cta-tx small { display: block; font-size: 14px; color: #4E5A6C; margin-top: 1px; }
+  .cta-tx small:empty { display: none; }
+  .cta-chip { flex: none; padding: 3px 10px; border-radius: 999px; background: #FBE6D9; color: #8E3305; font-size: 13px; font-weight: 700; }
+  .cta-chip[hidden] { display: none; }
+  .cta-flecha { flex: none; font-size: 26px; color: #4E5A6C; line-height: 1; }
+  #btnCerrarSesionPasajero { width: 100%; margin-top: 18px; background: #fff; color: #11304A; border: 2px solid #11304A; box-shadow: none; }
+  body.cta-solo #vistaCuenta #btnEditarCuenta, body.cta-solo #vistaCuenta #btnGuardarCuenta { background: #C84B0B !important; background-image: none !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+  body.cta-solo #vistaCuenta #btnEditarCuenta:active, body.cta-solo #vistaCuenta #btnGuardarCuenta:active { background: #A93E09 !important; }
+  .cambio-mas { position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #11304A; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }   /* «···» arriba a la derecha del aviso: abre el menú con «Ayuda» (Alberto, 27-dic) */
+  .cambio-mas:focus-visible { outline: 3px solid #11304A; outline-offset: -3px; }
+  .cambio-menu { position: absolute; top: 50px; right: 8px; min-width: 150px; background: #fff; border: 1px solid #D9DFE3; border-radius: 12px; box-shadow: 0 6px 18px rgba(7, 24, 42, .25); z-index: 3; overflow: hidden; }
+  .cambio-menu[hidden] { display: none; }
+  .cambio-menu button { display: block; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: #fff; color: #11304A; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+  .cambio-menu button:active { background: #EEF3F6; }
+  .modal-opc-hoja:has(> .cambio-mas) > h3, .modal-hoja:has(> .cambio-mas) > h2 { padding-right: 56px; }
+  /* FIN MI CUENTA SECCIONES */
   /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
      hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
      cajas en tono azul y botón de centrar de noche blanco. No cambia disposición, textos, orden ni funciones. Las ventanas y pantallas internas siguen claras y legibles.
@@ -2186,7 +2245,7 @@
   html body.pas-pantalla .wiz-chips-fijos .chip-opc { background: rgba(255, 255, 255, .09); border: 1.5px solid rgba(255, 255, 255, .28); color: #5FD3DB; }
   html body.pas-pantalla .wiz-hoja .ruta { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); }
   html body.pas-pantalla .wiz-hoja .ruta-input-wrap input { color: #fff; }
-  html body.pas-pantalla .wiz-hoja .ruta-input-wrap input::placeholder { color: #C5D3DF; }
+  html body.pas-pantalla .wiz-hoja .ruta-input-wrap input::placeholder { color: #E1EAF1; }
   html body.pas-pantalla .wiz-hoja #origen { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .22); }
   html body.pas-pantalla .wiz-hoja .ruta-linea { background: rgba(255, 255, 255, .4); }
   html body.pas-pantalla .wiz-hoja .punto-origen { border-color: #5FD3DB; }
@@ -2220,7 +2279,7 @@
   html body.pas-pantalla .btn.btn-primario:not(:disabled), html body.pas-pantalla button.btn-primario:not(:disabled) { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
   html body.pas-pantalla .btn.btn-primario:not(:disabled):active, html body.pas-pantalla button.btn-primario:not(:disabled):active { background: #C94A06; box-shadow: none; }
   html body.pas-pantalla .btn.btn-primario:disabled, html body.pas-pantalla button.btn-primario:disabled { font-size: 19px; font-weight: 800; }
-  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #C5D3DF; }
+  html body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #E1EAF1; }
   html body.pas-pantalla .wiz-pie .btn-primario { font-size: 19px; font-weight: 800; }
   html body.pas-pantalla #btnVacioPedir { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
   html body.pas-pantalla #btnPedir { font-size: 19px; }
@@ -2253,7 +2312,7 @@
   html body.pas-pantalla #segHoja .pago-conf { background: rgba(255, 255, 255, .09); color: #fff; border-left-color: #5FD3DB; }
   html body.pas-pantalla #segHoja .pago-conf .pago-nota { border-top-color: rgba(255, 255, 255, .22); }
   html body.pas-pantalla #segHoja :is(textarea, input[type=text]) { background: rgba(255, 255, 255, .09); color: #fff; border-color: rgba(255, 255, 255, .28); }
-  html body.pas-pantalla #segHoja .estrella { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #C5D3DF; }
+  html body.pas-pantalla #segHoja .estrella { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #E1EAF1; }
   html body.pas-pantalla #segHoja .estrella.activa { color: #F5A623; }
   html body.pas-pantalla #segHoja .transf-fila { border-bottom-color: rgba(255, 255, 255, .22); }
   html body.pas-pantalla #segHoja .fin-saldo-fila.total { border-top-color: rgba(255, 255, 255, .28); }
@@ -2522,6 +2581,7 @@
           <span class="pago-cambiar">Cambiar ›</span>
         </button>
         <p class="acepta-arriendo" id="aceptaArriendo">Al tocar «Solicitar viaje» aceptas los <button type="button" class="link-inline" id="verTycViaje">términos y condiciones</button>.</p>
+        <div class="pedir-precio" id="pedirPrecioFila" hidden><span>Total</span><b id="pedirPrecio"></b></div>
         <button class="btn btn-primario" id="btnPedir" type="button" disabled>
           <span class="pedir-monto" id="pedirMonto"></span>
           Solicitar viaje
@@ -2770,12 +2830,13 @@
    </div>
 
    <div class="modal-opc" id="modalCambioConductor" hidden role="dialog" aria-labelledby="modalCambioTit">
-     <div class="modal-opc-hoja">
-       <h3 id="modalCambioTit">Tu conductor propone un cambio</h3>
+     <div class="modal-opc-hoja" style="position:relative;">
+       <button type="button" class="cambio-mas" id="btnCambioMas" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button>
+       <div class="cambio-menu" id="menuCambio" role="menu" hidden><button type="button" role="menuitem" id="btnCambioAyuda">Ayuda</button></div>
+       <h3 id="modalCambioTit">Cambio hecho por tu conductor</h3>
        <div id="cambioConductorRuta"></div>
        <div class="cambio-precio"><span class="cp-rot">Precio del viaje</span><p class="cp-nuevo" id="cambioConductorNuevo"></p></div>
-       <button type="button" class="btn btn-primario" id="btnAceptarCambio" style="margin-bottom:8px;">Aceptar el cambio</button>
-       <button type="button" class="btn btn-secundario" id="btnRechazarCambio">Mantener el viaje</button>
+       <button type="button" class="btn btn-primario" id="btnAceptarCambio">Entendido</button>
      </div>
    </div>
 
@@ -3059,6 +3120,13 @@
     </section>
     <!-- Cuenta del pasajero: se pide UNA sola vez. Después queda la
          sesión guardada y solo se muestra la línea compacta de "sos vos". -->
+    <!-- Mi cuenta por secciones (26-dic-2026): menú corto; cada fila abre su pantalla. Sin «Mis viajes»: está en la barra de abajo. -->
+    <div id="ctaMenu" hidden>
+      <section class="card cta-perfil"><span class="fp-circulo" id="ctaFoto"></span><div><b class="cta-nom" id="ctaNombre"></b><span class="cta-tel" id="ctaTelefono"></span></div></section>
+      <nav class="cta-lista" aria-label="Secciones de Mi cuenta"><button type="button" class="cta-fila" data-cta-sec="datos"><span class="cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="cta-tx"><b>Mis datos</b></span><span class="cta-flecha" aria-hidden="true">›</span></button><button type="button" class="cta-fila" data-cta-sec="conductor"><span class="cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 018.4 9h7.2a2 2 0 011.9 1.5L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5"/></svg></span><span class="cta-tx"><b>Mi conductor frecuente</b><small id="ctaSubConductor"></small></span><span class="cta-flecha" aria-hidden="true">›</span></button><button type="button" class="cta-fila" data-cta-sec="identidad"><span class="cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4M14 13h4"/></svg></span><span class="cta-tx"><b>Mi identidad</b></span><span class="cta-chip" id="ctaChipIdent" hidden></span><span class="cta-flecha" aria-hidden="true">›</span></button><button type="button" class="cta-fila" data-cta-sec="clave"><span class="cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><span class="cta-tx"><b>Cambiar clave</b></span><span class="cta-flecha" aria-hidden="true">›</span></button><button type="button" class="cta-fila" data-cta-sec="privacidad"><span class="cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cta-tx"><b>Privacidad y datos</b></span><span class="cta-flecha" aria-hidden="true">›</span></button></nav>
+      <button class="btn btn-medio" id="btnCerrarSesionPasajero" type="button">Cerrar sesión</button>
+      <p class="by-pie">by BTo Innova soluciones</p>
+    </div>
     <section class="card" id="cardCuenta" data-enter="btnCrearCuenta">
       <div class="card-head">
         <svg class="ico ico-sm" aria-hidden="true"><use href="#i-persona"/></svg>
@@ -3211,8 +3279,6 @@
       <button class="btn btn-medio" id="verPoliticaCuenta" type="button" style="margin-bottom:10px;">Política de privacidad</button>
       <button class="btn btn-medio" id="btnExportarDatos" type="button" style="margin-bottom:10px;">Descargar mis datos</button>
       <button class="btn btn-medio" id="btnPedirBloqueo" type="button" style="margin-bottom:10px;">Pedir bloqueo de mis datos</button>
-      <button class="btn btn-medio" id="btnCerrarSesionPasajero" type="button" style="margin-bottom:10px;">Cerrar sesión</button>
-      <p class="by-pie">by BTo Innova soluciones</p>
       <button class="btn btn-peligro" id="btnBorrarCuenta" type="button">Eliminar mi cuenta</button>
       <p class="nota" id="privacidadMsg" style="margin:10px 2px 0;"></p>
     </section>
@@ -4039,6 +4105,7 @@
       nom.textContent = r.nombre || "Aún no tienes uno";
       nota.textContent = r.nombre ? "Tus próximos viajes se le ofrecen primero a " + r.nombre + "." : "Escanea el QR de un conductor para elegirlo.";
       btn.textContent = r.nombre ? "Cambiar conductor" : "Escanear QR del conductor"; btn.classList.toggle("btn-principal", !r.nombre);
+      var sc = document.getElementById("ctaSubConductor"); if (sc) sc.textContent = r.nombre ? String(r.nombre).trim().split(/\s+/)[0] : "";
     }).catch(function () { nom.textContent = ""; nota.textContent = ""; });
   }
   // Id del conductor dentro de lo que lee el QR: el link con ?c=<id> o el «rumbo-c:<id>» de la app. null si no es de Rumbo.
@@ -4196,6 +4263,7 @@
     return {
       alerta: function (t, tipo) {
         t = String(t == null ? "" : t); if (!t.trim()) return;
+        t = textoAmable(t);   // un texto técnico nunca llega a la pantalla (también el de las notas en línea que salen como pop-up)
         if (!tipo) tipo = /^(error|no se pudo|no se |no pudimos)/i.test(t) ? "error" : "info";
         poner({ tipoDlg: "alerta", texto: t, tipo: tipo });
       },
@@ -4209,15 +4277,29 @@
       }
     };
   })();
+  // Errores en lenguaje normal (26-dic): un texto técnico (Sheets, columnas, excepciones, HTTP…) nunca llega a la pantalla.
+  var TEXTO_FALLA_GENERICA = "No pudimos completar esto. Intenta de nuevo en un momento.";
+  function esTextoTecnico(m) {
+    return /\bSheets?\b|\bhoja\s+(?:de\s+cálculo|[A-Z]\w+)|columna|\bcolumn\b|\brange\b|\brango\s+no|undefined|\bnull\b|\bNaN\b|TypeError|ReferenceError|SyntaxError|RangeError|Exception|Apps Script|script\.google|Cannot read|not a function|\bJSON\b|HTTP\s?\d{3}|\bstack\b|setValues|getRange|Service invoked|quota|exceeded|ECONN|\.gs\b|línea \d+|\bline \d+|unexpected token|\bnot found\b/i.test(m);
+  }
+  function textoAmable(m) {
+    m = String(m == null ? "" : m).trim();
+    return !m || esTextoTecnico(m) ? TEXTO_FALLA_GENERICA : m;
+  }
   function rbAlerta(texto, tipo) { rbPop.alerta(texto, tipo); }
   // Un solo texto para fallas de red (antes se mostraba el error técnico del navegador, p. ej. "Failed to fetch").
   var TEXTO_SIN_CONEXION = "Sin conexión. Revisa tu internet y reintenta.";
   // Un fallo de red del navegador ("Failed to fetch") no se le muestra tal cual a nadie: se traduce al aviso de siempre.
   function textoErrorRed(err) {
     var m = String((err && err.message) || "");
-    return !m || /Failed to fetch|NetworkError|Load failed|Network request failed|timeout|abort/i.test(m) ? TEXTO_SIN_CONEXION : m;
+    return !m || /Failed to fetch|NetworkError|Load failed|Network request failed|timeout|abort/i.test(m) ? TEXTO_SIN_CONEXION : textoAmable(m);
   }
   function rbConfirmar(texto, opciones) { return rbPop.confirmar(texto, opciones); }
+  // «Quitar» (X): una pregunta corta antes de borrar (26-dic). Sin dato que perder (hayDato === false) quita sin preguntar.
+  function confirmarQuitar(texto, accion, hayDato) {
+    if (hayDato === false) { accion(); return; }
+    rbConfirmar(texto, { si: "Quitar", no: "Cancelar" }).then(function (si) { if (si) accion(); });
+  }
   function rbPedir(texto, opciones) { return rbPop.pedir(texto, opciones); }
   (function () {
     if (typeof MutationObserver === "undefined") return;
@@ -4249,7 +4331,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 116;
+  var APP_VERSION = 117;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -4333,6 +4415,12 @@
       document.getElementById(id).style.display = hayCuenta ? "block" : "none";
     });
     [].forEach.call(document.querySelectorAll(".ajustes-grupo.solo-sesion"), function (el) { el.style.display = hayCuenta ? "block" : "none"; });
+    document.getElementById("ctaMenu").hidden = !hayCuenta;
+    if (hayCuenta) {
+      var nomC = String(sesion.pasajero.nombre || "").trim();
+      document.getElementById("ctaNombre").textContent = nomC.split(/\s+/)[0] || "Pasajero";
+      document.getElementById("ctaTelefono").textContent = sesion.pasajero.telefono || "";
+    }
     if (hayCuenta) { cargarMisViajes(); cargarIdentidad(); if (typeof refrescarTarjeta === "function") refrescarTarjeta(); iniciarPush(); restaurarViajeActivo(); cargarConductorFrecuente(); }
     var brandSub = document.getElementById("brandSubPasajero");
     // Junto al logo: la plataforma y el saludo (cabe en una línea, también con el encabezado compacto).
@@ -4825,7 +4913,7 @@
   function pintarFotoPerfil(res) {
     var circ = document.getElementById("fotoPerfilCirculo");
     circ.textContent = "";
-    if (res.data_url) { var img = document.createElement("img"); img.alt = "Tu foto de perfil"; img.src = res.data_url; circ.appendChild(img); }
+    if (res.data_url) { var img = document.createElement("img"); img.alt = "Tu foto de perfil"; img.src = res.data_url; circ.appendChild(img); var fc2 = document.getElementById("ctaFoto"); if (fc2) { fc2.textContent = ""; var img2 = document.createElement("img"); img2.alt = ""; img2.src = res.data_url; fc2.appendChild(img2); } }
     document.getElementById("fotoPerfilEstado").className = "reg-est " + (res.cambio_pendiente || res.estado === "EN_REVISION" ? "rev" : res.estado === "VALIDADO" ? "ok" : "");
     document.getElementById("fotoPerfilEstado").textContent = res.cambio_pendiente ? "Cambio en revisión" : (ESTADO_FOTO_PERFIL[res.estado] || ESTADO_FOTO_PERFIL.SIN);
     document.getElementById("btnCambioFoto").hidden = res.estado !== "VALIDADO" || !!res.cambio_pendiente;
@@ -5203,7 +5291,7 @@
     return apiPost({ accion: "mis_documentos_pasajero", pasajero_token: tokenPasajero() }).then(function (res) {
       if (!res || !res.ok) { document.getElementById("identResumen").textContent = "No pudimos cargar tus documentos. Intenta de nuevo en un momento."; return; }
       docsDatos = res; pintarIdentidad();
-      identidadEstado = res.identidad || identidadDeDocs(res.documentos || []); identidadExigida = res.identidad_exigida === true; actualizarBotonPedir(); pintarEstadoCuentaHero();
+      identidadEstado = res.identidad || identidadDeDocs(res.documentos || []); identidadExigida = res.identidad_exigida === true; actualizarBotonPedir(); pintarEstadoCuentaHero(); pintarChipIdentidad();
       if (pantallaDoc) pintarPantallaDoc();
     }).catch(function () { document.getElementById("identResumen").textContent = "Sin conexión. Revisa tu internet para ver tus documentos."; });
   }
@@ -5271,6 +5359,13 @@
     el.innerHTML = "<i></i>" + t;
     el.classList.toggle("alerta", identidadEstado === "FALTA" || identidadEstado === "RECHAZADO");
   }
+  // Mi cuenta (menú por secciones): «Pendiente» / «En revisión» junto a «Mi identidad»; nada si ya está verificada.
+  function pintarChipIdentidad() {
+    var chip = document.getElementById("ctaChipIdent"); if (!chip) return;
+    var pend = identidadEstado === "FALTA" || identidadEstado === "RECHAZADO";
+    chip.hidden = !(pend || identidadEstado === "EN_REVISION");
+    chip.textContent = pend ? "Pendiente" : "En revisión";
+  }
   function bloqueoIdentidad() {
     if (!identidadExigida || !identidadEstado || identidadEstado === "VALIDADO") return false;
     var pt = document.getElementById("pedirTexto");
@@ -5287,11 +5382,17 @@
     });
   }
   setTimeout(revisarIdentidadAlAbrir, 3000);
+  // Colores acordados (26-dic): el primer documento que pide acción es naranjo; los demás con borde; los ya verificados, secundarios.
+  function claseBotonDocumento(estado, hayPrimario) {
+    if (estado === "VALIDADO" || estado === "POR_VENCER") return "btn btn-secundario";
+    return hayPrimario ? "btn btn-medio" : "btn btn-primario";
+  }
   function pintarIdentidad() {
     var grupos = docsGrupos((docsDatos && docsDatos.documentos) || []), lista = document.getElementById("identLista");
     var listos = grupos.filter(function (g) { return g.estado === "VALIDADO" || g.estado === "POR_VENCER"; }).length;
     document.getElementById("identResumen").textContent = listos === grupos.length ? "Tu identidad está verificada." : "Verificados: " + listos + " de " + grupos.length + ".";
     lista.textContent = "";
+    var hayPrimarioDoc = false;
     grupos.forEach(function (g) {
       var fila = document.createElement("div"); fila.className = "ident-fila";
       var cab = document.createElement("div"); cab.className = "ident-cab";
@@ -5303,7 +5404,7 @@
       });
       if (g.estado === "EN_REVISION") { var n = document.createElement("p"); n.className = "nota"; n.style.margin = "6px 0 0"; n.textContent = "Rumbo lo está revisando."; fila.appendChild(n); }
       var texto = (g.estado === "FALTA" && !g.caras[0].doc.pdf) ? "Tomar foto" : textoBotonDoc(g.estado);
-      if (texto) { var b = document.createElement("button"); b.type = "button"; b.className = "btn " + (g.estado === "VALIDADO" || g.estado === "POR_VENCER" ? "btn-secundario" : "btn-medio"); b.dataset.docAbrir = g.def.id; b.textContent = texto; fila.appendChild(b); }
+      if (texto) { var b = document.createElement("button"); b.type = "button"; b.className = claseBotonDocumento(g.estado, hayPrimarioDoc); if (b.className.indexOf("btn-primario") > 0) hayPrimarioDoc = true; b.dataset.docAbrir = g.def.id; b.textContent = texto; fila.appendChild(b); }
       lista.appendChild(fila);
     });
   }
@@ -6267,6 +6368,8 @@
 
     document.getElementById("outTipoTarifa").textContent = (d.fueraDeSantiago ? "Fuera de Santiago" : "En ciudad") + " · " + (d.nivel === "FUERTE" ? "Punta fuerte" : d.punta ? "Punta" : "Valle");
     pintarPrecioHeroe(document.getElementById("total"), total);
+    document.getElementById("pedirPrecio").textContent = "$" + Math.round(total).toLocaleString("es-CL") + " pesos";   // el precio, grande y pegado al botón (no dentro de él)
+    document.getElementById("pedirPrecioFila").hidden = false;
 
     // Un solo ítem por dato: distancia y tiempo muestran el valor POR
     // TRAMO (ida y vuelta son simétricas, mismo km/min en cada sentido),
@@ -6439,9 +6542,11 @@
       quitar.innerHTML = '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-cerrar"/></svg>';
       quitar.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        borrarDireccionReciente(d.direccion);
-        pintarChipsDirecciones();
-        document.getElementById("chipsDirecciones").style.display = "flex"; // sigue abierto tras borrar
+        confirmarQuitar("¿Quitar esta dirección de recientes?", function () {
+          borrarDireccionReciente(d.direccion);
+          pintarChipsDirecciones();
+          document.getElementById("chipsDirecciones").style.display = "flex"; // sigue abierto tras borrar
+        });
       });
       envoltorio.appendChild(chip);
       envoltorio.appendChild(quitar);
@@ -6524,7 +6629,7 @@
       info.appendChild(n); info.appendChild(d);
       info.addEventListener("click", function () { aplicarLugar(o); cerrarModalOpc("modalLugares"); });
       var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar " + o.nombre);
-      q.addEventListener("click", function () { var x = leerLugares(); x.otros = (x.otros || []).filter(function (_, k) { return k !== i; }); guardarLugares(x); renderLugares(); });
+      q.addEventListener("click", function () { confirmarQuitar("¿Quitar «" + o.nombre + "»?", function () { var x = leerLugares(); x.otros = (x.otros || []).filter(function (_, k) { return k !== i; }); guardarLugares(x); renderLugares(); }); });
       f.appendChild(info); f.appendChild(q); cn.appendChild(f);
     });
     [["casa", "lugarCasaDir"], ["trabajo", "lugarTrabajoDir"]].forEach(function (c) {
@@ -6557,7 +6662,7 @@
       info.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); aplicarLugar(d); cerrarModalOpc("modalLugares"); } });
       var quitar = document.createElement("button"); quitar.type = "button"; quitar.className = "btn btn-chico btn-x"; quitar.textContent = "×";
       quitar.setAttribute("aria-label", "Quitar esta dirección");
-      quitar.addEventListener("click", function () { borrarDireccionReciente(d.direccion); pintarChipsDirecciones(); renderLugares(); });
+      quitar.addEventListener("click", function () { confirmarQuitar("¿Quitar esta dirección?", function () { borrarDireccionReciente(d.direccion); pintarChipsDirecciones(); renderLugares(); }); });
       fila.appendChild(quitar);
       cont.appendChild(fila);
     });
@@ -6574,7 +6679,7 @@
   [].forEach.call(document.querySelectorAll(".lugar-accion-btn"), function (b) {
     b.addEventListener("click", function () {
       var cual = b.getAttribute("data-cual"), v = cual === "otro" ? null : leerLugares()[cual];
-      if (v && v.direccion) { var x = leerLugares(); delete x[cual]; guardarLugares(x); renderLugares(); pintarChipsLugares(); }
+      if (v && v.direccion) { confirmarQuitar("¿Quitar «" + (cual === "casa" ? "Casa" : "Trabajo") + "»?", function () { var x = leerLugares(); delete x[cual]; guardarLugares(x); renderLugares(); pintarChipsLugares(); }); }
       else abrirEditorLugar(cual);
     });
   });
@@ -6890,11 +6995,13 @@
     fila.querySelector(".mg-arriba").addEventListener("click", function () { var i = slotsRuta().indexOf(inpFila); if (i > 0) { moverSlot(i, i - 1); renumerarParadas(); } });
     fila.querySelector(".mg-abajo").addEventListener("click", function () { var i = slotsRuta().indexOf(inpFila); if (i >= 0 && i < slotsRuta().length - 1) { moverSlot(i, i + 1); renumerarParadas(); } });
     fila.querySelector(".btn-quitar-parada").addEventListener("click", function () {
-      fila.remove();
-      quitarMarcadorCotizar(id);
-      renumerarParadas();
-      actualizarBotonAgregarParada();
-      reencuadrarMapaCotizar();
+      confirmarQuitar("¿Quitar esta parada?", function () {
+        fila.remove();
+        quitarMarcadorCotizar(id);
+        renumerarParadas();
+        actualizarBotonAgregarParada();
+        reencuadrarMapaCotizar();
+      }, !!fila.querySelector("input").value.trim());
     });
     if (googleMapsListo) configurarAutocompleteInput(fila.querySelector("input"), id);
     renumerarParadas();
@@ -7004,6 +7111,9 @@
     if (pd) pintarMarcadorCotizar("origen", pd); else quitarMarcadorCotizar("origen");
     if (po) pintarMarcadorCotizar("destino", po); else quitarMarcadorCotizar("destino");
     o.dispatchEvent(new Event("input")); d.dispatchEvent(new Event("input"));
+    // El «input» de arriba borra data-ll (lo hace el escuchador de cada campo): se vuelve a poner para que la cotización siga usando las COORDENADAS y no solo el texto.
+    function ponerLl(el, x) { if (x.ll) { el.dataset.ll = x.ll; el.dataset.llTxt = x.v; } }
+    ponerLl(o, b); ponerLl(d, a);
     if (lineaCotizar) { lineaCotizar.setMap(null); lineaCotizar = null; }
     puntosRutaCotizar = null; rutaActual = null;
     document.getElementById("tarjetaPrecio").style.display = "none";
@@ -7152,7 +7262,7 @@
       }
     }).catch(function (err) {
       cotizacionVenceEn = 0;
-      textoEl.textContent = /Sin conexión/.test(textoErrorRed(err)) ? textoErrorRed(err) : "Revisa las direcciones y calcula de nuevo (" + err.message + ").";
+      textoEl.textContent = /Sin conexión/.test(textoErrorRed(err)) ? textoErrorRed(err) : "Revisa las direcciones y calcula de nuevo.";
       textoEl.className = "nota error";
       // No dejar a la vista un precio de un cálculo anterior que ya no aplica.
       document.getElementById("tarjetaPrecio").style.display = "none";
@@ -7321,7 +7431,7 @@
       refrescarListaViajes();
     }).catch(function (err) {
       var net = /Sin conexión/.test(textoErrorRed(err));
-      pedirTexto.textContent = net ? textoErrorRed(err) : err.message;   // si el servidor rechaza, se dice tal cual qué pasó
+      pedirTexto.textContent = textoErrorRed(err);   // si el servidor rechaza con un mensaje claro se dice tal cual; un texto técnico se cambia por una frase normal
       pedirTexto.className = "nota error";
       if (!net && /viaje en curso/i.test(err.message)) ofrecerParaOtro(pedirTexto);
       btn.disabled = false;
@@ -7610,20 +7720,16 @@
     }
     if (c && c.estado === "PENDIENTE" && c.por === "PASAJERO") {
       cambioAvisoTexto = "Esperando que tu conductor acepte el cambio · nuevo valor " + fmt(c.total); cambioAvisoClase = "espera";
-    } else if (c && c.estado === "PENDIENTE" && c.por === "CONDUCTOR") {
-      document.getElementById("cambioConductorRuta").innerHTML = htmlRutaCambio(filasRutaCambio(c, viajeActualInfo, direccionCorta));
-      document.getElementById("cambioConductorNuevo").textContent = fmt(c.total);
-      if (document.getElementById("modalCambioConductor").hidden) { try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {} }
-      abrirModalOpc("modalCambioConductor");
-      cambioAvisoTexto = "Tu conductor propone un cambio: respóndele"; cambioAvisoClase = "espera";
+    } else if (c && c.por === "CONDUCTOR" && (c.estado === "APLICADO" || c.estado === "PENDIENTE") && leerCambioVisto() !== c.en) {
+      mostrarCambioDeConductor(c);   // un cambio del conductor se avisa apenas se aplica, con ruta nueva marcada y precio
+      cambioAvisoTexto = ""; cambioAvisoClase = "";
     } else {
       document.getElementById("modalCambioConductor").hidden = true;
       // Un aviso de "esperando" no sobrevive a la respuesta (aceptado, rechazado, anulado o vencido).
       if (cambioAvisoClase === "espera") { cambioAvisoTexto = ""; cambioAvisoClase = ""; }
       if (c && c.en && leerCambioVisto() !== c.en) {
         var msg = "";
-        if (c.estado === "APLICADO" && c.por === "CONDUCTOR") msg = "Tu conductor cambió el viaje. Destino: " + direccionCorta(c.destino) +" · Precio del viaje " + fmt(c.total);
-        else if (c.estado === "ACEPTADO" && c.por === "PASAJERO") msg = "Tu conductor aceptó el cambio. Nuevo valor " + fmt(c.total);
+        if (c.estado === "ACEPTADO" && c.por === "PASAJERO") msg = "Tu conductor aceptó el cambio. Nuevo valor " + fmt(c.total);
         else if (c.estado === "RECHAZADO" && c.por === "PASAJERO") msg = "Tu viaje sigue como estaba.";
         else if (c.estado === "ACEPTADO" && c.por === "CONDUCTOR") msg = "Aceptaste el cambio. Nuevo valor " + fmt(c.total);
         if (msg) { cambioAvisoTexto = msg; cambioAvisoClase = "ok"; try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {} }
@@ -7654,7 +7760,7 @@
     var id = "edp" + Date.now() + Math.floor(Math.random() * 1000);
     var inp = document.createElement("input"); inp.type = "text"; inp.id = id; inp.value = valor || ""; inp.placeholder = "Parada intermedia"; inp.setAttribute("autocomplete", "off");
     var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar parada"); q.style.flex = "none";
-    q.addEventListener("click", function () { fila.remove(); edInvalidarPrecio(); });
+    q.addEventListener("click", function () { confirmarQuitar("¿Quitar esta parada?", function () { fila.remove(); edInvalidarPrecio(); }, !!inp.value.trim()); });
     fila.appendChild(inp); fila.appendChild(q); cont.appendChild(fila);
     inp.addEventListener("input", edInvalidarPrecio);
     if (googleMapsListo) configurarAutocompleteInput(inp, null);
@@ -7971,11 +8077,12 @@
       return rbConfirmar(textoPopupPrecio(r, antes, textoCambioViaje(viajeActualInfo || {}, d)), { si: "Confirmar cambio", no: "Volver", lineas: lineasPopupPrecio(r, antes, textoCambioViaje(viajeActualInfo || {}, d)) }).then(function (si) {
         if (!si) { btn.disabled = false; edPintarPrecio(edTotalVigente); return; }   // «Volver»: el viaje queda intacto
         msg.textContent = "Enviando…";
-        return edEnviarAccion({}).then(function (r2) {
+        return edEnviarAccion({ total_visto: Number(r.total_nuevo) }).then(function (r2) {
+          if (r2.precio_cambio) { btn.disabled = false; msg.textContent = ""; rbAlerta(r2.error || "El precio cambió. Revísalo y confirma de nuevo."); btn.click(); return; }   // pasaron >5 min o algo cambió: se muestra el monto nuevo y se confirma otra vez
           if (!r2.ok) { btn.disabled = false; msg.textContent = r2.error || "Intenta enviar el cambio de nuevo."; msg.className = "nota error"; return; }
           cerrarModalOpc("modalEditarViaje");
-          cambioAvisoTexto = r2.aplicado ? "Cambio guardado · nuevo valor " + fmt(r2.total) : "Esperando que tu conductor acepte el cambio · nuevo valor " + fmt(r2.total);
-          cambioAvisoClase = r2.aplicado ? "ok" : "espera";
+          cambioAvisoTexto = "Cambio guardado · nuevo valor " + fmt(r2.total);   // sin autorización del otro: siempre queda aplicado
+          cambioAvisoClase = "ok";
           var b = document.getElementById("cambioBanner"); b.textContent = cambioAvisoTexto; b.className = "cambio-banner " + cambioAvisoClase; b.style.display = "block";
           if (!r2.aplicado) document.getElementById("btnEditarViaje").style.display = "none";
           sincronizarViaje();
@@ -7983,19 +8090,31 @@
       });
     }).catch(function (err) { btn.disabled = false; msg.textContent = TEXTO_SIN_CONEXION; msg.className = "nota error"; });
   });
-  function responderCambioConductor(acepta) {
-    var sesion = obtenerSesionPasajero();
-    if (!sesion || !sesion.token || !pedidoActualId) return;
-    document.getElementById("btnAceptarCambio").disabled = true; document.getElementById("btnRechazarCambio").disabled = true;
-    apiPost({ accion: "responder_cambio_pasajero", pasajero_token: sesion.token, pedido_id: pedidoActualId, acepta: acepta }).then(function (r) {
-      document.getElementById("btnAceptarCambio").disabled = false; document.getElementById("btnRechazarCambio").disabled = false;
-      if (!r.ok) { rbAlerta(r.error || "Intenta responder de nuevo."); return; }
-      document.getElementById("modalCambioConductor").hidden = true;
-      sincronizarViaje();
-    }).catch(function (err) { document.getElementById("btnAceptarCambio").disabled = false; document.getElementById("btnRechazarCambio").disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
+  // Sin autorización del otro (26-dic): el cambio del conductor ya está aplicado; aquí solo se entera («Entendido») o va a la Ayuda que ya existe.
+  function mostrarCambioDeConductor(c) {
+    var antes = c.destino_anterior ? { origen: c.origen_anterior, destino: c.destino_anterior, paradas: c.paradas_anterior } : null;   // con la ruta anterior se marca lo nuevo
+    document.getElementById("cambioConductorRuta").innerHTML = htmlRutaCambio(filasRutaCambio(c, antes, direccionCorta));
+    document.getElementById("cambioConductorNuevo").textContent = fmt(c.total);
+    var yaAbierto = !document.getElementById("modalCambioConductor").hidden;
+    if (!yaAbierto) document.getElementById("menuCambio").hidden = true;   // el sondeo repinta el aviso: no cierra el menú «···» que el pasajero abrió
+    if (document.getElementById("modalCambioConductor").hidden) { try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {} }
+    abrirModalOpc("modalCambioConductor");
   }
-  document.getElementById("btnAceptarCambio").addEventListener("click", function () { responderCambioConductor(true); });
-  document.getElementById("btnRechazarCambio").addEventListener("click", function () { responderCambioConductor(false); });
+  // Menú «···» del aviso (arriba a la derecha): se abre y se cierra; no escribe «Ayuda» en el aviso, la ofrece al abrirlo.
+  function alternarMenuCambio(idMenu, idBoton) {
+    var m = document.getElementById(idMenu), abrir = m.hidden;
+    m.hidden = !abrir;
+    document.getElementById(idBoton).setAttribute("aria-expanded", abrir ? "true" : "false");
+  }
+  function cerrarCambioConductor(ayuda) {
+    document.getElementById("menuCambio").hidden = true;
+    document.getElementById("modalCambioConductor").hidden = true;
+    if (cambioActual && cambioActual.en) marcarCambioVisto(cambioActual.en);
+    if (ayuda === true) { abrirModalOpc("modalReclamos"); cargarMisReclamosP(); }
+  }
+  document.getElementById("btnAceptarCambio").addEventListener("click", function () { cerrarCambioConductor(false); });
+  document.getElementById("btnCambioMas").addEventListener("click", function () { alternarMenuCambio("menuCambio", "btnCambioMas"); });
+  document.getElementById("btnCambioAyuda").addEventListener("click", function () { cerrarCambioConductor(true); });
 
   // Espera del conductor en la recogida (decisión de Alberto, 11-oct): 3 min sin costo y despues se cobra por minuto.
   var llegadaRecogidaMs = 0, esperaGratisMin = 3, cobrandoEsperaAntes = false;
@@ -9042,22 +9161,22 @@
     { featureType: "water", elementType: "geometry", stylers: [{ color: "#0B1824" }] },
     { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
   ]);
-  /* Rediseño etapa 3 (Nivel A de diseno/apps/APPS-DIRECCION.md §3): mapa oscuro de la marca (calles #14405E sobre #071C2F, parques apagados),
+  /* Rediseño etapa 3 (Nivel A de diseno/apps/APPS-DIRECCION.md §3): mapa oscuro de la marca: GRIS «A» desde el 26-dic (calles #3A3E43/#4A4F55/#5B6168 sobre #232629/#1B1D20; antes azul #14405E sobre #071C2F),
      siempre, de día y de noche. Con MAPA_SIEMPRE_OSCURO = false vuelve el mapa claro de día / oscuro de noche por la altura del sol. */
   var ESTILO_MAPA_MARCA = ESTILO_MAPA.concat([
-    { elementType: "geometry", stylers: [{ color: "#071C2F" }] },
-    { elementType: "labels.text.fill", stylers: [{ color: "#B7C6D2" }] },
-    { elementType: "labels.text.stroke", stylers: [{ color: "#071C2F" }] },
-    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#16405F" }] },
-    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#0B2238" }] },
-    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#0C3C43" }] },
+    { elementType: "geometry", stylers: [{ color: "#232629" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] },
+    { elementType: "labels.text.stroke", stylers: [{ color: "#1B1D20" }] },
+    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#3A3E43" }] },
+    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#1B1D20" }] },
+    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#26332D" }] },
     { featureType: "poi.park", elementType: "labels", stylers: [{ visibility: "off" }] },
-    { featureType: "road", elementType: "geometry", stylers: [{ color: "#14405E" }] },
-    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#B7C6D2" }] },
-    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#1B5278" }] },
-    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#23688F" }] },
-    { featureType: "water", elementType: "geometry", stylers: [{ color: "#05121F" }] },
-    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
+    { featureType: "road", elementType: "geometry", stylers: [{ color: "#3A3E43" }] },
+    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] },
+    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#4A4F55" }] },
+    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#5B6168" }] },
+    { featureType: "water", elementType: "geometry", stylers: [{ color: "#121417" }] },
+    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] }
   ]);
   /* Mapa de DÍA (Alberto, 12-dic-2026: «que día sea celeste. Clarito, no blanco»): celeste claro, calles casi blancas, agua
      celeste más fuerte; de noche sigue el azul de la marca (ESTILO_MAPA_MARCA). Con Map ID el mismo celeste es el estilo
@@ -9880,13 +9999,47 @@ function svgAuto(rumbo, color, tipo) {
 
   /* Mi cuenta: tarjetas plegables (todas cerradas al entrar, o solo la pedida abierta). */
   // Mi cuenta / Mis viajes como pantallas propias: solo sus bloques, ya abiertos y sin desplegables.
+  // Sección actual de la barra de abajo: se ilumina SOLO esa (Inicio · Mis viajes · Mensajes · Menú). Mi cuenta se abre desde Menú.
+  function refrescarNavP() {
+    var b = document.body, mm = document.getElementById("menuLateral"), mj = document.getElementById("modalMensajes");
+    var sec = mm && mm.classList.contains("abierto") ? "menu" : mj && !mj.hidden ? "mensajes" : b.classList.contains("cta-viajes") ? "viajes" : b.classList.contains("cta-cuenta") ? "menu" : "inicio";
+    [].forEach.call(document.querySelectorAll("#pasNav [data-pn]"), function (x) {
+      var on = x.getAttribute("data-pn") === sec;
+      x.classList.toggle("on", on);
+      if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");
+    });
+  }
+  // Mi cuenta por secciones: cada fila del menú abre su pantalla (una sola a la vez); «Volver» sube al menú y de ahí cierra Mi cuenta.
+  var CUENTA_SECCIONES = { datos: "Mis datos", conductor: "Mi conductor frecuente", identidad: "Mi identidad", clave: "Cambiar clave", privacidad: "Privacidad y datos" };
+  function abrirSeccionCuenta(sec) {
+    if (!CUENTA_SECCIONES[sec]) return;
+    var b = document.body;
+    Object.keys(CUENTA_SECCIONES).forEach(function (s) { b.classList.toggle("cta-sec-" + s, s === sec); });
+    b.classList.add("cta-sec");
+    document.querySelector("#vistaCuenta .cuenta-cab h2").textContent = CUENTA_SECCIONES[sec];
+    window.scrollTo(0, 0);
+    refrescarNavP();
+  }
+  function volverCuenta() {
+    var b = document.body;
+    if (b.classList.contains("cta-sec")) {
+      Object.keys(CUENTA_SECCIONES).forEach(function (s) { b.classList.remove("cta-sec-" + s); });
+      b.classList.remove("cta-sec");
+      document.querySelector("#vistaCuenta .cuenta-cab h2").textContent = "Mi cuenta";
+      window.scrollTo(0, 0);
+      return;
+    }
+    cerrarPantallaCuenta();
+  }
   function abrirPantallaCuenta(cual) {
     document.body.classList.add("cta-solo");
     document.body.classList.toggle("cta-viajes", cual === "viajes");
     document.body.classList.toggle("cta-cuenta", cual === "cuenta");
+    document.body.classList.remove("cta-sec", "cta-sec-datos", "cta-sec-conductor", "cta-sec-identidad", "cta-sec-clave", "cta-sec-privacidad");
     [].forEach.call(document.querySelectorAll("#vistaCuenta .card.plegable"), function (c) { c.classList.add("abierta"); });
     document.querySelector("#vistaCuenta .cuenta-cab h2").textContent = cual === "viajes" ? "Mis viajes" : "Mi cuenta";
     window.scrollTo(0, 0);
+    refrescarNavP();
   }
   /* Tarjeta guardada (Mercado Pago, campos seguros): el número, el vencimiento y el CVV los escribe el pasajero en campos de Mercado Pago (iframes);
      Rumbo solo recibe un token de un uso. Se activa cuando el servidor tiene tarjetas habilitadas (mi_cuenta_pasajero → tarjetas.activas). */
@@ -10137,12 +10290,35 @@ function svgAuto(rumbo, color, tipo) {
     mm.setAttribute("aria-hidden", si ? "false" : "true");
     f.hidden = !si;
     document.getElementById("btnMenuP").setAttribute("aria-expanded", si ? "true" : "false");
+    refrescarNavP();
   }
   document.getElementById("btnMenuP").addEventListener("click", function () { abrirMenuP(true); });
   // Barra de abajo: solo acciona lo que ya existe (menú lateral, Mis viajes, Mensajes, inicio).
+  // Con el teclado abierto la barra de abajo no debe quedar encima: se oculta SOLO con un campo de texto y el teclado realmente abierto (alto de la ventana
+  // bastante menor que el normal); al cerrar el teclado (p. ej. «atrás», aunque el campo siga con el foco) vuelve sola. Un <select> no abre teclado: no la oculta.
+  function escribiendoConTeclado(activo, altoBase, alto) {
+    var texto = !!activo && (activo.tagName === "TEXTAREA" || (activo.tagName === "INPUT" && !/^(checkbox|radio|button|submit|file|range|color|date|time|datetime-local)$/.test(activo.type || "text")));
+    return texto && altoBase - alto >= 120;
+  }
+  var altoBaseVentana = 0;
+  function actualizarEscribiendo() {
+    var vv = window.visualViewport, alto = vv ? vv.height : window.innerHeight;
+    if (alto > altoBaseVentana) altoBaseVentana = alto;
+    document.body.classList.toggle("escribiendo", escribiendoConTeclado(document.activeElement, altoBaseVentana, alto));
+  }
+  actualizarEscribiendo();
+  document.addEventListener("focusin", function () { actualizarEscribiendo(); setTimeout(actualizarEscribiendo, 350); });
+  document.addEventListener("focusout", function () { setTimeout(actualizarEscribiendo, 120); });
+  window.addEventListener("resize", actualizarEscribiendo);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", actualizarEscribiendo);
+  // Las ventanas-página (Lugares, Medios de pago, Seguridad, detalle…) se cierran al usar la barra de abajo (27-dic).
+  function cerrarPaginasAbiertas() {
+    [].forEach.call(document.querySelectorAll(".modal-opc.pagina"), function (m) { if (!m.hidden) cerrarModalOpc(m.id); });
+  }
   document.getElementById("pasNav").addEventListener("click", function (ev) {
     var x = ev.target.closest("[data-pn]");
     if (!x) return;
+    cerrarPaginasAbiertas();
     var que = x.getAttribute("data-pn"), ir = function (cual) { var it = document.querySelector('#menuLateral [data-menu="' + cual + '"]'); if (it) it.click(); };
     if (que === "menu") document.getElementById("btnMenuP").click();
     else if (que === "viajes") ir("viajes");
@@ -10376,11 +10552,13 @@ function svgAuto(rumbo, color, tipo) {
   })();
   // Cierra «Mis viajes» / «Mi cuenta» (pantallas propias del menú) y vuelve a la pestaña de inicio.
   function cerrarPantallaCuenta() {
-    document.body.classList.remove("cta-solo", "cta-viajes", "cta-cuenta");
+    document.body.classList.remove("cta-solo", "cta-viajes", "cta-cuenta", "cta-sec", "cta-sec-datos", "cta-sec-conductor", "cta-sec-identidad", "cta-sec-clave", "cta-sec-privacidad");
     mostrarPestana(document.getElementById("tabSeguimiento").disabled ? "cotizar" : "seguimiento");
-    setTimeout(function () { try { aplicarHojaP(); } catch (e) {} }, 0);   // la barra de abajo vuelve a verse: se miden de nuevo las hojas
+    setTimeout(function () { try { aplicarHojaP(); } catch (e) {} }, 0);   // se miden de nuevo las hojas
+    refrescarNavP();
   }
-  document.getElementById("btnVolverCuenta").addEventListener("click", cerrarPantallaCuenta);
+  document.getElementById("btnVolverCuenta").addEventListener("click", volverCuenta);
+  document.getElementById("ctaMenu").addEventListener("click", function (ev) { var f = ev.target.closest("[data-cta-sec]"); if (f) abrirSeccionCuenta(f.getAttribute("data-cta-sec")); });
 
   function textoOpcionesViaje() {
     var f = document.getElementById("fechaSalida").value, h = document.getElementById("horaSalida").value;
@@ -10543,9 +10721,9 @@ function svgAuto(rumbo, color, tipo) {
   });
   document.getElementById("btnPuntoConfirmar").addEventListener("click", confirmarPuntoEncuentro);
   document.getElementById("btnPuntoVolver").addEventListener("click", volverDePuntoEncuentro);
-  function abrirModalOpc(id) { document.getElementById(id).hidden = false; }
+  function abrirModalOpc(id) { document.getElementById(id).hidden = false; refrescarNavP(); }
   function cerrarModalOpc(id) {
-    document.getElementById(id).hidden = true; pintarChipsViaje();
+    document.getElementById(id).hidden = true; pintarChipsViaje(); refrescarNavP();
     // Cambiar «Solo ida» o «Para mí» con el precio ya a la vista: el valor viejo no sirve, se recalcula (mismo camino que «Calcular precio»).
     if (pasoPedir === 2 && (id === "modalTipo" || id === "modalPara")) document.getElementById("buscarAuto").click();
   }

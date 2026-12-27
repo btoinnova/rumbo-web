@@ -47,7 +47,7 @@
     --naranja-tinte: #FDEBDD;
     --ambar: #FFD479; --ambar-tinte: #FFF1D0; --ambar-texto: #7A4B00;
     --ok-tinte: #DDF5E8; --ok-texto: #0B6B3A; --alerta: #C2362B; --alerta-tinte: #FBE6E3;
-    --hielo: #F2F4F5; --ink: #0A2236; --sub: #4E5A6C; --sub-noche: #B7C6D2; --linea: #D9DFE3;
+    --hielo: #F2F4F5; --ink: #0A2236; --sub: #4E5A6C; --sub-noche: #E1EAF1; --linea: #D9DFE3;
     --r-hoja: 28px; --r-campo: 16px; --r-chip: 99px;
     --sombra-hoja: 0 -18px 50px -10px rgba(0,0,0,.55); --sombra-card: 0 10px 30px -14px rgba(7,24,42,.35);
     --luz-turq: 0 10px 30px -8px rgba(20,184,196,.55), 0 2px 0 rgba(255,255,255,.35) inset;
@@ -197,6 +197,13 @@
   .oferta-etq { font-size: 14px; color: var(--text-2); }
   .oferta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .oferta-chip { display: inline-block; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-soft-ink); font-variant-numeric: tabular-nums; }
+  /* La distancia al pasajero, ENTERA y arriba del precio (crítica de diseño, 26-dic). */
+  .oferta-recoger { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .oferta-recoger b { font-size: 15px; font-weight: 700; color: var(--text-2); }
+  .oferta-recoger span { white-space: normal; text-align: right; }
+  .pe-recoger-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0 2px; font-size: 22px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .pe-recoger-top b { font-size: 15px; font-weight: 700; color: #E1EAF1; }
+  .pe-recoger-top span { white-space: normal; text-align: right; }
   .oferta-tramos { display: grid; gap: 6px; margin-bottom: 12px; font-size: 16px; }
   .oferta-tramos > div { display: grid; grid-template-columns: 14px auto 1fr; align-items: baseline; gap: 0 10px; }
   .oferta-tramos b { font-weight: 600; }
@@ -1631,6 +1638,13 @@
   .cr-pil { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: #11304A; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
   .cr-quitada .cr-dir { text-decoration: line-through; color: #4E5A6C; font-weight: 500; }
   .cr-quitada::before { background: #B3261E; }
+  .cambio-mas { position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #11304A; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }   /* «···» arriba a la derecha del aviso: abre el menú con «Ayuda» (Alberto, 27-dic) */
+  .cambio-mas:focus-visible { outline: 3px solid #11304A; outline-offset: -3px; }
+  .cambio-menu { position: absolute; top: 50px; right: 8px; min-width: 150px; background: #fff; border: 1px solid #D9DFE3; border-radius: 12px; box-shadow: 0 6px 18px rgba(7, 24, 42, .25); z-index: 3; overflow: hidden; }
+  .cambio-menu[hidden] { display: none; }
+  .cambio-menu button { display: block; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: #fff; color: #11304A; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+  .cambio-menu button:active { background: #EEF3F6; }
+  #cambioPasTit { padding-right: 56px; }
   .cambio-precio { margin: 0 0 12px; }
   .cambio-precio .cp-rot { display: block; font-size: 14px; font-weight: 600; color: #4E5A6C; }
   .cambio-precio .cp-nuevo { margin: 2px 0 0; font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #11304A; }
@@ -1771,7 +1785,7 @@
   body.admin-vista-panel { background: #07182A; }
   body.admin-vista-panel #condMapa, body.admin-vista-panel #panelPedidos, body.admin-vista-panel .pestana-conexion { display: none !important; }
   .ap-titulo { margin: 4px 0 2px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
-  .ap-act { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #B7C6D2; }
+  .ap-act { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #E1EAF1; }
   .ap-act i { width: 8px; height: 8px; border-radius: 50%; background: #5FD3DB; }
   .ap-aviso { margin: 0 0 12px; padding: 14px 16px; border-radius: 20px; background: #fff; color: #0A2236; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .6); }
   .ap-aviso[hidden], .ap-alerta[hidden] { display: none; }
@@ -1786,10 +1800,10 @@
   .ap-k:active { background: rgba(20, 184, 196, .22); }
   .ap-ic { width: 22px; height: 22px; fill: none; stroke: #5FD3DB; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .ap-k b { display: block; margin-top: 2px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
-  .ap-k span { font-size: 14px; font-weight: 600; color: #B7C6D2; white-space: nowrap; }
+  .ap-k span { font-size: 14px; font-weight: 600; color: #E1EAF1; white-space: nowrap; }
   .ap-k.at { border-color: rgba(239, 109, 25, .55); } .ap-k.at .ap-ic { stroke: #EF6D19; }
   .ap-k.am .ap-ic { stroke: #FFD479; }
-  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) .admin-nav { display: grid; }
+  html.app-nativa body.modo-admin.cond-pantalla .admin-nav { display: grid; }   /* la barra nunca desaparece (Alberto, 26-dic) */
   .admin-nav { position: fixed; z-index: 35; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; grid-template-columns: repeat(3, 1fr); padding: 8px 12px max(14px, env(safe-area-inset-bottom)); background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5); }
   .admin-nav[hidden] { display: none !important; }
   .admin-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4E5A6C; cursor: pointer; }
@@ -2428,7 +2442,7 @@
   /* BARRA INFERIOR DEL CONDUCTOR (24-dic-2026, mejoras antes de compilar): Inicio · Ganancias · Mensajes · Menú. Solo teléfono, solo conductor, solo sin pantallas abiertas.
      Su alto entra en --nav-h (aplicarHoja): la hoja con «Conectar» y el viaje en curso quedan encima, nada se tapa. */
   .cond-nav { display: none; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin):not(.adm-abierta):not(.aj-solo) .cond-nav { display: grid; }   /* la barra de abajo es SOLO de la app nativa; en el navegador el menú va arriba (☰) */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .cond-nav { display: grid; }   /* la barra de abajo es SOLO de la app nativa y NUNCA desaparece (Alberto, 26-dic); en el navegador el menú va arriba (☰) */
   .cond-nav { position: fixed; z-index: 35; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; bottom: 0; grid-template-columns: repeat(4, 1fr); gap: 2px; box-sizing: border-box; padding: 8px 8px max(12px, env(safe-area-inset-bottom)); background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5); }
   .cond-nav button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; border: 0; border-radius: 16px; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #4E5A6C; cursor: pointer; }
   .cond-nav button .ap-ic { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -2438,9 +2452,9 @@
   .cn-punto[hidden] { display: none; }
   /* Menú solo abajo (Alberto, 25-dic): el ☰ de arriba se oculta cuando la barra de abajo se ve (sigue en el DOM: la barra lo acciona con .click()). Con la barra oculta (pantallas internas, escritorio) el ☰ se queda. */
   @media (max-width: 899px) {
-    html.app-nativa body.cond-pantalla:not(.modo-admin):not(.adm-abierta):not(.aj-solo) #btnMenuCond { display: none; }
+    html.app-nativa body.cond-pantalla:not(.modo-admin) #btnMenuCond { display: none; }
   }
-  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) #btnMenuCond { display: none; }
+  html.app-nativa body.modo-admin.cond-pantalla #btnMenuCond { display: none; }
   .admin-nav button { position: relative; }
   /* Franja superior que se esconde (25-dic): solo teléfono; ver FRANJA_MS en el script. */
   @media (max-width: 899px) {
@@ -2508,6 +2522,35 @@
   html.app-nativa .btn-mas.tiene-ico.btn-mas::before { display: block; }
   html.app-nativa .btn-x.btn-x { background: transparent !important; border: 0 !important; box-shadow: none !important; }   /* doble clase: gana a «.btn.btn-chico:not(.btn-centrar)» (borde y fondo !important) */
   html.app-nativa .btn-x:focus-visible { outline: 3px solid #11304A; outline-offset: 2px; }
+  /* Barra de abajo siempre visible (26-dic): las pantallas internas terminan sobre ella. */
+  html.app-nativa .adm-pantalla { bottom: var(--nav-h, 0px); padding-bottom: 12px; }
+  html.app-nativa body.aj-solo:not(.modo-admin) #panelAjustes { padding-bottom: calc(var(--nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 16px); }
+  /* HOJA FLOTANTE (26-dic, Alberto): la ventana flota con margen a los lados y abajo, 4 esquinas redondeadas y un borde calipso suave que la separa del mapa. El borde de ARRIBA no se mueve (la altura baja lo que sube el margen); la barra de abajo queda visible. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(#panelPedidos, #panelEnCurso) {
+    width: calc(100% - 16px); bottom: calc(var(--nav-h, 0px) + 8px + env(safe-area-inset-bottom)); height: calc(var(--hoja-vis, 0px) - 8px) !important;
+    border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5);
+  }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(#panelPedidos, #panelEnCurso) .hoja-asa { border-radius: 20px 20px 0 0; }
+  html.app-nativa .pedido-emergente { bottom: var(--nav-h, 0px); }
+  html.app-nativa .pe-hoja { border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5); margin: 0 8px 8px; width: calc(100% - 16px); max-height: calc(100dvh - var(--nav-h, 0px) - 16px); overflow: hidden; }
+  /* GIROS EN EL ENCABEZADO (26-dic, Alberto): al haber viaje, la banda del próximo giro ES el encabezado (flecha grande, distancia, calle o «salida» como la dice Google y el giro siguiente). */
+  html.app-nativa body.cond-navegando .nav-banner { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 32; padding: 0; border-radius: 0; border-bottom: 2px solid #14B8C4; box-shadow: 0 4px 10px rgba(7, 24, 42, .35); }
+  html.app-nativa body.cond-navegando .topbar { visibility: hidden; }
+  html.app-nativa .nav-fila { display: flex; align-items: center; gap: 16px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px 12px; }
+  html.app-nativa .nav-flecha { flex: none; width: 76px; height: 76px; border-radius: 16px; background: #14B8C4; color: #07182A; display: flex; align-items: center; justify-content: center; font-size: 56px; line-height: 1; }
+  html.app-nativa .nav-dist { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  html.app-nativa .nav-instr { margin-top: 4px; font-size: 20px; font-weight: 600; line-height: 1.2; opacity: 1; overflow-wrap: anywhere; }   /* la calle o «salida» se ve entera, en las líneas que haga falta */
+  html.app-nativa body.cond-navegando :is(.burbuja-cond, .rombo-cond) { display: none !important; }   /* la banda del giro ocupa el lugar de la burbuja; el rombo no se corta tras la hoja */
+  html.app-nativa .nav-luego { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #0A2236; font-size: 16px; color: #E1EAF1; }
+  html.app-nativa .nav-luego[hidden] { display: none; }
+  html.app-nativa #navLuegoFlecha { font-size: 22px; color: #5FD3DB; }
+  html.app-nativa body.escribiendo :is(#pasNav, .cond-nav, .admin-nav) { display: none !important; }   /* con el teclado abierto la barra de abajo no queda encima */
+  html.app-nativa .nav-pie { flex-wrap: wrap; }
+  html.app-nativa .nav-acciones { display: flex; gap: 8px; width: 100%; }
+  html.app-nativa .nav-acciones .btn { flex: 1; min-height: 44px; }
+  html.app-nativa .nav-acciones .btn[hidden] { display: none; }
+  /* FIN GIROS EN EL ENCABEZADO */
+  /* FIN HOJA FLOTANTE */
   /* FIN APP NATIVA */
   /* ESCUDO ABAJO (26-dic-2026, Alberto: «el escudo en todos debe ir abajo… deja la burbuja sola arriba»): el escudo y la mira de centrar bajan a la pila de controles del mapa, sobre la hoja/menú inferior. Nativa y web angosta (<900 px). */
   @media (max-width: 899px) {
@@ -2623,7 +2666,7 @@
   /* ADMIN OPCIÓN B (25-dic-2026, elegida por Alberto; MAQUETA-C4): barra Panel · Mapa · Operación · Dinero · Más. SOLO app nativa; la web conserva Panel · Mapa · Más. Prueba: pruebas/t_admin_barra_b.js */
   .admin-nav [data-av="oper"], .admin-nav [data-av="din"] { display: none; }
   html.app-nativa .admin-nav [data-av="oper"], html.app-nativa .admin-nav [data-av="din"] { display: flex; }
-  html.app-nativa body.modo-admin.cond-pantalla:not(.adm-abierta):not(.aj-solo) .admin-nav { grid-template-columns: repeat(5, 1fr); padding-left: 4px; padding-right: 4px; gap: 0; }
+  html.app-nativa body.modo-admin.cond-pantalla .admin-nav { grid-template-columns: repeat(5, 1fr); padding-left: 4px; padding-right: 4px; gap: 0; }
   html.app-nativa .admin-nav button { padding: 0 2px; }
   .admin-nav .cn-punto { left: calc(50% + 4px); }
   .adm-sheet-capa { position: fixed; inset: 0; z-index: 80; }
@@ -2657,7 +2700,7 @@
   html body.cond-pantalla .cond-nav button:focus-visible, html body.cond-pantalla .admin-nav button:focus-visible { outline-color: #5FD3DB; }
   html body.cond-pantalla .btn.btn-primario:not(:disabled), html body.cond-pantalla button.btn-primario:not(:disabled) { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
   html body.cond-pantalla .btn.btn-primario:not(:disabled):active { background: #C94A06; }
-  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #C5D3DF; }
+  html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .btn.btn-primario:disabled { background: rgba(255, 255, 255, .16); color: #E1EAF1; }
   html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.btn.btn-secundario, .btn.btn-chico, .btn.btn-suave) { background: rgba(255, 255, 255, .09) !important; border: 1.5px solid rgba(255, 255, 255, .5) !important; color: #fff !important; }
   html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .link-inline { color: #5FD3DB; }
   html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .nota { color: #E1EAF1; }
@@ -2952,13 +2995,21 @@
       </div>
       <!-- Navegación dentro de Rumbo: próximo giro arriba, tiempo y distancia restantes abajo. -->
       <div class="nav-banner" id="navBanner" hidden aria-live="polite">
-        <span class="nav-flecha" id="navFlecha" aria-hidden="true">↑</span>
-        <div class="nav-textos"><div class="nav-dist" id="navDist"></div><div class="nav-instr" id="navInstr"></div></div>
+        <div class="nav-fila">
+          <span class="nav-flecha" id="navFlecha" aria-hidden="true">↑</span>
+          <div class="nav-textos"><div class="nav-dist" id="navDist"></div><div class="nav-instr" id="navInstr"></div></div>
+        </div>
+        <div class="nav-luego" id="navLuego" hidden><span id="navLuegoFlecha" aria-hidden="true"></span><span id="navLuegoTxt"></span></div>
       </div>
       <div class="nav-pie" id="navPie" hidden>
         <div class="nav-resumen"><strong id="navEta">—</strong><span id="navResto"></span></div>
         <button type="button" class="btn btn-chico" id="btnNavVoz">Voz: sí</button>
         <button type="button" class="btn btn-danger" id="btnNavSalir">Salir</button>
+        <div class="nav-acciones">
+          <button type="button" class="btn btn-chico" id="navChat">Chat</button>
+          <button type="button" class="btn btn-chico" id="navEditar" hidden>Editar</button>
+          <button type="button" class="btn btn-chico" id="navMas">Más</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3720,6 +3771,7 @@
     <div class="pe-cab">
     <div class="pe-cuenta"><div class="pe-barra"><span id="peBarra"></span></div><div class="pe-tiempo" id="peTiempo">5:00</div></div>
     <div class="pe-etiqueta" id="peTitulo">Pedido nuevo</div>
+    <div class="pe-recoger-top"><b>A recoger</b><span id="peRecoger" data-tramo-recoger="">calculando…</span></div>
     <div class="pe-precio" id="pePrecio">$0</div>
     <div class="pe-cuando" id="peCuando"></div>
     </div>
@@ -3730,7 +3782,6 @@
       <div class="pe-linea"><span class="pe-pto pe-pto-d"></span><span id="peDestino"></span></div>
     </div>
     <div class="pe-tramos" id="peTramos">
-      <div><b>A recoger</b><span id="peRecoger" data-tramo-recoger="">calculando…</span></div>
       <div id="peViajeFila" hidden><b>El viaje</b><span id="peViaje"></span></div>
     </div>
     <div class="pe-extras" id="peExtras"></div>
@@ -3961,13 +4012,14 @@
   </div>
 </div>
 <div class="modal-fondo" id="modalCambioPas" hidden>
-  <div class="modal-hoja">
-    <h2 style="margin:0 0 8px;font-size:19px;">Viaje modificado</h2>
+  <div class="modal-hoja" style="position:relative;">
+    <button class="cambio-mas" id="cambioPasMas" type="button" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button>
+    <div class="cambio-menu" id="menuCambioPas" role="menu" hidden><button type="button" role="menuitem" id="cambioPasAyuda">Ayuda</button></div>
+    <h2 id="cambioPasTit" style="margin:0 0 8px;font-size:19px;">Cambio hecho por el pasajero</h2>
     <p class="nota" id="cambioPasTxt" style="margin:0 0 12px;"></p>
     <div id="cambioPasRuta"></div>
     <div class="cambio-precio"><span class="cp-rot">Precio del viaje</span><p class="cp-nuevo" id="cambioPasNuevo"></p></div>
-    <button class="btn btn-ok" id="cambioPasAceptar" type="button" style="width:100%;margin-bottom:8px;">Aceptar el cambio</button>
-    <button class="btn btn-chico" id="cambioPasRechazar" type="button" style="width:100%;">Rechazar y seguir con el original</button>
+    <button class="btn btn-ok" id="cambioPasAceptar" type="button" style="width:100%;margin-bottom:8px;">Entendido</button>
   </div>
 </div>
 
@@ -4164,6 +4216,7 @@
     return {
       alerta: function (t, tipo) {
         t = String(t == null ? "" : t); if (!t.trim()) return;
+        t = textoAmable(t);   // un texto técnico nunca llega a la pantalla (también el de las notas en línea que salen como pop-up)
         if (!tipo) tipo = /^(error|no se pudo|no se |no pudimos)/i.test(t) ? "error" : "info";
         poner({ tipoDlg: "alerta", texto: t, tipo: tipo });
       },
@@ -4177,10 +4230,24 @@
       }
     };
   })();
+  // Errores en lenguaje normal (26-dic): un texto técnico (Sheets, columnas, excepciones, HTTP…) nunca llega a la pantalla.
+  var TEXTO_FALLA_GENERICA = "No pudimos completar esto. Intenta de nuevo en un momento.";
+  function esTextoTecnico(m) {
+    return /\bSheets?\b|\bhoja\s+(?:de\s+cálculo|[A-Z]\w+)|columna|\bcolumn\b|\brange\b|\brango\s+no|undefined|\bnull\b|\bNaN\b|TypeError|ReferenceError|SyntaxError|RangeError|Exception|Apps Script|script\.google|Cannot read|not a function|\bJSON\b|HTTP\s?\d{3}|\bstack\b|setValues|getRange|Service invoked|quota|exceeded|ECONN|\.gs\b|línea \d+|\bline \d+|unexpected token|\bnot found\b/i.test(m);
+  }
+  function textoAmable(m) {
+    m = String(m == null ? "" : m).trim();
+    return !m || esTextoTecnico(m) ? TEXTO_FALLA_GENERICA : m;
+  }
   function rbAlerta(texto, tipo) { rbPop.alerta(texto, tipo); }
   // Un solo texto para fallas de red (antes se mostraba el error técnico del navegador, p. ej. "Failed to fetch").
   var TEXTO_SIN_CONEXION = "Sin conexión. Revisa tu internet e inténtalo de nuevo.";
   function rbConfirmar(texto, opciones) { return rbPop.confirmar(texto, opciones); }
+  // «Quitar» (X): una pregunta corta antes de borrar (26-dic). Sin dato que perder (hayDato === false) quita sin preguntar.
+  function confirmarQuitar(texto, accion, hayDato) {
+    if (hayDato === false) { accion(); return; }
+    rbConfirmar(texto, { si: "Quitar", no: "Cancelar" }).then(function (si) { if (si) accion(); });
+  }
   function rbPedir(texto, opciones) { return rbPop.pedir(texto, opciones); }
   (function () {
     if (typeof MutationObserver === "undefined") return;
@@ -4212,7 +4279,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 112;
+  var APP_VERSION = 113;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4678,12 +4745,32 @@
   window.addEventListener("load", function () { ajustarCond(); setTimeout(ajustarCond, 400); });
   /* Menú lateral del conductor: Ajustes y accesos rápidos. Ajustes ya no es una
      pestaña de abajo (la barra queda solo con Pedidos y En Rumbo). */
+  // Sección actual de la barra de abajo: se ilumina SOLO esa. Conductor: Inicio · Ganancias · Mensajes · Menú (lo demás se abre desde Menú).
+  // Admin: Panel · Mapa · Operación · Dinero · Más (una pantalla interna ilumina el grupo al que pertenece).
+  function refrescarBarraPantalla() {
+    var b = document.body, m = document.getElementById("menuLateral"), menu = !!(m && m.classList.contains("abierto"));
+    var interna = b.classList.contains("adm-abierta") || b.classList.contains("aj-solo");
+    var cual, lista, clave;
+    if (MODO === "admin") {
+      cual = menu ? "mas" : interna ? (ADM_GRUPOS.oper.indexOf(admAbierta) >= 0 ? "oper" : ADM_GRUPOS.din.indexOf(admAbierta) >= 0 ? "din" : "mas") : adminVista;
+      lista = "#adminNav [data-av]"; clave = "av";
+    } else {
+      cual = menu ? "menu" : admAbierta === "ganancias" ? "ganancias" : admAbierta === "notificaciones" ? "mensajes" : interna ? "menu" : "inicio";
+      lista = "#condNav [data-cn]"; clave = "cn";
+    }
+    [].forEach.call(document.querySelectorAll(lista), function (x) {
+      var on = x.dataset[clave] === cual;
+      x.classList.toggle("on", on);
+      if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");
+    });
+  }
   function abrirMenuCond(si) {
     var m = document.getElementById("menuLateral"), f = document.getElementById("menuLateralFondo");
     m.classList.toggle("abierto", si);
     m.setAttribute("aria-hidden", si ? "false" : "true");
     f.hidden = !si;
     document.getElementById("btnMenuCond").setAttribute("aria-expanded", si ? "true" : "false");
+    refrescarBarraPantalla();
   }
   document.getElementById("btnMenuCond").addEventListener("click", function () {
     abrirMenuCond(true);
@@ -6718,6 +6805,7 @@
     /*@SA*/if (id !== "centrotema" || centroEstado.actual === "contabilidad" || centroEstado.actual === "soporte") admMarcarMaqueta(id === "centrotema" ? centroEstado.actual : id, p);/*@/SA*/
     document.body.classList.add("adm-abierta");
     admAbierta = id;
+    refrescarBarraPantalla();
     if (sondeoAdminTimer) { clearInterval(sondeoAdminTimer); sondeoAdminTimer = null; }
     if (id === "conductores") {
       cargarConductoresAdmin();
@@ -8571,6 +8659,7 @@
     [].forEach.call(document.querySelectorAll(".adm-pantalla"), function (x) { x.hidden = true; });
     document.body.classList.remove("adm-abierta");
     admAbierta = "";
+    refrescarBarraPantalla();
     if (sondeoAdminTimer) { clearInterval(sondeoAdminTimer); sondeoAdminTimer = null; }
     try { aplicarHoja(); } catch (e) {}   // la barra de abajo vuelve a ocupar su alto
   }
@@ -10867,8 +10956,10 @@
     var quitar = document.createElement("button");
     quitar.type = "button"; quitar.className = "btn-quitar btn-x"; quitar.textContent = "Quitar"; quitar.setAttribute("aria-label", "Quitar bloqueo " + (indice + 1));
     quitar.addEventListener("click", function () {
-      bloqueos.splice(indice, 1);
-      pintarBloqueos();
+      confirmarQuitar("¿Quitar este bloqueo?", function () {
+        bloqueos.splice(indice, 1);
+        pintarBloqueos();
+      });
     });
     cabecera.appendChild(titulo); cabecera.appendChild(quitar);
 
@@ -11219,10 +11310,10 @@
       if (p.cambio_estado === "PENDIENTE" && p.cambio_por === "PASAJERO") {
         if (cambioMostrado[p.pedido_id] !== p.cambio_en) {
           cambioMostrado[p.pedido_id] = p.cambio_en;
-          mostrarCambioPas(p);
+          mostrarCambioPas(p, true);   // un pendiente viejo (servidor anterior) también se muestra solo como aviso
           try { sonarAviso(); if (navigator.vibrate) navigator.vibrate([300, 120, 300]); } catch (e) {}
         }
-      } else if (cambioPasId === p.pedido_id && !(p.cambio_estado === "PENDIENTE" && p.cambio_por === "PASAJERO")) {
+      } else if (cambioPasId === p.pedido_id && !cambioPasInfo && !(p.cambio_estado === "PENDIENTE" && p.cambio_por === "PASAJERO")) {
         document.getElementById("modalCambioPas").hidden = true; cambioPasId = "";
       }
       // El pasajero cambió el viaje y ya quedó aplicado: solo se avisa (con sonido), no hay que responder.
@@ -11243,27 +11334,24 @@
   function mostrarCambioPas(p, info) {
     var pr = propuestaDe(p);
     cambioPasId = p.pedido_id; cambioPasInfo = !!info;
-    document.getElementById("cambioPasTxt").textContent = info ? "El pasajero cambió el viaje." : "El pasajero quiere cambiar el viaje.";
+    document.getElementById("cambioPasTxt").textContent = "El pasajero cambió el viaje.";
     document.getElementById("cambioPasRuta").innerHTML = htmlRutaCambio(filasRutaCambio(pr, info && pr.destino_anterior ? { origen: pr.origen_anterior, destino: pr.destino_anterior, paradas: pr.paradas_anterior } : p, dirCorta));
     document.getElementById("cambioPasNuevo").textContent = fmt(pr.total);
-    document.getElementById("cambioPasAceptar").textContent = info ? "Entendido" : "Aceptar el cambio";
-    document.getElementById("cambioPasRechazar").style.display = info ? "none" : "";
+    document.getElementById("menuCambioPas").hidden = true;
     document.getElementById("modalCambioPas").hidden = false;
   }
-  function responderCambioPas(acepta) {
-    if (!cambioPasId) return;
-    if (cambioPasInfo) { document.getElementById("modalCambioPas").hidden = true; cambioPasId = ""; cambioPasInfo = false; return; }
-    var a = document.getElementById("cambioPasAceptar"), r = document.getElementById("cambioPasRechazar");
-    a.disabled = r.disabled = true;
-    apiPost({ accion: "responder_cambio", pedido_id: cambioPasId, acepta: acepta }).then(function (res) {
-      a.disabled = r.disabled = false;
-      if (!res.ok) { rbAlerta(res.error); return; }
-      document.getElementById("modalCambioPas").hidden = true; cambioPasId = "";
-      refrescarViajes();
-    }).catch(function (err) { a.disabled = r.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
-  }
-  document.getElementById("cambioPasAceptar").addEventListener("click", function () { responderCambioPas(true); });
-  document.getElementById("cambioPasRechazar").addEventListener("click", function () { responderCambioPas(false); });
+  // Sin autorización del otro (26-dic): el aviso solo se cierra o lleva a la Ayuda que ya existe.
+  function cerrarCambioPas() { document.getElementById("menuCambioPas").hidden = true; document.getElementById("modalCambioPas").hidden = true; cambioPasId = ""; cambioPasInfo = false; }
+  document.getElementById("cambioPasAceptar").addEventListener("click", cerrarCambioPas);
+  document.getElementById("cambioPasMas").addEventListener("click", function () {
+    var m = document.getElementById("menuCambioPas"), abrir = m.hidden;
+    m.hidden = !abrir; this.setAttribute("aria-expanded", abrir ? "true" : "false");
+  });
+  document.getElementById("cambioPasAyuda").addEventListener("click", function () {
+    document.getElementById("menuCambioPas").hidden = true;
+    document.getElementById("modalCambioPas").hidden = true; cambioPasId = ""; cambioPasInfo = false;
+    var it = document.querySelector('#menuLateral [data-ajuste=acordeonReclamos]'); if (it) it.click();
+  });
 
   // Ventana para editar: salida, paradas y destino con autocompletado de Google (si está disponible).
   var edcPedidoId = "", edcAuto = {};
@@ -11284,17 +11372,17 @@
   function lineasPopupPrecio(r, antes, resumen, delConductor) {
     var l = [["El nuevo precio del viaje es", ""], [fmt(Number(r.total_nuevo)), "rb-linea-monto"]];
     if (resumen) l.push([resumen, "rb-linea-chica"]);
-    if (delConductor) l.push([r.requiere_pasajero ? "El pasajero debe aceptarlo." : "Se aplica ya.", "rb-linea-chica"]);
+    if (delConductor) l.push(["Lo haces a pedido del pasajero.", "rb-linea-chica"]);
     return l;
   }
   function textoPopupPrecio(r, antes, resumen, delConductor) {
-    return "El nuevo precio del viaje es " + fmt(Number(r.total_nuevo)) + (resumen ? "\n" + resumen : "") + (delConductor ? "\n" + (r.requiere_pasajero ? "El pasajero debe aceptarlo." : "Se aplica ya.") : "");
+    return "El nuevo precio del viaje es " + fmt(Number(r.total_nuevo)) + (resumen ? "\n" + resumen : "") + (delConductor ? "\nLo haces a pedido del pasajero." : "");
   }
   function edcFila(valor) {
     var fila = document.createElement("div"); fila.className = "ed-fila";
     var inp = document.createElement("input"); inp.type = "text"; inp.value = valor || ""; inp.placeholder = "Parada intermedia"; inp.setAttribute("autocomplete", "off");
     var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar parada"); q.style.flex = "none";
-    q.addEventListener("click", function () { fila.remove(); edcInvalidar(); });
+    q.addEventListener("click", function () { confirmarQuitar("¿Quitar esta parada?", function () { fila.remove(); edcInvalidar(); }, !!inp.value.trim()); });
     inp.addEventListener("input", edcInvalidar);
     fila.appendChild(inp); fila.appendChild(q); document.getElementById("edcParadas").appendChild(fila);
     edcAutocompletar(inp);
@@ -11340,11 +11428,12 @@
       return rbConfirmar(textoPopupPrecio(r, antes, textoCambioViaje(edcOriginal, d), true), { si: "Confirmar cambio", no: "Volver", lineas: lineasPopupPrecio(r, antes, textoCambioViaje(edcOriginal, d), true) }).then(function (si) {
         if (!si) { btn.disabled = false; return; }   // «Volver»: el viaje queda intacto
         msg.textContent = "Enviando…";
-        var envio = Object.assign({}, d, { accion: "proponer_cambio" });
+        var envio = Object.assign({}, d, { accion: "proponer_cambio", total_visto: Number(r.total_nuevo) });
         return apiPost(envio).then(function (r2) {
+          if (r2.precio_cambio) { btn.disabled = false; msg.textContent = ""; rbAlerta(r2.error || "El precio cambió. Revísalo y confirma de nuevo."); btn.click(); return; }   // pasaron >5 min o algo cambió: se muestra el monto nuevo y se confirma otra vez
           if (!r2.ok) { btn.disabled = false; msg.textContent = r2.error || "No se pudo enviar."; return; }
           document.getElementById("modalEditarC").hidden = true;
-          if (!r2.aplicado) rbAlerta("Cambio enviado. Esperando al pasajero.");
+          rbAlerta("Cambio aplicado. El pasajero ya lo ve.");   // el servidor siempre aplica (ok implica aplicado)
           refrescarViajes();
         });
       });
@@ -11440,7 +11529,8 @@
     return mapa[m] || "↑";
   }
 
-  var nav = null;          // { dest, pasos, pts, idx, linea, ultimaConsulta, fuera, anunciado, voz, fin }
+  var nav = null;          // { dest, pasos, pts, idx, linea, ultimaConsulta, fuera, anunciado, voz, fin, clave }
+  var navCerrada = {};     // tramos (pedido:etapa) donde el conductor tocó «Salir»: no se vuelve a navegar solo ahí
   var NAV_FUERA_M = 70;    // más lejos que esto de la ruta = se salió
 
   function navActiva() { return !!nav; }
@@ -11492,6 +11582,42 @@
     }).catch(function () { if (nav) { nav.pidiendo = false; document.getElementById("navInstr").textContent = "Sin conexión. Usa Waze o Maps."; } });
   }
 
+  // «Luego…»: el giro que sigue al próximo, con la distancia entre ambos (null si no hay).
+  function textoLuego(pasos, acum, idx) {
+    if (!pasos || idx + 2 >= pasos.length) return null;
+    var p = pasos[idx + 2], tx = String((p && p.texto) || "").trim();
+    if (!tx) return null;
+    return { flecha: flechaManiobra(p.maniobra), texto: "Luego " + tx.charAt(0).toLowerCase() + tx.slice(1) + " en " + textoDistNav(acum[idx + 1] - acum[idx]) };
+  }
+  // La navegación dentro de Rumbo arranca SOLA cuando hay viaje que recoger o llevar (app nativa); «Salir» la cierra en ese tramo.
+  function autoNavegarViaje(p, m) {
+    if (MODO !== "conductor" || !document.documentElement.classList.contains("app-nativa")) return;
+    var enMarcha = !!(m && m.nav && (m.etapa === "recoger" || m.etapa === "ida" || m.etapa === "regreso"));
+    if (enMarcha && m.etapa === "recoger" && !salioABuscar(p)) enMarcha = false;   // la guía parte DESPUÉS de «Ir a buscar» (también en reservas)
+    if (!enMarcha) { if (nav && nav.clave) detenerNavegacion(true); return; }
+    if (nav && !nav.clave) return;   // navegación abierta a mano (o recién creándose): no se pisa
+    var clave = p.pedido_id + ":" + m.etapa + ":" + m.nav.indice;   // con el número de parada: tras «Llegué a la parada» la guía pasa a la siguiente
+    if ((nav && nav.clave === clave) || navCerrada[clave] || !miPosicionConductor) return;
+    var pt = m.nav.puntos[m.nav.indice];
+    if (!pt) return;
+    iniciarNavegacion({ coord: pt.coord || null, dir: pt.dir || "" });
+    if (nav) {
+      nav.clave = clave;
+      nav.voz = false;   // en silencio: Waze/Maps ya hablan; la voz de Rumbo se enciende a mano con «Voz»
+      var bv = document.getElementById("btnNavVoz"); if (bv) bv.textContent = "Voz: no";
+    }
+  }
+  // Llegó al punto: el tramo queda cerrado (el sondeo no lo rearranca), se avisa una vez y se detiene.
+  function terminarNavegacionPorLlegada() {
+    if (!nav) return;
+    if (nav.clave) navCerrada[nav.clave] = true;
+    document.getElementById("navFlecha").textContent = "●";
+    document.getElementById("navDist").textContent = "";
+    document.getElementById("navInstr").textContent = "Llegaste a tu destino";
+    if (nav.voz) hablarNav("Llegaste a tu destino");
+    var estaNav = nav;
+    setTimeout(function () { if (nav === estaNav) detenerNavegacion(); }, 6000);   // si ya arrancó la guía del tramo siguiente, no se apaga
+  }
   function pintarNav() {
     if (!nav || !nav.pasos.length || !miPosicionConductor) return;
     var pos = miPosicionConductor;
@@ -11503,11 +11629,7 @@
     var ultimo = nav.idx === nav.pasos.length - 1;
     if (ultimo && aGiro < 40 && !nav.fin) {
       nav.fin = true;
-      document.getElementById("navFlecha").textContent = "●";
-      document.getElementById("navDist").textContent = "";
-      document.getElementById("navInstr").textContent = "Llegaste a tu destino";
-      if (nav.voz) hablarNav("Llegaste a tu destino");
-      setTimeout(function () { detenerNavegacion(); }, 6000);
+      terminarNavegacionPorLlegada();
       return;
     }
     // La instrucción de un paso es la maniobra que se hace AL FINAL del paso anterior:
@@ -11518,6 +11640,9 @@
     document.getElementById("navFlecha").textContent = flechaManiobra(maniobra);
     document.getElementById("navDist").textContent = "En " + textoDistNav(aGiro);
     document.getElementById("navInstr").textContent = instr;
+    var lg = ultimo ? null : textoLuego(nav.pasos, nav.acum, nav.idx);
+    document.getElementById("navLuego").hidden = !lg;
+    if (lg) { document.getElementById("navLuegoFlecha").textContent = lg.flecha; document.getElementById("navLuegoTxt").textContent = lg.texto; }
     var min = Math.max(1, Math.round(rest.seg / 60));
     document.getElementById("navEta").textContent = min + " min";
     document.getElementById("navResto").textContent = " · " + textoDistNav(rest.metros);
@@ -11564,7 +11689,11 @@
     refrescarMapaViaje();
   }
 
-  document.getElementById("btnNavSalir").addEventListener("click", function () { detenerNavegacion(); });
+  // Navegando, la tarjeta del viaje queda oculta: Chat, Editar y Más a un toque, sin «Salir» (27-dic).
+  document.getElementById("navChat").addEventListener("click", function () { document.getElementById("burbujaChat").click(); });
+  document.getElementById("navEditar").addEventListener("click", function () { document.getElementById("tvEditar").click(); });
+  document.getElementById("navMas").addEventListener("click", function () { abrirDetalleViaje(); });
+  document.getElementById("btnNavSalir").addEventListener("click", function () { if (nav && nav.clave) navCerrada[nav.clave] = true; detenerNavegacion(); });
   document.getElementById("btnNavVoz").addEventListener("click", function () {
     if (!nav) return;
     nav.voz = !nav.voz;
@@ -12095,12 +12224,14 @@
     if (!p) {
       detenerRefrescoFotoPasajero();
       tv.hidden = true; ac.hidden = true;
+      if (nav && nav.clave) detenerNavegacion(true);   // sin viaje, la guía automática se apaga
       document.body.classList.remove("con-tarjeta");
       cerrarDetalleViaje();
       limpiarMapaViaje();
       return;
     }
     var m = modeloTarjeta(p);
+    autoNavegarViaje(p, m);
     pintarAvatarPasajero(p, m);
     aplicarPlegadoTarjeta(p);
     document.getElementById("tvEt").textContent = m.etiqueta;
@@ -12123,12 +12254,13 @@
     // "Ir con Waze/Maps" (la app de Ajustes) vive en el desplegable: Waze se abre solo al iniciar el viaje y, si se cierra por error, se reabre ahí
     document.getElementById("tvIr").hidden = true;   // sin «Ir con Waze/Maps» a la vista: lo dispara el «Navegar» del mapa
     var tvEd = document.getElementById("tvEditar");
-    var puedeEditar = p.estado === "CONFIRMADO" && !p.llegada_destino_en && !p.estado_pago && m.etapa !== "pago";
+    var puedeEditar = p.estado === "CONFIRMADO" && !!p.inicio_viaje_en && !p.llegada_destino_en && !p.estado_pago && m.etapa !== "pago";   // el conductor edita solo con el viaje iniciado y a pedido del pasajero (Alberto, 26-dic)
     var pendienteMio = p.cambio_estado === "PENDIENTE" && p.cambio_por === "CONDUCTOR";
     var pendienteDelPasajero = p.cambio_estado === "PENDIENTE" && p.cambio_por === "PASAJERO";
     tvEd.hidden = !puedeEditar;
-    tvEd.disabled = pendienteMio;
-    tvEd.textContent = pendienteMio ? "Cambio enviado: esperando al pasajero" : pendienteDelPasajero ? "Responder el cambio del pasajero" : "Editar viaje";
+    document.getElementById("navEditar").hidden = tvEd.hidden;
+    tvEd.disabled = false;   // sin autorización del otro: el cambio se aplica al confirmar
+    tvEd.textContent = "Editar viaje";
     document.getElementById("tvIr").textContent = gpsPreferido === "GOOGLE_MAPS" ? "Ir con Maps" : "Ir con Waze";
     var b = document.getElementById("tvAccion");
     // Un arrastre en curso no se repinta (el sondeo corre cada ~5 s y devolvería el tirador al inicio).
@@ -12909,6 +13041,7 @@
     div.innerHTML =
       '<button type="button" class="x-rechazar" aria-label="Rechazar viaje" data-accion="rechazar_pedido" data-id="' + escapar(p.pedido_id) + '"></button>' +
       '<div class="oferta-cabeza">' + htmlContacto(p) + '</div>' +
+      '<div class="oferta-recoger"><b>A recoger</b><span data-tramo-recoger="' + escapar(p.pedido_id) + '">calculando…</span></div>' +
       '<div class="oferta-precio"><span class="oferta-monto">' + pesosCorto(p.total) + '</span><span class="oferta-etq">Ganarás</span>' +
         (porKm > 0 ? '<span class="oferta-chip">' + fmt(porKm) + ' por km</span>' : '') + '</div>' +
       '<div class="oferta-chips">' +
@@ -12917,7 +13050,6 @@
         '<span class="oferta-chip">' + (p.fuera_de_santiago === "SI" ? "Fuera de Santiago" : "En ciudad") + '</span>' +
       '</div>' +
       '<div class="oferta-tramos">' +
-        '<div><span class="oferta-tramo-punto o"></span><b>A recoger</b><span data-tramo-recoger="' + escapar(p.pedido_id) + '">calculando…</span></div>' +
         '<div><span class="oferta-tramo-punto d"></span><b>El viaje</b><span>' + (Number(p.minutos_ida) > 0 ? Math.round(Number(p.minutos_ida)) + ' min' : '') +
           (kmTotal > 0 ? ' (' + kmTotal.toFixed(1).replace(".", ",") + ' km)' : '') + '</span></div>' +
       '</div>' +
@@ -13137,7 +13269,7 @@
     if (pts.length < 2 || !window.google || !google.maps) { el.hidden = true; return; }
     el.hidden = false;
     try {
-      if (!mapaOferta) mapaOferta = new google.maps.Map(el, { disableDefaultUI: true, clickableIcons: false, gestureHandling: "none", zoom: 12, center: { lat: pts[0].lat, lng: pts[0].lng } });
+      if (!mapaOferta) mapaOferta = new google.maps.Map(el, { disableDefaultUI: true, clickableIcons: false, gestureHandling: "none", styles: estiloMapaActual(), zoom: 12, center: { lat: pts[0].lat, lng: pts[0].lng } });
       var lim = new google.maps.LatLngBounds();
       pts.forEach(function (q, i) {
         var pos = { lat: Number(q.lat), lng: Number(q.lng) }; lim.extend(pos);
@@ -13224,7 +13356,7 @@
     mostrarPestana("pedidos"); ponerHoja("alto");
   });
   document.getElementById("peDetalle").addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this.click(); } });
-  document.getElementById("btnVolverAjustes").addEventListener("click", function () { document.body.classList.remove("aj-solo"); mostrarPestana(pedidosEnCursoActuales.length ? "enCurso" : "pedidos"); });
+  document.getElementById("btnVolverAjustes").addEventListener("click", function () { document.body.classList.remove("aj-solo"); refrescarBarraPantalla(); mostrarPestana(pedidosEnCursoActuales.length ? "enCurso" : "pedidos"); });
 
   function avisarPedidoNuevo(p) {
     sonarAviso();
@@ -13541,22 +13673,22 @@
     { featureType: "water", elementType: "geometry", stylers: [{ color: "#0B1824" }] },
     { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
   ]);
-  /* Rediseño etapa 3 (Nivel A de diseno/apps/APPS-DIRECCION.md §3): mapa oscuro de la marca (calles #14405E sobre #071C2F, parques apagados),
+  /* Rediseño etapa 3 (Nivel A de diseno/apps/APPS-DIRECCION.md §3): mapa oscuro de la marca: GRIS «A» desde el 26-dic (calles #3A3E43/#4A4F55/#5B6168 sobre #232629/#1B1D20; antes azul #14405E sobre #071C2F),
      siempre, de día y de noche. Con MAPA_SIEMPRE_OSCURO = false vuelve el mapa claro de día / oscuro de noche por la altura del sol. */
   var ESTILO_MAPA_MARCA = ESTILO_MAPA.concat([
-    { elementType: "geometry", stylers: [{ color: "#071C2F" }] },
-    { elementType: "labels.text.fill", stylers: [{ color: "#B7C6D2" }] },
-    { elementType: "labels.text.stroke", stylers: [{ color: "#071C2F" }] },
-    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#16405F" }] },
-    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#0B2238" }] },
-    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#0C3C43" }] },
+    { elementType: "geometry", stylers: [{ color: "#232629" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] },
+    { elementType: "labels.text.stroke", stylers: [{ color: "#1B1D20" }] },
+    { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#3A3E43" }] },
+    { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#1B1D20" }] },
+    { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#26332D" }] },
     { featureType: "poi.park", elementType: "labels", stylers: [{ visibility: "off" }] },
-    { featureType: "road", elementType: "geometry", stylers: [{ color: "#14405E" }] },
-    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#B7C6D2" }] },
-    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#1B5278" }] },
-    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#23688F" }] },
-    { featureType: "water", elementType: "geometry", stylers: [{ color: "#05121F" }] },
-    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5C7C99" }] }
+    { featureType: "road", elementType: "geometry", stylers: [{ color: "#3A3E43" }] },
+    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] },
+    { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#4A4F55" }] },
+    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#5B6168" }] },
+    { featureType: "water", elementType: "geometry", stylers: [{ color: "#121417" }] },
+    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#C3C7CC" }] }
   ]);
   /* Mapa de DÍA (Alberto, 12-dic-2026: «que día sea celeste. Clarito, no blanco»): celeste claro, calles casi blancas, agua
      celeste más fuerte; de noche sigue el azul de la marca (ESTILO_MAPA_MARCA). Con Map ID el mismo celeste es el estilo
@@ -15315,11 +15447,34 @@
   function cerrarEmergencia() { document.getElementById("emgPanel").hidden = true; }
   document.getElementById("emgCerrar").addEventListener("click", cerrarEmergencia);
   document.getElementById("emgPanel").addEventListener("click", function (ev) { if (ev.target === this) cerrarEmergencia(); });
+  // «Inicio» sale de TODO: pantallas internas, Ajustes (pantalla sola o pestaña) y vuelve a la hoja de pedidos / en curso.
+  // Con el teclado abierto la barra de abajo no debe quedar encima: se oculta SOLO con un campo de texto y el teclado realmente abierto (alto de la ventana
+  // bastante menor que el normal); al cerrar el teclado (p. ej. «atrás», aunque el campo siga con el foco) vuelve sola. Un <select> no abre teclado: no la oculta.
+  function escribiendoConTeclado(activo, altoBase, alto) {
+    var texto = !!activo && (activo.tagName === "TEXTAREA" || (activo.tagName === "INPUT" && !/^(checkbox|radio|button|submit|file|range|color|date|time|datetime-local)$/.test(activo.type || "text")));
+    return texto && altoBase - alto >= 120;
+  }
+  var altoBaseVentana = 0;
+  function actualizarEscribiendo() {
+    var vv = window.visualViewport, alto = vv ? vv.height : window.innerHeight;
+    if (alto > altoBaseVentana) altoBaseVentana = alto;
+    document.body.classList.toggle("escribiendo", escribiendoConTeclado(document.activeElement, altoBaseVentana, alto));
+  }
+  actualizarEscribiendo();
+  document.addEventListener("focusin", function () { actualizarEscribiendo(); setTimeout(actualizarEscribiendo, 350); });
+  document.addEventListener("focusout", function () { setTimeout(actualizarEscribiendo, 120); });
+  window.addEventListener("resize", actualizarEscribiendo);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", actualizarEscribiendo);
+  function irAInicioCond() {
+    document.body.classList.remove("aj-solo");
+    mostrarPestana(pedidosEnCursoActuales.length ? "enCurso" : "pedidos");
+    cerrarPantallasAdmin();
+  }
   function alTocarBarraConductor(ev) {
     var x = ev.target.closest("[data-cn]");
     if (!x) return;
     var que = x.dataset.cn, ir = function (sel) { var it = document.querySelector("#menuLateral " + sel); if (it) it.click(); };
-    if (que === "inicio") cerrarPantallasAdmin();
+    if (que === "inicio") { irAInicioCond(); }
     else if (que === "ganancias") ir('[data-adm="ganancias"]');
     else if (que === "mensajes") ir('[data-adm="notificaciones"]');
     else if (que === "menu") document.getElementById("btnMenuCond").click();
@@ -15432,6 +15587,7 @@
       [].forEach.call(document.querySelectorAll("#panelAjustes > details.aj-solo-item"), function (x) { x.classList.remove("aj-solo-item"); });
       a.classList.add("aj-solo-item"); a.open = true;
       document.body.classList.add("aj-solo");
+      refrescarBarraPantalla();
       var h = document.querySelector("#panelAjustes .ajustes-cab h2");
       if (h) h.textContent = titulo || (a.querySelector("summary") ? a.querySelector("summary").textContent : "Ajustes");
       window.scrollTo(0, 0);
