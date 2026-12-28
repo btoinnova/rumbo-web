@@ -1494,6 +1494,10 @@
   .llegada-pop #pinInicio { margin: 0; }
   .llegada-pop #pinInicio .pin-et { display: none; }   /* el título de la ventana ya lo dice */
   .llegada-pop-ok { width: 100%; min-height: 48px; }
+  /* AVISO DE LLEGADA (27-dic, viaje real): el PIN, su ayuda y «Pedir PIN nuevo» eran calipso/gris claro sobre blanco (1,8:1). */
+  html body.pas-pantalla .llegada-pop #pinInicioNum i { background: #11304A; box-shadow: none; color: #5FD3DB; }
+  html body.pas-pantalla .llegada-pop #pinInicio .pin-ayuda { color: #3A4656; opacity: 1; }
+  html body.pas-pantalla .llegada-pop #btnNuevoPin { color: #08626A; opacity: 1; }
   /* PIN (Alberto, 24-dic-2026): ya no hay cápsula ni franja pegada al borde; el PIN va en la hoja como la variante A (tarjeta #pinHoja). El elemento viejo queda oculto. */
   .pin-chip { display: none !important; }
   .pin-chip[hidden] { display: none; }
@@ -1937,7 +1941,7 @@
   #hojaPaso2 .hoja-asa span { background: rgba(255, 255, 255, .5); }
   #hojaPaso2 .wiz-cabeza { background: #11304A; margin: 0 -16px; padding: 0 16px 8px; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
   #hojaPaso2 .wiz-titulo { font-size: 24px; font-weight: 700; color: #fff; margin: 0; }
-  #hojaPaso2 .wiz-cuerpo { margin: 0 -16px; padding: 0 16px; }   /* el cuerpo desplaza: el bloque navy sale de borde a borde solo si su margen negativo cae dentro del relleno del cuerpo */
+  #hojaPaso2 .wiz-cuerpo { margin: 0 -16px; padding: 0 16px 16px; }   /* 28-dic: relleno inferior para que «Viaje: Ahora · Solo ida · Para mí» no quede bajo el pie fijo */   /* el cuerpo desplaza: el bloque navy sale de borde a borde solo si su margen negativo cae dentro del relleno del cuerpo */
   #hojaPaso2 .wiz-atras { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 8px; min-height: 52px; font-size: 15px; }
   #hojaPaso2 #tarjetaPrecio.precio-card { display: block; margin: 0 -16px 12px; padding: 0 16px 20px; background: #11304A; border: 0; border-radius: 0; box-shadow: none; color: #fff; }
   #hojaPaso2 .precio-card .precio-valor { display: block; padding: 0; font-size: 40px; line-height: 1.1; color: #fff; }
@@ -2057,7 +2061,7 @@
   .seg-lista span { font-size: 16px; line-height: 1.45; color: var(--text-2); }
   .seg-lista .btn { margin-top: 6px; }
   .seg-pie { margin: 16px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); font-size: 16px; line-height: 1.45; font-weight: 600; }
-  .insignia-identidad { display: inline-flex; align-items: center; min-height: 32px; margin: 4px 0 2px; padding: 4px 12px; border: 1.5px solid var(--acento); border-radius: 999px; background: var(--primary-soft); color: var(--primary); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .insignia-identidad { white-space: nowrap; width: max-content; justify-self: start; display: inline-flex; align-items: center; min-height: 32px; margin: 4px 0 2px; padding: 4px 12px; border: 1.5px solid var(--acento); border-radius: 999px; background: var(--primary-soft); color: var(--primary); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   /* EMERGENCIA (24-dic-2026): botón redondo de 44 px, rojo solo aquí; el panel es sereno (petróleo), con «Llamar» grande. */
   #btnProteccion { display: none; }
   body.en-seguimiento #btnProteccion { display: flex; }
@@ -2107,6 +2111,23 @@
   #pinHoja .pin-ayuda { grid-area: ay; font-size: 14px; line-height: 1.2; color: #C9D8E3; }
   #pinHojaNum { grid-area: num; display: flex; gap: 4px; margin: 0; letter-spacing: 0; }
   #pinHojaNum i { font-style: normal; font-size: 30px; font-weight: 700; line-height: 1; color: #5FD3DB; font-variant-numeric: tabular-nums; }
+  /* PIN ANIMADO (28-dic-2026, Alberto; reel «Glassy OTP»): al aparecer el PIN (llega el conductor) los dígitos entran en escalera con un brillo suave. Solo transform/opacity y solo en la app. */
+  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; text-shadow: 0 0 12px rgba(95, 211, 219, .55); }
+  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(2) { animation-delay: .09s; }
+  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(3) { animation-delay: .18s; }
+  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(4) { animation-delay: .27s; }
+  @keyframes pinEntra { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html.app-nativa #pinHoja #pinHojaNum i { animation: none; } }
+  /* Al iniciarse el viaje el pasajero ve UNA vez «PIN verificado» (él no escribe el PIN). */
+  #pinVerificado { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: #11304A; color: #fff; font-size: 17px; font-weight: 700; }
+  #pinVerificado[hidden] { display: none; }
+  body.pas-pantalla #segHoja #pinVerificado { order: 5; }   /* en el mismo lugar que la tarjeta del PIN */
+  #pinVerificado svg { width: 28px; height: 28px; fill: none; stroke: #2FBF71; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  html.app-nativa #pinVerificado:not([hidden]) { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; }
+  html.app-nativa #pinVerificado:not([hidden]) svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pinTrazoP .4s .2s ease-out forwards; }
+  @keyframes pinTrazoP { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { html.app-nativa #pinVerificado, html.app-nativa #pinVerificado svg path { animation: none; stroke-dashoffset: 0; } }
+  /* FIN PIN ANIMADO */
   #estadoDetalle:empty { display: none; }
   #confianzaLinea[hidden] { display: none; }
   /* Segundo viaje (24-dic): selector «Mi viaje» / «Viaje de Ana» arriba del seguimiento */
@@ -2160,6 +2181,11 @@
   html.app-nativa body.pas-pantalla #hojaPaso1 .hoja-asa { background: transparent; }
   html.app-nativa body.pas-pantalla #hojaPaso1 .wiz-pie { background: transparent; border-top-color: rgba(255, 255, 255, .14); }
   html.app-nativa body.pas-pantalla #hojaPaso1 { background: rgba(17, 48, 74, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .18); }
+  /* HOJA BAJA: el título/estado en UNA línea (con puntos suspensivos), nunca partido por el borde. */
+  html.app-nativa body.hoja-bajo :is(#hojaPaso1, #hojaPaso2, #segHoja) :is(.wiz-titulo, #estadoBox, .fin-titulo, #segCab) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.app-nativa body.hoja-bajo :is(#hojaPaso1, #hojaPaso2) .wiz-pie { display: none; }   /* sin la franja de abajo cortada: queda el título */
+  /* CONFIRMA TU VIAJE (27-dic): el «Total» del pie repetía el grande de arriba. */
+  html.app-nativa #pedirPrecioFila { display: none !important; }
   /* BARRA DE ABAJO AZUL EN TODA PANTALLA (27-dic, Alberto): Mis viajes y Mi cuenta la mostraban blanca; el azul D3 no depende de la pantalla. */
   html.app-nativa #pasNav { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
   html.app-nativa #pasNav button { color: #E1EAF1; font-size: 15px; }
@@ -2371,6 +2397,43 @@
   html body.pas-pantalla #pasNav button:focus-visible { outline-color: #5FD3DB; }
   /* Botón de centrar el mapa: de noche, blanco con ícono navy para que se vea sobre el mapa azul. */
   html body.mapa-noche.pas-pantalla .btn-circ-mapa { background: #fff; color: #11304A; border-color: rgba(17, 48, 74, .2); }
+  /* VIDRIO (28-dic-2026, Alberto aprobó «vidrio 75 % con puntas menos redondas»): DE NOCHE (body.mapa-noche; de día siguen como antes, Alberto 28-dic) las hojas que van SOBRE EL MAPA son el azul actual (17,48,74) al 75 %, puntas de 10 px, borde claro de 1 px, brillo suave arriba y desenfoque de 8 px; sin desenfoque (WebView viejo) queda al 88 %. Las pantallas completas siguen sólidas. */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px 10px 0 0; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) :is(.hoja-asa, .wiz-cabeza, .wiz-pie, .precio-card, #tarjetaPrecio, .seg-cab) { background: transparent !important; border-radius: 0; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .hoja-asa { border-radius: 10px 10px 0 0; }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: rgba(17, 48, 74, .88) !important; }
+  }
+  /* Legibilidad de noche (medida, ≥4,5:1): las notas de pago no bajan la opacidad, los enlaces y avisos van en calipso claro, «Cancelar viaje» y el error de tarjeta en rosa claro. */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja :is(#pagoEfectivoSub, #pagoMpNota, #pagoAltTransf, .pago-op-txt small, small) { opacity: 1; color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso2, #segHoja) :is(.para-cambiar, .pago-cambiar, #avisoCancelGratis) { color: #A6EEF3; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #hojaPaso2 #precioDescuento { color: #B8D4DE; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja #cardPago { background: rgba(255, 255, 255, .05); }   /* una capa menos de blanco apilado: sube el contraste de todo lo que va dentro */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja :is(#btnCancelarViaje, #pagoTarjetaError) { color: #FFD3CC; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso2 #pedirMonto, #segHoja #btnEnviarCalificacion) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja .conductor-banner :is(.vehiculo:not(.cab-cond)) { color: #fff; }   /* «conductor llegó»: el valor del vehículo y «Patente» salían #11304A sobre el vidrio oscuro */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja .conductor-banner .patente { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja #btnEnviarCalificacion { font-size: 19px; }
+  /* Día = la receta de la noche con un tono más claro (Alberto, 28-dic: «como va de noche, pero más claro»): mismo azul petróleo, transparencia, desenfoque, borde y textos; solo un velo luminoso más. */
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px 10px 0 0; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: rgba(10, 40, 68, .92) !important; }
+  }
+  /* Día: acentos más claros para pasar 4,5:1 sobre el vidrio. */
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso2, #hojaPunto) :is(#verTycViaje, .punto-arrastra, #btnNotaConductor) { color: #A6EEF3 !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla #segHoja #btnCancelarViaje { color: #FFE3DE !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla #segHoja #pagoAltTransf { background: transparent !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) :is(.para-lbl, #finLabel, #finSub, #finNota, .campo-label, .paso-txt, .rec-etiqueta, #avisoDerivado, #avisoSinCambios, #motivoDesglose, #cobroMsg, .nota) { color: #fff !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso2, #segHoja) :is(.para-cambiar, .pago-cambiar) { color: #CFF8FB !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla #segHoja :is(#btnOcCambiar, #btnCancelarCvv, #comentarioCalificar) { background: transparent !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla #segHoja :is(#cardCobroRechazado span, #cardCobroRechazado) { color: #fff !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla #segHoja #btnCancelarViaje { color: #fff !important; background: transparent !important; }
+  /* FIN VIDRIO */
+  /* MENÚS (28-dic-2026, Alberto: «no le cambies la esencia»): el MENÚ LATERAL en la misma paleta azul petróleo de las hojas, igual de día y de noche. Las pantallas de menú con mucho texto (Mis viajes, Mensajes, Mi cuenta, pagos, seguridad) quedan como estaban: pasarlas exige revisarlas una por una (traen tarjetas blancas con texto propio). */
+  html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral { --bg: #11304A; --surface: rgba(255, 255, 255, .07); --surface-2: rgba(255, 255, 255, .12); --border: rgba(255, 255, 255, .22); --text: #fff; --text-2: #E1EAF1; --text-3: #C9D8E3; color: #fff; background: #11304A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral :is(.menu-lateral-item, .menu-lateral-quien strong, .menu-lateral-quien span) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral .menu-lateral-item { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .22); }
+  /* FIN MENÚS */
   /* FIN ESTILO D3 */
 </style>
 <script>try {
@@ -3073,6 +3136,7 @@
       Tu conductor habitual no estaba disponible. Otro tomó tu viaje, al mismo precio.
     </p>
     <!-- PIN en la hoja (variante A, 24-dic): arriba de los datos del conductor y la patente. -->
+    <div class="pin-verificado" id="pinVerificado" hidden role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>PIN verificado</span></div>
     <div class="pin-hoja" id="pinHoja" hidden>
       <span class="pin-et">Tu PIN</span>
       <strong id="pinHojaNum" aria-label="Tu PIN">----</strong>
@@ -4384,7 +4448,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 119;
+  var APP_VERSION = 120;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -5924,7 +5988,7 @@
   // Casilla 2: consentir_trazo con la versión vigente que informa el servidor; retirar siempre se puede.
   // T&C 4.3 b (tyc8): el límite del reajuste por tráfico se informa antes de pedir; el valor lo manda el servidor.
   function textoReajusteMaximo(v) { return Number(v) > 0 ? "El valor final puede subir hasta " + fmt(Number(v)) + "." : ""; }
-  var trazoVersion = "", autorizacionOk = null;
+  var trazoVersion = "", autorizacionOk = null, trazoSello = 0;   // trazoSello: invalida respuestas de la cuenta pedidas antes de autorizar
   // Alberto (4-dic): sin la casilla 2, o con la identidad rechazada (cédula y rostro no coinciden), no se piden viajes. Solo el estado y la acción.
   function estadoBloqueoPasajero(autorizado, identidad) {
     if (autorizado === false) return { texto: "Autoriza tu identidad para pedir viajes.", accion: "Autorizar" };
@@ -5938,10 +6002,15 @@
     document.getElementById("bloqueoTx").textContent = b.texto; document.getElementById("bloqueoAccion").textContent = b.accion;
     return true;
   }
+  function trazoAutorizado() {
+    trazoSello++; autorizacionOk = true;
+    var c = document.getElementById("chkTrazoCuenta"); if (c) c.checked = true;
+    bloqueoPasajero();
+  }
   document.getElementById("bloqueoAccion").addEventListener("click", function () {
     if (autorizacionOk === false) {
       var m = document.querySelector("[data-menu=cuenta]"); if (m) m.click();
-      setTimeout(function () { var c = document.getElementById("cardIdentidad"); c.classList.add("abierto"); c.scrollIntoView({ block: "start" }); }, 300);
+      setTimeout(function () { abrirSeccionCuenta("identidad"); var c = document.getElementById("cardIdentidad"); c.classList.add("abierto"); c.scrollIntoView({ block: "start" }); }, 300);
     } else iniciarRegistroGuiado();
   });
   // T&C 6.11: bloqueo u oposición se piden por Ayuda (tema ya puesto).
@@ -5968,7 +6037,7 @@
     var volver = function (texto) { c.disabled = false; c.checked = !c.checked; msg.textContent = texto; msg.className = "nota error"; };
     autorizarTrazo(c.checked).then(function (r) {
       if (!r || !r.ok) { if (r && r.version_vigente) trazoVersion = r.version_vigente; volver((r && r.error) || "No se pudo guardar. Inténtalo de nuevo."); return; }
-      autorizacionOk = c.checked; document.getElementById("bloqueoPas").hidden = true;
+      trazoSello++; autorizacionOk = c.checked; document.getElementById("bloqueoPas").hidden = true;
       c.disabled = false; msg.className = "nota"; msg.textContent = c.checked ? "Autorización guardada." : "Autorización retirada.";
     }).catch(function () { volver(TEXTO_SIN_CONEXION); });
   });
@@ -6016,7 +6085,7 @@
       }
       guardarSesionPasajero(res);
       borrarLocalSeguro("rumbo_invitado");
-      if (crear && document.getElementById("chkPolitica").checked) autorizarTrazo(true).catch(function () {});   // 27-dic: el permiso del recorrido (consent_trazo) se fija al aceptar la casilla 1 (T&C 6.7); revocarlo sigue en «Mi cuenta» (T&C 6.9). Si falla, queda sin marcar en «Mi cuenta»
+      if (crear && document.getElementById("chkPolitica").checked) autorizarTrazo(true).then(function (r) { if (r && r.ok) trazoAutorizado(); }).catch(function () {});   // 27-dic: el permiso del recorrido (consent_trazo) se fija al aceptar la casilla 1 (T&C 6.7); revocarlo sigue en «Mi cuenta» (T&C 6.9). Si falla, queda sin marcar en «Mi cuenta»
       if (crear && res.pasajero) guardarLocalSeguro("rumbo_tyc_ok_" + res.pasajero.pasajero_id, VERSION_POLITICA);   // acaba de aceptar la versión vigente al registrarse
       var gv = leerViajeGuardado();   // lo guardado de OTRA cuenta no se hereda
       if (gv && res.pasajero && gv.pasajero_id !== res.pasajero.pasajero_id) { borrarViajeLocal(); if (pedidoActualId) document.getElementById("btnNuevoPedido").click(); }
@@ -7435,6 +7504,7 @@
       horas_espera: idaYVuelta ? obtenerHorasEspera() : 0,
       nota_pasajero: (document.getElementById("notaConductor").value || "").trim().slice(0, 140),
       total_cotizado: Math.round(totalCotizadoActual) || 0,
+      punto_encuentro_ll: puntoElegidoLl(), punto_encuentro_dir: PUNTO_APARTE_ACTIVO && puntoElegido ? puntoElegido.dir : "",
       forma_pago: formaDisponible(formaPagoElegida) ? formaPagoElegida : "EFECTIVO",
       acepta_nuevo_precio: aceptaNuevoPrecio ? "SI" : "NO"
     }).then(async function (res) {
@@ -8101,10 +8171,11 @@
     apiPost({ accion: "cancelar_pedido_pasajero", pasajero_token: s.token, pedido_id: pedidoActualId }).then(function (res) {
       b.disabled = false;
       if (!res || !res.ok) { rbAlerta((res && res.error) || "No se pudo cancelar el viaje."); return; }
-      var cobrado = res.cargo_cancelacion !== undefined && res.cargo_cancelacion !== null ? Number(res.cargo_cancelacion) > 0 : cobraAlPedir;   // manda lo que cobró el servidor
+      var montoCargo = res.cargo !== undefined && res.cargo !== null ? res.cargo : res.cargo_cancelacion;
+      var cobrado = montoCargo !== undefined && montoCargo !== null ? Number(montoCargo) > 0 : cobraAlPedir;   // manda lo que cobró el servidor
       viajeInvalido(false);
       mostrarPestana("cotizar");
-      if (cobrado) rbAlerta("Se cobró la cancelación: " + pesosCancelacion(Number(res.cargo_cancelacion) || relojCancelacion.costo || 1200) + ".");
+      if (cobrado) rbAlerta("Se cobró la cancelación: " + pesosCancelacion(Number(montoCargo) || relojCancelacion.costo || 1200) + ".");
       else rbAlerta("Cancelaste tu viaje, sin costo.", "ok");
     }).catch(function () { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
@@ -8405,7 +8476,7 @@
     var n = document.getElementById("pinInicioNum");
     n.innerHTML = htmlPinCasillas(pin);
     n.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" "));
-    var h = document.getElementById("pinHojaNum"); if (h) { h.innerHTML = htmlPinCasillas(pin); h.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" ")); }   // la misma tarjeta, en la hoja   // la misma tarjeta, en la hoja
+    var h = document.getElementById("pinHojaNum"); if (h && h.pinMostrado !== String(pin)) { h.pinMostrado = String(pin); h.innerHTML = htmlPinCasillas(pin); h.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" ")); }   // la misma tarjeta, en la hoja   // la misma tarjeta, en la hoja
   }
   /* LLEGADA-POP:inicio */
   var llegadaPopEstado = { id: "", minimizado: false, llego: false, manual: false };
@@ -8452,6 +8523,7 @@
     if (!llegadaCuentaEstado) { caja.hidden = true; return; }
     var rest = Math.max(0, Math.round(llegadaCuentaEstado.rest0 - (Date.now() - llegadaCuentaEstado.desde) / 1000)), tx = textoLlegadaEspera(rest, llegadaCuentaEstado.costo);
     document.getElementById("llegadaCuentaTx").textContent = tx.linea; document.getElementById("llegadaCuentaReloj").textContent = tx.cuenta; caja.hidden = false;
+    var franja = document.getElementById("esperaRecogida"); document.getElementById("llegadaCuentaReloj").hidden = !!(franja && franja.style.display === "flex");   // un solo reloj: si la franja de espera ya muestra el suyo, este se oculta
   }
   setInterval(pintarLlegadaCuenta, 1000);
   function pintarLlegadaEspera(res) {
@@ -8459,12 +8531,21 @@
     llegadaCuentaEstado = rest === null ? null : { rest0: rest, desde: Date.now(), costo: Number(res.cancelacion_costo) > 0 ? Number(res.cancelacion_costo) : 1200 };
     pintarLlegadaCuenta();
   }
+  // «PIN verificado» una sola vez: solo si en esta sesión vio su PIN y el viaje ya se inició; queda marcado por pedido para no repetirse al reabrir la app.
+  function debeCelebrarPin(res, mostrado, yaCelebrado) { return !!res && !!mostrado && !yaCelebrado && res.estado === "CONFIRMADO" && res.viaje_iniciado === true; }
+  function celebrarPinVerificado(res) {
+    var h = document.getElementById("pinHojaNum"), caja = document.getElementById("pinVerificado"), id = String((res && res.pedido_id) || (typeof pedidoActualId !== "undefined" ? pedidoActualId : "") || "");
+    if (!caja || !h || !debeCelebrarPin(res, h.pinMostrado, leerLocalSeguro("rumbo_pin_ok_" + id) === "1")) return;
+    guardarLocalSeguro("rumbo_pin_ok_" + id, "1"); h.pinMostrado = "";
+    caja.hidden = false; setTimeout(function () { caja.hidden = true; }, 2600);
+  }
   function pintarPinInicio(res) {
     pintarLlegadaEspera(res);
     var caja = document.getElementById("pinInicio");
     var pin = res.estado === "CONFIRMADO" && !res.viaje_iniciado ? String(res.pin_inicio || "") : "";
     caja.hidden = !pin;
     document.getElementById("pinHoja").hidden = !pin;
+    celebrarPinVerificado(res);
     pintarLlegadaPop(String(pin || "").replace(/\D/g, ""), !!res.conductor_llego);
     if (!pin) return;
     ponerPinCasillas(pin);
@@ -8801,7 +8882,7 @@
       box.className = "estado-box pendiente";
       box.textContent = res.forma_pago === "EFECTIVO" ? "Llegaste. Paga en efectivo a tu conductor"
         : res.forma_pago === "TRANSFERENCIA" ? "Llegaste. Haz tu transferencia"
-        : res.forma_pago === "ONECLICK" ? (res.cobro_rechazado === true ? "El cobro no pasó" : "Cobrando tu tarjeta")
+        : res.forma_pago === "ONECLICK" ? (sobreTopeTarjeta(res) ? textoSobreTope(res) : (res.cobro_rechazado === true ? "El cobro no pasó" : "Cobrando tu tarjeta"))
         : webpayVisible(res) ? "Llegaste. Paga tu viaje"
         : "Llegaste. Elige cómo pagar tu viaje";
       return;
@@ -9799,6 +9880,8 @@ function svgAuto(rumbo, color, tipo) {
   var HOJA_ESTADOS = ["bajo", "medio", "alto"];
   var hojaEstado = "medio";   // "¿A dónde vas?" abre a media altura y deja ver el mapa (Alberto, 24-dic: «a media altura, si no hay nada que mostrar»; reemplaza el «desplegada» del 19-oct solo para este caso). Con algo que mostrar (teclado, recientes) sube a alto
   var HOJAS_PAS = ["hojaPaso1", "hojaPaso2", "hojaPunto", "segHoja"];
+  // App instalada: la hoja baja deja ver el título/estado (no solo el asa), para que nunca sea una barra vacía.
+  function medidasNativas(m) { if (document.documentElement.classList.contains("app-nativa")) m.bajo = Math.min(104, m.H); return m; }
   function medidasHoja(altoVentana, altoBarra, altoTopbar) {
     var libre = Math.max(200, altoVentana - altoBarra - altoTopbar);
     var H = Math.round(libre * 0.94);
@@ -9819,7 +9902,7 @@ function svgAuto(rumbo, color, tipo) {
   }
   function medidasActuales() {
     var nav = document.querySelector("#pasNav"), tb = document.querySelector(".topbar");
-    return medidasHoja(window.innerHeight, nav ? nav.offsetHeight : 0, tb ? altoFranja(tb) : 60);
+    return medidasNativas(medidasHoja(window.innerHeight, nav ? nav.offsetHeight : 0, tb ? altoFranja(tb) : 60));
   }
   var ESCRITORIO = window.matchMedia("(min-width: 900px)");   // panel lateral: sin alturas ni asa
   var PANEL_ESC = 420;                                        // ancho del panel + márgenes, para encuadrar el mapa
@@ -9927,12 +10010,12 @@ function svgAuto(rumbo, color, tipo) {
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   franjaMostrar();
   // Alto que necesita la hoja del paso 1 para mostrar TODO su contenido (ruta con paradas, opciones, chips): nada queda cortado; si no cabe en la pantalla, el cuerpo se desplaza.
-  function alturaNaturalPaso1() {
-    var h = document.getElementById("hojaPaso1"), cu = h && h.querySelector(".wiz-cuerpo");
+  function alturaNatural(id) {
+    var h = document.getElementById(id), cu = h && h.querySelector(".wiz-cuerpo");
     if (!h || !cu || !h.clientHeight || h.style.display === "none") return 0;
     var r = document.createRange(); r.selectNodeContents(cu);
     var cs = getComputedStyle(cu), l = document.getElementById("confianzaLinea");
-    var contenido = r.getBoundingClientRect().height + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) - (l && !l.hidden ? l.offsetHeight + 8 : 0);
+    var contenido = r.getBoundingClientRect().height + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) - (l && !l.hidden && h.contains(l) ? l.offsetHeight + 8 : 0);
     return Math.ceil(h.clientHeight - cu.clientHeight + contenido) + 14;   // + bordes y márgenes de la última fila
   }
   function aplicarHojaP() {
@@ -9940,7 +10023,7 @@ function svgAuto(rumbo, color, tipo) {
     if (!b.classList.contains("pas-pantalla")) return;
     var nav = document.querySelector("#pasNav"), tb = document.querySelector(".topbar");
     var barra = nav ? nav.offsetHeight : 0, arriba = tb ? altoFranja(tb) : 60;
-    var m = medidasHoja(window.innerHeight, barra, arriba);
+    var m = medidasNativas(medidasHoja(window.innerHeight, barra, arriba));
     HOJA_ESTADOS.forEach(function (e) { b.classList.toggle("hoja-" + e, e === hojaEstado && !ESCRITORIO.matches); });
     b.style.setProperty("--nav-h", barra + "px");
     b.style.setProperty("--topbar-h", arriba + "px");
@@ -9949,8 +10032,8 @@ function svgAuto(rumbo, color, tipo) {
     b.style.setProperty("--seg-top-h", segAlto + "px");
     var visHoja = m[hojaEstado];
     if (hojaEstado === "medio" && document.getElementById("vistaEstado").style.display !== "none") visHoja = Math.min(visHoja, 470);   // seguimiento: la hoja media solo muestra ETA, conductor y vehículo; el resto del alto es para ver el auto y la ruta
-    if (hojaEstado === "medio" && pasoPedir === 1 && document.getElementById("hojaPaso1").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 500, alturaNaturalPaso1()));   // paso 1 a media altura (24-dic): deja ver el mapa, pero el destino y «Ver precio» entran completos
-    if (hojaEstado === "medio" && pasoPedir === 2 && document.getElementById("hojaPaso2").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 600));   // «Confirma tu viaje» (24-dic): precio y pago a la vista, y el mapa con la ruta arriba
+    if (hojaEstado === "medio" && pasoPedir === 1 && document.getElementById("hojaPaso1").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 500, alturaNatural("hojaPaso1")));   // paso 1 a media altura (24-dic): deja ver el mapa, pero el destino y «Ver precio» entran completos
+    if (hojaEstado === "medio" && pasoPedir === 2 && document.getElementById("hojaPaso2").style.display !== "none") visHoja = Math.min(m.H, Math.max(visHoja, 600, alturaNatural("hojaPaso2")));   // «Confirma tu viaje» (24-dic): precio y pago a la vista, y el mapa con la ruta arriba
     if (hojaEstado === "medio" && pasoPedir === 3) visHoja = Math.min(m.H, alturaHojaPunto());   // punto de encuentro (24-dic, 2.ª versión): hoja del alto de su contenido (dirección, Confirmar y Volver completos) y el resto es mapa; sin piso de 460 px
     fijarAlturaHoja(visHoja);
     setTimeout(ajustarConfianzaLinea, 330);   // tras la animación de altura
@@ -9963,7 +10046,7 @@ function svgAuto(rumbo, color, tipo) {
     } catch (e) {}
   }
   function ponerHojaP(estado) { hojaEstado = estado; aplicarHojaP(); }
-  try { new ResizeObserver(function () { aplicarHojaP(); }).observe(document.querySelector("#hojaPaso1 .ruta")); } catch (e) {}   // agregar/quitar parada, ida y vuelta: la hoja crece o baja con la ruta
+  try { var roHoja = new ResizeObserver(function () { aplicarHojaP(); }); ["#hojaPaso1 .ruta", "#hojaPaso2 #rutaCard", "#hojaPaso2 #tarjetaPrecio", "#hojaPaso2 .wiz-pie"].forEach(function (q) { var e = document.querySelector(q); if (e) roHoja.observe(e); }); } catch (e) {}   // agregar/quitar parada, ida y vuelta: la hoja crece o baja con la ruta
   try { ESCRITORIO.addEventListener("change", aplicarHojaP); } catch (e) {}
 
   [].forEach.call(document.querySelectorAll("[data-asa]"), function (asa) {
@@ -10113,12 +10196,13 @@ function svgAuto(rumbo, color, tipo) {
   function refrescarTarjeta() {
     var sesion = obtenerSesionPasajero();
     if (!sesion || !sesion.token) return Promise.resolve();
+    var sello = trazoSello;
     return apiPost({ accion: "mi_cuenta_pasajero", pasajero_token: sesion.token }).then(function (r) {
       if (!r || !r.ok) return;
       tarjetasInfo = r.tarjetas || tarjetasInfo; tarjetaGuardada = r.tarjeta || null;
       saldoCuenta = Number(r.saldo_pendiente) || 0; pintarAvisoSaldo();
       webpayCuenta = r.webpay === true; mpRespaldoCuenta = r.mp_respaldo === true || r.alternativa === "MERCADOPAGO"; deudaCuenta = Number(r.deuda_no_pago) || 0; deudaBloquea = r.deuda_bloquea === true; deudaViajes = r.deuda_viajes || []; pintarAvisoDeuda(); saldoFavor = Number(r.saldo_favor) || 0; pintarSaldoFavor();
-      pintarTrazo(r.trazo);
+      if (sello === trazoSello) pintarTrazo(r.trazo);
       tycServidor = (r.cuenta && r.cuenta.version_politica) || "";
       pintarTarjetaPantalla();
     }).catch(function () {});
@@ -10233,6 +10317,9 @@ function svgAuto(rumbo, color, tipo) {
   // Con Webpay encendido es el pago principal; Mercado Pago queda de respaldo y solo aparece si el servidor lo indica (mp_respaldo).
   var webpayFalla = false;   // Webpay no abrió o falló: Mercado Pago pasa a mostrarse hasta el próximo viaje
   function mpOculto(res) { return webpayVisible(res) && !(res && (res.mp_respaldo === true || res.alternativa === "MERCADOPAGO")) && !(typeof webpayFalla !== "undefined" && webpayFalla === true); }
+  // Tope de la tarjeta guardada (Alberto, 28-dic-2026): hasta 50.000 pesos cobra la tarjeta; sobre eso el pasajero paga por Webpay. Solo si el servidor lo marca (sobre_tope_tarjeta) y Webpay está encendido.
+  function sobreTopeTarjeta(res) { return !!res && res.forma_pago === "ONECLICK" && res.estado_pago === "PENDIENTE" && res.sobre_tope_tarjeta === true && webpayVisible(res); }
+  function textoSobreTope(res) { var tope = res && Number(res.tope_tarjeta) > 0 ? Number(res.tope_tarjeta) : 50000; return "Tu viaje pasó de " + String(tope).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " pesos: págalo con Webpay. ¡Gracias!"; }
   function pintarBotonWebpay(res) {
     var b = document.getElementById("btnPagarWebpay"); if (!b) return;
     var ver = webpayVisible(res) && !!res && res.estado_pago === "PENDIENTE";
@@ -10704,6 +10791,9 @@ function svgAuto(rumbo, color, tipo) {
      Sin mover: se solicita. Moviéndolo: el origen cambia y se RECOTIZA; el pasajero ve el precio nuevo y solicita con ese (nunca se pide con otro precio).
      --------------------------------------------------------------- */
   var puntoOk = "", puntoInicial = null, puntoNuevo = null, puntoDirInicial = "";
+  // PUNTO APARTE (Alberto, 28-dic-2026): el precio es de la DIRECCIÓN; el punto de encuentro solo dice dónde recoger. APAGADO hasta que el servidor guarde punto_encuentro_ll / punto_encuentro_dir y el conductor navegue a él.
+  var PUNTO_APARTE_ACTIVO = true, puntoElegido = null, PUNTO_MAX_M = 1000;   // el servidor rechaza un punto a más de 1 km de la dirección cotizada
+  function puntoElegidoLl() { return PUNTO_APARTE_ACTIVO && puntoElegido ? puntoElegido.lat + "," + puntoElegido.lng : ""; }
   function distanciaMetrosPunto(a, b) {
     var R = 6371000, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
@@ -10732,6 +10822,12 @@ function svgAuto(rumbo, color, tipo) {
     google.maps.event.addListener(m, "dragend", function () {
       var q = m.getPosition(), c = { lat: q.lat(), lng: q.lng() };
       puntoNuevo = { lat: c.lat, lng: c.lng, dir: "" };
+      if (PUNTO_APARTE_ACTIVO && distanciaMetrosPunto(puntoInicial, c) > PUNTO_MAX_M) {   // demasiado lejos: se avisa y no se puede confirmar
+        puntoNuevo.dir = "";
+        document.getElementById("puntoDir").textContent = "Muévelo un poco más cerca de tu dirección (máximo 1 km).";
+        document.getElementById("btnPuntoConfirmar").disabled = true;
+        return;
+      }
       document.getElementById("puntoDir").textContent = "Buscando la dirección…";
       document.getElementById("btnPuntoConfirmar").disabled = true;
       new google.maps.Geocoder().geocode({ location: c }, function (res, estado) {
@@ -10747,6 +10843,16 @@ function svgAuto(rumbo, color, tipo) {
   function confirmarPuntoEncuentro() {
     var m = marcadoresCotizar && marcadoresCotizar.origen;
     if (m) m.setDraggable(false);
+    puntoElegido = null;
+    if (PUNTO_APARTE_ACTIVO && puntoNuevo && puntoNuevo.dir && puntoMovido(puntoInicial, puntoNuevo)) {
+      // El precio sigue siendo el de la dirección: no se recotiza, no se vuelve a «Confirma tu viaje» y no hay aviso de precio; se pide directo.
+      puntoElegido = { lat: puntoNuevo.lat, lng: puntoNuevo.lng, dir: puntoNuevo.dir };
+      if (m && puntoInicial) m.setPosition(puntoInicial);
+      puntoOk = clavePuntoOrigen();
+      irAPaso(2);
+      document.getElementById("btnPedir").click();
+      return;
+    }
     if (puntoNuevo && puntoNuevo.dir && puntoMovido(puntoInicial, puntoNuevo)) {
       var o = document.getElementById("origen");
       o.value = puntoNuevo.dir; o.dataset.ll = puntoNuevo.lat + "," + puntoNuevo.lng; o.dataset.llTxt = o.value;

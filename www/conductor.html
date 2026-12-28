@@ -206,6 +206,8 @@
   .pe-recoger-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0 2px; font-size: 22px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
   .pe-recoger-top b { font-size: 15px; font-weight: 700; color: #E1EAF1; }
   .pe-recoger-top span { white-space: normal; text-align: right; }
+  .pe-recoger-top.sin-dato, .oferta-recoger.sin-dato { display: none; }
+  .pe-pesos, .oferta-pesos { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   .oferta-tramos { display: grid; gap: 6px; margin-bottom: 12px; font-size: 16px; }
   .oferta-tramos > div { display: grid; grid-template-columns: 14px auto 1fr; align-items: baseline; gap: 0 10px; }
   .oferta-tramos b { font-weight: 600; }
@@ -1228,6 +1230,37 @@
   .pin-casillas { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
   .pin-casillas input { width: 56px; height: 64px; text-align: center; font: inherit; font-size: 28px; font-weight: 700; color: var(--primary); border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); }
   .pin-casillas input:focus { outline: none; border-color: #1FB3BF; box-shadow: 0 0 0 2px #1FB3BF; }
+  /* PIN ANIMADO (28-dic-2026, Alberto; referencia maqueta-pin-11): rebote al escribir; al 4.º dígito las casillas pasan a un cuadro 2x2 y se dibujan las líneas; si el SERVIDOR confirma: visto verde y confeti; si no: líneas rojas y sacudida. Solo transform/opacity/stroke y solo en la app. */
+  .pin-lineas, .pin-exito { display: none; }
+  html.app-nativa .pin-casillas { position: relative; transition: margin .3s; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas { margin: 40px 0; }
+  html.app-nativa .pin-flotante .pin-casillas input { transition: transform .34s cubic-bezier(.45, 0, .2, 1), opacity .2s, border-color .2s; }
+  html.app-nativa .pin-flotante .pin-casillas input.pop { animation: pinPop .22s cubic-bezier(.2, .9, .3, 1.3); }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input { transform: translate(var(--dx), var(--dy)) scale(.7); }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(1) { --dx: 68px; --dy: -38px; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(2) { --dx: 0px; --dy: 38px; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(3) { --dx: 0px; --dy: -38px; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(4) { --dx: -68px; --dy: 38px; }
+  html.app-nativa .pin-lineas { display: block; position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; fill: none; stroke: #14B8C4; stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+  html.app-nativa .pin-lineas path { stroke-dasharray: 30; stroke-dashoffset: 30; opacity: 0; }
+  html.app-nativa .pin-flotante.verificando .pin-lineas path { animation: pinTraza .22s ease-out forwards; }
+  html.app-nativa .pin-flotante.verificando .pin-lineas path:nth-child(1) { animation-delay: .35s; }
+  html.app-nativa .pin-flotante.verificando .pin-lineas path:nth-child(2) { animation-delay: .55s; }
+  html.app-nativa .pin-flotante.verificando .pin-lineas path:nth-child(3) { animation-delay: .75s; }
+  html.app-nativa .pin-flotante.verificando .pin-lineas path:nth-child(4) { animation-delay: .95s; }
+  html.app-nativa .pin-flotante.mal .pin-lineas path { stroke: #E5484D; }
+  html.app-nativa .pin-flotante.mal .pin-casillas input { border-color: #E5484D; }
+  html.app-nativa .pin-flotante.mal .pin-casillas { animation: pinTiembla .3s; }
+  html.app-nativa .pin-exito { display: grid; place-items: center; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 14px; border: 1.5px solid #2FBF71; background: rgba(47, 191, 113, .15); opacity: 0; transform: scale(.4); pointer-events: none; }
+  html.app-nativa .pin-exito svg { width: 28px; height: 28px; fill: none; stroke: #2FBF71; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  html.app-nativa .pin-flotante.pin-listo .pin-casillas input, html.app-nativa .pin-flotante.pin-listo .pin-lineas { opacity: 0; animation: none; }
+  html.app-nativa .pin-flotante.pin-listo .pin-exito { animation: pinSalta .35s cubic-bezier(.2, .9, .3, 1.2) forwards; }
+  @keyframes pinPop { 0% { transform: scale(1.12); } 100% { transform: none; } }
+  @keyframes pinTraza { 0% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+  @keyframes pinSalta { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes pinTiembla { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  @media (prefers-reduced-motion: reduce) { html.app-nativa .pin-flotante *, html.app-nativa .pin-flotante { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
+  /* FIN PIN ANIMADO */
   /* Los tres botones sueltos viven ocultos (su estado manda) y se muestran dentro de "Opciones del viaje". */
   .accion-viaje .tv-sec, .accion-viaje .tv-otros { display: none !important; }
   /* "Opciones del viaje" vive en la pestaña de arriba; "Editar viaje" va dentro de esas opciones (no suelto). */
@@ -2573,6 +2606,11 @@
   html.app-nativa :is(.cond-nav, .admin-nav) { background: #11304A; border-top: 1px solid rgba(255, 255, 255, .18); }
   html.app-nativa :is(.cond-nav, .admin-nav) button { color: #E1EAF1; font-size: 15px; }
   html.app-nativa :is(.cond-nav, .admin-nav) button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  /* VIAJE EN CURSO EN AZUL D3 (27-dic, viaje real): la tarjeta, el aviso de tiempo y el pie de navegación salían BLANCOS; y la fila de abajo quedaba cortada bajo el menú. */
+  html.app-nativa :is(.tarjeta-viaje, .accion-viaje, .nav-pie) { --surface: rgba(255, 255, 255, .09); --surface-2: rgba(255, 255, 255, .09); --border: rgba(255, 255, 255, .28); --border-strong: rgba(255, 255, 255, .4); --text: #fff; --text-2: #E1EAF1; --text-3: #E1EAF1; --primary: #fff; --ink: #fff; --sub: #E1EAF1; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie, .tv-info) { background: #11304A; color: #fff; border: 1px solid rgba(255, 255, 255, .18); box-shadow: none; }
+  html.app-nativa .nav-pie .btn.btn-chico:not(.btn-peligro):not(.btn-centrar) { background: rgba(255, 255, 255, .09) !important; border: 1.5px solid rgba(255, 255, 255, .5) !important; color: #fff !important; }
+  html.app-nativa .accion-viaje { bottom: calc(max(var(--nav-h, 0px), 70px) + 10px + env(safe-area-inset-bottom)); }
   /* FIN HOJA FLOTANTE */
   /* FIN APP NATIVA */
   /* ESCUDO ABAJO (26-dic-2026, Alberto: «el escudo en todos debe ir abajo… deja la burbuja sola arriba»): el escudo y la mira de centrar bajan a la pila de controles del mapa, sobre la hoja/menú inferior. Nativa y web angosta (<900 px). */
@@ -2745,6 +2783,45 @@
   html body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .flota-bueno { color: #8FE3B0; }
   html body.cond-pantalla:not(.modo-admin) button.btn-conexion:not(.desconectar):not(:disabled) { background: #E8590C; color: #fff; font-size: 19px; font-weight: 800; box-shadow: none; }
   html body.cond-pantalla:not(.modo-admin) button.btn-conexion:not(.desconectar):not(:disabled):active { background: #C94A06; box-shadow: none; }
+  /* VIDRIO (28-dic-2026, Alberto aprobó «vidrio 75 % con puntas menos redondas»): DE NOCHE (body.mapa-noche; de día siguen como antes, Alberto 28-dic) las hojas que van SOBRE EL MAPA son el azul actual (17,48,74) al 75 %, puntas de 10 px, borde claro de 1 px, brillo suave arriba y desenfoque de 8 px; sin desenfoque (WebView viejo) queda al 88 %. Las pantallas completas siguen sólidas. */
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body.cond-pantalla .pe-hoja { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) .hoja-asa { background: transparent !important; border-radius: 10px 10px 0 0; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) :is(.tv-fila, .tv-info) { background: transparent !important; border-radius: 0; }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: rgba(17, 48, 74, .88) !important; }
+  }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body.cond-pantalla .pe-hoja { background: rgba(17, 48, 74, .88) !important; }
+  }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: rgba(17, 48, 74, .88) !important; }
+  }
+  /* Legibilidad de noche (medida, ≥4,5:1): la oferta (.pe-hoja) traía texto azul oscuro de su tarjeta clara; sobre el vidrio oscuro va en blanco. Tarjeta de viaje y pie de navegación, blanco pleno. */
+  html.app-nativa body.cond-pantalla .pe-hoja { color: #fff; }
+  html.app-nativa body.cond-pantalla .pe-hoja :is(.pe-pto, #peOrigen, #peDestino, b, #peViaje, #peExtras, .faltan) { color: #fff !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) :is(#tvEt, #tvSub, .espera-titulo, .espera-texto, .espera-reloj, #tvFilas, #navResto, #tvMas) { color: #fff; }
+  /* Día = la receta de la noche con un tono más claro (Alberto, 28-dic: «como va de noche, pero más claro»): mismo azul petróleo, transparencia, desenfoque, borde y textos; solo un velo luminoso más. */
+  html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: rgba(10, 40, 68, .92) !important; }
+  }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: rgba(10, 40, 68, .92) !important; }
+  }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: rgba(10, 40, 68, .92) !important; }
+  }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.kpi-etiqueta, .kpi-nota, .mv-ruta, #hmEstTxt, #hvEstTxt) { color: #fff !important; }
+  /* FIN VIDRIO */
+  /* MENÚS (28-dic-2026, Alberto: «no le cambies la esencia»): el MENÚ LATERAL del conductor y del admin en la misma paleta azul petróleo, igual de día y de noche. Ganancias, Mensajes y demás pantallas de menú quedan como estaban (hay que revisarlas una por una). */
+  html.app-nativa body.cond-pantalla #menuLateral { --bg: #11304A; --surface: rgba(255, 255, 255, .07); --surface-2: rgba(255, 255, 255, .12); --border: rgba(255, 255, 255, .22); --text: #fff; --text-2: #E1EAF1; --text-3: #C9D8E3; color: #fff; background: #11304A !important; }
+  html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo, .menu-lateral-quien strong, .menu-lateral-quien span) { color: #fff !important; }
+  html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .22) !important; }
+  /* FIN MENÚS */
   /* FIN ESTILO D3 PANEL */
 </style>
 <script>try {
@@ -4298,7 +4375,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 117;
+  var APP_VERSION = 118;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4536,7 +4613,11 @@
   // otro lugar), se vuelve a la pantalla de login en vez de dejar al
   // conductor viendo un panel que ya no puede usar.
   function verificarSesionValida(res) {
-    if (res && res.requiere_login) { res.error = "Tu sesión terminó. Ingresa de nuevo."; borrarSesion(); mostrarPantalla("login"); }
+    if (res && res.requiere_login) {
+      res.error = "Tu sesión terminó. Ingresa de nuevo.";
+      if (typeof salirDelPanelConductor === "function" && typeof obtenerSesion === "function" && obtenerSesion()) salirDelPanelConductor();   // corta sondeo, voz y GPS
+      else { borrarSesion(); mostrarPantalla("login"); }
+    }
     return res;
   }
 
@@ -4946,12 +5027,24 @@
      nuevos y ubicación del pasajero. Antes eran 4-5 consultas separadas por
      ciclo y Apps Script las encolaba (medido: hasta 40 s de atraso). No se
      consulta con la app en segundo plano ni si la anterior no volvió. */
-  var sincronizando = false;
+  var sincronizando = false, fallosSondeo = 0, sinRed = false, franjaSinRed = null;
+  // Franja «Sin conexión» (usa el estilo del aviso de la franja).
+  function ponerSinRed(v) {
+    if (v === sinRed) return;
+    sinRed = v;
+    var f = franjaSinRed;
+    if (!f) { f = franjaSinRed = document.createElement("div"); f.className = "chip-bono visible"; f.textContent = "Sin conexión"; document.body.appendChild(f); }
+    f.hidden = !v;
+    if (conexionCargada) pintarEstadoTablero();
+  }
+  window.addEventListener("offline", function () { ponerSinRed(true); });
+  window.addEventListener("online", function () { fallosSondeo = 0; ponerSinRed(false); sincronizar(); });
   function sincronizar() {
     if (sincronizando || document.hidden || MODO === "admin") return;
     sincronizando = true;
     api({ accion: "sincronizar_conductor", desde: JSON.stringify(ultimoMensajePorPedido) })
       .then(function (res) {
+        fallosSondeo = 0; ponerSinRed(false);
         // Backend anterior a la versión 11 no conoce esta consulta: se usan
         // las consultas sueltas para no dejar la pantalla vacía.
         revisarActualizacion(res.version_app);
@@ -4967,7 +5060,7 @@
         // viajes (un panel creado por el camino de respaldo espera su propia
         // respuesta y no debe perder la marca).
         (res.en_curso || []).forEach(function (p) { delete historialPendiente[p.pedido_id]; });
-      })
+      }, function () { if (++fallosSondeo >= 2) ponerSinRed(true); })
       .catch(function () {})
       .then(function () { sincronizando = false; });
   }
@@ -5021,7 +5114,7 @@
       if (!r || !r.ok) { rbAlerta((r && r.error) || "No se pudo registrar tu aceptación. Inténtalo de nuevo."); return; }
       guardarLocalSeguro(claveTycConductor(), VERSION_TYC_CONDUCTOR);
       document.getElementById("tycNuevoCond").hidden = true;
-      alternarConexion();   // sigue con lo que quería hacer: conectarse
+      if (typeof conectadoManual === "undefined" || !conectadoManual) alternarConexion();   // sigue con lo que quería hacer: conectarse (si ya estaba conectado, no se toca)
     }).catch(function () { boton.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   });
   // Muestra los T&C debajo de la casilla, sin salir del registro (el texto es el mismo de Ajustes).
@@ -7233,7 +7326,7 @@
   function cargarMisClientes() {
     var c = document.getElementById("lst-clientes");
     listaMensaje(c, "Cargando…");
-    api({ accion: "mis_clientes_frecuentes" }).then(function (r) {
+    apiPost({ accion: "mis_clientes_frecuentes" }).then(function (r) {
       if (!r || !r.ok) { listaMensaje(c, (r && r.error) || "No se pudo cargar", true); return; }
       if (!r.clientes.length) { listaVacia(c, "Aún no tienes clientes frecuentes", "Quienes escaneen tu QR aparecerán aquí."); return; }
       c.innerHTML = htmlHeroMenu({ etiqueta: "Conductor frecuente", cifra: r.clientes.length, unidad: r.clientes.length === 1 ? "cliente" : "clientes", sub: "Recibes primero sus solicitudes." }) + r.clientes.map(function (x) {
@@ -9034,9 +9127,12 @@
   // Salida al login (cerrar sesión y cuenta eliminada comparten esto).
   function salirDelPanelConductor() {
     if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+    var chk = document.getElementById("chkUbicacion"); if (chk) chk.checked = false;   // al volver a entrar se enciende sola
     if (sondeoTimer) clearInterval(sondeoTimer);
     if (sondeoAdminTimer) { clearInterval(sondeoAdminTimer); sondeoAdminTimer = null; }
     borrarSesion();
+    try { if (typeof detenerNavegacion === "function") detenerNavegacion(true); } catch (e) {}   // sin sesión no sigue la voz
     disponibilidadCargada = false; // para que la próxima sesión recargue SU propia disponibilidad, no la del anterior
     conexionCargada = false;
     chipBonoAbierto = false; ocultarChipBono();   // el próximo ingreso vuelve a mostrar el chip al abrir
@@ -9044,9 +9140,34 @@
   }
   document.getElementById("btnCerrarSesion").addEventListener("click", async function () {
     if (!(await rbConfirmar("¿Cerrar sesión? Volverás a ingresar con tu usuario y clave."))) return;
-    apiPost({ accion: "cerrar_sesion" }).catch(function () {});
+    cerrarSesionServidor();
     salirDelPanelConductor();
   });
+  // El cierre queda guardado hasta que el servidor lo reciba (sin red el teléfono seguiría recibiendo avisos).
+  var CIERRE_KEY = "rumbo_cierre_pendiente", cierreTimer = null;
+  function cerrarSesionServidor() {
+    var s = obtenerSesion(); if (!s || !s.token) return;
+    guardarLocalSeguro(CIERRE_KEY, JSON.stringify({ token: s.token, push_token: (typeof pushTokenActual === "string" && pushTokenActual) || "", conductor_id: (s.conductor && s.conductor.conductor_id) || "" }));
+    enviarCierrePendiente();
+  }
+  function enviarCierrePendiente() {
+    var c = null; try { c = JSON.parse(leerLocalSeguro(CIERRE_KEY) || "null"); } catch (e) {}
+    if (!c || !c.token) return;
+    var s = obtenerSesion();
+    // Si la misma cuenta volvió a entrar, reenviarlo la desconectaría: se descarta.
+    if (s && s.token !== c.token && s.conductor && s.conductor.conductor_id === c.conductor_id) { borrarLocalSeguro(CIERRE_KEY); return; }
+    clearTimeout(cierreTimer);
+    // fetch directo: un «requiere_login» de la sesión VIEJA no debe sacar a quien haya entrado después.
+    fetch(API_URL, conTimeout({ method: "POST", body: JSON.stringify({ accion: "cerrar_sesion", token: c.token, push_token: c.push_token }) }, "cerrar_sesion"))
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && (r.ok || r.requiere_login)) borrarLocalSeguro(CIERRE_KEY);
+        else cierreTimer = setTimeout(enviarCierrePendiente, 30000);
+      })
+      .catch(function () { cierreTimer = setTimeout(enviarCierrePendiente, 30000); });
+  }
+  window.addEventListener("online", enviarCierrePendiente);
+  window.addEventListener("load", function () { setTimeout(enviarCierrePendiente, 3000); });
   // Eliminar la cuenta del conductor (Alberto, 24-dic-2026): la acción es borrar_cuenta_conductor { clave } (contrato con Algoritmo). El servidor avisa si hay viaje pendiente o saldo con Rumbo.
   async function eliminarCuentaConductor() {
     if ((pedidosEnCursoActuales || []).length) { rbAlerta("Tienes un viaje en curso. Termínalo antes de eliminar tu cuenta."); return; }
@@ -9779,7 +9900,7 @@
   }
 
   // «A recoger»: si no hay GPS o el servidor no responde, el «calculando…» pasa a «—» (no se queda eterno).
-  function sinEtaRecoger() { [].forEach.call(document.querySelectorAll("[data-tramo-recoger]"), function (el) { if (el.textContent === "calculando…") el.textContent = "—"; }); }
+  function sinEtaRecoger() { [].forEach.call(document.querySelectorAll("[data-tramo-recoger]"), function (el) { if (el.textContent === "calculando…") { el.textContent = ""; if (el.parentElement) el.parentElement.classList.add("sin-dato"); } }); }   // sin dato no se muestra la fila (antes quedaba un «—» suelto)
   function pedirEtas() {
     pintarEtas();
     if (!miPosicionConductor) { sinEtaRecoger(); return; }
@@ -9833,10 +9954,18 @@
 
   // Origen, paradas y destino en orden. Las coordenadas vienen del servidor
   // (puntos); si no coinciden en cantidad (pedidos viejos), se navega por texto.
+  // Punto de encuentro aparte (28-dic-2026): si el pedido trae punto_encuentro_ll ("lat,lng"; la hoja puede anteponer un apóstrofo) el conductor recoge ahí; el precio sigue siendo el de la dirección.
+  function puntoEncuentroDe(p) {
+    var m = String((p && p.punto_encuentro_ll) || "").replace(/^'/, "").match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) return null;
+    var la = parseFloat(m[1]), ln = parseFloat(m[2]);
+    return isFinite(la) && isFinite(ln) && Math.abs(la) <= 90 && Math.abs(ln) <= 180 ? { lat: la, lng: ln } : null;
+  }
   function puntosDelViaje(p) {
     var paradas = String(p.paradas || "").split("|").map(function (s) { return s.trim(); }).filter(Boolean);
     var coords = Array.isArray(p.puntos) && p.puntos.length === paradas.length + 2 ? p.puntos : [];
-    var lista = [{ rol: "origen", etiqueta: "Recoger", dir: p.origen, coord: coords[0] || null }];
+    var pe = puntoEncuentroDe(p);
+    var lista = [{ rol: "origen", etiqueta: "Recoger", dir: pe ? (String(p.punto_encuentro_dir || "").trim() || p.origen) : p.origen, coord: pe || coords[0] || null }];
     paradas.forEach(function (dir, i) { lista.push({ rol: "parada", etiqueta: "Parada " + (i + 1), dir: dir, coord: coords[i + 1] || null }); });
     lista.push({ rol: "destino", etiqueta: "Destino", dir: p.destino, coord: coords[coords.length - 1] || null });
     return lista;
@@ -10227,7 +10356,7 @@
       if (pfoco && nav.dest && nav.dest.coord) publicarRutaViva(pfoco.pedido_id, res.polilinea);   // ruta viva: al recalcular, el pasajero y el admin ven el camino nuevo
       pintarNav();
       if (nav.voz) hablarNav(nav.pasos[0].texto);
-    }).catch(function () { if (nav) { nav.pidiendo = false; document.getElementById("navInstr").textContent = "Sin conexión. Usa Waze o Maps."; } });
+    }).catch(function () { if (nav) { nav.pidiendo = false; document.getElementById("navInstr").textContent = "Sin conexión. Usa Waze o Maps."; setTimeout(pedirRutaNav, 11000); } });
   }
 
   // «Luego…»: el giro que sigue al próximo, con la distancia entre ambos (null si no hay).
@@ -10825,7 +10954,7 @@
     var id = p.pedido_id, previo = fotoPasajeroPorPedido[id] || {};
     fotoPasajeroPorPedido[id] = { clave: previo.clave, nivel: previo.nivel, data_url: previo.data_url, pidiendo: clave };
     fotoPasEnVuelo = true;
-    api({ accion: "foto_pasajero", pedido_id: id }).then(function (r) {
+    apiPost({ accion: "foto_pasajero", pedido_id: id }).then(function (r) {
       fotoPasEnVuelo = false;
       var ok = r && r.ok && (r.nivel === "BORROSA" || r.nivel === "NITIDA") && r.data_url, nivel = ok ? r.nivel : "NINGUNA";
       if (soloSiCambia && previo.nivel === nivel) { fotoPasajeroPorPedido[id] = { clave: clave, nivel: previo.nivel, data_url: previo.data_url }; return; }
@@ -11049,7 +11178,7 @@
   function publicarRutaViva(pedidoId, cod) {
     if (!pedidoId || !cod || rutaVivaPublicada[pedidoId] === cod) return;
     rutaVivaPublicada[pedidoId] = cod;
-    api({ accion: "actualizar_ruta_viva", pedido_id: pedidoId, polilinea: cod }).then(function (r) { if (!r || !r.ok) delete rutaVivaPublicada[pedidoId]; }).catch(function () { delete rutaVivaPublicada[pedidoId]; });   // si falla, se reintenta con la próxima ruta
+    apiPost({ accion: "actualizar_ruta_viva", pedido_id: pedidoId, polilinea: cod }).then(function (r) { if (!r || !r.ok) delete rutaVivaPublicada[pedidoId]; }).catch(function () { delete rutaVivaPublicada[pedidoId]; });   // si falla, se reintenta con la próxima ruta
   }
 
   /* Si el conductor toma una calle distinta a la que se dibuja (más de 70 m fuera de la línea), la ruta se vuelve a
@@ -11334,13 +11463,22 @@
     if (res.requiere_pin) return { tipo: "reintentar", mensaje: res.error || "PIN incorrecto" };
     return { tipo: "error", mensaje: res.error || "" };
   }
+  function confetiPin(caja) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.documentElement.classList.contains("app-nativa") || !caja || !caja.animate) return;
+    for (var n = 0; n < 28; n++) {
+      var q = document.createElement("span"), ang = Math.random() * 6.283, d = 50 + Math.random() * 90, tam = 3 + Math.random() * 4;
+      q.style.cssText = "position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;width:" + tam + "px;height:" + tam + "px;background:" + (n % 3 ? "#2FBF71" : "#14B8C4");
+      caja.appendChild(q);
+      q.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * d + "px," + (Math.sin(ang) * d + 30) + "px)", opacity: 0 }], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = function () { if (this.effect && this.effect.target) this.effect.target.remove(); };
+    }
+  }
   function pedirPin(enviar) {
     return new Promise(function (resolve) {
       var fondo = document.createElement("div");
       fondo.className = "pin-flotante"; fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-label", "PIN del pasajero");
       fondo.innerHTML = '<h2>PIN del pasajero</h2>' +
         '<p class="nota" style="margin:0;">Pídele su PIN de 4 dígitos (está en su app).</p>' +
-        '<div class="pin-casillas">' + [0, 1, 2, 3].map(function (i) { return '<input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Dígito ' + (i + 1) + '">'; }).join("") + '</div>' +
+        '<div class="pin-casillas">' + [0, 1, 2, 3].map(function (i) { return '<input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Dígito ' + (i + 1) + '">'; }).join("") + '<svg class="pin-lineas" viewBox="-70 -70 140 140" aria-hidden="true"><path d="M-34 -15V15"/><path d="M-15 -38H15"/><path d="M34 -15V15"/><path d="M-15 38H15"/></svg><span class="pin-exito" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>' +
         '<p class="pin-error" role="alert" aria-live="assertive" hidden></p>' +
         '<button class="btn btn-chico pin-cancelar" type="button" style="width:100%;margin-top:10px;">Cancelar</button>';
       document.body.appendChild(fondo);
@@ -11349,16 +11487,24 @@
       function valor() { return cas.map(function (c) { return c.value; }).join(""); }
       function cerrar(v) { fondo.remove(); resolve(v); }
       function limpiar() { cas.forEach(function (c) { c.value = ""; }); cas[0].focus(); }
-      function mostrarError(texto) { error.textContent = texto; error.hidden = false; limpiar(); }
+      function falla() { fondo.classList.add("mal"); setTimeout(function () { fondo.classList.remove("verificando"); fondo.classList.remove("mal"); }, 650); }   // líneas rojas y sacudida; luego las casillas vuelven a la fila para reintentar
+      function celebrar() {   // SOLO se llama cuando el servidor confirmó el PIN
+        fondo.classList.add("pin-listo"); error.hidden = true; cancelar.hidden = true;
+        fondo.querySelector("h2").textContent = "Pasajero verificado"; fondo.querySelector(".nota").textContent = "El PIN es correcto.";
+        confetiPin(fondo.querySelector(".pin-casillas"));
+        setTimeout(function () { fondo.remove(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 1900);
+      }
+      function mostrarError(texto) { error.textContent = texto; error.hidden = false; limpiar(); falla(); }
       function soltarEnvio() { enviando = false; cancelar.disabled = false; cas.forEach(function (c) { c.disabled = false; }); }
       function intentar() {
         if (enviando || !/^\d{4}$/.test(valor())) return;
         enviando = true; cancelar.disabled = true; error.hidden = true;
         var pin = valor();
         cas.forEach(function (c) { c.disabled = true; });
+        fondo.classList.add("verificando");
         Promise.resolve(enviar(pin)).then(function (r) {
           soltarEnvio();
-          if (r && r.tipo === "ok") { cerrar(r); return; }
+          if (r && r.tipo === "ok") { resolve(r); celebrar(); return; }   // el viaje sale de inmediato; la animación corre encima
           if (r && r.tipo === "reintentar") { mostrarError(r.mensaje); return; }
           if (!r || r.tipo === "sin_conexion") { mostrarError(TEXTO_SIN_CONEXION); return; }
           cerrar(r);   // bloqueado u otro error: lo informa quien llamó
@@ -11368,7 +11514,7 @@
         c.addEventListener("input", function () {
           var d = c.value.replace(/\D/g, "");
           if (d.length > 1) { for (var k = 0; k < d.length && i + k < 4; k++) cas[i + k].value = d[k]; c.value = d[0]; cas[Math.min(3, i + d.length - 1)].focus(); }
-          else { c.value = d; if (d && i < 3) cas[i + 1].focus(); }
+          else { c.value = d; if (d) { c.classList.add("pop"); setTimeout(function () { c.classList.remove("pop"); }, 240); } if (d && i < 3) cas[i + 1].focus(); }
           intentar();
         });
         c.addEventListener("keydown", function (ev) {
@@ -11690,7 +11836,7 @@
       '<button type="button" class="x-rechazar" aria-label="Rechazar viaje" data-accion="rechazar_pedido" data-id="' + escapar(p.pedido_id) + '"></button>' +
       '<div class="oferta-cabeza">' + htmlContacto(p) + '</div>' +
       '<div class="oferta-recoger"><b>A recoger</b><span data-tramo-recoger="' + escapar(p.pedido_id) + '">calculando…</span></div>' +
-      '<div class="oferta-precio"><span class="oferta-monto">' + pesosCorto(p.total) + '</span><span class="oferta-etq">Ganarás</span>' +
+      '<div class="oferta-precio"><span class="oferta-monto">' + pesosCorto(p.total) + '<small class="oferta-pesos"> pesos</small></span><span class="oferta-etq">Ganarás</span>' +
         (porKm > 0 ? '<span class="oferta-chip">' + fmt(porKm) + ' por km</span>' : '') + '</div>' +
       '<div class="oferta-chips">' +
         (forma ? '<span class="oferta-chip">' + forma + '</span>' : '') +
@@ -11734,7 +11880,7 @@
   function pintarTramoRecoger(raiz, id) {
     var el = (raiz || document).querySelector('[data-tramo-recoger="' + id + '"]');
     var e = etaPorPedido[id];
-    if (el && e && e.min != null) el.textContent = e.min + " min (" + String(e.km).replace(".", ",") + " km)";
+    if (el && e && e.min != null) { el.textContent = e.min + " min (" + String(e.km).replace(".", ",") + " km)"; if (el.parentElement) el.parentElement.classList.remove("sin-dato"); }
   }
 
   // Sondeo automático de pedidos pendientes: cada cuánto se revisa solo,
@@ -11893,6 +12039,7 @@
     var el = document.getElementById("pedidoEmergente");
     if (!el) return;
     el.hidden = true; emergenteId = ""; emergenteFirma = "";
+    try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
     if (emergenteReloj) { clearInterval(emergenteReloj); emergenteReloj = null; }
     if (emergenteRepite) { clearInterval(emergenteRepite); emergenteRepite = null; }
   }
@@ -11935,7 +12082,7 @@
     emergenteVence = Date.parse(p.vence_en); emergenteTotal = 0;
     var paradas = String(p.paradas || "").split("|").filter(function (s) { return s.trim(); }).length;
     document.getElementById("peTitulo").textContent = p.solicitante ? "Pedido nuevo · viaja " + nomP(p.nombre) : "Pedido nuevo";
-    document.getElementById("pePrecio").textContent = pesosCorto(p.total);   // pantalla grande: «$6.420» sin «pesos»
+    document.getElementById("pePrecio").innerHTML = pesosCorto(p.total) + " <small class=\"pe-pesos\">pesos</small>";   // pantalla grande: «$6.420 pesos» (la palabra más chica)
     document.getElementById("peCuando").innerHTML = htmlProgramacion(p, true);
     document.getElementById("peOrigen").textContent = p.origen;
     document.getElementById("peDestino").textContent = p.destino + (paradas ? " (+" + paradas + (paradas === 1 ? " parada)" : " paradas)") : "");
@@ -11954,6 +12101,9 @@
   function actualizarEmergente(pedidos) {
     if (MODO !== "conductor") return;
     // La oferta abierta desde el aviso sigue a la vista hasta decidir o vencer (el sondeo del conductor desconectado no la trae).
+    // Conectado, la lista del servidor manda: si la oferta ya no viene (otro la tomó o se canceló) se suelta.
+    var yaNoEsta = !!ofertaPush && typeof conexionCargada !== "undefined" && conexionCargada && conectadoManual && !pedidos.some(function (x) { return x.pedido_id === ofertaPush.pedido_id; });
+    if (yaNoEsta) ofertaPush = null;
     if (ofertaPush && !emergenteDescartado[ofertaPush.pedido_id] && Date.parse(ofertaPush.vence_en) > Date.now()) {
       if (!pedidos.some(function (x) { return x.pedido_id === ofertaPush.pedido_id; })) pedidos = [ofertaPush].concat(pedidos);
     } else ofertaPush = null;
@@ -11979,6 +12129,10 @@
     v.querySelector("p").style.display = cargando ? "none" : "";
     v.querySelector("button").style.display = cargando ? "none" : "";
   }
+  // Respuestas del servidor que significan que la oferta ya no es de este conductor.
+  function ofertaYaNoDisponible(res) {
+    return !!res && !res.ok && (res.ya_tomado === true || /ya no está disponible|ya se derivó|pedido no encontrado/.test(res.error || ""));
+  }
   function responderEmergente(accion, boton) {
     var id = emergenteId;
     if (!id) return;
@@ -11988,6 +12142,13 @@
       // Aceptar estando desconectado: el servidor conecta solo, o responde el mismo error que al conectarse (T&C vigentes, documentos, jornada).
       if (res && res.requiere_tyc) { borrarLocalSeguro(claveTycConductor()); document.getElementById("tycNuevoCond").hidden = false; return; }
       if (res && res.documentos) avisarDocsPendientes(res.error);
+      if (typeof ofertaYaNoDisponible === "function" && ofertaYaNoDisponible(res)) {
+        emergenteDescartado[id] = true;
+        if (ofertaPush && ofertaPush.pedido_id === id) ofertaPush = null;
+        cerrarEmergente(); cargarPedidos();
+        rbAlerta(res.error);
+        return;
+      }
       if (!res || !res.ok) { if (!(res && res.documentos)) rbAlerta("Error: " + ((res && res.error) || "no se pudo")); return; }
       emergenteDescartado[id] = true;
       if (ofertaPush && ofertaPush.pedido_id === id) ofertaPush = null;
@@ -12655,13 +12816,27 @@
   // leído antes de reabrir la app) y no debe sonar ni contar como nuevo.
   var historialPendiente = {};
 
+  // Hasta dónde leyó cada chat: se guarda para contar los no leídos al reabrir la app.
+  var CHAT_LEIDO_KEY = "rumbo_chat_leido";
+  function chatLeidos() { try { return JSON.parse(leerLocalSeguro(CHAT_LEIDO_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function marcarChatLeido(id) {
+    if (!ultimoMensajePorPedido[id]) return;
+    var m = chatLeidos(); m[id] = ultimoMensajePorPedido[id];
+    guardarLocalSeguro(CHAT_LEIDO_KEY, JSON.stringify(m));
+  }
+
   function pintarMensajesDe(pedidoId, mensajes) {
     var silencioso = !!historialPendiente[pedidoId];
     delete historialPendiente[pedidoId];
+    var leido = silencioso && typeof chatLeidos === "function" ? Date.parse(chatLeidos()[pedidoId]) || 0 : 0;
     (mensajes || []).forEach(function (m) {
       pintarMensajeConductor(pedidoId, m, m.autor === "conductor", silencioso);
       ultimoMensajePorPedido[pedidoId] = m.creado_en;
+      if (silencioso && m.autor !== "conductor" && Date.parse(m.creado_en) > leido) chatNoLeidos[pedidoId] = (chatNoLeidos[pedidoId] || 0) + 1;
     });
+    if (typeof marcarChatLeido !== "function") return;
+    if (ventanaChatAbierta() && chatActivo === pedidoId) { chatNoLeidos[pedidoId] = 0; marcarChatLeido(pedidoId); }
+    pintarNoLeidosChat();
   }
 
   /* ---------------------------------------------------------------
@@ -12698,7 +12873,7 @@
     [].forEach.call(document.querySelectorAll(".chat-tab"), function (t) { t.classList.toggle("activo", t.dataset.tab === id); });
     document.getElementById("ventanaChatTitulo").textContent = nombresChat[id] || "Pasajero";
     document.getElementById("ventanaChatSub").textContent = "Chat del viaje";
-    if (ventanaChatAbierta() && chatNoLeidos[id]) { chatNoLeidos[id] = 0; pintarNoLeidosChat(); }
+    if (ventanaChatAbierta()) { if (chatNoLeidos[id]) { chatNoLeidos[id] = 0; pintarNoLeidosChat(); } if (typeof marcarChatLeido === "function") marcarChatLeido(id); }
     var cont = document.querySelector('[data-chat="' + id + '"]');
     if (cont) cont.scrollTop = cont.scrollHeight;
   }
@@ -13484,6 +13659,8 @@
     api({ accion: "mi_conexion" }).then(function (res) {
       conexionCargada = true;
       if (res.ok) { conectadoManual = res.conectado; if (res.jornada) jornadaActual = res.jornada; if (res.documentos) recibirResumenDocs(res.documentos); }
+      // Actualizó la app estando conectado: los T&C nuevos se aceptan ahora.
+      if (res.ok && res.conectado && MODO === "conductor" && !tycConductorAlDia(leerLocalSeguro(claveTycConductor()), VERSION_TYC_CONDUCTOR)) document.getElementById("tycNuevoCond").hidden = false;
       pintarEstadoTablero();
     }).catch(function () {});
   }
@@ -13606,7 +13783,7 @@
     bc.setAttribute("aria-label", conectadoManual ? "Desconectar" : "Iniciar");
     pintarRomboCond();
     document.body.classList.toggle("cond-conectado", !!conectadoManual);
-    ["hmEstTxt", "hvEstTxt"].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = conectadoManual ? "En línea" : "Fuera de línea"; });
+    ["hmEstTxt", "hvEstTxt"].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = typeof sinRed !== "undefined" && sinRed ? "Sin conexión" : conectadoManual ? "En línea" : "Fuera de línea"; });
     pintarBuscando();
     badge.hidden = false;
     if (jornadaActual && jornadaActual.agotada) {
@@ -13639,10 +13816,18 @@
   document.getElementById("tabEstadoBadge").addEventListener("click", alternarConexion);
   document.getElementById("btnConexion").addEventListener("click", alternarConexion);
   document.getElementById("romboCond").addEventListener("click", alternarConexion);
+  // El permiso estaba negado: se vuelve a preguntar al teléfono (puede haberlo activado en los ajustes).
+  function pedirPermisoAntesDeConectar(seguir) {
+    navigator.geolocation.getCurrentPosition(function (pos) { nuevaPosicionLocal(pos); iniciarUbicacionLocal(); seguir(); }, function (err) {
+      if (err && err.code === 1) { rbAlerta("Activa tu ubicación para conectarte."); return; }
+      gpsSinPermiso = false; iniciarUbicacionLocal(); seguir();   // con permiso pero sin señal todavía
+    }, { enableHighAccuracy: false, maximumAge: 300000, timeout: 6000 });
+  }
   function alternarConexion() {
     if (docsResumen && !docsResumen.habilitado) { avisarDocsPendientes(); return; }
     var deseado = !conectadoManual;
     if (deseado && MODO === "conductor" && !tycConductorAlDia(leerLocalSeguro(claveTycConductor()), VERSION_TYC_CONDUCTOR)) { document.getElementById("tycNuevoCond").hidden = false; return; }   // sin aceptar los T&C vigentes no se conecta
+    if (deseado && MODO === "conductor" && typeof gpsSinPermiso !== "undefined" && gpsSinPermiso) { pedirPermisoAntesDeConectar(alternarConexion); return; }   // sin ubicación no se conecta
     // Conectarse es seguro y se deshace solo; desconectarse corta los viajes nuevos: se confirma.
     // Desconectarse es inmediato, sin ventana de confirmación (decisión de Alberto, 24-oct-2026); se vuelve a conectar con "Iniciar".
     Promise.resolve(true)
