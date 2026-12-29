@@ -2415,9 +2415,9 @@
   html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja .conductor-banner .patente { color: #E1EAF1; }
   html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #segHoja #btnEnviarCalificacion { font-size: 19px; }
   /* Día = la receta de la noche con un tono más claro (Alberto, 28-dic: «como va de noche, pero más claro»): mismo azul petróleo, transparencia, desenfoque, borde y textos; solo un velo luminoso más. */
-  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px 10px 0 0; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px 10px 0 0; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: rgba(10, 40, 68, .92) !important; }
+    html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: rgba(17, 48, 74, .88) !important; }
   }
   /* Día: acentos más claros para pasar 4,5:1 sobre el vidrio. */
   html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).pas-pantalla :is(#hojaPaso2, #hojaPunto) :is(#verTycViaje, .punto-arrastra, #btnNotaConductor) { color: #A6EEF3 !important; }
@@ -2434,6 +2434,90 @@
   html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral :is(.menu-lateral-item, .menu-lateral-quien strong, .menu-lateral-quien span) { color: #fff; }
   html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral .menu-lateral-item { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .22); }
   /* FIN MENÚS */
+  /* SECUNDARIAS (28-dic-2026, Alberto: «las pantallas secundarias de los menús siguen siendo lo mismo de siempre»): Mis viajes, Mensajes, Mi cuenta y sus subpantallas, Medios de pago, Seguridad, Lugares, Detalle, Ayuda… con la identidad de la principal: página oscura de noche y celeste de día, tarjetas en vidrio azul 75 %, texto claro. Se cambian las variables de color de la ventana: lo que usa var(--text/--surface) se adapta solo. */
+  html:is(.app-nativa, :not(.app-nativa)) body.mapa-noche :is(.modal-opc.pagina, #vistaCuenta) { --primary: #E1EAF1; --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-hover: rgba(255, 255, 255, .20); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --accent: #8FE6BB; --danger-soft: rgba(217, 65, 58, .26); --danger: #FFC2BA; --naranja-soft: rgba(239, 108, 26, .24); --naranja-texto: #FFC49A; color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche) :is(.modal-opc.pagina, #vistaCuenta) { --bg: #CFE1EF; --bg-grad-1: #CFE1EF; --bg-grad-2: #CFE1EF; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #0A2236; --text-2: #1F3F57; --text-3: #2B4C66; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-hover: rgba(255, 255, 255, .20); --primary-soft-ink: #064E56; --accent-soft: rgba(23, 160, 108, .24); --accent: #8FE6BB; --danger-soft: rgba(217, 65, 58, .26); --danger: #FFC2BA; --naranja-soft: rgba(239, 108, 26, .24); --naranja-texto: #FFC49A; color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) :is(.modal-opc.pagina, #vistaCuenta) { background: var(--bg); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .fp-circulo-fila, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); color: #fff; }
+  /* 4-dic (Alberto: «que se ocupe toda la pantalla de par a par»): la tarjeta contenedora (section.card) va en vidrio pero SIN borde; las filas sí lo llevan. Radio 8 (12-nov). */
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(section.card, div.card) { border: 0; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion.elegida { border-color: #5FD3DB; background: rgba(95, 211, 219, .22) !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .menu-hero, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) :is(.card-title, strong, b, h3, h4, label, legend) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .menu-hero, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) :is(.nota, .tyc-p, small, span, p) { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion .ico, html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .card-head .ico { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-secundario, html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-chico { background: rgba(255, 255, 255, .12) !important; border: 1px solid rgba(210, 235, 255, .45) !important; color: #fff !important; box-shadow: none; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion .pago-check { border-color: rgba(210, 235, 255, .6); }
+  html:is(.app-nativa, :not(.app-nativa)) body.mapa-noche.cta-solo { background: #0A1D2E; }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).cta-solo { background: #CFE1EF; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .modal-opc-hoja { background: transparent !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina) { background: var(--bg) !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.cta-lista, .cta-fila) { background: rgba(17, 48, 74, .75); border-color: rgba(210, 235, 255, .30); color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-lista { border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-fila { border-bottom-color: rgba(210, 235, 255, .22); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-ico { background: rgba(255, 255, 255, .10); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-ico svg { stroke: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.cta-nom, .cta-tx b) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.cta-tel, .cta-tx small, .cta-flecha) { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-chip { background: rgba(239, 108, 26, .28); color: #FFD9BF; }
+  html:is(.app-nativa, :not(.app-nativa)) body #btnCerrarSesionPasajero { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(210, 235, 255, .55); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .menu-hero, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) { --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --primary-soft-ink: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .cta-lista .cta-fila { background: transparent; }
+  html:is(.app-nativa, :not(.app-nativa)) body #btnCerrarSesionPasajero.btn { background: rgba(255, 255, 255, .12) !important; color: #fff !important; border: 1px solid rgba(210, 235, 255, .55) !important; }
+    html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion.elegida { background: rgba(14, 92, 112, .92) !important; border-color: #5FD3DB; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .tyc-cuerpo h4 { color: var(--text); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .seg-lista li :is(strong, span) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body #btnCerrarSesionPasajero.btn { background: rgba(17, 48, 74, .75) !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.seg-fila, .menu-fila, .seg-lista li, .card, .pago-opcion, .msg-fila, .viaje-fila, .lugar-item, .cta-lista) :is(p, small, div) { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.nota, .tyc-p, .by-pie, .pie, .seg-intro, .seg-pie) { color: var(--text-2); }
+    html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .reg-fila { color: #E1EAF1; border-top-color: rgba(210, 235, 255, .30); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .reg-fila b { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-medio { background: rgba(17, 48, 74, .75) !important; color: #fff !important; border: 1px solid rgba(210, 235, 255, .55) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-peligro { background: rgba(150, 34, 28, .88) !important; color: #fff !important; border: 1px solid rgba(255, 194, 186, .6) !important; box-shadow: none; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .ajustes-grupo, .seg-lista li) :is(span, em, small, div, dd, dt, td, th, li):not(.cta-chip):not(.mh-pastilla):not([class*="pill"]):not(.btn):not(.btn *):not(a) { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .ajustes-grupo, .seg-lista li) :is(b, strong, h2, h3, h4, th) { color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .ed-pie { background: var(--bg) !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn-mas-texto { color: var(--text) !important; background: transparent !important; }
+  /* FIN SECUNDARIAS */
+  /* MARFIL (29-dic-2026, Alberto aprobó «me gusta» la lámina día y noche con el mismo vidrio en la hoja y en el menú; solo cambia el mapa): (1) la hoja de día usa el vidrio de la noche (ver VIDRIO); (2) el menú de abajo es vidrio del mismo azul (17,48,74 al 88 %, desenfoque 8 px), igual de día y de noche; (2b: medido en pantalla el 29-dic, detrás del menú hay fondo claro y el vidrio se aclaraba: color sólido #182E45 = base de la hoja) (3) el mapa de día se ve azul suave (el actual multiplicado por 0,80 / 0,88 / 0,95, sin tocar el estilo en Google Cloud); (4) detalles en marfil (#F3EBDD), íconos dorados (#E6C98A) y el calipso SOLO en lo activo (.on, .elegida, aria-pressed/current). */
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html:is(.app-nativa, :not(.app-nativa)) body #pasNav { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
+  }
+  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche) :is(#mapaCotizar, #mapaConductor)::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgb(204, 224, 242); mix-blend-mode: multiply; pointer-events: none; }
+  /* Marfil y dorado en lugar del calipso (lo activo, .on y .elegida, lo conserva): */
+  html:is(.app-nativa, :not(.app-nativa)) body { --marfil: #F3EBDD; --dorado: #E6C98A; }
+  html:is(.app-nativa, :not(.app-nativa)) body .btn-agregar-parada, html:is(.app-nativa, :not(.app-nativa)) body .btn-intercambiar { color: #F3EBDD; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.pagina-cab, .cuenta-cab, .topbar) { border-bottom-color: #F3EBDD; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .chip-opc:not(.on, .elegida)::after { background: #F3EBDD; }
+  /* Calipso fuera de lo activo (medido en la app real): subrayados de los chips, punto de origen, «Agregar parada», «Intercambiar», avatar y filete del menú → marfil; íconos → dorado. */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#filaLugares, .wiz-chips-fijos, #chipCuando, #chipTipo) .chip-opc::after, html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .chip-opc::after { background: #F3EBDD !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, .wiz-hoja) :is(#btnAgregarParada, #btnIntercambiar, .btn-agregar-parada, .btn-intercambiar) { color: #F3EBDD !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, .wiz-hoja) :is(#btnAgregarParada, .btn-agregar-parada)::before { color: #F3EBDD !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.wiz-hoja, .modal-opc.pagina, #vistaCuenta, #menuLateral, #segHoja) :is(.ico, .ico-sm, .cta-ico svg, .menu-lateral-item svg, .seg-fila svg, .pago-op svg, .lugar-item svg, .menu-fila svg), html:is(.app-nativa, :not(.app-nativa)) body :is(.wiz-hoja, .modal-opc.pagina, #vistaCuenta, #menuLateral, #segHoja) :is(.ico, .ico-sm) :is(path, circle, line, polyline, rect) { color: #E6C98A !important; stroke: #E6C98A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body .menu-lateral-avatar { background: rgba(243, 235, 221, .18) !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body .menu-lateral-item::before { background: #F3EBDD !important; }
+  /* Íconos dorados visibles (casa, maletín, reloj, Ahora, Solo ida, Intercambiar, filas de menús): */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(.wiz-hoja, #hojaPaso1) :is(.chip-opc, #chipCuando, #chipTipo, #btnIntercambiar, #btnAgregarParada) :is(svg, .ico, .ico-sm) { color: #E6C98A !important; stroke: #E6C98A !important; opacity: 1 !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(.wiz-hoja, #hojaPaso1) :is(.chip-opc, #chipCuando, #chipTipo, #btnIntercambiar) :is(svg, .ico, .ico-sm) :is(path, circle, line, polyline, rect) { stroke: #E6C98A !important; opacity: 1 !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(#menuLateral, .modal-opc.pagina, #vistaCuenta) :is(.menu-lateral-item, .cta-fila, .seg-fila, .menu-fila, .lugar-item, .pago-opcion) svg { stroke: #E6C98A !important; color: #E6C98A !important; opacity: 1 !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(#menuLateral, .modal-opc.pagina, #vistaCuenta) :is(.menu-lateral-item, .cta-fila, .seg-fila, .menu-fila, .lugar-item, .pago-opcion) svg :is(path, circle, line, polyline, rect) { stroke: #E6C98A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body .cta-ico svg { stroke: #E6C98A !important; }
+  /* Brillo suave del vidrio, igual de día y de noche: reflejo blanco diagonal ~16 % y arriba ~12 %, y borde superior claro. */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border-top-color: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px rgba(7, 24, 42, .3); }
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav { background: #182E45 !important; border-top-color: rgba(255, 255, 255, .55) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .fp-circulo-fila, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) { background-image: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%) !important; border-top-color: rgba(255, 255, 255, .55) !important; }
+  /* Casa / maletín / reloj en dorado (le ganaban a la regla blanca de .ico-nat); sobre el campo crema el anillo de origen y el pin van en petróleo para verse. */
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #filaLugares .chip-opc :is(.ico, .ico-nat, .ico-sm), html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #filaLugares .chip-opc :is(.ico, .ico-nat, .ico-sm) * , html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-chips-fijos .chip-opc :is(.ico, .ico-nat, .ico-sm), html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-chips-fijos .chip-opc :is(.ico, .ico-nat, .ico-sm) * { color: #E6C98A !important; stroke: #E6C98A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-hoja .ruta :is(.punto-origen) { border-color: #11304A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-hoja .ruta :is(.btn-mi-ubicacion, .btn-borrar-direccion) :is(.ico, .ico-sm, svg, svg *) { color: #11304A !important; stroke: #11304A !important; }
+  /* Lo activo conserva el calipso: */
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  /* MENÚ LATERAL (Rumbo Orquestador, 29-dic, visto a 390 px): filas en vidrio oscuro, texto marfil, iconos dorados, pie (Ayuda/T&C/Privacidad) en marfil. */
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-item:not(.menu-pie-item) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30) !important; color: #F3EBDD !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-item:not(.menu-pie-item)::before { background: #E6C98A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-item:not(.menu-pie-item)::after { border-top-color: #F3EBDD !important; border-right-color: #F3EBDD !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-pie-item { color: #F3EBDD !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  /* FIN MARFIL */
   /* FIN ESTILO D3 */
 </style>
 <script>try {
@@ -4448,7 +4532,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 120;
+  var APP_VERSION = 121;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {

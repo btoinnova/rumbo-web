@@ -2803,17 +2803,17 @@
   html.app-nativa body.cond-pantalla .pe-hoja :is(.pe-pto, #peOrigen, #peDestino, b, #peViaje, #peExtras, .faltan) { color: #fff !important; }
   html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) :is(#tvEt, #tvSub, .espera-titulo, .espera-texto, .espera-reloj, #tvFilas, #navResto, #tvMas) { color: #fff; }
   /* Día = la receta de la noche con un tono más claro (Alberto, 28-dic: «como va de noche, pero más claro»): mismo azul petróleo, transparencia, desenfoque, borde y textos; solo un velo luminoso más. */
-  html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: rgba(10, 40, 68, .92) !important; }
+    html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) { background: rgba(17, 48, 74, .88) !important; }
   }
-  html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: rgba(10, 40, 68, .92) !important; }
+    html.app-nativa body:not(.mapa-noche).cond-pantalla .pe-hoja { background: rgba(17, 48, 74, .88) !important; }
   }
-  html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .65); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(7, 24, 42, .3); }
+  html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .5); border-radius: 10px; -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 18px rgba(7, 24, 42, .3); }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: rgba(10, 40, 68, .92) !important; }
+    html.app-nativa body:not(.mapa-noche).cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: rgba(17, 48, 74, .88) !important; }
   }
   html.app-nativa body:not(.mapa-noche).cond-pantalla :is(#panelPedidos, #panelEnCurso) :is(.kpi-etiqueta, .kpi-nota, .mv-ruta, #hmEstTxt, #hvEstTxt) { color: #fff !important; }
   /* FIN VIDRIO */
@@ -2822,6 +2822,40 @@
   html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo, .menu-lateral-quien strong, .menu-lateral-quien span) { color: #fff !important; }
   html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .22) !important; }
   /* FIN MENÚS */
+  /* SECUNDARIAS (28-dic-2026, Alberto: «las pantallas secundarias de los menús siguen siendo lo mismo de siempre»): Ganancias, Mensajes, Mi perfil, billetera y todas las pantallas del administrador (Operación, Dinero, Más y sus listas) con la identidad de la principal: página oscura de noche y celeste de día, tarjetas en vidrio azul 75 %, texto claro dentro del vidrio. Se cambian las variables de color de la ventana. */
+  html.app-nativa body.mapa-noche :is(.adm-pantalla, #panelAjustes) { --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --danger-soft: rgba(217, 65, 58, .26); --naranja-soft: rgba(239, 108, 26, .24); }
+  html.app-nativa body:not(.mapa-noche) :is(.adm-pantalla, #panelAjustes) { --bg: #CFE1EF; --bg-grad-1: #CFE1EF; --bg-grad-2: #CFE1EF; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #0A2236; --text-2: #1F3F57; --text-3: #2B4C66; --accent: #0B7A4B; --danger: #8E2A1F; --naranja-texto: #9A3412; --primary-soft-ink: #064E56; color: var(--text); --primary-soft: rgba(255, 255, 255, .12); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --danger-soft: rgba(217, 65, 58, .26); --naranja-soft: rgba(239, 108, 26, .24); }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) { background: var(--bg); }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30); border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --primary-soft-ink: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) :is(span, em, small, div, p, li, td, th, label):not(.btn):not(.btn *):not(a):not([class*="pill"]):not(.chip) { color: #E1EAF1; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) :is(b, strong, h2, h3, h4) { color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.btn-secundario, .btn-medio, .btn-chico) { background: rgba(17, 48, 74, .75) !important; color: #fff !important; border: 1px solid rgba(210, 235, 255, .55) !important; box-shadow: none; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .btn-peligro { background: rgba(150, 34, 28, .88) !important; color: #fff !important; border: 1px solid rgba(255, 194, 186, .6) !important; }
+  /* FIN SECUNDARIAS */
+  /* MARFIL (29-dic-2026, Alberto aprobó «me gusta» la lámina día y noche con el mismo vidrio en la hoja y en el menú; solo cambia el mapa): (1) la hoja de día usa el vidrio de la noche (ver VIDRIO); (2) el menú de abajo es vidrio del mismo azul (17,48,74 al 88 %, desenfoque 8 px), igual de día y de noche; (2b: medido en pantalla el 29-dic, detrás del menú hay fondo claro y el vidrio se aclaraba: color sólido #182E45 = base de la hoja) (3) el mapa de día se ve azul suave (el actual multiplicado por 0,80 / 0,88 / 0,95, sin tocar el estilo en Google Cloud); (4) detalles en marfil (#F3EBDD), íconos dorados (#E6C98A) y el calipso SOLO en lo activo (.on, .elegida, aria-pressed/current). */
+  html:is(.app-nativa) body :is(.cond-nav, .admin-nav) { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
+  @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    html:is(.app-nativa) body :is(.cond-nav, .admin-nav) { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
+  }
+  html.app-nativa body:not(.mapa-noche) #tabMapaLienzo { position: relative; }
+  html.app-nativa body:not(.mapa-noche) #tabMapaLienzo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgb(204, 224, 242); mix-blend-mode: multiply; pointer-events: none; }
+  html.app-nativa body { --marfil: #F3EBDD; --dorado: #E6C98A; }
+  /* Lo activo conserva el calipso: */
+  html.app-nativa body :is(.cond-nav, .admin-nav) button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
+  /* Brillo suave del vidrio, igual de día y de noche. */
+  html.app-nativa body.cond-pantalla :is(#panelPedidos, #panelEnCurso, .pe-hoja) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border-top-color: rgba(255, 255, 255, .6); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) :is(.tarjeta-viaje, .nav-pie) { background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 32%), rgba(17, 48, 74, .75) !important; border-top-color: rgba(255, 255, 255, .6); }
+  html.app-nativa body :is(.cond-nav, .admin-nav) { background: #182E45 !important; border-top-color: rgba(255, 255, 255, .55) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) { background-image: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%) !important; border-top-color: rgba(255, 255, 255, .55) !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes, .cond-pantalla) :is(.menu-item, .mv-item, .cta-fila) svg { stroke: #E6C98A !important; }
+  /* MENÚ LATERAL (Rumbo Orquestador, 29-dic): conductor y admin sobre el mapa, mismo trato que el pasajero. */
+  html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo):not(.menu-pie-item):not(.menu-sub-item) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30) !important; color: #F3EBDD !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); }
+  html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo):not(.menu-pie-item):not(.menu-sub-item)::before { background: #E6C98A !important; }
+  html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo):not(.menu-pie-item):not(.menu-sub-item)::after { border-top-color: #F3EBDD !important; border-right-color: #F3EBDD !important; }
+  html.app-nativa body.cond-pantalla #menuLateral .menu-sub-item { color: #F3EBDD !important; }
+  html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item { color: #F3EBDD !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item::before { background: #F3EBDD !important; }
+  /* FIN MARFIL */
   /* FIN ESTILO D3 PANEL */
 </style>
 <script>try {
@@ -4379,7 +4413,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 118;
+  var APP_VERSION = 119;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
