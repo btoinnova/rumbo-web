@@ -2835,8 +2835,7 @@
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
     html:is(.app-nativa) body :is(.cond-nav, .admin-nav) { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
   }
-  html.app-nativa body:not(.mapa-noche) #tabMapaLienzo { position: relative; }
-  html.app-nativa body:not(.mapa-noche) #tabMapaLienzo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgb(204, 224, 242); mix-blend-mode: multiply; pointer-events: none; }
+  /* mapa de día SIN tinte (29-dic, Alberto: «vuelve como estaba») */
   html.app-nativa body { --marfil: #F3EBDD; --dorado: #E6C98A; }
   /* Lo activo conserva el calipso: */
   html.app-nativa body :is(.cond-nav, .admin-nav) button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
@@ -2853,6 +2852,22 @@
   html.app-nativa body.cond-pantalla #menuLateral .menu-sub-item { color: #F3EBDD !important; }
   html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item { color: #F3EBDD !important; background: none !important; border: 0 !important; box-shadow: none !important; }
   html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item::before { background: #F3EBDD !important; }
+  /* LÍQUIDO (29-dic-2026, Alberto eligió la animación A, «aprovecha de agregar en la próxima compilación»): menú de abajo con píldora líquida que se estira al viajar; menú lateral con borde elástico, filas escalonadas y marca líquida. Solo estilo; con «reducir movimiento» todo queda quieto (clase liq-quieto). */
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) .liq-ind { position: absolute; z-index: 0; pointer-events: none; border-radius: 16px; background: rgba(95, 211, 219, .18); box-shadow: inset 0 0 0 1px rgba(95, 211, 219, .38); opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) button { position: relative; z-index: 1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) button.on { background: transparent !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral { border-radius: 90px 0 0 90px / 50% 0 0 50%; transform: translateX(112%); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1), border-radius .6s cubic-bezier(.3, 1.2, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto { border-radius: 22px 0 0 22px; transform: none; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 0; transform: translateX(14px) scaleX(1.12); transform-origin: 100% 50%; transition: opacity .25s, transform .55s cubic-bezier(.3, 1.35, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item):not(:active) { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 55ms + 180ms); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-cab { transform: none; }   /* la cabecera llega de borde a borde: sin desplazarla, para no abrir desplazamiento lateral */
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .liq-marca { position: absolute; z-index: 3; left: 8px; right: 8px; top: 0; height: 0; border-radius: 12px; background: rgba(95, 211, 219, .2); box-shadow: inset 0 0 0 1px #5FD3DB; pointer-events: none; opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body :is(.cond-nav, .admin-nav) .liq-ind { transition: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral { transition: none !important; border-radius: 22px 0 0 22px; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral:not(.abierto) { transform: translateX(105%); }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 1; transform: none; transition: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral .liq-marca { transition: none !important; }
+  /* FIN LÍQUIDO */
   /* FIN MARFIL */
   /* FIN ESTILO D3 PANEL */
 </style>
@@ -4411,7 +4426,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 119;
+  var APP_VERSION = 120;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -16004,6 +16019,55 @@
   api({}).then(function (res) {
     if (res && res.ok && res.versiones_app) revisarActualizacion(res.versiones_app[MODO]);
   });
+})();
+</script>
+<script>
+(function () {
+// LÍQUIDO-JS (29-dic-2026): animación A. Solo estilo: no toca ninguna función de la app.
+try {
+  var quieto = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function marcarQuieto() { document.documentElement.classList.toggle("liq-quieto", !!(quieto && quieto.matches)); }
+  marcarQuieto();
+  if (quieto && quieto.addEventListener) quieto.addEventListener("change", marcarQuieto);
+  function liquida(nav) {
+    var ind = document.createElement("span"); ind.className = "liq-ind"; ind.setAttribute("aria-hidden", "true"); nav.insertBefore(ind, nav.firstChild);
+    var prev = -1;
+    function mover(sinAnim) {
+      var on = null, i = -1;
+      [].forEach.call(nav.querySelectorAll("button"), function (b, k) { if (b.classList.contains("on")) { on = b; i = k; } });
+      if (!on || !on.offsetWidth) { ind.style.opacity = "0"; prev = -1; return; }
+      var L = on.offsetLeft, W = on.offsetWidth, der = prev < 0 || i >= prev;
+      var e1 = ".22s cubic-bezier(.3,0,.2,1)", e2 = ".5s cubic-bezier(.3,1.15,.5,1) .09s";
+      ind.style.transition = (sinAnim || prev < 0) ? "none" : "left " + (der ? e2 : e1) + ", right " + (der ? e1 : e2);
+      ind.style.left = L + "px"; ind.style.right = (nav.clientWidth - L - W) + "px"; ind.style.top = on.offsetTop + "px"; ind.style.height = on.offsetHeight + "px"; ind.style.opacity = "1";
+      prev = i;
+    }
+    new MutationObserver(function () { mover(false); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "disabled"] });
+    if (window.ResizeObserver) new ResizeObserver(function () { mover(true); }).observe(nav);
+    window.addEventListener("resize", function () { mover(true); });
+    mover(true);
+  }
+  [].forEach.call(document.querySelectorAll(".cond-nav, .admin-nav"), liquida);
+  var lat = document.getElementById("menuLateral");
+  if (lat) {
+    var marca = document.createElement("span"); marca.className = "liq-marca"; marca.setAttribute("aria-hidden", "true"); lat.appendChild(marca);
+    var k = 0;
+    [].forEach.call(lat.querySelectorAll(".menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item"), function (x) { x.style.setProperty("--n", Math.min(k++, 7)); });
+    var arriba = -1, ini = true;
+    lat.addEventListener("click", function (ev) {
+      var it = ev.target.closest ? ev.target.closest(".menu-lateral-item, .menu-grupo") : null;
+      if (!it || !it.offsetHeight) return;
+      var lr = lat.getBoundingClientRect(), r = it.getBoundingClientRect();
+      var top = r.top - lr.top + lat.scrollTop - lat.clientTop, h = r.height, sube = arriba >= 0 && top < arriba;
+      var e1 = ".2s cubic-bezier(.3,0,.2,1)", e2 = ".48s cubic-bezier(.3,1.2,.5,1) .06s";
+      marca.style.transition = ini ? "none" : "top " + (sube ? e1 : e2) + ", height " + (sube ? e2 : e1) + ", opacity .2s";
+      marca.style.top = top + "px"; marca.style.height = h + "px"; marca.style.opacity = "1";
+      arriba = top; ini = false;
+    });
+    new MutationObserver(function () { if (!lat.classList.contains("abierto")) { marca.style.transition = "opacity .25s"; marca.style.opacity = "0"; ini = true; arriba = -1; } }).observe(lat, { attributes: true, attributeFilter: ["class"] });
+  }
+} catch (e) { /* solo estilo: si falla, la app queda como estaba */ }
+// FIN LÍQUIDO-JS
 })();
 </script>
 </body>
