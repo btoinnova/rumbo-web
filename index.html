@@ -242,8 +242,8 @@
   /* ---------- Ruta (origen → destino conectados) ---------- */
   .ruta { display: grid; grid-template-columns: 20px 1fr; gap: 0 12px; align-items: center; }
   .ruta-marca { display: flex; flex-direction: column; align-items: center; justify-self: center; }
-  .punto-origen { width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--text); }
-  .punto-destino { width: 10px; height: 10px; border-radius: 2px; background: var(--text); }
+  .punto-origen { width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid #EF6D19; }
+  .punto-destino { width: 10px; height: 10px; border-radius: 2px; background: #14B8C4; }
   .ruta-linea { width: 2px; height: 100%; min-height: 22px; background: var(--border-strong); border-radius: 2px; }
   .ruta-linea-celda { display: flex; justify-content: center; padding: 4px 0; }
   .punto-parada { width: 8px; height: 8px; border-radius: 2px; background: var(--text-3); transform: rotate(45deg); }
@@ -1033,9 +1033,9 @@
   .mv-tv { display: flex; gap: 12px; padding: 12px 12px 12px 14px; margin-bottom: 8px; border-radius: 12px; background: #fff; border: 1px solid #D5DEE5; box-shadow: 0 1px 3px rgba(10, 34, 54, .14); cursor: pointer; }
   .mv-tv:active { background: #E3F6F8; }
   .mv-rt { flex: none; display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
-  .mv-rt i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #14B8C4; }
+  .mv-rt i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #EF6D19; }
   .mv-rt s { flex: 1; width: 2px; background: #C5D0D9; margin: 3px 0; }
-  .mv-rt b { width: 12px; height: 12px; border-radius: 3px; background: #EF6D19; }
+  .mv-rt b { width: 12px; height: 12px; border-radius: 3px; background: #14B8C4; }
   .mv-dr { flex: 1; min-width: 0; }
   .mv-ad + .mv-ad { margin-top: 8px; }
   .mv-calle { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; color: #0A2236; overflow-wrap: anywhere; }
@@ -1769,8 +1769,8 @@
     .ruta-punto + .ruta-punto { border-top: 1px dashed #D5DEE5; }
     .ruta-punto small { display: block; font-size: 15px; font-weight: 400; color: #5B6B7A; }
     .ruta-punto i { flex: none; width: 14px; height: 14px; border-radius: 50%; }
-    .ruta-punto i.sal { background: #14B8C4; box-shadow: 0 0 0 4px #E3F6F8; }
-    .ruta-punto i.des { background: #EF6D19; box-shadow: 0 0 0 4px #FDEADD; }
+    .ruta-punto i.sal { background: #EF6D19; box-shadow: 0 0 0 4px #FDEADD; }
+    .ruta-punto i.des { background: #14B8C4; box-shadow: 0 0 0 4px #E3F6F8; }
     .wiz-resumen li { font-size: 15px; color: #5B6B7A; padding: 4px 2px; }
     .wiz-pie { margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #D5DEE5; box-shadow: 0 -1px 3px rgba(17, 48, 74, .10); }
     .wiz-pie .pago-fila { min-height: 52px; margin: 0 0 8px; border-radius: 8px; box-shadow: none; }
@@ -1839,8 +1839,8 @@
   .ruta-punto > div { min-width: 0; }
   .ruta-punto small { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 400; color: #5B6B7A; }
   .ruta-punto i { flex: none; width: 14px; height: 14px; border-radius: 50%; }
-  .ruta-punto i.sal { background: #14B8C4; box-shadow: 0 0 0 4px #E3F6F8; }
-  .ruta-punto i.des { background: #EF6D19; box-shadow: 0 0 0 4px #FDEADD; }
+  .ruta-punto i.sal { background: #EF6D19; box-shadow: 0 0 0 4px #FDEADD; }
+  .ruta-punto i.des { background: #14B8C4; box-shadow: 0 0 0 4px #E3F6F8; }
   /* Pantalla de pago del pasajero en el formato del menú (13-nov-2026): tarjeta blanca de 8 px, texto a la izquierda, sin mensajes repetidos. Solo estilos. */
   body.pas-pantalla .fin-viaje { text-align: left; margin: 0 0 12px; padding: 16px; background: #fff; border: 1px solid #D5DEE5; border-radius: 8px; }
   body.pas-pantalla .fin-icono { display: none; }
@@ -2116,21 +2116,21 @@
   #pinHojaNum { grid-area: num; display: flex; gap: 4px; margin: 0; letter-spacing: 0; }
   #pinHojaNum i { font-style: normal; font-size: 30px; font-weight: 700; line-height: 1; color: #5FD3DB; font-variant-numeric: tabular-nums; }
   /* PIN ANIMADO (28-dic-2026, Alberto; reel «Glassy OTP»): al aparecer el PIN (llega el conductor) los dígitos entran en escalera con un brillo suave. Solo transform/opacity y solo en la app. */
-  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; text-shadow: 0 0 12px rgba(95, 211, 219, .55); }
-  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(2) { animation-delay: .09s; }
-  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(3) { animation-delay: .18s; }
-  html.app-nativa #pinHoja:not([hidden]) #pinHojaNum i:nth-child(4) { animation-delay: .27s; }
+  #pinHoja:not([hidden]) #pinHojaNum i { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; text-shadow: 0 0 12px rgba(95, 211, 219, .55); }
+  #pinHoja:not([hidden]) #pinHojaNum i:nth-child(2) { animation-delay: .09s; }
+  #pinHoja:not([hidden]) #pinHojaNum i:nth-child(3) { animation-delay: .18s; }
+  #pinHoja:not([hidden]) #pinHojaNum i:nth-child(4) { animation-delay: .27s; }
   @keyframes pinEntra { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { html.app-nativa #pinHoja #pinHojaNum i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #pinHoja #pinHojaNum i { animation: none; } }
   /* Al iniciarse el viaje el pasajero ve UNA vez «PIN verificado» (él no escribe el PIN). */
   #pinVerificado { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: #11304A; color: #fff; font-size: 17px; font-weight: 700; }
   #pinVerificado[hidden] { display: none; }
   body.pas-pantalla #segHoja #pinVerificado { order: 5; }   /* en el mismo lugar que la tarjeta del PIN */
   #pinVerificado svg { width: 28px; height: 28px; fill: none; stroke: #2FBF71; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  html.app-nativa #pinVerificado:not([hidden]) { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; }
-  html.app-nativa #pinVerificado:not([hidden]) svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pinTrazoP .4s .2s ease-out forwards; }
+  #pinVerificado:not([hidden]) { animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; }
+  #pinVerificado:not([hidden]) svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pinTrazoP .4s .2s ease-out forwards; }
   @keyframes pinTrazoP { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { html.app-nativa #pinVerificado, html.app-nativa #pinVerificado svg path { animation: none; stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { #pinVerificado, #pinVerificado svg path { animation: none; stroke-dashoffset: 0; } }
   /* FIN PIN ANIMADO */
   #estadoDetalle:empty { display: none; }
   #confianzaLinea[hidden] { display: none; }
@@ -2169,7 +2169,7 @@
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta-input-wrap input { color: #1B2A3A; }
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta-input-wrap input::placeholder { color: #4A4A40; }
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta-linea { background: rgba(27, 42, 58, .35); }
-  html.app-nativa body.pas-pantalla .wiz-hoja .punto-origen { border-color: #0E8F99; }
+  html.app-nativa body.pas-pantalla .wiz-hoja .punto-origen { border-color: #EF6D19; }
   html.app-nativa body.pas-pantalla .wiz-hoja .ruta :is(.btn-mi-ubicacion, .btn-borrar-direccion) { color: #11304A; }
   /* PARADAS sobre el marfil (27-dic, teléfono de Alberto): texto, rombo, flechas y X ilegibles (blanco sobre marfil). Todo ≥ AA. */
   html.app-nativa body.pas-pantalla .wiz-hoja .parada-input-wrap input { color: #1B2A3A; border-color: #0E8F99; }
@@ -2299,6 +2299,33 @@
   /* FIN MI CUENTA SECCIONES */
   @keyframes liqEstira { 0% { scale: 1 1; } 14% { scale: 1.08 .78; } 55% { scale: 1 1.07; } 78% { scale: 1.03 .94; } 100% { scale: 1 1; } }   /* LÍQUIDO: la píldora se aplasta al salir y rebota al llegar */
   @keyframes liqSalto { 0% { transform: none; } 25% { transform: translateY(3px) scale(.9); } 55% { transform: translateY(-8px) scale(1.2); } 80% { transform: translateY(1px) scale(.98); } 100% { transform: none; } }   /* LÍQUIDO: el ícono activo salta */
+  /* PIN VIDRIO */ /* 29-dic-2026 (Alberto): la ventana de llegada va en vidrio oscuro como la maqueta del PIN, compacta y con los números en movimiento. */
+  html body.pas-pantalla .llegada-pop { padding: 14px; gap: 8px; color: #fff; background: linear-gradient(160deg, rgba(34, 74, 110, .82), rgba(8, 22, 36, .90)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(170, 210, 240, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 16px 40px rgba(0, 0, 0, .45); }
+  html body.pas-pantalla .llegada-pop :is(h2, .llegada-cuenta, .llegada-reloj, .er-texto, .er-reloj) { color: #fff !important; }
+  html body.pas-pantalla .llegada-pop h2 { font-size: 19px; text-align: center; }
+  html body.pas-pantalla .llegada-pop .llegada-cuenta { text-align: center; font-size: 15px; }
+  html body.pas-pantalla .llegada-pop .llegada-cuenta .llegada-reloj { display: inline; margin-left: 6px; font-size: 20px; }
+  html body.pas-pantalla .llegada-pop #esperaRecogida { background: rgba(8, 22, 36, .55) !important; border: 1px solid rgba(150, 200, 240, .35); }
+  html body.pas-pantalla .llegada-pop #pinInicio { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0; gap: 8px; text-align: center; }
+  html body.pas-pantalla .llegada-pop #pinInicioNum i { width: 52px; height: 58px; line-height: 58px; border-radius: 8px; background: rgba(8, 22, 36, .75) !important; border: 1.5px solid #5CC0FF !important; box-shadow: 0 0 4px 3px rgba(56, 170, 240, .30) !important; color: #fff !important; animation: pinEntra .42s cubic-bezier(.2, .9, .3, 1.25) both; }
+  html body.pas-pantalla .llegada-pop #pinInicioNum i:nth-child(2) { animation-delay: .09s; }
+  html body.pas-pantalla .llegada-pop #pinInicioNum i:nth-child(3) { animation-delay: .18s; }
+  html body.pas-pantalla .llegada-pop #pinInicioNum i:nth-child(4) { animation-delay: .27s; }
+  html body.pas-pantalla .llegada-pop #pinInicio .pin-ayuda { color: #D5E2EC !important; font-size: 15px; }
+  html body.pas-pantalla .llegada-pop #btnNuevoPin { min-height: 48px; color: #9FE3EE !important; }
+  html body.pas-pantalla .llegada-pop .llegada-pop-ok { min-height: 48px; }
+  @media (prefers-reduced-motion: reduce) { html body.pas-pantalla .llegada-pop #pinInicioNum i { animation: none; } }
+  /* FIN PIN VIDRIO */
+  /* Guía del botón flotante */
+  .bu-guia { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; background: rgba(5, 16, 28, .55); }
+  .bu-caja { width: 100%; max-width: 448px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: #11304A; color: #fff; text-align: center; }
+  .bu-caja h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+  .bu-dibujo { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; padding: 14px 16px; border-radius: 10px; background: #fff; color: #0A2236; font-weight: 700; font-size: 16px; }
+  .bu-dibujo i { position: relative; width: 46px; height: 26px; border-radius: 13px; background: #1E9E63; }
+  .bu-dibujo i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .bu-caja button { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 700; }
+  .bu-caja .bu-si { margin-top: 14px; background: #C84B0B; color: #fff; }
+  .bu-caja .bu-no { margin-top: 6px; background: transparent; color: #9FE3EE; }
   /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
      hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
      cajas en tono azul y botón de centrar de noche blanco. No cambia disposición, textos, orden ni funciones. Las ventanas y pantallas internas siguen claras y legibles.
@@ -2322,8 +2349,8 @@
   html body.pas-pantalla .wiz-hoja .ruta-input-wrap input::placeholder { color: #E1EAF1; }
   html body.pas-pantalla .wiz-hoja #origen { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .22); }
   html body.pas-pantalla .wiz-hoja .ruta-linea { background: rgba(255, 255, 255, .4); }
-  html body.pas-pantalla .wiz-hoja .punto-origen { border-color: #5FD3DB; }
-  html body.pas-pantalla .wiz-hoja .punto-destino { background: #EF6D19; }
+  html body.pas-pantalla .wiz-hoja .punto-origen { border-color: #EF6D19; }
+  html body.pas-pantalla .wiz-hoja .punto-destino { background: #5FD3DB; }
   html body.pas-pantalla .wiz-hoja .btn-agregar-parada, html body.pas-pantalla .wiz-hoja .link-inline, html body.pas-pantalla .wiz-hoja .btn-link, html body.pas-pantalla .wiz-hoja .btn-nota-conductor, html body.pas-pantalla #hojaPunto .btn-nota-conductor { color: #5FD3DB; }
   html body.pas-pantalla .wiz-hoja .btn-mi-ubicacion, html body.pas-pantalla .wiz-hoja .btn-borrar-direccion { color: #E1EAF1; }
   html body.pas-pantalla .confianza-linea { color: #E1EAF1; }
@@ -2331,6 +2358,7 @@
   html body.pas-pantalla .wiz-hoja .nota, html body.pas-pantalla .wiz-hoja .nota.pedir-peaje, html body.pas-pantalla .acepta-arriendo, html body.pas-pantalla .precio-resumen, html body.pas-pantalla .wiz-resumen li { color: #E1EAF1; }
   html body.pas-pantalla .wiz-hoja .nota.error { color: #FFB4A8; }
   html body.pas-pantalla #hojaPunto .punto-arrastra { color: #5FD3DB; }
+  html body.pas-pantalla #hojaPunto .punto-buscando { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #fff; }
   html body.pas-pantalla #hojaPunto .punto-dir { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
   html body.pas-pantalla #hojaPunto .campo-nota-conductor input { background: rgba(255, 255, 255, .09); color: #fff; border-color: rgba(255, 255, 255, .28); }
   /* «Confirma tu viaje» */
@@ -2536,7 +2564,7 @@
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .fp-circulo-fila, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) { background-image: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%) !important; border-top-color: rgba(255, 255, 255, .55) !important; }
   /* Casa / maletín / reloj en dorado (le ganaban a la regla blanca de .ico-nat); sobre el campo crema el anillo de origen y el pin van en petróleo para verse. */
   html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #filaLugares .chip-opc :is(.ico, .ico-nat, .ico-sm), html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla #filaLugares .chip-opc :is(.ico, .ico-nat, .ico-sm) * , html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-chips-fijos .chip-opc :is(.ico, .ico-nat, .ico-sm), html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-chips-fijos .chip-opc :is(.ico, .ico-nat, .ico-sm) * { color: #E6C98A !important; stroke: #E6C98A !important; }
-  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-hoja .ruta :is(.punto-origen) { border-color: #11304A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-hoja .ruta :is(.punto-origen) { border-color: #EF6D19 !important; }
   html:is(.app-nativa, :not(.app-nativa)) body.pas-pantalla .wiz-hoja .ruta :is(.btn-mi-ubicacion, .btn-borrar-direccion) :is(.ico, .ico-sm, svg, svg *) { color: #11304A !important; stroke: #11304A !important; }
   /* Lo activo conserva el calipso: */
   html:is(.app-nativa, :not(.app-nativa)) body #pasNav button.on { background: rgba(95, 211, 219, .18); color: #5FD3DB; }
@@ -2838,6 +2866,7 @@
       <div class="hoja-asa" data-asa role="button" tabindex="0" aria-label="Subir o bajar la ventana"><span></span></div>
       <h2 class="wiz-titulo">Punto de encuentro</h2>
       <div class="wiz-cuerpo">
+        <p class="nota punto-buscando" id="puntoBuscando">Tu viaje ya está pedido: estamos buscando tu conductor.</p>
         <div class="punto-dir" id="puntoDir" aria-live="polite">—</div>
         <p class="nota punto-arrastra">Arrastra el pin para moverlo.</p>
         <button type="button" class="btn-nota-conductor" id="btnNotaConductor" aria-expanded="false" aria-controls="cajaNotaConductor">+ Nota para tu conductor (opcional)</button>
@@ -2845,7 +2874,7 @@
       </div>
       <div class="wiz-pie">
         <button class="btn btn-primario" id="btnPuntoConfirmar" type="button">Confirmar punto de encuentro</button>
-        <button class="btn btn-secundario" id="btnPuntoVolver" type="button" style="margin-top:8px;">Volver</button>
+        <button class="btn btn-secundario" id="btnPuntoVolver" type="button" style="margin-top:8px;">Usar mi dirección</button>
       </div>
     </div>
 
@@ -3845,6 +3874,7 @@
 
   function mostrarPestana(cual) {
     cerrarSugerencias();
+    if (cual !== "cotizar" && typeof cerrarPuntoEncuentro === "function") cerrarPuntoEncuentro(true);   // salió del punto de encuentro: vale la dirección
     Object.keys(SECCIONES).forEach(function (nombre) {
       var s = SECCIONES[nombre];
       var esEsta = nombre === cual;
@@ -3901,6 +3931,46 @@
   function direccionCorta(d) {
     return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
   }
+  function dirVista(d) {
+      // Lo que se MUESTRA: «Calle y número / Comuna». No cambia lo guardado ni lo que se le manda a Google (29-dic-2026).
+      var s = String(d || "").trim();
+      if (s.indexOf(" / ") >= 0) return s;
+      if (/^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+$/.test(s)) return "Punto en el mapa";
+      var p = s.replace(/\b[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\b/g, "").split(",").map(function (x) { return x.replace(/\b\d{7}\b/g, "").trim(); }).filter(function (x) { return x && !/^(Chile|Región\b.*|.*Metropolitan Region)$/i.test(x); });
+      return p.length < 2 ? p[0] || "" : p.slice(0, -1).join(", ") + " / " + p[p.length - 1];
+  }
+  /* BURBUJA:inicio */ /* 29-dic-2026 (Alberto): botón «rumbo» sobre las otras apps. La web dice cuándo y de qué color; lo dibuja Android (BurbujaService). */
+  var burbujaAntes = "";
+  function burbujaAlDia() {
+    var C = window.Capacitor, P = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Burbuja;
+    if (!P) return Promise.resolve();
+    var activa = typeof pedidoActualId !== "undefined" && !!pedidoActualId && !viajeCerrado;
+    var punto = document.getElementById("pnPunto"), estado = punto && !punto.hidden ? "ambar" : "verde";
+    var clave = activa + "|" + estado, cambio = Promise.resolve();
+    if (clave !== burbujaAntes) { burbujaAntes = clave; cambio = P.configurar({ activa: activa, estado: estado, conductor: false }); }
+    return cambio.then(function () { return P.estado(); }).then(function (r) {
+      if (r.accion === "mensajes") { var m = document.querySelector('[data-pn="mensajes"]'); if (m) m.click(); }
+      if (activa && !r.permiso) ofrecerBurbuja(P);
+    }).catch(function () {});
+  }
+  // Se ofrece UNA sola vez: un botón, y antes se muestra qué hay que encender. Si dice que no, no se insiste.
+  var burbujaOfrecida = false;
+  function ofrecerBurbuja(P) {
+    var ya = burbujaOfrecida;
+    try { ya = ya || localStorage.getItem("rumbo_burbuja_ofrecida") === "1"; } catch (e) {}
+    if (ya) return;
+    burbujaOfrecida = true;
+    try { localStorage.setItem("rumbo_burbuja_ofrecida", "1"); } catch (e) {}
+    var g = document.createElement("div");
+    g.className = "bu-guia"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Botón flotante");
+    g.innerHTML = '<div class="bu-caja"><h2>Rumbo móvil</h2><div class="bu-dibujo" aria-hidden="true"><span>Botón flotante</span><i></i></div>' +
+      '<button type="button" class="bu-si">Activar</button><button type="button" class="bu-no">Ahora no</button></div>';
+    document.body.appendChild(g);
+    g.querySelector(".bu-si").addEventListener("click", function () { g.remove(); P.pedirPermiso().catch(function () {}); });
+    g.querySelector(".bu-no").addEventListener("click", function () { g.remove(); });
+  }
+  setInterval(burbujaAlDia, 2000);
+  /* BURBUJA:fin */
   function direccionConNombre(lugar) {
     var dir = direccionCorta(lugar.formatted_address || "");
     var nombre = String(lugar.name || "").trim();
@@ -4061,7 +4131,7 @@
   function crearMapaCotizar() {
     var cont = document.getElementById("mapaCotizar");
     if (!cont || mapaCotizar) return;
-    mapaCotizar = new google.maps.Map(cont, { clickableIcons: false,
+    mapaCotizar = new google.maps.Map(cont, { keyboardShortcuts: false, clickableIcons: false,
       zoom: 12, center: { lat: -33.45, lng: -70.66 }, disableDefaultUI: true, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual()
     });
     mostrarMiUbicacionCotizar();
@@ -4589,7 +4659,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 123;
+  var APP_VERSION = 124;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -4729,6 +4799,7 @@
   function borrarViajeLocal() { try { localStorage.removeItem(VIAJE_KEY); } catch (e) {} viajeDesdeCache = ""; }
   // El viaje guardado ya no vale (terminó, no existe, no es de esta cuenta o la sesión venció): se limpia todo y se vuelve al inicio.
   function viajeInvalido(sesionVencida) {
+    if (typeof cerrarPuntoEncuentro === "function") cerrarPuntoEncuentro(true);
     borrarViajeLocal();
     if (pedidoActualId) document.getElementById("btnNuevoPedido").click();
     if (sesionVencida) salirDeCuentaPasajero();
@@ -4833,8 +4904,12 @@
     var barra = document.getElementById("selectorViajes"), otro = document.getElementById("btnOtroViaje");
     if (!barra || !otro) return;
     barra.textContent = "";
+    var repetidas = viajesLista.map(etiquetaViaje);
     viajesLista.slice().sort(function (a, b) { return (a.info && a.info.para ? 1 : 0) - (b.info && b.info.para ? 1 : 0); }).forEach(function (v) {   // «Mi viaje» primero
       var b = document.createElement("button"); b.type = "button"; b.className = "sv-btn"; b.textContent = etiquetaViaje(v);
+      // Dos viajes con el mismo nombre se distinguen por destino y hora (29-dic-2026).
+      var et = etiquetaViaje(v), i = v.info || {};
+      if (repetidas.indexOf(et) !== repetidas.lastIndexOf(et)) b.textContent = [i.destino ? dirVista(i.destino) : et, i.hora].filter(Boolean).join(" · ");
       b.setAttribute("aria-pressed", v.pedido_id === pedidoActualId ? "true" : "false");
       b.addEventListener("click", function () { cambiarAViaje(v.pedido_id); });
       barra.appendChild(b);
@@ -5687,7 +5762,7 @@
       var r = reservas.slice().sort(function (a, b) { return String(a.fecha_viaje) + String(a.hora_viaje) < String(b.fecha_viaje) + String(b.hora_viaje) ? -1 : 1; })[0];
       var q = String(r.fecha_viaje || "").split("-"), d = q.length === 3 ? new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10)) : null;
       var cuando = d && !isNaN(d.getTime()) ? d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }) + (r.hora_viaje ? " · " + r.hora_viaje : "") : "";
-      return htmlHeroMenu({ etiqueta: r.estado === "CONFIRMADO" ? "Reserva · conductor confirmado" : "Reserva · esperando conductor", cifra: cuando, filas: [["Hasta", direccionCorta(r.destino)], ["Valor", fmt(r.monto)]] });
+      return htmlHeroMenu({ etiqueta: r.estado === "CONFIRMADO" ? "Reserva · conductor confirmado" : "Reserva · esperando conductor", cifra: cuando, filas: [["Hasta", dirVista(r.destino)], ["Valor", fmt(r.monto)]] });
     }
     return viajes.length ? htmlHeroMenu({ etiqueta: "Tus viajes", cifra: viajes.length, unidad: viajes.length === 1 ? "viaje" : "viajes" }) : "";
   }
@@ -5717,7 +5792,7 @@
           var cuando = d && !isNaN(d.getTime()) ? d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }) + (r.hora_viaje ? " · " + r.hora_viaje : "") : "";
           var fila = document.createElement("div"); fila.className = "viaje-fila";
           var info = document.createElement("div");
-          var l1 = document.createElement("div"); l1.className = "viaje-ruta"; l1.textContent = direccionCorta(r.origen) + " → " + direccionCorta(r.destino);
+          var l1 = document.createElement("div"); l1.className = "viaje-ruta"; l1.textContent = dirVista(r.origen) + " → " + dirVista(r.destino);
           var l2 = document.createElement("div"); l2.className = "viaje-detalle"; l2.textContent = cuando + " · " + fmt(r.monto) + " · " + (r.estado === "CONFIRMADO" ? "Conductor confirmado" : "Esperando conductor");
           info.appendChild(l1); info.appendChild(l2); fila.appendChild(info); lr.appendChild(fila);
         });
@@ -5735,11 +5810,11 @@
         info.innerHTML = ""; // se arma con DOM, nunca con datos del viaje directo en el HTML
         var linea1 = document.createElement("div");
         linea1.className = "viaje-ruta";
-        linea1.textContent = "Inicio: " + direccionCorta(v.origen);
+        linea1.textContent = "Inicio: " + dirVista(v.origen);
         var lineaDestino = document.createElement("div");
         lineaDestino.className = "viaje-ruta";
         lineaDestino.style.marginTop = "4px";
-        lineaDestino.textContent = "Destino: " + direccionCorta(v.destino);
+        lineaDestino.textContent = "Destino: " + dirVista(v.destino);
         var linea2 = document.createElement("div");
         linea2.className = "viaje-detalle";
         linea2.style.marginTop = "6px";
@@ -5873,11 +5948,11 @@
       ["Hora de inicio", ok ? d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "—"],
       ["Hora de término", horaDe(v.fin)],
       ["Tiempo en abordar", minTxt(v.espera_abordaje_min)],
-      ["Dirección inicial", direccionCorta(v.origen) || "—"]
+      ["Dirección inicial", dirVista(v.origen) || "—"]
     ].filter(function (f) { return f[1] !== ""; });
     if (v.paradas) filas.push(["Paradas", v.paradas]);
     var estrellasTxt = v.calificado && v.calificacion ? new Array(v.calificacion + 1).join("★") + new Array(6 - v.calificacion).join("☆") + " (" + v.calificacion + " de 5)" : "Aún no calificas a tu conductor";
-    filas.push(["Dirección de término", direccionCorta(v.destino) || "—"], ["Tu calificación", estrellasTxt]);
+    filas.push(["Dirección de término", dirVista(v.destino) || "—"], ["Tu calificación", estrellasTxt]);
     if (v.calificado && v.comentario) filas.push(["Tu comentario", v.comentario]);
     var lista = document.getElementById("viajeDetalleLista");
     lista.textContent = "";
@@ -5951,7 +6026,7 @@
   // botón "roto". Sin cuenta, el propio handler lo manda a "Mi cuenta" con
   // el mensaje correspondiente (ver más abajo).
   function actualizarBotonPedir() {
-    document.getElementById("btnPedir").disabled = !rutaActual || (identidadExigida && identidadEstado === "EN_REVISION") || (typeof deudaBloquea !== "undefined" && deudaBloquea === true);
+    document.getElementById("btnPedir").disabled = (typeof pedidoEnCamino !== "undefined" && pedidoEnCamino) || !rutaActual || (identidadExigida && identidadEstado === "EN_REVISION") || (typeof deudaBloquea !== "undefined" && deudaBloquea === true);
   }
 
   // Crear cuenta o "Ya tengo cuenta": mismo formulario, cambian los campos.
@@ -6609,7 +6684,6 @@
   function conCargo(monto, pct) { pct = Number(pct) || 0; return Math.round((Number(monto) || 0) / (1 - pct)); }
   var totalCotizadoActual = 0;
   var cotizacionVenceEn = 0;     // ms: hasta cuándo el servidor mantiene fijado el precio mostrado (calcular_ruta → cotizacion_vence_en)
-  var recotizaPorPunto = false;   // la recotización automática se debe a que el pasajero movió el punto de encuentro
   var recotizandoAuto = false;   // «Solicitar» detectó el precio por vencer y recotiza solo: sin diálogo, con aviso del precio nuevo
   function cotizacionPorVencer(venceEn, ahoraMs) { return venceEn > 0 && ahoraMs > venceEn - 30000; }
   var cotizacionIdActual = "";   // id de la fila del registro de cotizaciones del servidor: se manda al pedir para enlazarlas
@@ -6782,7 +6856,7 @@
       var chip = document.createElement("button");
       chip.type = "button";
       // Direcciones largas no entran en un chip: se corta a lo esencial.
-      chip.textContent = d.direccion.length > 24 ? d.direccion.slice(0, 23) + "…" : d.direccion;
+      var vista = dirVista(d.direccion); chip.textContent = vista.length > 24 ? vista.slice(0, 23) + "…" : vista;
       chip.title = d.direccion;
       chip.addEventListener("click", function () {
         // Al campo que tenga foco (o al último enfocado); si ambos ya
@@ -6884,7 +6958,7 @@
       var f = document.createElement("div"); f.className = "lugar-item";
       var info = document.createElement("div"); info.className = "lugar-info"; info.style.cursor = "pointer";
       var n = document.createElement("strong"); n.textContent = o.nombre;
-      var d = document.createElement("span"); d.textContent = o.direccion;
+      var d = document.createElement("span"); d.textContent = dirVista(o.direccion);
       info.appendChild(n); info.appendChild(d);
       info.addEventListener("click", function () { aplicarLugar(o); cerrarModalOpc("modalLugares"); });
       var q = document.createElement("button"); q.type = "button"; q.className = "btn btn-chico btn-x"; q.textContent = "Quitar"; q.setAttribute("aria-label", "Quitar " + o.nombre);
@@ -6893,7 +6967,7 @@
     });
     [["casa", "lugarCasaDir"], ["trabajo", "lugarTrabajoDir"]].forEach(function (c) {
       var v = l[c[0]], guardado = !!(v && v.direccion);
-      document.getElementById(c[1]).textContent = guardado ? v.direccion : "Sin guardar";
+      document.getElementById(c[1]).textContent = guardado ? dirVista(v.direccion) : "Sin guardar";
       var fila = document.querySelector('.lugar-tarjeta[data-cual="' + c[0] + '"]');
       fila.classList.toggle("guardado", guardado);
       var ba = fila.querySelector(".lugar-accion-btn");
@@ -6912,7 +6986,7 @@
     otros.forEach(function (d) {
       var fila = document.createElement("div"); fila.className = "lugar-otro";
       var info = document.createElement("div"); info.className = "lugar-info";
-      var dir = document.createElement("span"); dir.textContent = d.direccion; dir.title = d.direccion;
+      var dir = document.createElement("span"); dir.textContent = dirVista(d.direccion); dir.title = d.direccion;
       info.appendChild(dir);
       fila.appendChild(info);
       // Tocar la dirección la usa (una sola acción por fila); la × la quita de la lista. Casa y Trabajo se completan arriba.
@@ -7042,7 +7116,7 @@
     lista.forEach(function (d) {
       var b = document.createElement("button"); b.type = "button"; b.className = "rec-item";
       b.innerHTML = '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg>';
-      var t = document.createElement("span"); t.textContent = (d.nombre ? d.nombre + " · " : "") + d.direccion; t.title = d.direccion;
+      var t = document.createElement("span"); t.textContent = (d.nombre ? d.nombre + " · " : "") + dirVista(d.direccion); t.title = d.direccion;
       b.appendChild(t);
       // pointerdown no quita el foco al campo (el teclado y las sugerencias siguen en su sitio hasta elegir).
       b.addEventListener("pointerdown", function (ev) { ev.preventDefault(); });
@@ -7383,7 +7457,6 @@
 
   document.getElementById("buscarAuto").addEventListener("click", async function () {
     var auto = recotizandoAuto; recotizandoAuto = false;
-    var porPunto = recotizaPorPunto; recotizaPorPunto = false;
     var origen =document.getElementById("origen").value.trim();
     var destino = document.getElementById("destino").value.trim();
     var textoEl = document.getElementById("buscarAutoTexto");
@@ -7515,8 +7588,7 @@
       if (auto) {
         // El pasajero ve el precio nuevo ANTES de poder pedir (no al enviar).
         var pt = document.getElementById("pedirTexto");
-        pt.textContent = porPunto ? "Cambió el punto de encuentro: el precio ahora es " + fmt(totalCotizadoActual) + ". Revísalo y solicita."
-          : "Actualizamos el precio con el tránsito de ahora: " + fmt(totalCotizadoActual) + ". Revísalo y solicita.";
+        pt.textContent = "Actualizamos el precio con el tránsito de ahora: " + fmt(totalCotizadoActual) + ". Revísalo y solicita.";
         pt.className = "nota";
       }
     }).catch(function (err) {
@@ -7555,7 +7627,9 @@
     }).catch(function () {});
   }
 
+  var pedidoEnCamino = false;   // un solo envío a la vez: un segundo toque no puede crear otro viaje (29-dic-2026)
   document.getElementById("btnPedir").addEventListener("click", function () {
+    if (pedidoEnCamino) return;
     var pedirTexto = document.getElementById("pedirTexto");
     var sesion = obtenerSesionPasajero();
     // Con un viaje en curso no se pide otro encima: se perdería el seguimiento del actual.
@@ -7648,7 +7722,6 @@
       horas_espera: idaYVuelta ? obtenerHorasEspera() : 0,
       nota_pasajero: (document.getElementById("notaConductor").value || "").trim().slice(0, 140),
       total_cotizado: Math.round(totalCotizadoActual) || 0,
-      punto_encuentro_ll: puntoElegidoLl(), punto_encuentro_dir: PUNTO_APARTE_ACTIVO && puntoElegido ? puntoElegido.dir : "",
       forma_pago: formaDisponible(formaPagoElegida) ? formaPagoElegida : "EFECTIVO",
       acepta_nuevo_precio: aceptaNuevoPrecio ? "SI" : "NO"
     }).then(async function (res) {
@@ -7672,8 +7745,11 @@
       if (reservaLejana(fechaHoraCotizada.fecha, fechaHoraCotizada.hora)) {
         // Agendado para más tarde: no abre el seguimiento. Queda en Reservas y la app sigue libre.
         var cuandoRes = textoCuando(fechaHoraCotizada.fecha, fechaHoraCotizada.hora);
-        document.getElementById("btnNuevoPedido").click();
-        rbAlerta("Viaje agendado para " + cuandoRes + ". Lo ves en Mis viajes → Reservas. Te avisaremos cuando tu conductor salga a buscarte.");
+        document.getElementById("puntoBuscando").textContent = "Tu viaje ya quedó agendado.";
+        abrirPuntoEncuentro(res.pedido_id, function () {
+          document.getElementById("btnNuevoPedido").click();
+          rbAlerta("Viaje agendado para " + cuandoRes + ". Lo ves en Mis viajes → Reservas. Te avisaremos cuando tu conductor salga a buscarte.");
+        });
         return;
       }
       pedidoActualId = res.pedido_id;
@@ -7689,6 +7765,8 @@
       iniciarPolling();
       registrarViajeActual(res.total);
       refrescarListaViajes();
+      document.getElementById("puntoBuscando").textContent = "Tu viaje ya está pedido: estamos buscando tu conductor.";
+      abrirPuntoEncuentro(res.pedido_id, function (salio) { if (!salio) mostrarPestana("seguimiento"); });
     }).catch(function (err) {
       var net = /Sin conexión/.test(textoErrorRed(err));
       pedirTexto.textContent = textoErrorRed(err);   // si el servidor rechaza con un mensaje claro se dice tal cual; un texto técnico se cambia por una frase normal
@@ -7697,7 +7775,8 @@
       btn.disabled = false;
     });
     }
-    enviarPedido(false);
+    pedidoEnCamino = true;
+    enviarPedido(false).finally(function () { pedidoEnCamino = false; });
   });
 
   function mostrarVistaEstado(totalConfirmado, desdeCache) {
@@ -8354,7 +8433,7 @@
   // Sin autorización del otro (26-dic): el cambio del conductor ya está aplicado; aquí solo se entera («Entendido») o va a la Ayuda que ya existe.
   function mostrarCambioDeConductor(c) {
     var antes = c.destino_anterior ? { origen: c.origen_anterior, destino: c.destino_anterior, paradas: c.paradas_anterior } : null;   // con la ruta anterior se marca lo nuevo
-    document.getElementById("cambioConductorRuta").innerHTML = htmlRutaCambio(filasRutaCambio(c, antes, direccionCorta));
+    document.getElementById("cambioConductorRuta").innerHTML = htmlRutaCambio(filasRutaCambio(c, antes, dirVista));
     document.getElementById("cambioConductorNuevo").textContent = fmt(c.total);
     var yaAbierto = !document.getElementById("modalCambioConductor").hidden;
     if (!yaAbierto) document.getElementById("menuCambio").hidden = true;   // el sondeo repinta el aviso: no cierra el menú «···» que el pasajero abrió
@@ -8442,7 +8521,7 @@
     filas.forEach(function (f) {
       var li = document.createElement("li");
       var et = document.createElement("span"); et.className = "rec-etiqueta"; et.textContent = f[0];
-      var tx = document.createElement("span"); tx.textContent = direccionCorta(f[1]);
+      var tx = document.createElement("span"); tx.textContent = dirVista(f[1]);
       li.appendChild(et); li.appendChild(tx); lista.appendChild(li);
     });
     tarjeta.style.display = "block";
@@ -8630,6 +8709,7 @@
     n.innerHTML = htmlPinCasillas(pin);
     n.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" "));
     var h = document.getElementById("pinHojaNum"); if (h && h.pinMostrado !== String(pin)) { h.pinMostrado = String(pin); h.innerHTML = htmlPinCasillas(pin); h.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" ")); }   // la misma tarjeta, en la hoja   // la misma tarjeta, en la hoja
+    var chip = document.getElementById("pinChipNum"); if (chip) chip.textContent = String(pin || "").replace(/\D/g, "");
   }
   /* LLEGADA-POP:inicio */
   var llegadaPopEstado = { id: "", minimizado: false, llego: false, manual: false };
@@ -8668,15 +8748,16 @@
   }
   function textoLlegadaEspera(rest, costo) {
     var m = Math.floor(rest / 60), sg = rest % 60;
-    return { linea: "Tu conductor llegó. Después, " + pesosCancelacion(costo) + ".", cuenta: rest > 0 ? m + ":" + (sg < 10 ? "0" : "") + sg : "Pasaron los 3 minutos" };
+    return { linea: "Tiempo para subir", cuenta: rest > 0 ? m + ":" + (sg < 10 ? "0" : "") + sg : "Pasaron los 3 minutos" };
   }
   var llegadaCuentaEstado = null;   // { rest0, desde, costo } mientras el conductor espera en el punto de encuentro
   function pintarLlegadaCuenta() {
     var caja = document.getElementById("llegadaCuenta");
     if (!llegadaCuentaEstado) { caja.hidden = true; return; }
+    var franja = document.getElementById("esperaRecogida");
+    caja.hidden = !!(franja && franja.style.display === "flex"); if (caja.hidden) return;   // la franja de espera ya dice el tiempo: un solo aviso
     var rest = Math.max(0, Math.round(llegadaCuentaEstado.rest0 - (Date.now() - llegadaCuentaEstado.desde) / 1000)), tx = textoLlegadaEspera(rest, llegadaCuentaEstado.costo);
     document.getElementById("llegadaCuentaTx").textContent = tx.linea; document.getElementById("llegadaCuentaReloj").textContent = tx.cuenta; caja.hidden = false;
-    var franja = document.getElementById("esperaRecogida"); document.getElementById("llegadaCuentaReloj").hidden = !!(franja && franja.style.display === "flex");   // un solo reloj: si la franja de espera ya muestra el suyo, este se oculta
   }
   setInterval(pintarLlegadaCuenta, 1000);
   function pintarLlegadaEspera(res) {
@@ -8704,6 +8785,7 @@
     pintarLlegadaEspera(res);
     var caja = document.getElementById("pinInicio");
     var pin = res.estado === "CONFIRMADO" && !res.viaje_iniciado ? String(res.pin_inicio || "") : "";
+    if (typeof pinAlDia === "function") pin = pinAlDia(pin);
     caja.hidden = !pin;
     document.getElementById("pinHoja").hidden = !pin;
     celebrarPinVerificado(res);
@@ -8713,9 +8795,12 @@
     ponerPinCasillas(pin);
     // Con el conductor ya en la puerta, el aviso pasa a primer plano.
     document.getElementById("pinInicioAyuda").textContent = res.conductor_llego
-      ? "Tu conductor llegó. Dile este PIN antes de subir."
+      ? "Dile este PIN antes de subir."
       : "Díselo al conductor al subir. No lo compartas antes.";
   }
+  // Una consulta que salió antes de pedir el PIN nuevo todavía trae el anterior: no lo devuelve a la pantalla.
+  var pinReemplazado = "";
+  function pinAlDia(pin) { return pin && pin === pinReemplazado && pinVigente && pinVigente.pedido === pedidoActualId ? pinVigente.pin : pin; }
   ["btnNuevoPin", "btnNuevoPinHoja"].forEach(function (idBoton) { document.getElementById(idBoton).addEventListener("click", function () {
     var b = this, sesion = obtenerSesionPasajero();
     if (!sesion || !pedidoActualId) return;
@@ -8723,13 +8808,15 @@
     apiPost({ accion: "nuevo_pin", pasajero_token: sesion.token, pedido_id: pedidoActualId }).then(function (r) {
       b.disabled = false;
       if (!r.ok) { rbAlerta(r.error); return; }
+      // Sin ventana (29-dic-2026): los números grandes cambian en el acto, con su animación.
+      pinReemplazado = pinVigente ? pinVigente.pin : "";
       ponerPinCasillas(r.pin_inicio);
       guardarPinVigente(r.pin_inicio, !!(pinVigente && pinVigente.llego));
-      rbAlerta("Tu PIN nuevo es " + r.pin_inicio + ". Díselo al conductor.", "ok");
     }).catch(function (e) { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
   }); });
 
   function manejarEstado(res) {
+    if (typeof revisarPuntoPendiente === "function") revisarPuntoPendiente(res);
     (function () {
         if (!res.ok) return;
         guardarRelojCancelacion(res);   // reloj del servidor para el costo de cancelar
@@ -9829,7 +9916,7 @@ function svgAuto(rumbo, color, tipo) {
   }
 
   function crearMapaConductor() {
-    mapa = new google.maps.Map(document.getElementById("mapaConductor"), opcionesMapaGiro({ clickableIcons: false,
+    mapa = new google.maps.Map(document.getElementById("mapaConductor"), opcionesMapaGiro({ keyboardShortcuts: false, clickableIcons: false,
       zoom: 13, center: { lat: -33.45, lng: -70.66 },
       disableDefaultUI: true, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual()
     }));
@@ -10838,7 +10925,7 @@ function svgAuto(rumbo, color, tipo) {
     if (modal) { cerrarModalOpc(modal.id); return true; }
     if (document.getElementById("menuLateral").classList.contains("abierto")) { abrirMenuP(false); return true; }
     if (document.body.classList.contains("cta-solo") || document.body.classList.contains("cta-viajes") || document.body.classList.contains("cta-cuenta")) { document.getElementById("btnVolverCuenta").click(); return true; }
-    if (pasoPedir === 3) { volverDePuntoEncuentro(); return true; }   // «Punto de encuentro»: Atrás vuelve a «Confirma tu viaje» (antes minimizaba la app)
+    if (pasoPedir === 3) { cerrarPuntoEncuentro(); return true; }   // «Punto de encuentro»: Atrás deja la dirección y muestra el viaje ya pedido
     if (pasoPedir === 2) { irAPaso(1); return true; }
     return false;
   };
@@ -10900,7 +10987,7 @@ function svgAuto(rumbo, color, tipo) {
     var nParadas = obtenerParadas().length;
     var rc = document.getElementById("rutaCard");
     rc.textContent = "";
-    [["sal", "Salida", direccionCorta(document.getElementById("origen").value)], ["des", "Destino", direccionCorta(document.getElementById("destino").value) + (nParadas ? " (" + nParadas + (nParadas === 1 ? " parada)" : " paradas)") : "")]].forEach(function (pt) {
+    [["sal", "Salida", dirVista(document.getElementById("origen").value)], ["des", "Destino", dirVista(document.getElementById("destino").value) + (nParadas ? " (" + nParadas + (nParadas === 1 ? " parada)" : " paradas)") : "")]].forEach(function (pt) {
       var d = document.createElement("div"), ic = document.createElement("i"), sp = document.createElement("div"), sm = document.createElement("small"), ad = document.createElement("span");
       d.className = "ruta-punto"; ic.className = pt[0]; sm.textContent = pt[1]; ad.textContent = pt[2];
       sp.appendChild(sm); sp.appendChild(ad); d.appendChild(ic); d.appendChild(sp); rc.appendChild(d);
@@ -10949,33 +11036,26 @@ function svgAuto(rumbo, color, tipo) {
   }
 
   document.getElementById("filaLugares").addEventListener("click", function () { if (pasoPedir === 1) { hojaEstado = "alto"; ajustarWiz(); } });   // Casa / Trabajo / Recientes muestran direcciones: la hoja sube
-  /* ---------------------------------------------------------------
-     PUNTO DE ENCUENTRO (24-dic-2026). «Solicitar viaje» pasa primero por acá: el pin del origen se puede mover, se ve la dirección y se confirma.
-     Sin mover: se solicita. Moviéndolo: el origen cambia y se RECOTIZA; el pasajero ve el precio nuevo y solicita con ese (nunca se pide con otro precio).
-     --------------------------------------------------------------- */
-  var puntoOk = "", puntoInicial = null, puntoNuevo = null, puntoDirInicial = "";
-  // PUNTO APARTE (Alberto, 28-dic-2026): el precio es de la DIRECCIÓN; el punto de encuentro solo dice dónde recoger. APAGADO hasta que el servidor guarde punto_encuentro_ll / punto_encuentro_dir y el conductor navegue a él.
-  var PUNTO_APARTE_ACTIVO = true, puntoElegido = null, PUNTO_MAX_M = 1000;   // el servidor rechaza un punto a más de 1 km de la dirección cotizada
-  function puntoElegidoLl() { return PUNTO_APARTE_ACTIVO && puntoElegido ? puntoElegido.lat + "," + puntoElegido.lng : ""; }
+  /* PUNTO DE ENCUENTRO: el precio es de la DIRECCIÓN (28-dic); el punto solo dice dónde recoger. */
+  var puntoInicial = null, puntoNuevo = null, puntoDirInicial = "";
+  var PUNTO_MAX_M = 1000;   // el servidor rechaza un punto a más de 1 km de la dirección cotizada
   function distanciaMetrosPunto(a, b) {
     var R = 6371000, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return 2 * R * Math.asin(Math.sqrt(h));
   }
   function puntoMovido(a, b) { return !!a && !!b && distanciaMetrosPunto(a, b) > 30; }
-  function clavePuntoOrigen() { var o = document.getElementById("origen"); return (o.value || "").trim() + "|" + (o.dataset.ll || ""); }
-  document.getElementById("btnPedir").addEventListener("click", function (ev) {
-    if (pasoPedir !== 2 || puntoOk === clavePuntoOrigen()) return;
-    ev.stopImmediatePropagation();
-    abrirPuntoEncuentro();
-  }, true);
-  function abrirPuntoEncuentro() {
+  // PEDIDO INMEDIATO (Alberto, 29-dic-2026): «Solicitar viaje» crea el pedido YA (el conductor suena). El punto de encuentro se elige con la búsqueda en curso y
+  // solo actualiza ese pedido (nunca se vuelve a pedir ni cambia el precio). Sin elegir en 3 minutos, pasa sola a la pantalla siguiente y vale la dirección.
+  var puntoPendiente = null, PUNTO_ESPERA_MS = 180000;
+  function abrirPuntoEncuentro(pedidoId, despues) {
     var m = marcadoresCotizar && marcadoresCotizar.origen;
-    if (!mapaCotizar || !m || !window.google) { puntoOk = clavePuntoOrigen(); document.getElementById("btnPedir").click(); return; }   // sin mapa no se bloquea: se sigue como antes
+    if (!mapaCotizar || !m || !window.google) { despues(false); return; }   // sin mapa: se sigue directo
     var pos = m.getPosition();
     puntoInicial = { lat: pos.lat(), lng: pos.lng() }; puntoNuevo = null;
     puntoDirInicial = document.getElementById("origen").value.trim();
     document.getElementById("puntoDir").textContent = puntoDirInicial || "—";
+    document.getElementById("btnPuntoConfirmar").disabled = false;
     var notaIn = document.getElementById("notaConductor"), conTexto = !!(notaIn.value || "").trim();   // la nota empieza plegada (abierta si ya trae texto)
     document.getElementById("cajaNotaConductor").hidden = !conTexto;
     document.getElementById("btnNotaConductor").setAttribute("aria-expanded", conTexto ? "true" : "false");
@@ -10985,7 +11065,7 @@ function svgAuto(rumbo, color, tipo) {
     google.maps.event.addListener(m, "dragend", function () {
       var q = m.getPosition(), c = { lat: q.lat(), lng: q.lng() };
       puntoNuevo = { lat: c.lat, lng: c.lng, dir: "" };
-      if (PUNTO_APARTE_ACTIVO && distanciaMetrosPunto(puntoInicial, c) > PUNTO_MAX_M) {   // demasiado lejos: se avisa y no se puede confirmar
+      if (distanciaMetrosPunto(puntoInicial, c) > PUNTO_MAX_M) {   // demasiado lejos: se avisa y no se puede confirmar
         puntoNuevo.dir = "";
         document.getElementById("puntoDir").textContent = "Muévelo un poco más cerca de tu dirección (máximo 1 km).";
         document.getElementById("btnPuntoConfirmar").disabled = true;
@@ -11000,43 +11080,41 @@ function svgAuto(rumbo, color, tipo) {
         document.getElementById("btnPuntoConfirmar").disabled = !dir;
       });
     });
+    puntoPendiente = { id: pedidoId, despues: despues, vence: Date.now() + PUNTO_ESPERA_MS, reloj: setTimeout(function () { cerrarPuntoEncuentro(); }, PUNTO_ESPERA_MS) };
+    mostrarPestana("cotizar");
     irAPaso(3);
-    try { mapaCotizar.setZoom(18); centrarMapaVisible(mapaCotizar, puntoInicial, false); } catch (e) {}   // zoom de calle (nombres de calles, para ver de qué lado queda el pin; se puede seguir acercando y moviendo); el pin queda centrado en la zona VISIBLE sobre la hoja (no en el centro de toda la pantalla)
+    try { mapaCotizar.setZoom(18); centrarMapaVisible(mapaCotizar, puntoInicial, false); } catch (e) {}   // zoom de calle; el pin queda centrado en la zona visible sobre la hoja
   }
-  function confirmarPuntoEncuentro() {
-    var m = marcadoresCotizar && marcadoresCotizar.origen;
-    if (m) m.setDraggable(false);
-    puntoElegido = null;
-    if (PUNTO_APARTE_ACTIVO && puntoNuevo && puntoNuevo.dir && puntoMovido(puntoInicial, puntoNuevo)) {
-      // El precio sigue siendo el de la dirección: no se recotiza, no se vuelve a «Confirma tu viaje» y no hay aviso de precio; se pide directo.
-      puntoElegido = { lat: puntoNuevo.lat, lng: puntoNuevo.lng, dir: puntoNuevo.dir };
-      if (m && puntoInicial) m.setPosition(puntoInicial);
-      puntoOk = clavePuntoOrigen();
-      irAPaso(2);
-      document.getElementById("btnPedir").click();
-      return;
-    }
-    if (puntoNuevo && puntoNuevo.dir && puntoMovido(puntoInicial, puntoNuevo)) {
-      var o = document.getElementById("origen");
-      o.value = puntoNuevo.dir; o.dataset.ll = puntoNuevo.lat + "," + puntoNuevo.lng; o.dataset.llTxt = o.value;
-      ocultarRecientesRapidos();   // (sin disparar «input»: abriría el listado de recientes sobre «Confirma tu viaje»)
-      puntoOk = clavePuntoOrigen();
-      irAPaso(2);
-      recotizandoAuto = true; recotizaPorPunto = true;   // recotiza con el origen nuevo y avisa el precio nuevo; hay que volver a tocar «Solicitar viaje»
-      document.getElementById("buscarAuto").click();
-      return;
-    }
-    puntoOk = clavePuntoOrigen();
-    irAPaso(2);
-    document.getElementById("btnPedir").click();
-  }
-  function volverDePuntoEncuentro() {
+  // salio = el pasajero ya se fue a otra pantalla: no se le cambia lo que está mirando.
+  function cerrarPuntoEncuentro(salio) {
+    var pp = puntoPendiente; if (!pp) return;
+    puntoPendiente = null; clearTimeout(pp.reloj);
     var m = marcadoresCotizar && marcadoresCotizar.origen;
     if (m) { m.setDraggable(false); if (puntoInicial) m.setPosition(puntoInicial); }
-    document.getElementById("origen").value = puntoDirInicial || document.getElementById("origen").value;
-    document.getElementById("btnPuntoConfirmar").disabled = false;
+    restaurarIconoOrigen();
     irAPaso(2);
+    guardarPuntoEncuentro(pp);
+    pp.despues(salio === true);
   }
+  // Aceptado: la pantalla sigue (el conductor recibe el punto). Cancelado, terminado o ya a bordo: no hay nada que elegir.
+  function revisarPuntoPendiente(res) {
+    if (puntoPendiente && res && (res.viaje_iniciado || (res.estado && res.estado !== "PENDIENTE" && res.estado !== "CONFIRMADO"))) cerrarPuntoEncuentro();
+  }
+  function confirmarPuntoEncuentro() {
+    var pp = puntoPendiente; if (!pp) return;
+    if (puntoNuevo && puntoNuevo.dir && puntoMovido(puntoInicial, puntoNuevo)) pp.punto = { ll: puntoNuevo.lat + "," + puntoNuevo.lng, dir: puntoNuevo.dir };
+    cerrarPuntoEncuentro();
+  }
+  // El pedido ya existe: el punto y la nota solo lo completan.
+  function guardarPuntoEncuentro(pp) {
+    var nota = (document.getElementById("notaConductor").value || "").trim().slice(0, 140);
+    if (!pp.punto && !nota) return;
+    var sesion = obtenerSesionPasajero(), punto = pp.punto || { ll: "", dir: "" };
+    var fallo = function () { if (pp.punto) rbAlerta("No pudimos guardar el punto: tu conductor irá a tu dirección."); };
+    apiPost({ accion: "actualizar_punto", pasajero_token: sesion ? sesion.token : "", pedido_id: pp.id, punto_encuentro_ll: punto.ll, punto_encuentro_dir: punto.dir, nota_pasajero: nota })
+      .then(function (r) { if (!r.ok) fallo(); }, fallo);
+  }
+  document.addEventListener && document.addEventListener("visibilitychange", function () { if (!document.hidden && puntoPendiente && Date.now() >= puntoPendiente.vence) cerrarPuntoEncuentro(); });
   document.getElementById("btnNotaConductor").addEventListener("click", function () {
     var caja = document.getElementById("cajaNotaConductor"), abrir = caja.hidden;
     caja.hidden = !abrir; this.setAttribute("aria-expanded", abrir ? "true" : "false");
@@ -11045,7 +11123,7 @@ function svgAuto(rumbo, color, tipo) {
     if (abrir) { try { document.getElementById("notaConductor").focus(); } catch (e) {} }
   });
   document.getElementById("btnPuntoConfirmar").addEventListener("click", confirmarPuntoEncuentro);
-  document.getElementById("btnPuntoVolver").addEventListener("click", volverDePuntoEncuentro);
+  document.getElementById("btnPuntoVolver").addEventListener("click", function () { cerrarPuntoEncuentro(); });
   function abrirModalOpc(id) { document.getElementById(id).hidden = false; refrescarNavP(); }
   function cerrarModalOpc(id) {
     document.getElementById(id).hidden = true; pintarChipsViaje(); refrescarNavP();

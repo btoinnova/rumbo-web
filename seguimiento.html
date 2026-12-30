@@ -411,6 +411,14 @@
   }
 
   // Igual que en la app del pasajero: sin «, Chile», región ni código postal.
+  function dirVista(d) {
+      // Lo que se MUESTRA: «Calle y número / Comuna». No cambia lo guardado ni lo que se le manda a Google (29-dic-2026).
+      var s = String(d || "").trim();
+      if (s.indexOf(" / ") >= 0) return s;
+      if (/^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+$/.test(s)) return "Punto en el mapa";
+      var p = s.replace(/\b[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\b/g, "").split(",").map(function (x) { return x.replace(/\b\d{7}\b/g, "").trim(); }).filter(function (x) { return x && !/^(Chile|Región\b.*|.*Metropolitan Region)$/i.test(x); });
+      return p.length < 2 ? p[0] || "" : p.slice(0, -1).join(", ") + " / " + p[p.length - 1];
+  }
   function direccionCorta(d) {
     return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
   }
@@ -547,8 +555,8 @@
       document.getElementById("cardFin").style.display = "none";
       return;
     }
-    document.getElementById("origen").textContent = direccionCorta(res.origen) || "—";
-    document.getElementById("destino").textContent = direccionCorta(res.destino) || "—";
+    document.getElementById("origen").textContent = dirVista(res.origen) || "—";
+    document.getElementById("destino").textContent = dirVista(res.destino) || "—";
     var estadoEl = document.getElementById("estado");
     var etiquetas = { PENDIENTE: ["Buscando conductor", "pendiente"], CONFIRMADO: ["Viaje en curso", "confirmado"], COMPLETADO: ["Viaje terminado", "completado"], SIN_CONDUCTOR: ["No se pudo asignar un conductor", "error"], CANCELADO: ["Viaje cancelado", "error"] };
     var e = etiquetas[res.estado] || [res.estado, "pendiente"];

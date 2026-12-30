@@ -972,10 +972,11 @@
   }
   /* El centro se desplaza; el cronómetro (arriba) y «Aceptar»/«Rechazar» (abajo) no se mueven ni quedan bajo el pliegue, ni a 360 px. */
   .pe-cab, .pe-aceptar, .pe-segundo { flex: none; }
-  .pe-medio { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 16px 0; scrollbar-width: thin; }
-  .pe-mapa { height: 140px; margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+  .pe-medio { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 16px 0; scrollbar-width: thin; }
+  .pe-mapa { flex: 0 1 140px; min-height: 72px; height: 140px; margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
   .pe-mapa[hidden] { display: none; }
-  @media (max-height: 700px) { .pe-mapa { height: 90px; margin-bottom: 8px; } }
+  .pe-medio > :not(.pe-mapa) { flex: none; }
+  @media (max-height: 700px) { .pe-mapa { flex-basis: 90px; height: 90px; margin-bottom: 8px; } }
   .pe-extras { margin: 0 0 8px; }
   .pe-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; font-size: 16px; color: #5B6B7A; }
   .pe-fila b { font-weight: 600; color: #11304A; }
@@ -1238,8 +1239,8 @@
   html.app-nativa .pin-flotante .pin-casillas input.pop { animation: pinPop .22s cubic-bezier(.2, .9, .3, 1.3); }
   html.app-nativa .pin-flotante.verificando .pin-casillas input { transform: translate(var(--dx), var(--dy)) scale(.7); }
   html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(1) { --dx: 68px; --dy: -38px; }
-  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(2) { --dx: 0px; --dy: 38px; }
-  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(3) { --dx: 0px; --dy: -38px; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(2) { --dx: 68px; --dy: -38px; }
+  html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(3) { --dx: -68px; --dy: 38px; }
   html.app-nativa .pin-flotante.verificando .pin-casillas input:nth-child(4) { --dx: -68px; --dy: 38px; }
   html.app-nativa .pin-lineas { display: block; position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; fill: none; stroke: #14B8C4; stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
   html.app-nativa .pin-lineas path { stroke-dasharray: 30; stroke-dashoffset: 30; opacity: 0; }
@@ -2744,6 +2745,97 @@
   /* FIN ADMIN OPCIÓN B */
   @keyframes liqEstira { 0% { scale: 1 1; } 14% { scale: 1.08 .78; } 55% { scale: 1 1.07; } 78% { scale: 1.03 .94; } 100% { scale: 1 1; } }   /* LÍQUIDO: la píldora se aplasta al salir y rebota al llegar */
   @keyframes liqSalto { 0% { transform: none; } 25% { transform: translateY(3px) scale(.9); } 55% { transform: translateY(-8px) scale(1.2); } 80% { transform: translateY(1px) scale(.98); } 100% { transform: none; } }   /* LÍQUIDO: el ícono activo salta */
+  /* PIN VIDRIO */ /* 29-dic-2026 (Alberto): «PIN del pasajero» en vidrio oscuro como la maqueta; la burbuja de chat no tapa «Cancelar». */
+  html body .pin-flotante { color: #fff; text-align: center; background: linear-gradient(160deg, rgba(34, 74, 110, .84), rgba(8, 22, 36, .92)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(170, 210, 240, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 16px 40px rgba(0, 0, 0, .45); }
+  html body .pin-flotante :is(h2, .nota) { color: #fff !important; }
+  html body .pin-flotante .pin-casillas input { color: #fff !important; background: rgba(8, 22, 36, .75) !important; border: 1.5px solid rgba(150, 200, 240, .60) !important; border-radius: 8px; caret-color: #5CC0FF; }
+  html body .pin-flotante .pin-casillas input:focus { border-color: #5CC0FF !important; box-shadow: 0 0 0 1px #5CC0FF, 0 0 4px 4px rgba(56, 170, 240, .40); }
+  html body .pin-flotante.mal .pin-casillas input { border-color: #FF8A80 !important; }
+  html body .pin-flotante .pin-error { color: #FFB4AB !important; }
+  html.app-nativa body .pin-flotante .btn.pin-cancelar, html body .pin-flotante .btn.pin-cancelar { background: rgba(255, 255, 255, .10) !important; border: 1px solid rgba(255, 255, 255, .45) !important; color: #fff !important; }
+  html body:has(.pin-flotante) .burbuja-chat { visibility: hidden !important; }
+  /* FIN PIN VIDRIO */
+  /* ESPERA CONDUCTOR */ /* 29-dic-2026 (Alberto): pestaña de abajo en vidrio y sobre el menú, carril con flechas, «Esperando a…» grande, tarjeta compacta y sin hoja montada. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje { bottom: var(--nav-h, 70px); background: linear-gradient(180deg, rgba(58, 108, 148, .72), rgba(12, 34, 54, .90)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(170, 210, 240, .45) !important; border-bottom: 0 !important; border-radius: 18px 18px 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 -6px 18px rgba(7, 24, 42, .35); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info { background: transparent !important; border: 0; margin: 0 0 8px; padding: 0 4px; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje #tvInfoQuien { font-size: 22px; font-weight: 700; color: #fff !important; line-height: 1.2; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-accion { border: 1px solid rgba(255, 255, 255, .35); }
+  .tv-flechas { display: none; }
+  .tv-accion.deslizable .tv-flechas { display: flex; position: absolute; left: 66px; top: 50%; gap: 10px; transform: translateY(-50%); pointer-events: none; }
+  .tv-flechas i { width: 9px; height: 9px; border-top: 3px solid #fff; border-right: 3px solid #fff; transform: rotate(45deg); opacity: .2; animation: tvFlecha 1.2s ease-in-out infinite; }
+  .tv-flechas i:nth-child(2) { animation-delay: .18s; }
+  .tv-flechas i:nth-child(3) { animation-delay: .36s; }
+  .tv-flechas i:nth-child(4) { animation-delay: .54s; }
+  @keyframes tvFlecha { 0%, 70%, 100% { opacity: .2; } 30% { opacity: 1; } }
+  .tv-accion:disabled .tv-flechas, .tv-accion:disabled .tv-flechas i { animation: none; display: none; }
+  @media (prefers-reduced-motion: reduce) { .tv-flechas i { animation: none; opacity: .7; } }
+  body.cond-pantalla:not(.modo-admin) .accion-viaje { touch-action: none; }
+  html body.cond-pantalla .accion-viaje button.hoja-asa { display: flex; justify-content: center; align-items: center; width: 100%; height: 22px; min-height: 0; margin: -8px 0 2px; padding: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; cursor: pointer; }
+  html body.cond-pantalla .accion-viaje button.hoja-asa[hidden], .tv-opc[hidden] { display: none; }
+  .hoja-asa i { width: 48px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .65); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info:not([hidden]) { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 12px; white-space: nowrap; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info #tvInfoQuien { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info .tv-crono { flex: none; margin: 0; padding: 0; min-width: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .accion-viaje .tv-crono :is(.espera-titulo, .espera-barra, .espera-texto) { display: none; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info .tv-crono .espera-reloj { margin: 0; font-size: 24px; line-height: 1.2; color: #7FE3AE !important; font-variant-numeric: tabular-nums; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info .tv-crono:is(.cobrando, .excedida) .espera-reloj { color: #FF9C8A !important; }
+  .accion-viaje .tv-nopres { display: none !important; }
+  .tv-opc { margin-top: 8px; max-height: 40vh; overflow-y: auto; touch-action: pan-y; }
+  .tv-opc .opcion-viaje { display: block; width: 100%; min-height: 48px; margin: 0; padding: 0 4px; border: 0; border-top: 1px solid rgba(255, 255, 255, .22); border-radius: 0; background: transparent; color: #fff; font: inherit; font-size: 16px; font-weight: 700; text-align: left; }
+  .tv-opc .opcion-viaje.peligro { color: #FFB4A6; }
+  body:has(.tv-opc:not([hidden])) :is(.burbuja-chat, .tv-navegar) { visibility: hidden !important; }
+  /* Esperando: arriba queda solo una pestaña chica que baja el recorrido. */
+  html body.cond-pantalla.sin-tarjeta-arriba #tarjetaViaje { left: 50% !important; right: auto !important; transform: translateX(-50%); width: auto !important; min-width: 0; min-height: 0; margin: 0; padding: 0 22px !important; border-radius: 0 0 16px 16px !important; cursor: pointer; }
+  html body.cond-pantalla.sin-tarjeta-arriba #tarjetaViaje > * { display: none !important; }
+  body.sin-tarjeta-arriba #tarjetaViaje::before { content: "Recorrido ▾"; display: block; font-size: 15px; font-weight: 700; line-height: 44px; color: #fff; white-space: nowrap; }
+  body:has(.itinerario-viaje.abierto) .burbuja-chat { visibility: hidden !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-acciones { border-top: 0; margin-top: 8px; padding-top: 0; }
+  .tv-cobrando { display: none; text-align: center; margin: -4px 0 8px; font-size: 15px; font-weight: 700; color: #FF9C8A; }
+  .tv-info:has(.tv-crono:is(.cobrando, .excedida):not([hidden])) + .tv-cobrando { display: block; }
+  /* Recorrido de arriba: vidrio, con «desde» y «hasta» en marfil. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje { background: linear-gradient(180deg, rgba(12, 34, 54, .90), rgba(58, 108, 148, .80)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(170, 210, 240, .45) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 10px 24px rgba(7, 24, 42, .40); }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje :is(.card, .pedido-card) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje :is(.card-title, .pedido-cliente, .pedido-cliente *, .pedido-tel, .pedido-total, .ayuda) { color: #fff !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje .ruta-pto { background: #FFF6E3 !important; border: 1px solid #E8D9B4 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje .ruta-pto .pedido-etiqueta { color: #6B5520 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje .ruta-pto .ruta-pto-dir { color: #0A2236 !important; font-size: 17px; font-weight: 700; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje .tv-asa { background: transparent !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .itinerario-viaje .tv-asa span { background: rgba(255, 255, 255, .75); }
+  /* FIN ESPERA CONDUCTOR */
+  /* ADMIN VIDRIO */ /* 29-dic-2026 (Alberto): Panel con el vidrio del diseño vigente; filas de la flota completas. */
+  html.app-nativa body.modo-admin.admin-vista-panel .admin-panel { background: linear-gradient(165deg, #2C5F87, #11304A 45%, #081624); color: #fff; }
+  html.app-nativa body.modo-admin .admin-panel :is(.ap-titulo, .ap-act) { color: #fff; }
+  html.app-nativa body.modo-admin .admin-panel :is(.ap-k, .ap-aviso) { background: linear-gradient(160deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .06)) !important; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(190, 225, 255, .40) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 20px rgba(0, 0, 0, .25) !important; color: #fff !important; }
+  html.app-nativa body.modo-admin .admin-panel :is(.ap-k, .ap-aviso) :is(b, span, small, p, svg) { color: #fff !important; }
+  .flota-quien :is(strong, span) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  /* FIN ADMIN VIDRIO */
+  /* Guía del botón flotante */
+  .bu-guia { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; background: rgba(5, 16, 28, .55); }
+  .bu-caja { width: 100%; max-width: 448px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: #11304A; color: #fff; text-align: center; }
+  .bu-caja h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+  .bu-dibujo { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; padding: 14px 16px; border-radius: 10px; background: #fff; color: #0A2236; font-weight: 700; font-size: 16px; }
+  .bu-dibujo i { position: relative; width: 46px; height: 26px; border-radius: 13px; background: #1E9E63; }
+  .bu-dibujo i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .bu-caja button { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 700; }
+  .bu-caja .bu-si { margin-top: 14px; background: #C84B0B; color: #fff; }
+  .bu-caja .bu-no { margin-top: 6px; background: transparent; color: #9FE3EE; }
+  /* OFERTA COMPACTA (29-dic-2026, aprobada por Alberto) */
+  html body .pedido-emergente .pe-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; padding-bottom: 6px; margin-bottom: 6px; }
+  html body .pedido-emergente .pe-cuenta { flex: 0 0 100%; margin-bottom: 4px; }
+  html body .pedido-emergente #pePrecio { font-size: 50px; line-height: 1; margin: 0; order: 1; }
+  html body .pedido-emergente .pe-etiqueta { order: 2; }
+  html body .pedido-emergente .pe-cuando { order: 3; flex: 0 0 100%; margin: 4px 0 0; }
+  html body .pedido-emergente #peTramos { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px solid rgba(210, 235, 255, .25); }
+  html body .pedido-emergente #peTramos > div { display: block; padding: 0; margin: 0; }
+  html body .pedido-emergente #peTramos > div[hidden], html body .pedido-emergente #peTramos > div.sin-dato { display: none; }
+  html body .pedido-emergente #peTramos > div::before { display: none; }
+  html body .pedido-emergente #peTramos b { display: block; margin: 0; font-size: 13px; font-weight: 600; }
+  html body .pedido-emergente #peTramos span { display: block; font-size: 16px; font-weight: 800; white-space: pre-line; text-align: left; color: #fff !important; }
+  html body .pedido-emergente .pe-ruta { gap: 4px; margin-bottom: 6px; }
+  html body .pedido-emergente .pe-extras { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 6px; }
+  html body .pedido-emergente .pe-extras .pe-fila { padding: 0; gap: 6px; justify-content: flex-start; }
+  html body .pedido-emergente .pe-mapa { flex-basis: 150px; height: 150px; margin-bottom: 8px; }
+  /* FIN OFERTA COMPACTA */
   /* ESTILO D3 PANEL (25-dic-2026, orden de Alberto: «todas en D3»): conductor y admin con los mismos colores del pasajero. SOLO colores: hoja y barra inferior en un bloque navy,
      botón principal naranja con letra blanca de 19 px negrita (3,58:1: texto grande), ítem activo en calipso, cajas en tono azul. «Desconectar» sigue rojo. Las ventanas y
      pantallas internas siguen claras y legibles. Último bloque: manda. Prueba: pruebas/t_estilo_d3_panel.js */
@@ -2910,7 +3002,7 @@
   html.app-nativa body .emg-capa button { min-width: 48px; min-height: 48px; }
   html.app-nativa body #pantallaLogin .card .ayuda { color: #4E5A6C !important; text-shadow: none !important; }   /* texto claro sobre tarjeta blanca: no se leía */
   html.app-nativa body #pantallaLogin #acordeonRegistro :is(a, .link-inline) { color: #08626A !important; }
-  html.app-nativa body.cond-pantalla:not(.modo-admin) .burbuja-chat { bottom: calc(min(var(--tv-h, 120px), 220px) + 72px); right: 16px; }   /* tope: al cobrar --tv-h es toda la pantalla y la burbuja se iba fuera */   /* sobre «Navegar», sin taparlo */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .burbuja-chat { bottom: calc(min(var(--tv-h, 120px), 340px) + 72px); right: 16px; }   /* tope: al cobrar --tv-h es toda la pantalla y la burbuja se iba fuera */   /* sobre «Navegar», sin taparlo */
   /* Lista de solicitudes de día (suite del Orquestador, 29-dic): tarjeta más oscura sobre el vidrio y ámbar legible. */
   html.app-nativa body.cond-pantalla:not(.modo-admin) #panelPedidos .pedido-card { background: rgba(10, 29, 46, .62) !important; }
   html.app-nativa body.cond-pantalla:not(.modo-admin) #panelPedidos .pedido-card :is(.pedido-programa strong, .faltan, .pedido-programa .faltan) { color: #7A4B00 !important; }
@@ -4009,18 +4101,19 @@
     <div class="pe-cab">
     <div class="pe-cuenta"><div class="pe-barra"><span id="peBarra"></span></div><div class="pe-tiempo" id="peTiempo">5:00</div></div>
     <div class="pe-etiqueta" id="peTitulo">Pedido nuevo</div>
-    <div class="pe-recoger-top"><b>A recoger</b><span id="peRecoger" data-tramo-recoger="">calculando…</span></div>
     <div class="pe-precio" id="pePrecio">$0</div>
     <div class="pe-cuando" id="peCuando"></div>
     </div>
     <div class="pe-medio">
+    <div class="pe-tramos" id="peTramos">
+      <div class="pe-recoger-top"><b>Buscar</b><span id="peRecoger" data-tramo-recoger="">calculando…</span></div>
+      <div id="peViajeFila" hidden><b>Viaje</b><span id="peViaje"></span></div>
+      <div id="peTotalFila" hidden><b>Total</b><span id="peTotal"></span></div>
+    </div>
     <div class="pe-mapa" id="peMapa" hidden aria-label="Ruta del viaje"></div>
     <div class="pe-ruta" id="peDetalle" role="button" tabindex="0" aria-label="Ver detalle del viaje">
       <div class="pe-linea"><span class="pe-pto pe-pto-o"></span><span id="peOrigen"></span></div>
       <div class="pe-linea"><span class="pe-pto pe-pto-d"></span><span id="peDestino"></span></div>
-    </div>
-    <div class="pe-tramos" id="peTramos">
-      <div id="peViajeFila" hidden><b>El viaje</b><span id="peViaje"></span></div>
     </div>
     <div class="pe-extras" id="peExtras"></div>
     <div class="pe-eta" id="peEta" data-eta=""><span class="faltan"></span></div>
@@ -4105,21 +4198,25 @@
     <button type="button" class="tv-act" id="tvActEditar" aria-label="Editar el viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>Editar</span></button>
     <button type="button" class="tv-act" id="tvActMas" aria-label="Más opciones del viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Opciones</span></button>
   </div>
-  <div class="espera-panel tv-crono" id="tvCrono" hidden>
-    <div class="espera-titulo">Tiempo de espera</div>
-    <div class="espera-reloj" data-reloj>00:00</div>
-    <div class="espera-barra"><div class="espera-barra-llena" data-barra style="width:0%"></div></div>
-    <div class="espera-texto" data-texto></div>
-  </div>
 </div>
 <div class="aviso-cerrando" id="avisoCerrando" role="status" aria-live="polite" hidden>Cerrando el viaje… esto puede tardar unos segundos</div>
 <div class="accion-viaje solo-conductor" id="accionViaje" hidden>
+  <button type="button" class="hoja-asa" id="tvAsa" aria-expanded="false" aria-label="Opciones del viaje" hidden><i></i></button>
   <div id="tvNav"></div>
-  <div class="tv-info" id="tvInfo" hidden><strong id="tvInfoEta"></strong><span id="tvInfoQuien"></span></div>
-  <button type="button" class="tv-accion" id="tvAccion"><span class="tv-tirador" id="tvTirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><span class="tv-texto" id="tvTexto"></span></button>
+  <div class="tv-info" id="tvInfo" hidden><strong id="tvInfoEta"></strong><span id="tvInfoQuien"></span>
+    <div class="espera-panel tv-crono" id="tvCrono" hidden>
+      <div class="espera-titulo">Tiempo de espera</div>
+      <div class="espera-reloj" data-reloj>00:00</div>
+      <div class="espera-barra"><div class="espera-barra-llena" data-barra style="width:0%"></div></div>
+      <div class="espera-texto" data-texto></div>
+    </div>
+  </div>
+  <div class="tv-cobrando" role="status">Ya se está cobrando</div>
+  <button type="button" class="tv-accion" id="tvAccion"><span class="tv-tirador" id="tvTirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><span class="tv-flechas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tv-texto" id="tvTexto"></span></button>
   <button type="button" class="tv-sec" id="tvSec" hidden></button>
   <button type="button" class="tv-nopres" id="tvNoPres" hidden></button>
   <button type="button" class="tv-otros" id="tvOtros" hidden></button>
+  <div class="tv-opc" id="tvOpc" hidden></div>
 </div>
 <div class="itinerario-viaje solo-conductor" id="itinerarioViaje" role="dialog" aria-label="Itinerario del viaje">
   <button type="button" class="btn btn-medio tv-ir" id="tvIr">Ir con Waze</button>
@@ -4513,7 +4610,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 121;
+  var APP_VERSION = 122;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -7388,8 +7485,16 @@
     });
   }
   // Sin relleno de Google: código postal, región y país.
+  function dirVista(d) {
+      // Lo que se MUESTRA: «Calle y número / Comuna». No cambia lo guardado ni lo que se le manda a Google (29-dic-2026).
+      var s = String(d || "").trim();
+      if (s.indexOf(" / ") >= 0) return s;
+      if (/^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+$/.test(s)) return "Punto en el mapa";
+      var p = s.replace(/\b[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\b/g, "").split(",").map(function (x) { return x.replace(/\b\d{7}\b/g, "").trim(); }).filter(function (x) { return x && !/^(Chile|Región\b.*|.*Metropolitan Region)$/i.test(x); });
+      return p.length < 2 ? p[0] || "" : p.slice(0, -1).join(", ") + " / " + p[p.length - 1];
+  }
   function dirCorta(d) {
-    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/, "").trim();
+    return dirVista(d);
   }
   function textoFechaMv(fechaViaje, horaViaje, iso) {
     var d = null;
@@ -7434,7 +7539,7 @@
     }
     cuerpo.innerHTML = (dsg ? cas : '<p class="vd-monto">' + escapar(fmt(v.monto)) + '</p><p class="vd-sub">' + escapar(ESTADO_TXT_MV[v.estado] || "") + '</p>') +
       '<dl class="vd-lista">' + fila("Fecha y hora", dsg ? "" : cuando) + fila("Hora de inicio", hm(v.inicio)) + fila("Hora de término", hm(v.fin)) + fila("Duración", mn(v.minutos_viaje)) + fila("Duración aprox. ", origen !== "viajes" ? mn(v.minutos_trayecto) : "") + fila("Tiempo en abordar", mn(v.espera_abordaje_min)) + fila("Distancia", kmt(v.km_viaje, v.km_medidos === false ? false : true)) + fila("Pasajero", nomP(v.nombre)) + fila("Desde", v.origen) +
-        paradas.map(function (x, i) { return fila("Parada " + (i + 1), x); }).join("") + fila("Hasta", v.destino) +
+        paradas.map(function (x, i) { return fila("Parada " + (i + 1), dirVista(x)); }).join("") + fila("Hasta", dirVista(v.destino)) +
         fila("Ida y vuelta", v.ida_vuelta === "SI" ? "Sí" : "") + fila("Forma de pago", origen === "viajes" ? v.forma : "") +
         (origen === "viajes" ? fila("Calificación", v.calificado ? "Ya calificaste al pasajero" : "Pendiente") : "") + '</dl>' +
       (origen === "viajes" && !v.calificado ? '<button class="btn btn-chico" type="button" data-calificar="' + escapar(v.pedido_id) + '">Calificar al pasajero</button>' : "");
@@ -7550,7 +7655,7 @@
   function htmlCasoNoPago(x) {
     var id = escapar(x.pedido_id);
     return '<div class="cl-item">' + filaCl("Conductor", x.conductor) + filaCl("Pasajero", x.pasajero) + filaCl("Monto", fmt(x.monto)) +
-      (x.fecha ? filaCl("Viaje", fechaMem(x.fecha) + (x.hora ? " " + x.hora : "")) : "") + (x.origen ? filaCl("Desde", x.origen) : "") + (x.destino ? filaCl("Hasta", x.destino) : "") +
+      (x.fecha ? filaCl("Viaje", fechaMem(x.fecha) + (x.hora ? " " + x.hora : "")) : "") + (x.origen ? filaCl("Desde", dirVista(x.origen)) : "") + (x.destino ? filaCl("Hasta", dirVista(x.destino)) : "") +
       filaCl("Forma de pago", x.forma_pago === "TRANSFERENCIA" ? "Transferencia" : "Efectivo") + filaCl("Reportado", fechaMem(x.reportado_en)) +
       (textoMotivoNoPago(x.razon) ? filaCl("Motivo del conductor", textoMotivoNoPago(x.razon)) : "") +
       (x.viajero ? filaCl("Viajó", x.viajero) : "") + (x.forma_pago === "EFECTIVO" && x.estado_pago === "PAGADO" ? filaCl("Pago", "Marcado pagado al cerrar") : "") +
@@ -7912,7 +8017,7 @@
           (hayDetalle
             ? '<tr class="hist-detalle" data-detalle-de="' + i + '" hidden><td colspan="' + colspan + '">' +
                 (v.nombre ? '<strong>' + escapar(nomP(v.nombre)) + '</strong><br>' : "") +
-                (v.origen ? escapar(v.origen) : "Origen no disponible") + " → " + (v.destino ? escapar(v.destino) : "destino no disponible") +
+                (v.origen ? escapar(dirVista(v.origen)) : "Origen no disponible") + " → " + (v.destino ? escapar(dirVista(v.destino)) : "destino no disponible") +
               "</td></tr>"
             : "");
       }).join("");
@@ -7966,7 +8071,7 @@
         return "<tr>" +
             "<td>" + escapar(fecha) + "</td>" +
             "<td>" + (p.nombre ? "<strong>" + escapar(p.nombre) + "</strong>" + (p.pasajero_calificacion ? " " + escapar(textoCalificacionPasajero(p.pasajero_calificacion, 0)) : "") + "<br>" : "") +
-              escapar(p.origen || "Origen no disponible") + " → " + escapar(p.destino || "destino no disponible") + "</td>" +
+              escapar(dirVista(p.origen) || "Origen no disponible") + " → " + escapar(dirVista(p.destino) || "destino no disponible") + "</td>" +
             "<td>" + escapar(conductorTexto) + detalle + "</td>" +
             '<td><span class="badge ' + (BADGE_ESTADO_REGISTRO[p.estado] || "badge-gris") + '">' + escapar(p.estado) + "</span></td>" +
           "</tr>";
@@ -8963,7 +9068,7 @@
   function esFormaTarjeta(f) { return f === "MERCADOPAGO" || f === "WEBPAY" || f === "ONECLICK"; }
   // Igual que en la app del pasajero: sin «, Chile», región ni código postal.
   function direccionCortaAdm(d) {
-    return String(d || "").replace(/,\s*Chile\s*$/i, "").replace(/,\s*Región[^,]*$/i, "").replace(/\b\d{7}\s+/g, "").replace(/,\s*\d{7}\b/g, "").trim();
+    return dirVista(d);
   }
   
   document.getElementById("btnGuardarVehiculo").addEventListener("click", function () {
@@ -10048,7 +10153,17 @@
     return gpsSinPermiso ? "Activa tu ubicación" : "Buscando tu ubicación…";
   }
 
+  // Total de la oferta = lo que demora en llegar al pasajero + el viaje. Sin ambos datos no se muestra.
+  function pintarTotalOferta() {
+    var v = document.getElementById("peViaje"), fila = document.getElementById("peTotalFila"), e = etaPorPedido[emergenteId];
+    var min = Number(v.dataset.min), km = Number(v.dataset.km);
+    fila.hidden = !(e && e.min != null && min > 0);
+    if (fila.hidden) return;
+    var kmT = km > 0 && Number(e.km) >= 0 ? (Number(e.km) + km).toFixed(1).replace(".", ",") + " km" : "";
+    document.getElementById("peTotal").textContent = Math.round(Number(e.min) + min) + " min" + (kmT ? "\n" + kmT : "");
+  }
   function pintarEtas() {
+    if (document.getElementById("peTotalFila") && typeof emergenteId !== "undefined") setTimeout(pintarTotalOferta, 0);
     [].forEach.call(document.querySelectorAll("[data-tramo-recoger]"), function (el) { pintarTramoRecoger(null, el.dataset.tramoRecoger); });
     [].forEach.call(document.querySelectorAll("[data-eta]"), function (el) {
       var f = el.querySelector(".faltan");
@@ -10204,6 +10319,18 @@
     try { localStorage.setItem(clave, JSON.stringify(dirs)); } catch (e) {}
   }
 
+  // El pasajero elige o mueve el punto de encuentro después de que se aceptó el viaje: se avisa con sonido (29-dic-2026).
+  var puntoVisto = {};
+  function avisarCambioDePunto(pedidos) {
+    pedidos.forEach(function (p) {
+      var ll = String(p.punto_encuentro_ll || ""), antes = puntoVisto[p.pedido_id];
+      puntoVisto[p.pedido_id] = ll;
+      if (antes === undefined || antes === ll || p.estado !== "CONFIRMADO" || p.inicio_viaje_en) return;
+      try { localStorage.removeItem("rumbo_llegue_" + p.pedido_id); localStorage.removeItem("rumbo_llegue_hora_" + p.pedido_id); } catch (e) {}   // punto nuevo: hay que llegar de nuevo
+      try { sonarAviso(); if (navigator.vibrate) navigator.vibrate([300, 120, 300]); } catch (e) {}
+      rbAlerta("El pasajero marcó un punto de encuentro: " + dirVista(p.punto_encuentro_dir || p.origen) + ". Vuelve a abrir el recorrido para ir a ese punto.");
+    });
+  }
   var cambioMostrado = {};
   var cambiosVistosMem = {};
   function cambioVisto(p) {
@@ -10704,7 +10831,8 @@
       var seg = (Date.now() - desde) / 1000;
       if (el.dataset.modo === "recogida") {
         var r = estadoEsperaRecogida(seg, el.dataset.valorhora);
-        el.querySelector("[data-reloj]").textContent = r.reloj;
+        var lleva = Math.max(0, Math.floor(seg));
+        el.querySelector("[data-reloj]").textContent = el.id === "tvCrono" ? ("0" + Math.floor(lleva / 60)).slice(-2) + ":" + ("0" + lleva % 60).slice(-2) : r.reloj;
         el.querySelector("[data-barra]").style.width = r.pct + "%";
         el.querySelector("[data-texto]").textContent = r.texto;
         el.classList.remove("excedida");
@@ -10749,7 +10877,7 @@
           '</div>';
       }
       return '<div class="ruta-pto ' + estado + '"><div class="ruta-pto-tope"><span class="pedido-etiqueta">' + escapar(pt.etiqueta) + '</span>' +
-        '<span class="ruta-pto-dir">' + escapar(pt.dir) + '</span></div>' + acciones + '</div>';
+        '<span class="ruta-pto-dir">' + escapar(dirVista(pt.dir)) + '</span></div>' + acciones + '</div>';
     }).join("");
 
     var panelEtapa = "";
@@ -10847,8 +10975,8 @@
     return null;
   }
   function textoNoPresentacion(rest) {
-    if (rest > 0) return "Cancelar por no presentación · disponible en " + Math.floor(rest / 60) + ":" + (rest % 60 < 10 ? "0" : "") + (rest % 60);
-    return "Cancelar por no presentación · recibes $" + NOPRES_COMPENSACION + " pesos";
+    if (rest > 0) return "El pasajero no llegó · disponible en " + Math.floor(rest / 60) + ":" + (rest % 60 < 10 ? "0" : "") + (rest % 60);
+    return "El pasajero no llegó · recibes $" + NOPRES_COMPENSACION + " pesos";
   }
   var noPresEstado = null;   // { p, rec } del viaje en foco, para el reloj de 1 s
   function actualizarNoPresentacion() {
@@ -10858,6 +10986,10 @@
     if (rest === null) { b.hidden = true; return; }
     b.textContent = textoNoPresentacion(rest);
     b.disabled = rest > 0 || tvOcupado;
+    var antes = b.dataset.cumplido === "1";
+    b.dataset.cumplido = rest > 0 ? "0" : "1";
+    var opc = document.getElementById("tvOpc");
+    if (!antes && rest <= 0 && opc && !opc.hidden) verOpcionesAbajo(true);
   }
   setInterval(actualizarNoPresentacion, 1000);
   function modeloTarjeta(p) {
@@ -10878,10 +11010,10 @@
     if (etapa === "recoger") {
       var sec = { texto: "Finalizar sin iniciar", accion: "cerrar" };   // pasajero que no sube: siempre se puede cerrar y cobrar
       return llegoARecogida(p)
-        ? { etapa: "recogida", id: p.pedido_id, etiqueta: "Pasajero", titulo: quien, sub: p.llegada_registrada_en ? "Llegaste al punto de encuentro. El pasajero tiene 3 minutos." : "Llegaste a " + puntos[0].dir,
+        ? { etapa: "recogida", id: p.pedido_id, etiqueta: "Pasajero", titulo: quien, sub: p.llegada_registrada_en ? "Llegaste al punto de encuentro. El pasajero tiene 3 minutos." : "Llegaste a " + dirVista(puntos[0].dir),
             boton: { texto: "Iniciar viaje", accion: "iniciar", clase: "", slide: "iniciar viaje" },
             crono: (llegadaGpsActiva(p) ? !!p.llegada_registrada_en : !!llegadaIso(p)) ? { desde: llegadaGpsActiva(p) ? p.llegada_registrada_en : llegadaIso(p), incluidaMin: ESPERA_RECOGIDA_GRATIS_MIN, modo: "recogida", titulo: "Espera del pasajero", valorHora: Number(p.valor_hora) || 0 } : null, secundario: sec, punto: puntos[0], nav: { puntos: puntos, indice: 0 } }
-        : { etapa: "recoger", id: p.pedido_id, etiqueta: "Recoger a", titulo: quien, sub: puntos[0].dir,
+        : { etapa: "recoger", id: p.pedido_id, etiqueta: "Recoger a", titulo: quien, sub: dirVista(puntos[0].dir),
             boton: salioABuscar(p) ? (llegadaGpsActiva(p) ? { texto: "Iniciar viaje", accion: "iniciar", clase: "", slide: "iniciar viaje" } : { texto: "Llegué", accion: "llegue-recogida", clase: "", slide: "confirmar llegada" }) : { texto: "Ir a buscar", accion: "ir-buscar", clase: "", slide: "ir a buscar" },   // con la llegada por GPS activa (servidor: llegada_gps_activa) no hay botón «Llegué», pero «Iniciar viaje» queda siempre activo y a mano (Alberto, 20-nov; el servidor no exige llegada previa); apagada o sin el dato, sigue como antes
             crono: null, secundario: sec, punto: puntos[0], nav: { puntos: puntos, indice: 0 }, llegueManual: salioABuscar(p) && llegadaGpsActiva(p) };   // «Llegué al punto» a mano: solo aviso al pasajero; el cobro por no presentación usa la llegada del GPS (llegada_gps_en)
     }
@@ -10946,7 +11078,7 @@
     document.getElementById("tvInfoQuien").textContent = redun ? "" : quienTxt;
     document.getElementById("tvInfoEta").textContent = hayEta ? e.texto : "";
     document.getElementById("tvInfoEta").hidden = !hayEta;
-    info.hidden = m.etapa === "pago" || (redun && !hayEta);   // en el cobro la tarjeta de arriba ya dice «Viaje terminado»: sin la barra repetida de abajo
+    info.hidden = (m.etapa === "pago" || (redun && !hayEta)) && document.getElementById("tvCrono").hidden;   // en el cobro la tarjeta de arriba ya dice «Viaje terminado»: sin la barra repetida de abajo
     var nav = document.getElementById("tvNavegar"), ir = document.getElementById("tvIr");
     nav.hidden = !m.nav || m.etapa === "pago";
     document.getElementById("tvNavegarTx").textContent = "Navegar";
@@ -10972,39 +11104,73 @@
     q("tvActEditar").hidden = ed.hidden; q("tvActEditar").disabled = ed.disabled;
     q("tvActChat").hidden = true;   // el chat es la burbuja flotante (29-dic); el elemento se conserva por su lógica
     q("tvActPunto").hidden = n.hidden; q("tvActPunto").textContent = n.textContent;
-    q("tvActMas").hidden = sec.hidden;
+    q("tvActMas").hidden = sec.hidden || q("accionViaje").dataset.etapa !== "pago";
     q("tvAcciones").hidden = [].every.call(q("tvAcciones").children, function (b) { return b.hidden; });
   }
-  function abrirOpcionesViaje() {
-    var lista = document.getElementById("opcionesViajeLista");
+  function abrirOpcionesViaje(destino) {
+    var lista = destino || document.getElementById("opcionesViajeLista");
+    var cerrar = function () { if (destino) verOpcionesAbajo(false); else document.getElementById("modalOpcionesViaje").hidden = true; };
     lista.innerHTML = "";
     var scL = document.getElementById("tvSec");
     if (scL && !scL.hidden && scL.dataset.llegue) {
       var idLl = scL.dataset.llegue, bl = document.createElement("button");
       bl.type = "button"; bl.className = "opcion-viaje";
       bl.textContent = "Llegué al punto";
-      bl.addEventListener("click", function () { document.getElementById("modalOpcionesViaje").hidden = true; accionViaje("llegue-recogida", idLl); });
+      bl.addEventListener("click", function () { cerrar(); accionViaje("llegue-recogida", idLl); });
       lista.appendChild(bl);
     }
     ["tvSec"].forEach(function (id) {
       var orig = document.getElementById(id);
       if (!orig || orig.hidden) return;
+      // «Finalizar sin iniciar» no se ofrece: el servidor lo rechaza siempre (solo finaliza un viaje iniciado con PIN).
+      if (orig.dataset.accion === "cerrar") return;
       var b = document.createElement("button");
       b.type = "button"; b.className = "opcion-viaje peligro";
       b.textContent = orig.textContent; b.disabled = orig.disabled;
-      b.addEventListener("click", function () { document.getElementById("modalOpcionesViaje").hidden = true; orig.click(); });
+      b.addEventListener("click", function () { cerrar(); orig.click(); });
       lista.appendChild(b);
     });
+    var np = document.getElementById("tvNoPres");
+    if (np && !np.hidden && !np.disabled) {
+      var bn = document.createElement("button");
+      bn.type = "button"; bn.className = "opcion-viaje peligro"; bn.textContent = np.textContent;
+      bn.addEventListener("click", function () { cerrar(); np.click(); });
+      lista.appendChild(bn);
+    }
     var sec = document.getElementById("tvSec");
     if (sec && !sec.hidden && sec.dataset.id) {
       var idSoltar = sec.dataset.id, bs = document.createElement("button");
       bs.type = "button"; bs.className = "opcion-viaje";
       bs.textContent = "No puedo hacer este viaje";
-      bs.addEventListener("click", function () { document.getElementById("modalOpcionesViaje").hidden = true; abrirSoltar(idSoltar); });
+      bs.addEventListener("click", function () { cerrar(); abrirSoltar(idSoltar); });
       lista.appendChild(bs);
     }
-    document.getElementById("modalOpcionesViaje").hidden = false;
+    if (!destino) document.getElementById("modalOpcionesViaje").hidden = false;
   }
+  // Solo hay tirador si hay algo que ofrecer (en viaje no lo hay: la pestaña no se abre vacía).
+  function hayOpcionesAbajo() {
+    if (document.getElementById("accionViaje").dataset.etapa === "pago") return false;
+    var prueba = document.createElement("div"); abrirOpcionesViaje(prueba);
+    return prueba.children.length > 0;
+  }
+  // La pestaña de abajo se sube (o se toca el tirador) y muestra las opciones del viaje.
+  function verOpcionesAbajo(abrir) {
+    var opc = document.getElementById("tvOpc");
+    if (abrir) { opc.innerHTML = ""; abrirOpcionesViaje(opc); }
+    opc.hidden = !abrir;
+    document.getElementById("tvAsa").setAttribute("aria-expanded", abrir ? "true" : "false");
+    medirTarjetas(); reubicarBurbuja();
+  }
+  (function () {
+    var hoja = document.getElementById("accionViaje"), y0 = null, arrastro = false;
+    hoja.addEventListener("pointerdown", function (e) { arrastro = false; y0 = e.target.closest("#tvAccion, #tvOpc") ? null : e.clientY; });
+    hoja.addEventListener("pointerup", function (e) {
+      if (y0 === null || document.getElementById("tvAsa").hidden) return;
+      var dy = e.clientY - y0; y0 = null;
+      if (dy < -30) { arrastro = true; verOpcionesAbajo(true); } else if (dy > 30) { arrastro = true; verOpcionesAbajo(false); }
+    });
+    document.getElementById("tvAsa").addEventListener("click", function () { if (arrastro) { arrastro = false; return; } verOpcionesAbajo(document.getElementById("tvOpc").hidden); });
+  })();
 
   /* «No puedo hacer este viaje»: solo antes de iniciar. Los ids son los mismos que MOTIVOS_SOLTAR del servidor (lo comprueba pruebas/t_soltar_boton.js). */
   var MOTIVOS_SOLTAR_APP = [
@@ -11018,7 +11184,7 @@
   function abrirSoltar(pedidoId) {
     var lista = document.getElementById("soltarLista");
     lista.innerHTML = "";
-    MOTIVOS_SOLTAR_APP.forEach(function (mo) {
+    MOTIVOS_SOLTAR_APP.filter(function (mo) { return !(mo.id === "pasajero_ausente" && /^recog/.test(document.getElementById("accionViaje").dataset.etapa) && !document.getElementById("tvNoPres").hidden); }).forEach(function (mo) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "opcion-viaje"; b.textContent = mo.texto;
       b.addEventListener("click", function () { soltarViajeConductor(pedidoId, mo); });
@@ -11169,7 +11335,7 @@
     pintarAvatarPasajero(p, m);
     aplicarPlegadoTarjeta(p);
     document.getElementById("tvEt").textContent = m.etiqueta;
-    document.getElementById("tvDir").textContent = m.titulo;
+    document.getElementById("tvDir").textContent = dirVista(m.titulo);
     document.getElementById("tvSub").textContent = m.sub;
     var tf = document.getElementById("tvFilas"), fl = m.filas || [];
     tf.textContent = "";
@@ -11225,8 +11391,14 @@
     tv.classList.toggle("etapa-pago", m.etapa === "pago");   // en el cobro Chat y Más son discretos (ahorrar botones)
     tv.hidden = false; ac.hidden = false;
     document.body.classList.add("con-tarjeta");
+    var cambio = ac.dataset.etapa !== m.etapa || ac.dataset.pedido !== String(m.id);
+    ac.dataset.etapa = m.etapa; ac.dataset.pedido = String(m.id);
+    document.body.classList.toggle("sin-tarjeta-arriba", m.etapa === "recogida");
+    document.getElementById("tvAsa").hidden = !hayOpcionesAbajo();
+    if (cambio) verOpcionesAbajo(false);
     actualizarInfoViaje(p, m);
     actualizarOpcionesViaje();
+    document.getElementById("tvAsa").hidden = !hayOpcionesAbajo();
     medirTarjetas();
     reubicarBurbuja();
     actualizarMapaViaje(p, m);
@@ -11295,7 +11467,7 @@
     // el pasajero solo se dibuja mientras hay que ir a buscarlo
     var pp = posPasajeroPorPedido[p.pedido_id], buscando = m && (m.etapa === "recoger" || m.etapa === "recogida");
     if (pp && buscando) {
-      if (!viajeMapa.pasajero) viajeMapa.pasajero = new google.maps.Marker({ map: mapaEspera, title: "Pasajero", icon: iconoPersona(), zIndex: 1 });
+      if (!viajeMapa.pasajero) viajeMapa.pasajero = new google.maps.Marker({ map: mapaEspera, title: "Pasajero", icon: iconoPersona(p.nombre), zIndex: 7 });
       viajeMapa.pasajero.setPosition(pp);
     } else if (viajeMapa.pasajero) { viajeMapa.pasajero.setMap(null); viajeMapa.pasajero = null; }
     // encuadre: una sola vez por viaje y etapa, y nunca mientras se navega (ahí el mapa sigue al auto)
@@ -11741,7 +11913,7 @@
     // Va hacia el pasajero: se le avisa una sola vez (el servidor ignora los repetidos).
     if (m && m.etapa === "recoger" && p) apiPost({ accion: "salgo_a_buscar", pedido_id: p.pedido_id }).catch(function () {});
   });
-  // Tocar la tarjeta de arriba ("Recoger a …") despliega o pliega el itinerario hacia abajo.
+  // Tocar la tarjeta de arriba despliega o pliega el itinerario hacia abajo.
   document.getElementById("tarjetaViaje").addEventListener("click", function () { if (itinerarioAbierto()) cerrarDetalleViaje(); else abrirDetalleViaje(); });
   // La flecha pliega o despliega la tarjeta; ya no abre el itinerario (antes el clic burbujeaba hasta la tarjeta y lo abría, por eso «no reducía»).
   document.getElementById("tvMas").addEventListener("click", function (ev) {
@@ -12014,7 +12186,7 @@
           var punto = pt.rol === "origen" ? "pedido-punto-o" : pt.rol === "parada" ? "pedido-punto-p" : "pedido-punto-d";
           return (i ? '<span class="pedido-linea-conector"></span><span></span>' : "") +
             '<span class="' + punto + '"></span><div class="pedido-dir">' +
-            (pt.rol === "parada" ? '<span class="pedido-etiqueta">' + escapar(pt.etiqueta) + '</span>' : "") + escapar(pt.dir) + '</div>';
+            (pt.rol === "parada" ? '<span class="pedido-etiqueta">' + escapar(pt.etiqueta) + '</span>' : "") + escapar(dirVista(pt.dir)) + '</div>';
         }).join("") +
       '</div>' +
       (p.peaje_incompleto === "SI"
@@ -12041,7 +12213,7 @@
   function pintarTramoRecoger(raiz, id) {
     var el = (raiz || document).querySelector('[data-tramo-recoger="' + id + '"]');
     var e = etaPorPedido[id];
-    if (el && e && e.min != null) { el.textContent = e.min + " min (" + String(e.km).replace(".", ",") + " km)"; if (el.parentElement) el.parentElement.classList.remove("sin-dato"); }
+    if (el && e && e.min != null) { el.textContent = el.id === "peRecoger" ? e.min + " min\n" + String(e.km).replace(".", ",") + " km" : e.min + " min (" + String(e.km).replace(".", ",") + " km)"; if (el.parentElement) el.parentElement.classList.remove("sin-dato"); }
   }
 
   // Sondeo automático de pedidos pendientes: cada cuánto se revisa solo,
@@ -12225,7 +12397,7 @@
     if (pts.length < 2 || !window.google || !google.maps) { el.hidden = true; return; }
     el.hidden = false;
     try {
-      if (!mapaOferta) mapaOferta = new google.maps.Map(el, { disableDefaultUI: true, clickableIcons: false, gestureHandling: "none", styles: estiloMapaActual(), zoom: 12, center: { lat: pts[0].lat, lng: pts[0].lng } });
+      if (!mapaOferta) mapaOferta = new google.maps.Map(el, { keyboardShortcuts: false, disableDefaultUI: true, clickableIcons: false, gestureHandling: "none", styles: estiloMapaActual(), zoom: 12, center: { lat: pts[0].lat, lng: pts[0].lng } });
       var lim = new google.maps.LatLngBounds();
       pts.forEach(function (q, i) {
         var pos = { lat: Number(q.lat), lng: Number(q.lng) }; lim.extend(pos);
@@ -12245,15 +12417,17 @@
     document.getElementById("peTitulo").textContent = p.solicitante ? "Pedido nuevo · viaja " + nomP(p.nombre) : "Pedido nuevo";
     document.getElementById("pePrecio").innerHTML = pesosCorto(p.total) + " <small class=\"pe-pesos\">pesos</small>";   // pantalla grande: «$6.420 pesos» (la palabra más chica)
     document.getElementById("peCuando").innerHTML = htmlProgramacion(p, true);
-    document.getElementById("peOrigen").textContent = p.origen;
-    document.getElementById("peDestino").textContent = p.destino + (paradas ? " (+" + paradas + (paradas === 1 ? " parada)" : " paradas)") : "");
+    document.getElementById("peOrigen").textContent = dirVista(p.origen);
+    document.getElementById("peDestino").textContent = dirVista(p.destino) + (paradas ? " (+" + paradas + (paradas === 1 ? " parada)" : " paradas)") : "");
     document.getElementById("peEta").dataset.eta = p.pedido_id;
     document.getElementById("peRecoger").dataset.tramoRecoger = p.pedido_id;
     var minViaje = Number(p.minutos_trayecto) > 0 ? Number(p.minutos_trayecto) : Number(p.minutos_ida);   // los mismos minutos que sustentan el precio (el servidor los manda; sin dato, la fila se oculta)
     document.getElementById("peViajeFila").hidden = !(minViaje > 0);
     var kmV = textoKmViaje(p.km_viaje);
-    document.getElementById("peViaje").textContent = minViaje > 0 ? Math.round(minViaje) + " min" + (kmV ? " · " + kmV : "") : kmV;
+    document.getElementById("peViaje").textContent = minViaje > 0 ? Math.round(minViaje) + " min" + (kmV ? "\n" + kmV : "") : kmV;
     document.getElementById("peViajeFila").hidden = !(minViaje > 0 || kmV);
+    var pv = document.getElementById("peViaje"); pv.dataset.min = minViaje > 0 ? String(Math.round(minViaje)) : ""; pv.dataset.km = Number(p.km_viaje) > 0 ? String(p.km_viaje) : "";
+    document.getElementById("peTotalFila").hidden = true;
     document.getElementById("peExtras").innerHTML = htmlOfertaExtras(p);
     pintarMapaOferta(p);
     pintarEtas(); pedirEtas();
@@ -12273,9 +12447,9 @@
     if (!p) { cerrarEmergente(); return; }
     var el = document.getElementById("pedidoEmergente");
     var nuevo = emergenteId !== p.pedido_id;
+    el.hidden = false;   // primero se muestra: un mapa encuadrado con la ventana oculta queda mostrando el país entero (29-dic-2026)
     if (nuevo) { llenarEmergente(p); sonarTimbreOferta(); }
     else if (firmaEmergente(p) !== emergenteFirma) llenarEmergente(p);   // el pasajero editó el pedido: destino, valor y plazo nuevos
-    el.hidden = false;
     if (!emergenteReloj) emergenteReloj = setInterval(tickEmergente, 1000);
     // Timbre en bucle (Alberto, 27-nov: «Ascendente» hasta aceptar o rechazar): se repite cada 1,5 s; cerrarEmergente lo apaga.
     if (!emergenteRepite) emergenteRepite = setInterval(function () {
@@ -12334,7 +12508,7 @@
     var minViaje = Number(p.minutos_trayecto) > 0 ? Number(p.minutos_trayecto) : Number(p.minutos_ida);   // el mismo tiempo que sustenta el precio; sin dato, no se muestra
     if ("Notification" in window && Notification.permission === "granted") {
       var n = new Notification("🚗 Pedido nuevo de viaje", {
-        body: nomP(p.nombre) + "\n" + p.origen + " → " + p.destino + "\n" + fmt(p.total) + (minViaje > 0 ? "\nEl viaje " + Math.round(minViaje) + " min" : ""),
+        body: nomP(p.nombre) + "\n" + dirVista(p.origen) + " → " + dirVista(p.destino) + "\n" + fmt(p.total) + (minViaje > 0 ? "\nEl viaje " + Math.round(minViaje) + " min" : ""),
         tag: p.pedido_id,
         requireInteraction: true
       });
@@ -12451,7 +12625,7 @@
       // curso → esperando pago), para no borrar los mensajes ya pintados ni
       // lo que el conductor está tipeando.
       res.pedidos.forEach(function (p) { reubicarTramoSiCambio(p); });
-      var idsActuales = res.pedidos.map(function (p) { return p.pedido_id + ":" + (p.cambio_en ? new Date(p.cambio_en).getTime() : "") + ":" + p.estado_pago + ":" + (p.no_pago || "") + ":" + (p.inicio_viaje_en ? "i" : "") + (p.llegada_recogida_en ? "g" : "") + (p.llegada_destino_en ? "l" : "") + (p.inicio_regreso_en ? "r" : ""); }).join(",");
+      var idsActuales = res.pedidos.map(function (p) { return p.pedido_id + ":" + (p.punto_encuentro_ll || "") + ":" + (p.nota_pasajero || "") + ":" + (p.cambio_en ? new Date(p.cambio_en).getTime() : "") + ":" + p.estado_pago + ":" + (p.no_pago || "") + ":" + (p.inicio_viaje_en ? "i" : "") + (p.llegada_recogida_en ? "g" : "") + (p.llegada_destino_en ? "l" : "") + (p.inicio_regreso_en ? "r" : ""); }).join(",");
       if (lista.dataset.ids !== idsActuales) {
         lista.dataset.ids = idsActuales;
         lista.innerHTML = "";
@@ -12469,6 +12643,7 @@
       pedirEtas();
       pintarTarjetaViaje();
       atenderCambiosDeViaje(res.pedidos);
+      avisarCambioDePunto(res.pedidos);
       if (ubicaciones) {
         Object.keys(ubicaciones).forEach(function (id) { pintarUbicacionPasajero(id, ubicaciones[id]); });
       } else {
@@ -12512,7 +12687,7 @@
      conductor) no se dibuja un enlace vacío. */
   function enlaceTel(tel, rotulo) {
     var t = String(tel || "").replace(/[^0-9]/g, "");
-    if (!t) return "";
+    if (!t || MODO !== "admin") return "";   // el número del pasajero es privado: al conductor nunca se le muestra (Alberto, 29-dic-2026)
     return '<a class="pedido-tel" href="tel:+' + escapar(t) + '">' + (rotulo ? escapar(rotulo) + " " : "") + "+" + escapar(t) + "</a>";
   }
   // El teléfono del pasajero ya no llega a esta app (lo quita el servidor): el contacto es por el chat de Rumbo.
@@ -12547,7 +12722,7 @@
       (pedidosEnCursoActuales.length > 1 ? '<div class="btn-row" style="margin:10px 0 0;"><button class="btn btn-chico" data-foco="' + escapar(p.pedido_id) + '">Ver en la tarjeta</button></div>' : "") +
       (p.inicio_viaje_en ? '<p class="msg ok" style="margin:12px 2px 0;font-weight:600;">Viaje iniciado a las ' + horaDe(p.inicio_viaje_en) + '</p>' : "") +
       // Siempre se puede cerrar y cobrar desde acá (también un viaje que nunca se inició).
-      '<button class="btn btn-chico" style="width:100%;margin-top:12px;" data-cerrar="' + escapar(p.pedido_id) + '">Finalizar viaje</button>' +
+      (p.inicio_viaje_en ? '<button class="btn btn-chico" style="width:100%;margin-top:12px;" data-cerrar="' + escapar(p.pedido_id) + '">Finalizar viaje</button>' : "") +
       '<p class="ayuda" style="margin:6px 2px 0;font-size:13px;">' +
         (cobroRealActivo && p.inicio_viaje_en
           ? 'Antes de cobrar verás el valor real (mínimo ' + fmt(montoP(p)) + ').'
@@ -12596,7 +12771,7 @@
     var m = mapasPorPedido[pedidoId];
     if (!m) {
       cont.classList.add("activo");
-      var mapa = new google.maps.Map(cont, { zoom: 14, center: centro, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() });
+      var mapa = new google.maps.Map(cont, { keyboardShortcuts: false, zoom: 14, center: centro, disableDefaultUI: true, clickableIcons: false, zoomControl: true, styles: estiloMapaActual() });
       m = { mapa: mapa, marcador: null, linea: null };
       mapasPorPedido[pedidoId] = m;
     }
@@ -12839,11 +13014,17 @@
     return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(84, 84), anchor: new google.maps.Point(42, 42) };
   }
 
-  function iconoPersona() {
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' +
-      '<circle cx="20" cy="20" r="18" fill="#1A73E8" fill-opacity="0.18"/>' +
-      '<circle cx="20" cy="20" r="9" fill="#1A73E8" stroke="#FFFFFF" stroke-width="3"/></svg>';
-    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(40, 40), anchor: new google.maps.Point(20, 20) };
+  // Conductor: persona con banderita y nombre (Alberto eligió B). Va levantado sobre el punto para que el auto no lo tape cuando coinciden.
+  function iconoPersona(nombre) {
+    var quien = nomP(nombre || "Pasajero").slice(0, 12).replace(/[<>&"']/g, "");
+    var ancho = Math.max(100, quien.length * 9 + 24), c = ancho / 2;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + ancho + '" height="74" viewBox="0 0 ' + ancho + ' 74">' +
+      '<circle cx="' + c + '" cy="30" r="17" fill="#FFFFFF" stroke="#C84B0B" stroke-width="3"/>' +
+      '<circle cx="' + c + '" cy="24" r="5" fill="#11304A"/><path d="M' + (c - 9) + ' 39c0-6 4-9 9-9s9 3 9 9z" fill="#11304A"/>' +
+      '<path d="M' + (c + 13) + ' 19V2" stroke="#11304A" stroke-width="3"/><path d="M' + (c + 14) + ' 2h32l-8 8 8 8H' + (c + 14) + 'z" fill="#C84B0B"/>' +
+      '<rect x="' + (c - (ancho - 14) / 2) + '" y="50" width="' + (ancho - 14) + '" height="22" rx="11" fill="#11304A"/>' +
+      '<text x="' + c + '" y="66" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">' + quien + '</text></svg>';
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(ancho, 74), anchor: new google.maps.Point(c, 104) };
   }
 
   // Mueve el auto y lo gira hacia donde avanzó (si se movió más de 4 m).
@@ -13731,7 +13912,7 @@
     var nat = document.documentElement.classList.contains("app-nativa");
     return '<h4>Viajes de hoy</h4>' + lista.map(function (v) {
       var m = nat && !ojoVisibleCond() ? "$••••••" : fmt(v.monto);
-      return '<div class="mv-item"><div class="mv-fila"><strong>' + escapar(v.hora) + '</strong><span>' + escapar(m) + '</span></div><div class="mv-ruta">' + escapar(v.origen || "") + ' → ' + escapar(v.destino || "") + '</div></div>';
+      return '<div class="mv-item"><div class="mv-fila"><strong>' + escapar(v.hora) + '</strong><span>' + escapar(m) + '</span></div><div class="mv-ruta">' + escapar(dirVista(v.origen) || "") + ' → ' + escapar(dirVista(v.destino) || "") + '</div></div>';
     }).join("");
   }
   function pintarViajesHoyCond() {
@@ -13975,6 +14156,39 @@
   }
 
   document.getElementById("tabEstadoBadge").addEventListener("click", alternarConexion);
+  /* BURBUJA:inicio */ /* 29-dic-2026 (Alberto): botón «rumbo» sobre las otras apps. La web dice cuándo y de qué color; lo dibuja Android (BurbujaService). */
+  var burbujaAntes = "";
+  function burbujaAlDia() {
+    var C = window.Capacitor, P = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Burbuja;
+    if (!P) return Promise.resolve();
+    var activa = MODO === "conductor" && typeof conectadoManual !== "undefined" && !!conectadoManual;
+    var punto = document.getElementById("cnPunto"), estado = punto && !punto.hidden ? "ambar" : "verde";
+    var clave = activa + "|" + estado, cambio = Promise.resolve();
+    if (clave !== burbujaAntes) { burbujaAntes = clave; cambio = P.configurar({ activa: activa, estado: estado, conductor: true }); }
+    return cambio.then(function () { return P.estado(); }).then(function (r) {
+      if (r.accion === "mensajes") { var m = document.querySelector('#condNav [data-cn="mensajes"]'); if (m) m.click(); }
+      if (r.accion === "desconectar" && typeof conectadoManual !== "undefined" && conectadoManual) alternarConexion();
+      if (activa && !r.permiso) ofrecerBurbuja(P);
+    }).catch(function () {});
+  }
+  // Se ofrece UNA sola vez: un botón, y antes se muestra qué hay que encender. Si dice que no, no se insiste.
+  var burbujaOfrecida = false;
+  function ofrecerBurbuja(P) {
+    var ya = burbujaOfrecida;
+    try { ya = ya || localStorage.getItem("rumbo_burbuja_ofrecida") === "1"; } catch (e) {}
+    if (ya) return;
+    burbujaOfrecida = true;
+    try { localStorage.setItem("rumbo_burbuja_ofrecida", "1"); } catch (e) {}
+    var g = document.createElement("div");
+    g.className = "bu-guia"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Botón flotante");
+    g.innerHTML = '<div class="bu-caja"><h2>Rumbo móvil</h2><div class="bu-dibujo" aria-hidden="true"><span>Botón flotante</span><i></i></div>' +
+      '<button type="button" class="bu-si">Activar</button><button type="button" class="bu-no">Ahora no</button></div>';
+    document.body.appendChild(g);
+    g.querySelector(".bu-si").addEventListener("click", function () { g.remove(); P.pedirPermiso().catch(function () {}); });
+    g.querySelector(".bu-no").addEventListener("click", function () { g.remove(); });
+  }
+  setInterval(burbujaAlDia, 2000);
+  /* BURBUJA:fin */
   document.getElementById("btnConexion").addEventListener("click", alternarConexion);
   document.getElementById("romboCond").addEventListener("click", alternarConexion);
   // El permiso estaba negado: se vuelve a preguntar al teléfono (puede haberlo activado en los ajustes).
@@ -14022,7 +14236,7 @@
         else texto.textContent = "No se pudo cargar el mapa. Revisa tu conexión.";
         return;
       }
-      mapaEspera = new google.maps.Map(lienzo, opcionesMapaGiro({ zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, clickableIcons: false, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual() }));
+      mapaEspera = new google.maps.Map(lienzo, opcionesMapaGiro({ keyboardShortcuts: false, zoom: 12, center: SANTIAGO_CENTRO, disableDefaultUI: true, clickableIcons: false, zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER }, styles: estiloMapaActual() }));
       activarControlesMapa();
       mapaEspera.addListener("idle", repintarCalorPorZoom);
       document.getElementById("btnMapaCalor").onclick = alternarMapaCalor; pintarBotonCalor();
@@ -14060,21 +14274,26 @@
 
   function iconoFlota(c, rumbo) {
     var svg = svgAutoFoto(rumbo);
-    var col = COLOR_ESTADO_FLOTA[c.estado] || "#8A949E", i = svg.lastIndexOf("</svg>");
-    svg = svg.slice(0, i) + '<circle cx="46" cy="10" r="7.5" fill="' + col + '" stroke="#FFFFFF" stroke-width="2.4"/></svg>';
     return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(73, 73), anchor: new google.maps.Point(37, 37) };
   }
-  function iconoPasajero(estado) {
+  // Admin: pin con persona y nombre (Alberto eligió A). El color del pin sigue diciendo el estado.
+  function iconoPasajero(estado, nombre) {
     var col = COLOR_ESTADO_PAS[estado] || "#EAB308";
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">' +
-      '<circle cx="22" cy="22" r="19.5" fill="#FFFFFF" stroke="' + col + '" stroke-width="3.5"/>' +
-      '<circle cx="22" cy="22" r="15.5" fill="#11304A"/>' +
-      '<circle cx="22" cy="17" r="4.6" fill="#FFFFFF"/><path d="M12.6 31.4c.9-5 4.7-7.4 9.4-7.4s8.5 2.4 9.4 7.4z" fill="#FFFFFF"/></svg>';
-    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(44, 44), anchor: new google.maps.Point(22, 22) };
+    var quien = String(nombre || "").trim().split(/\s+/)[0].slice(0, 12).replace(/[<>&"']/g, "");
+    var ancho = quien ? 52 + quien.length * 9 + 8 : 40;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + ancho + '" height="50" viewBox="0 0 ' + ancho + ' 50">' +
+      '<path d="M20 49C14 37 2 32 2 19a18 18 0 1 1 36 0c0 13-12 18-18 30z" fill="' + col + '" stroke="#FFFFFF" stroke-width="2.5"/>' +
+      '<circle cx="20" cy="13" r="5" fill="#FFFFFF"/><path d="M11 29c0-6 4-9 9-9s9 3 9 9z" fill="#FFFFFF"/>' +
+      (quien ? '<rect x="42" y="8" width="' + (ancho - 43) + '" height="22" rx="11" fill="#11304A"/><text x="' + (42 + (ancho - 43) / 2) + '" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">' + quien + '</text>' : "") + '</svg>';
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(ancho, 50), anchor: new google.maps.Point(20, 49) };
   }
   function iconoDestinoFlota() {
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#16333F" stroke="#FFFFFF" stroke-width="3"/><rect x="10.5" y="10.5" width="9" height="9" rx="1.5" fill="#FFFFFF"/></svg>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3 27 15 15 27 3 15Z" fill="#14B8C4" stroke="#FFFFFF" stroke-width="3"/></svg>';
     return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(30, 30), anchor: new google.maps.Point(15, 15) };
+  }
+  function horaDeViaje(p) {
+    var d = new Date(Number(p.hora_pactada_ms) || p.creado_en || NaN);
+    return isNaN(d.getTime()) ? "" : ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   }
   function textoHaceFlota(iso) {
     var t = new Date(iso).getTime();
@@ -14123,7 +14342,7 @@
     if (!par) { caja.hidden = true; caja.innerHTML = ""; return; }
     var h = "";
     if (par.c && par.p) {
-      h += "<h3>Viaje · " + NOMBRE_ESTADO_PAS[par.p.estado] + "</h3><p>" + escapar(par.p.origen || "") + " → " + escapar(par.p.destino || "") + "</p>";
+      h += "<h3>Viaje · " + NOMBRE_ESTADO_PAS[par.p.estado] + "</h3><p>" + escapar(dirVista(par.p.origen) || "") + " → " + escapar(dirVista(par.p.destino) || "") + "</p>";
       if (par.p.atraso_min > 0) h += '<p class="flota-malo">Lleva ' + par.p.atraso_min + " min de atraso sobre la hora pactada.</p>";
       h += '<div class="flota-titulo">Conductor</div>';
     }
@@ -14137,7 +14356,7 @@
       h += '<p style="margin-top:' + (par.c ? "2" : "8") + 'px;"><strong>' + (par.c ? "" : "Pasajero: ") + escapar(par.p.nombre) + "</strong>" + (par.p.calificacion ? " " + escapar(textoCalificacionPasajero(par.p.calificacion, par.p.calificaciones)) : "") + " · " + escapar(par.p.telefono || "") + " · " + NOMBRE_ESTADO_PAS[par.p.estado] +
         (par.p.en_vivo ? " (ubicación en vivo)" : " (punto de recogida)") + "</p>";
       if (!par.c) {
-        h += "<p>" + escapar(par.p.origen || "") + " → " + escapar(par.p.destino || "") + "</p>";
+        h += "<p>" + escapar(dirVista(par.p.origen) || "") + " → " + escapar(dirVista(par.p.destino) || "") + "</p>";
         if (par.p.atraso_min > 0) h += '<p class="flota-malo">Lleva ' + par.p.atraso_min + " min de atraso sobre la hora pactada.</p>";
       }
     } else if (par.c && par.c.estado !== "EN_VIAJE") {
@@ -14168,7 +14387,7 @@
       var c = conductorDeFlota(p.conductor_id), sel = flotaSel && ((flotaSel.tipo === "p" && flotaSel.id === p.pedido_id) || (flotaSel.tipo === "c" && flotaSel.id === p.conductor_id));
       return '<button type="button" class="flota-fila' + (sel ? " sel" : "") + '" data-flota-p="' + escapar(p.pedido_id) + '">' +
         '<span class="flota-punto" style="background:' + (COLOR_ESTADO_PAS[p.estado] || "#EF6D19") + '"></span>' +
-        '<span class="flota-quien"><strong>' + escapar(p.nombre) + ' → ' + escapar(p.destino || "") + '</strong><span>Conductor: ' + escapar(c.nombre) + '</span></span>' +
+        '<span class="flota-quien"><strong>' + escapar([p.nombre, horaDeViaje(p)].filter(Boolean).join(" · ")) + '</strong><span>A ' + escapar(dirVista(p.destino) || "") + '</span><span>Conductor: ' + escapar(c.nombre) + '</span></span>' +
         '<span class="flota-estado">' + NOMBRE_ESTADO_PAS[p.estado] + (p.atraso_min > 0 ? '<span class="flota-malo">' + p.atraso_min + ' min de atraso</span>' : "") + '</span></button>';
     }).join("") : '<p class="vacio">No hay viajes coordinados en este momento.</p>');
     var html = "";
@@ -14191,7 +14410,7 @@
         var sel = flotaSel && flotaSel.tipo === "p" && flotaSel.id === p.pedido_id;
         return '<button type="button" class="flota-fila' + (sel ? " sel" : "") + '" data-flota-p="' + escapar(p.pedido_id) + '">' +
           '<span class="flota-punto" style="background:' + (COLOR_ESTADO_PAS[p.estado] || "#EAB308") + '"></span>' +
-          '<span class="flota-quien"><strong>' + escapar(p.nombre) + '</strong><span>' + escapar(p.destino || "") + '</span></span>' +
+          '<span class="flota-quien"><strong>' + escapar(p.nombre) + '</strong><span>' + escapar(dirVista(p.destino) || "") + '</span></span>' +
           '<span class="flota-estado">' + NOMBRE_ESTADO_PAS[p.estado] + (p.atraso_min > 0 ? '<span class="flota-malo">' + p.atraso_min + ' min de atraso</span>' : "") + '</span></button>';
       }).join("") : '<p class="vacio">No hay pasajeros esperando conductor.</p>');
     }
@@ -14241,7 +14460,7 @@
       } else {
         m.marker.setPosition(pos);
       }
-      if (m.firma !== firma) { m.firma = firma; m.marker.setIcon(iconoPasajero(p.estado)); }
+      if (m.firma !== firma) { m.firma = firma; m.marker.setIcon(iconoPasajero(p.estado, p.nombre)); }
     });
     Object.keys(flotaMarcas).forEach(function (id) { if (!vistosC[id]) { flotaMarcas[id].marker.setMap(null); delete flotaMarcas[id]; } });
     Object.keys(flotaMarcasPas).forEach(function (id) { if (!vistosP[id]) { flotaMarcasPas[id].marker.setMap(null); delete flotaMarcasPas[id]; } });
@@ -14319,7 +14538,7 @@
   function vistaInicialAdmin(guardada) { return guardada === "mapa" ? "mapa" : "panel"; }
   function fraseAvisoPedido(p, n) {
     var primero = String(p.nombre || "Un pasajero").trim().split(/\s+/)[0];
-    return { titulo: primero + " pidió un viaje", sub: (p.origen || "") + " → " + (p.destino || "") + (n > 1 ? " · +" + (n - 1) + " más sin conductor" : " · sin conductor") };
+    return { titulo: primero + " pidió un viaje", sub: dirVista(p.origen) + " → " + dirVista(p.destino) + (n > 1 ? " · +" + (n - 1) + " más sin conductor" : " · sin conductor") };
   }
   function pintarPanelAdmin() {
     if (MODO !== "admin") return;
