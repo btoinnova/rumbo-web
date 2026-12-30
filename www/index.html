@@ -4659,7 +4659,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 124;
+  var APP_VERSION = 125;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -11054,7 +11054,7 @@ function svgAuto(rumbo, color, tipo) {
     var pos = m.getPosition();
     puntoInicial = { lat: pos.lat(), lng: pos.lng() }; puntoNuevo = null;
     puntoDirInicial = document.getElementById("origen").value.trim();
-    document.getElementById("puntoDir").textContent = puntoDirInicial || "—";
+    document.getElementById("puntoDir").textContent = dirVista(puntoDirInicial) || "—";
     document.getElementById("btnPuntoConfirmar").disabled = false;
     var notaIn = document.getElementById("notaConductor"), conTexto = !!(notaIn.value || "").trim();   // la nota empieza plegada (abierta si ya trae texto)
     document.getElementById("cajaNotaConductor").hidden = !conTexto;
@@ -11076,7 +11076,7 @@ function svgAuto(rumbo, color, tipo) {
       new google.maps.Geocoder().geocode({ location: c }, function (res, estado) {
         var dir = estado === "OK" && res && res.length ? ((res.filter(function (r) { return r.types && (r.types.indexOf("street_address") !== -1 || r.types.indexOf("route") !== -1 || r.types.indexOf("premise") !== -1); })[0] || res[0]).formatted_address) : "";
         puntoNuevo.dir = dir;
-        document.getElementById("puntoDir").textContent = dir || "No encontramos la dirección de ese punto. Muévelo un poco.";
+        document.getElementById("puntoDir").textContent = dirVista(dir) || "No encontramos la dirección de ese punto. Muévelo un poco.";
         document.getElementById("btnPuntoConfirmar").disabled = !dir;
       });
     });

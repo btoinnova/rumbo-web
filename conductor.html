@@ -2770,7 +2770,8 @@
   .tv-accion:disabled .tv-flechas, .tv-accion:disabled .tv-flechas i { animation: none; display: none; }
   @media (prefers-reduced-motion: reduce) { .tv-flechas i { animation: none; opacity: .7; } }
   body.cond-pantalla:not(.modo-admin) .accion-viaje { touch-action: none; }
-  html body.cond-pantalla .accion-viaje button.hoja-asa { display: flex; justify-content: center; align-items: center; width: 100%; height: 22px; min-height: 0; margin: -8px 0 2px; padding: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; cursor: pointer; }
+  html body.cond-pantalla .accion-viaje button.hoja-asa { display: flex; position: relative; justify-content: center; align-items: center; width: 100%; height: 22px; min-height: 0; margin: -8px 0 2px; padding: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; cursor: pointer; }
+  html body.cond-pantalla .accion-viaje button.hoja-asa::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; bottom: 0; }   /* zona de toque de 46 px */
   html body.cond-pantalla .accion-viaje button.hoja-asa[hidden], .tv-opc[hidden] { display: none; }
   .hoja-asa i { width: 48px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .65); }
   html.app-nativa body.cond-pantalla:not(.modo-admin) .accion-viaje .tv-info:not([hidden]) { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 12px; white-space: nowrap; }
@@ -4610,7 +4611,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 122;
+  var APP_VERSION = 123;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
