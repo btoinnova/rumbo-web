@@ -103,6 +103,23 @@
   .by { margin: 8px 0 24px; text-align: center; font-size: 14px; color: #4E5A6C; }
   /* Lo que tiene el atributo hidden no se ve, aunque su clase (.btn, .card…) le ponga display (24-dic-2026). */
   [hidden] { display: none !important; }
+  /* IDENTIDAD DE LAS APPS (29-dic-2026): la página que se comparte se ve como la app: azul noche, tarjetas en vidrio, texto claro, detalles marfil y dorado. */
+  :root { --bg: #0A1D2E; --surface: #11304A; --surface-2: #17405F; --border: rgba(210, 235, 255, .30); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #11304A; --primary-ink: #F3EBDD; --turq: #5FD3DB; --accent: #8FE6BB; --accent-soft: rgba(23, 160, 108, .24); --warn: #FFD58A; --warn-soft: rgba(255, 180, 60, .20); --danger: #FFC2BA; --danger-soft: rgba(217, 65, 58, .26); }
+  body { color-scheme: dark; }
+  header { border-bottom-color: #F3EBDD; }
+  header span { color: #E1EAF1; }
+  .card, .aviso-compartido { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+  .et { color: #E6C98A; }
+  .boton { background: #C84B0B; border-color: #C84B0B; color: #fff; }
+  .boton.secundario { background: rgba(255, 255, 255, .08); border-color: var(--border); color: #fff; }
+  .mapa-boton, .mapa-modo { background: rgba(17, 48, 74, .92); border-color: rgba(210, 235, 255, .40); color: #fff; }
+  .mapa-modo.activo { background: #1D4F73; border-color: #5FD3DB; color: #fff; }
+  #avisoGrande h2 { color: #fff; }
+  #avisoGrande .icono { background: #1D4F73; color: #fff; }
+  input, textarea, select { background: #fff; color: #0A2236; }
+  input::placeholder, textarea::placeholder { color: #4E5A6C; }
+  .by { color: #CFDDE8; }
+  /* FIN IDENTIDAD */
 </style>
 </head>
 <body>

@@ -1499,6 +1499,10 @@
   html body.pas-pantalla .llegada-pop #pinInicio .pin-ayuda { color: #3A4656; opacity: 1; }
   html body.pas-pantalla .llegada-pop #btnNuevoPin { color: #08626A; opacity: 1; }
   /* PIN (Alberto, 24-dic-2026): ya no hay cápsula ni franja pegada al borde; el PIN va en la hoja como la variante A (tarjeta #pinHoja). El elemento viejo queda oculto. */
+  html body.pas-pantalla #segHoja .pin-hoja .pin-hoja-nuevo { background: transparent !important; border: 1px solid rgba(159, 227, 238, .55) !important; border-radius: 8px; width: 100%; color: #9FE3EE !important; box-shadow: none !important; }
+  body:has(#llegadaPop:not([hidden])) #pinHoja { visibility: hidden; }   /* la ventana ya muestra el PIN: no repetirlo detrás */
+  html body.pas-pantalla #segHoja #cardRecorrido { padding: 12px 14px !important; }   /* margen interior (auditoría 29-dic) */
+  .pin-hoja-nuevo { min-height: 48px; padding: 0 12px; font-size: 15px; font-weight: 700; color: #9FE3EE; flex-basis: 100%; grid-column: 1 / -1; }
   .pin-chip { display: none !important; }
   .pin-chip[hidden] { display: none; }
   .seg-top { display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
@@ -2226,10 +2230,12 @@
   html.app-nativa body.pas-pantalla .btn-circ-mapa { top: auto; right: auto; left: 16px; bottom: calc(var(--nav-h, 0px) + var(--hoja-vis, 0px) + 14px); }
   html.app-nativa body.pas-pantalla.hoja-alto .btn-circ-mapa { display: none; }
   /* HOJA FLOTANTE (26-dic, Alberto): la ventana flota con margen a los lados y abajo, 4 esquinas redondeadas y un borde calipso suave que la separa del mapa. El borde de ARRIBA no se mueve (la altura baja lo que sube el margen); la barra de abajo queda visible. */
+  /* 29-dic (Alberto, capturas del teléfono): en el PASAJERO la hoja llega hasta la barra de abajo (sin la franja de mapa con «Datos del mapa»); la atribución de Google, obligatoria, sube sobre la hoja (ATRIBUCIÓN-JS). */
   html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) {
-    width: calc(100% - 16px); bottom: calc(var(--nav-h, 0px) + 8px); height: calc(var(--hoja-vis, 0px) - 8px) !important;
-    border-radius: 22px; border: 1.5px solid rgba(95, 211, 219, .55); box-shadow: 0 0 0 1px #07182A, 0 6px 18px rgba(7, 24, 42, .5);
+    width: 100%; bottom: var(--nav-h, 0px); height: var(--hoja-vis, 0px) !important;
+    border-radius: 22px 22px 0 0; border: 1.5px solid rgba(95, 211, 219, .55); border-bottom: 0; box-shadow: 0 -4px 18px rgba(7, 24, 42, .5);
   }
+  html.app-nativa body.pas-pantalla .gm-style .atr-sube { bottom: calc(var(--hoja-vis, 0px) + 2px) !important; }
   html.app-nativa body.pas-pantalla :is(#hojaPaso1, #hojaPaso2, #hojaPunto, #segHoja) .hoja-asa { border-radius: 20px 20px 0 0; }
   html.app-nativa body.escribiendo :is(#pasNav, .cond-nav, .admin-nav) { display: none !important; }   /* con el teclado abierto la barra de abajo no queda encima */
   /* FIN HOJA FLOTANTE */
@@ -2291,6 +2297,8 @@
   .cambio-menu button:active { background: #EEF3F6; }
   .modal-opc-hoja:has(> .cambio-mas) > h3, .modal-hoja:has(> .cambio-mas) > h2 { padding-right: 56px; }
   /* FIN MI CUENTA SECCIONES */
+  @keyframes liqEstira { 0% { scale: 1 1; } 14% { scale: 1.08 .78; } 55% { scale: 1 1.07; } 78% { scale: 1.03 .94; } 100% { scale: 1 1; } }   /* LÍQUIDO: la píldora se aplasta al salir y rebota al llegar */
+  @keyframes liqSalto { 0% { transform: none; } 25% { transform: translateY(3px) scale(.9); } 55% { transform: translateY(-8px) scale(1.2); } 80% { transform: translateY(1px) scale(.98); } 100% { transform: none; } }   /* LÍQUIDO: el ícono activo salta */
   /* ESTILO D3 (25-dic-2026, orden de Alberto: «acomoda los colores y menús solamente, que siga pareciendo la web de la app»). SOLO colores y menú del pasajero:
      hoja + menú inferior en un bloque navy, botón principal naranja con letra blanca de 19 px en negrita (3,58:1: cumple como texto grande), «Inicio» activo en calipso,
      cajas en tono azul y botón de centrar de noche blanco. No cambia disposición, textos, orden ni funciones. Las ventanas y pantallas internas siguen claras y legibles.
@@ -2435,10 +2443,14 @@
   html:is(.app-nativa, :not(.app-nativa)) aside.menu-lateral .menu-lateral-item { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .22); }
   /* FIN MENÚS */
   /* SECUNDARIAS (28-dic-2026, Alberto: «las pantallas secundarias de los menús siguen siendo lo mismo de siempre»): Mis viajes, Mensajes, Mi cuenta y sus subpantallas, Medios de pago, Seguridad, Lugares, Detalle, Ayuda… con la identidad de la principal: página oscura de noche y celeste de día, tarjetas en vidrio azul 75 %, texto claro. Se cambian las variables de color de la ventana: lo que usa var(--text/--surface) se adapta solo. */
-  html:is(.app-nativa, :not(.app-nativa)) body.mapa-noche :is(.modal-opc.pagina, #vistaCuenta) { --primary: #E1EAF1; --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-hover: rgba(255, 255, 255, .20); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --accent: #8FE6BB; --danger-soft: rgba(217, 65, 58, .26); --danger: #FFC2BA; --naranja-soft: rgba(239, 108, 26, .24); --naranja-texto: #FFC49A; color: #fff; }
-  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche) :is(.modal-opc.pagina, #vistaCuenta) { --bg: #CFE1EF; --bg-grad-1: #CFE1EF; --bg-grad-2: #CFE1EF; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #0A2236; --text-2: #1F3F57; --text-3: #2B4C66; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-hover: rgba(255, 255, 255, .20); --primary-soft-ink: #064E56; --accent-soft: rgba(23, 160, 108, .24); --accent: #8FE6BB; --danger-soft: rgba(217, 65, 58, .26); --danger: #FFC2BA; --naranja-soft: rgba(239, 108, 26, .24); --naranja-texto: #FFC49A; color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) { --primary: #E1EAF1; --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-hover: rgba(255, 255, 255, .20); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --accent: #8FE6BB; --danger-soft: rgba(217, 65, 58, .26); --danger: #FFC2BA; --naranja-soft: rgba(239, 108, 26, .24); --naranja-texto: #FFC49A; color: #fff; }
+  /* 29-dic (Alberto, capturas del teléfono): la página secundaria es OSCURA también de día; el celeste dejaba tarjetas grisáceas y texto ilegible. */
   html:is(.app-nativa, :not(.app-nativa)) :is(.modal-opc.pagina, #vistaCuenta) { background: var(--bg); }
-  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .fp-circulo-fila, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .fp-circulo-fila, .ajustes-grupo, .seg-fila, .menu-fila, .seg-lista li, .mv-tv) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); color: #fff; }
+  /* Mis viajes (29-dic): pestañas Recientes/Frecuentes en vidrio oscuro; la elegida con calipso. */
+  html:is(.app-nativa, :not(.app-nativa)) body #vistaCuenta .mv-tabs { background: rgba(255, 255, 255, .10); }
+  html:is(.app-nativa, :not(.app-nativa)) body #vistaCuenta .mv-tabs button { color: #E1EAF1; }
+  html:is(.app-nativa, :not(.app-nativa)) body #vistaCuenta .mv-tabs button[aria-selected="true"] { background: rgba(95, 211, 219, .24); color: #fff; box-shadow: inset 0 0 0 1px rgba(95, 211, 219, .7); }
   /* 4-dic (Alberto: «que se ocupe toda la pantalla de par a par»): la tarjeta contenedora (section.card) va en vidrio pero SIN borde; las filas sí lo llevan. Radio 8 (12-nov). */
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(section.card, div.card) { border: 0; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion.elegida { border-color: #5FD3DB; background: rgba(95, 211, 219, .22) !important; }
@@ -2447,8 +2459,8 @@
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion .ico, html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .card-head .ico { color: #E1EAF1; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-secundario, html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn.btn-chico { background: rgba(255, 255, 255, .12) !important; border: 1px solid rgba(210, 235, 255, .45) !important; color: #fff !important; box-shadow: none; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .pago-opcion .pago-check { border-color: rgba(210, 235, 255, .6); }
-  html:is(.app-nativa, :not(.app-nativa)) body.mapa-noche.cta-solo { background: #0A1D2E; }
-  html:is(.app-nativa, :not(.app-nativa)) body:not(.mapa-noche).cta-solo { background: #CFE1EF; }
+  html:is(.app-nativa, :not(.app-nativa)) body.cta-solo { background: #0A1D2E; }   /* igual de día: el celeste asomaba a los lados y abajo (29-dic) */
+  html:is(.app-nativa, :not(.app-nativa)) body.cta-solo .pie { color: #CFDDE8; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .modal-opc-hoja { background: transparent !important; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina) { background: var(--bg) !important; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.cta-lista, .cta-fila) { background: rgba(17, 48, 74, .75); border-color: rgba(210, 235, 255, .30); color: #fff; }
@@ -2477,6 +2489,22 @@
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.card, .viaje-fila, .msg-fila, .pago-opcion, .lugar-item, .cta-lista, .cta-perfil, .ajustes-grupo, .seg-lista li) :is(b, strong, h2, h3, h4, th) { color: #fff; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .ed-pie { background: var(--bg) !important; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .btn-mas-texto { color: var(--text) !important; background: transparent !important; }
+  /* 29-dic: auditoría del pasajero (datos invisibles, estados, ejemplos grises, consultas aplastadas, tablas y toques de 48 px). */
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) #cardSesion input[readonly] { color: #fff !important; -webkit-text-fill-color: #fff; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(input, textarea)::placeholder { color: #4E5A6C !important; opacity: 1; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .badge-verde { color: #8FE6BB !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .badge-ambar { color: #FFD58A !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) .badge-rojo { color: #FFC2BA !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(.badge-gris, .badge-azul) { color: #CFDDE8 !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) #listaReclamosP { flex: none !important; min-height: auto; overflow: visible; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) #listaReclamosP > div { flex: none; }
+  html:is(.app-nativa, :not(.app-nativa)) body #modalReclamos .modal-opc-hoja { overflow-y: auto; }
+  html:is(.app-nativa, :not(.app-nativa)) body #modalReclamos textarea { min-height: 18vh !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) table { width: 100%; max-width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) table :is(td, th) { padding: 6px 4px; font-size: 13px; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) :is(button, select, input:not([type=checkbox]):not([type=radio]):not([type=file]):not([readonly])):not(.btn-link) { min-height: 48px; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.modal-opc.pagina, #vistaCuenta) button:is([data-cierra], #btnVolverCuenta) { min-width: 48px; min-height: 48px; }
+  html:is(.app-nativa, :not(.app-nativa)) body #modalReclamos #listaReclamosP .ajustes-grupo { background: none !important; border: 0 !important; box-shadow: none !important; }
   /* FIN SECUNDARIAS */
   /* MARFIL (29-dic-2026, Alberto aprobó «me gusta» la lámina día y noche con el mismo vidrio en la hoja y en el menú; solo cambia el mapa): (1) la hoja de día usa el vidrio de la noche (ver VIDRIO); (2) el menú de abajo es vidrio del mismo azul (17,48,74 al 88 %, desenfoque 8 px), igual de día y de noche; (2b: medido en pantalla el 29-dic, detrás del menú hay fondo claro y el vidrio se aclaraba: color sólido #182E45 = base de la hoja) (3) el mapa de día se ve azul suave (el actual multiplicado por 0,80 / 0,88 / 0,95, sin tocar el estilo en Google Cloud); (4) detalles en marfil (#F3EBDD), íconos dorados (#E6C98A) y el calipso SOLO en lo activo (.on, .elegida, aria-pressed/current). */
   html:is(.app-nativa, :not(.app-nativa)) body #pasNav { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
@@ -2521,18 +2549,25 @@
   html:not(.app-nativa) body.pas-pantalla :is(#filaLugares, .wiz-chips-fijos) .chip-opc { position: relative; background: transparent; border: 0; box-shadow: none; border-radius: 0; min-height: 48px; padding: 0 12px 8px; color: #fff; }
   html:not(.app-nativa) body.pas-pantalla :is(#filaLugares, .wiz-chips-fijos) .chip-opc::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 26px; height: 2px; margin-left: -13px; border-radius: 2px; background: #F3EBDD; }
   html:not(.app-nativa) body.pas-pantalla :is(#filaLugares, .wiz-chips-fijos) .chip-opc.guardado::after { height: 3px; }
+  /* y sin la ciudad azul 3D: se ve el mapa (Alberto, 29-dic: «se vea el mapa») */
+  html:not(.app-nativa) .fondo-ciudad, html:not(.app-nativa) body.fondo-inicio:not(.ver-mapa) .fondo-ciudad { display: none !important; }
+  html:not(.app-nativa) .radar-buscando::before { display: none; }
+  html:not(.app-nativa) body.pas-pantalla #pedirPrecioFila { display: none !important; }   /* el valor ya está en la tarjeta: no repetirlo */
   /* FIN WEB IGUAL */
-  /* LÍQUIDO (29-dic-2026, Alberto eligió la animación A, «aprovecha de agregar en la próxima compilación»): menú de abajo con píldora líquida que se estira al viajar; menú lateral con borde elástico, filas escalonadas y marca líquida. Solo estilo; con «reducir movimiento» todo queda quieto (clase liq-quieto). */
-  html:is(.app-nativa, :not(.app-nativa)) body #pasNav .liq-ind { position: absolute; z-index: 0; pointer-events: none; border-radius: 16px; background: rgba(95, 211, 219, .18); box-shadow: inset 0 0 0 1px rgba(95, 211, 219, .38); opacity: 0; }
+  /* LÍQUIDO (29-dic-2026, Alberto eligió la animación A; 29-dic noche: «que se NOTE»): menú de abajo con píldora líquida que se estira al viajar, rebota y el ícono salta; menú lateral con entrada elástica, filas que saltan escalonadas y marca visible ANTES de navegar. Solo estilo; con «reducir movimiento» todo queda quieto (clase liq-quieto). */
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav .liq-ind { position: absolute; z-index: 0; pointer-events: none; border-radius: 18px; background: rgba(95, 211, 219, .34); box-shadow: inset 0 0 0 1.5px rgba(95, 211, 219, .85), 0 4px 14px rgba(95, 211, 219, .28); opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav .liq-ind.liq-viaja { animation: liqEstira .5s cubic-bezier(.3, 1.4, .5, 1) both; }
   html:is(.app-nativa, :not(.app-nativa)) body #pasNav button { position: relative; z-index: 1; }
   html:is(.app-nativa, :not(.app-nativa)) body #pasNav button.on { background: transparent !important; }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral { border-radius: 90px 0 0 90px / 50% 0 0 50%; transform: translateX(112%); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1), border-radius .6s cubic-bezier(.3, 1.2, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body #pasNav button.on :is(svg, .ico, .ap-ic) { animation: liqSalto .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral { border-radius: 120px 0 0 120px / 50% 0 0 50%; transform: translateX(112%); transition: transform .52s cubic-bezier(.25, 1.45, .4, 1), border-radius .52s cubic-bezier(.25, 1.45, .4, 1); }
   html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto { border-radius: 22px 0 0 22px; transform: none; }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 0; transform: translateX(14px) scaleX(1.12); transform-origin: 100% 50%; transition: opacity .25s, transform .55s cubic-bezier(.3, 1.35, .5, 1); }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item):not(:active) { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 55ms + 180ms); }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-cab { transform: none; }   /* la cabecera llega de borde a borde: sin desplazarla, para no abrir desplazamiento lateral */
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .liq-marca { position: absolute; z-index: 3; left: 8px; right: 8px; top: 0; height: 0; border-radius: 12px; background: rgba(95, 211, 219, .2); box-shadow: inset 0 0 0 1px #5FD3DB; pointer-events: none; opacity: 0; }
-  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #pasNav .liq-ind { transition: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 0; transform: translateY(22px); transform-origin: 50% 100%; transition: opacity .2s, transform .42s cubic-bezier(.3, 1.7, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-cab { transform: none; }   /* la cabecera llega de borde a borde y solo aparece */
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item):not(:active) { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 40ms + 100ms); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .liq-marca { position: absolute; z-index: 3; left: 6px; right: 6px; top: 0; height: 0; border-radius: 12px; background: rgba(95, 211, 219, .34); box-shadow: inset 0 0 0 2px #5FD3DB, 0 4px 14px rgba(95, 211, 219, .3); pointer-events: none; opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #pasNav .liq-ind { transition: none !important; animation: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #pasNav button.on :is(svg, .ico, .ap-ic) { animation: none !important; }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral { transition: none !important; border-radius: 22px 0 0 22px; }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral:not(.abierto) { transform: translateX(105%); }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 1; transform: none; transition: none !important; }
@@ -3246,6 +3281,7 @@
       <span class="pin-et">Tu PIN</span>
       <strong id="pinHojaNum" aria-label="Tu PIN">----</strong>
       <span class="pin-ayuda">Díselo al conductor al subir</span>
+      <button type="button" class="btn-link pin-hoja-nuevo" id="btnNuevoPinHoja">Pedir PIN nuevo</button>
     </div>
     <div class="card conductor-banner" id="tarjetaConductorAsignado" style="display:none;"></div>
     <!-- Recorrido del viaje: salida, paradas en orden y destino. -->
@@ -4553,7 +4589,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 122;
+  var APP_VERSION = 123;
   var URL_APK_PASAJERO = "https://github.com/btoinnova/rumbo-web/releases/download/latest/rumbo.apk";
   var esAppNativa = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   function revisarActualizacion(versionServidor) {
@@ -4675,6 +4711,7 @@
      o lo corrige después. Solo una respuesta del servidor invalida lo guardado (nunca un fallo de red). */
   var VIAJE_KEY = "rumbo_viaje_activo";
   var viajeDesdeCache = "";   // pedido_id que se mostró desde lo guardado y aún no confirmó el servidor
+  var pinVigente = null;   // { pedido, pin, llego } del PIN a la vista: se guarda en el teléfono para verlo aunque no haya señal
   function leerViajeGuardado() {
     try { var v = JSON.parse(localStorage.getItem(VIAJE_KEY) || "null"); return v && v.pedido_id ? v : null; } catch (e) { return null; }
   }
@@ -4684,7 +4721,8 @@
     try {
       localStorage.setItem(VIAJE_KEY, JSON.stringify({
         pasajero_id: s && s.pasajero ? s.pasajero.pasajero_id : "", pedido_id: pedidoActualId,
-        token_seguimiento: tokenSeguimientoActual, total: total, info: viajeActualInfo
+        token_seguimiento: tokenSeguimientoActual, total: total, info: viajeActualInfo,
+        pin: typeof pinVigente !== "undefined" && pinVigente && pinVigente.pedido === pedidoActualId ? pinVigente.pin : "", llego: !!(typeof pinVigente !== "undefined" && pinVigente && pinVigente.llego)
       }));
     } catch (e) {}
   }
@@ -4709,6 +4747,7 @@
     ultimoMensajeEn = "";
     viajeDesdeCache = g.pedido_id;
     mostrarVistaEstado(g.total, true);
+    if (g.pin) pintarPinInicio({ pedido_id: g.pedido_id, estado: "CONFIRMADO", viaje_iniciado: false, pin_inicio: g.pin, conductor_llego: g.llego });   // sin señal igual ve su PIN
     iniciarPolling();
     registrarViajeActual(g.total);
     return true;
@@ -8463,7 +8502,15 @@
     marcadoresPuntos.forEach(function (m) { m.setMap(null); });
     marcadoresPuntos = [];
     document.getElementById("etaConductor").style.display = "none";
+    quitarPinVisible();
     pintarPasos(0);
+  }
+  // Otro viaje (o ninguno): no queda a la vista el PIN del anterior, haya o no señal.
+  function quitarPinVisible() {
+    pinVigente = null;
+    document.getElementById("pinInicio").hidden = true;
+    document.getElementById("pinHoja").hidden = true;
+    pintarLlegadaPop("", false);
   }
 
   var conductorAsignadoPintado = "";
@@ -8579,6 +8626,7 @@
   function htmlPinCasillas(pin) { return String(pin || "").replace(/\D/g, "").split("").map(function (d) { return "<i>" + d + "</i>"; }).join(""); }
   function ponerPinCasillas(pin) {
     var n = document.getElementById("pinInicioNum");
+    var hp = document.getElementById("pinHojaNum"); if (hp) hp.pinPedido = String((typeof pedidoActualId !== "undefined" && pedidoActualId) || "");   // de qué viaje es el PIN a la vista
     n.innerHTML = htmlPinCasillas(pin);
     n.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" "));
     var h = document.getElementById("pinHojaNum"); if (h && h.pinMostrado !== String(pin)) { h.pinMostrado = String(pin); h.innerHTML = htmlPinCasillas(pin); h.setAttribute("aria-label", "PIN " + String(pin || "").replace(/\D/g, "").split("").join(" ")); }   // la misma tarjeta, en la hoja   // la misma tarjeta, en la hoja
@@ -8640,9 +8688,17 @@
   function debeCelebrarPin(res, mostrado, yaCelebrado) { return !!res && !!mostrado && !yaCelebrado && res.estado === "CONFIRMADO" && res.viaje_iniciado === true; }
   function celebrarPinVerificado(res) {
     var h = document.getElementById("pinHojaNum"), caja = document.getElementById("pinVerificado"), id = String((res && res.pedido_id) || (typeof pedidoActualId !== "undefined" ? pedidoActualId : "") || "");
-    if (!caja || !h || !debeCelebrarPin(res, h.pinMostrado, leerLocalSeguro("rumbo_pin_ok_" + id) === "1")) return;
+    if (!caja || !h || h.pinPedido !== id || !debeCelebrarPin(res, h.pinMostrado, leerLocalSeguro("rumbo_pin_ok_" + id) === "1")) return;
     guardarLocalSeguro("rumbo_pin_ok_" + id, "1"); h.pinMostrado = "";
     caja.hidden = false; setTimeout(function () { caja.hidden = true; }, 2600);
+  }
+  // Deja el PIN vigente en el viaje guardado del teléfono (o lo borra cuando ya no hace falta).
+  function guardarPinVigente(pin, llego) {
+    var antes = pinVigente ? pinVigente.pedido + "|" + pinVigente.pin + "|" + pinVigente.llego : "";
+    pinVigente = pin ? { pedido: pedidoActualId, pin: String(pin), llego: llego } : null;
+    var ahora = pinVigente ? pinVigente.pedido + "|" + pinVigente.pin + "|" + pinVigente.llego : "";
+    var g = antes !== ahora ? leerViajeGuardado() : null;
+    if (g && g.pedido_id === pedidoActualId) guardarViajeLocal(g.total);
   }
   function pintarPinInicio(res) {
     pintarLlegadaEspera(res);
@@ -8652,6 +8708,7 @@
     document.getElementById("pinHoja").hidden = !pin;
     celebrarPinVerificado(res);
     pintarLlegadaPop(String(pin || "").replace(/\D/g, ""), !!res.conductor_llego);
+    if (typeof guardarPinVigente === "function") guardarPinVigente(pin, !!res.conductor_llego);
     if (!pin) return;
     ponerPinCasillas(pin);
     // Con el conductor ya en la puerta, el aviso pasa a primer plano.
@@ -8659,7 +8716,7 @@
       ? "Tu conductor llegó. Dile este PIN antes de subir."
       : "Díselo al conductor al subir. No lo compartas antes.";
   }
-  document.getElementById("btnNuevoPin").addEventListener("click", function () {
+  ["btnNuevoPin", "btnNuevoPinHoja"].forEach(function (idBoton) { document.getElementById(idBoton).addEventListener("click", function () {
     var b = this, sesion = obtenerSesionPasajero();
     if (!sesion || !pedidoActualId) return;
     b.disabled = true;
@@ -8667,9 +8724,10 @@
       b.disabled = false;
       if (!r.ok) { rbAlerta(r.error); return; }
       ponerPinCasillas(r.pin_inicio);
+      guardarPinVigente(r.pin_inicio, !!(pinVigente && pinVigente.llego));
       rbAlerta("Tu PIN nuevo es " + r.pin_inicio + ". Díselo al conductor.", "ok");
     }).catch(function (e) { b.disabled = false; rbAlerta(TEXTO_SIN_CONEXION); });
-  });
+  }); });
 
   function manejarEstado(res) {
     (function () {
@@ -9161,7 +9219,7 @@
       if (document.body.classList.contains("pas-pantalla")) {
         if (p.libre && typeof p.y === "number") {
           var cs = getComputedStyle(document.body);
-          var lim = limitesBurbujaPas(window.innerHeight, parseFloat(cs.getPropertyValue("--topbar-h")) || 58, parseFloat(cs.getPropertyValue("--nav-h")) || 0, parseFloat(cs.getPropertyValue("--hoja-vis")) || 0, 60);
+          var lim = limitesBurbujaPas(window.innerHeight, parseFloat(cs.getPropertyValue("--topbar-h")) || 58, parseFloat(cs.getPropertyValue("--nav-h")) || 0, (parseFloat(cs.getPropertyValue("--hoja-vis")) || 0) + (p.x < window.innerWidth / 2 ? 64 : 0), 60);
           b.style.top = clamparBurbujaY(p.y, lim) + "px"; b.style.bottom = "auto";
           ultimoLibre = p;
         } else { b.style.top = ""; b.style.bottom = ""; ultimoLibre = null; }
@@ -11113,7 +11171,7 @@ function svgAuto(rumbo, color, tipo) {
 </script>
 <script>
 (function () {
-// LÍQUIDO-JS (29-dic-2026): animación A. Solo estilo: no toca ninguna función de la app.
+// LÍQUIDO-JS (29-dic-2026): animación A. Solo estilo: no cambia ninguna función de la app; el toque en una fila del lateral se reenvía a los ~220 ms para que la marca se vea antes de navegar.
 try {
   var quieto = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function marcarQuieto() { document.documentElement.classList.toggle("liq-quieto", !!(quieto && quieto.matches)); }
@@ -11127,9 +11185,10 @@ try {
       [].forEach.call(nav.querySelectorAll("button"), function (b, k) { if (b.classList.contains("on")) { on = b; i = k; } });
       if (!on || !on.offsetWidth) { ind.style.opacity = "0"; prev = -1; return; }
       var L = on.offsetLeft, W = on.offsetWidth, der = prev < 0 || i >= prev;
-      var e1 = ".22s cubic-bezier(.3,0,.2,1)", e2 = ".5s cubic-bezier(.3,1.15,.5,1) .09s";
+      var e1 = ".16s cubic-bezier(.3,0,.2,1)", e2 = ".44s cubic-bezier(.3,1.3,.5,1) .06s";
       ind.style.transition = (sinAnim || prev < 0) ? "none" : "left " + (der ? e2 : e1) + ", right " + (der ? e1 : e2);
       ind.style.left = L + "px"; ind.style.right = (nav.clientWidth - L - W) + "px"; ind.style.top = on.offsetTop + "px"; ind.style.height = on.offsetHeight + "px"; ind.style.opacity = "1";
+      if (!sinAnim && prev >= 0 && prev !== i) { ind.classList.remove("liq-viaja"); void ind.offsetWidth; ind.classList.add("liq-viaja"); }
       prev = i;
     }
     new MutationObserver(function () { mover(false); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "disabled"] });
@@ -11142,22 +11201,63 @@ try {
   if (lat) {
     var marca = document.createElement("span"); marca.className = "liq-marca"; marca.setAttribute("aria-hidden", "true"); lat.appendChild(marca);
     var k = 0;
-    [].forEach.call(lat.querySelectorAll(".menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item"), function (x) { x.style.setProperty("--n", Math.min(k++, 7)); });
-    var arriba = -1, ini = true;
+    [].forEach.call(lat.querySelectorAll(".menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item"), function (x) { x.style.setProperty("--n", Math.min(k++, 5)); });
+    var arriba = -1, pendiente = false;
+    function sitio(it) { var lr = lat.getBoundingClientRect(), r = it.getBoundingClientRect(); return { top: r.top - lr.top + lat.scrollTop - lat.clientTop, h: r.height }; }
+    function llevar(it) {
+      var s = sitio(it), sube = arriba >= 0 && s.top < arriba;
+      var e1 = ".16s cubic-bezier(.3,0,.2,1)", e2 = ".4s cubic-bezier(.3,1.3,.5,1) .04s";
+      marca.style.transition = "top " + (sube ? e1 : e2) + ", height " + (sube ? e2 : e1) + ", opacity .15s";
+      marca.style.top = s.top + "px"; marca.style.height = s.h + "px"; marca.style.opacity = "1";
+      arriba = s.top;
+    }
+    function colocarInicio() {
+      var f = [].filter.call(lat.querySelectorAll(".menu-lateral-item"), function (x) { return x.offsetHeight; })[0];
+      if (!f) return;
+      var s = sitio(f); marca.style.transition = "none"; marca.style.top = s.top + "px"; marca.style.height = s.h + "px"; marca.style.opacity = "0"; arriba = s.top; void marca.offsetWidth;
+    }
     lat.addEventListener("click", function (ev) {
       var it = ev.target.closest ? ev.target.closest(".menu-lateral-item, .menu-grupo") : null;
       if (!it || !it.offsetHeight) return;
-      var lr = lat.getBoundingClientRect(), r = it.getBoundingClientRect();
-      var top = r.top - lr.top + lat.scrollTop - lat.clientTop, h = r.height, sube = arriba >= 0 && top < arriba;
-      var e1 = ".2s cubic-bezier(.3,0,.2,1)", e2 = ".48s cubic-bezier(.3,1.2,.5,1) .06s";
-      marca.style.transition = ini ? "none" : "top " + (sube ? e1 : e2) + ", height " + (sube ? e2 : e1) + ", opacity .2s";
-      marca.style.top = top + "px"; marca.style.height = h + "px"; marca.style.opacity = "1";
-      arriba = top; ini = false;
-    });
-    new MutationObserver(function () { if (!lat.classList.contains("abierto")) { marca.style.transition = "opacity .25s"; marca.style.opacity = "0"; ini = true; arriba = -1; } }).observe(lat, { attributes: true, attributeFilter: ["class"] });
+      if (it._liqPase) { it._liqPase = false; return; }
+      if (pendiente) { ev.stopPropagation(); ev.preventDefault(); return; }
+      llevar(it);
+      if (!it.classList.contains("menu-lateral-item") || document.documentElement.classList.contains("liq-quieto")) return;
+      ev.stopPropagation(); ev.preventDefault(); pendiente = true;
+      setTimeout(function () { pendiente = false; it._liqPase = true; it.click(); }, 220);
+    }, true);
+    var estabaAbierto = false;
+    new MutationObserver(function () {
+      var abierto = lat.classList.contains("abierto");
+      if (abierto && !estabaAbierto) setTimeout(colocarInicio, 0);
+      if (!abierto && estabaAbierto) { marca.style.transition = "opacity .25s"; marca.style.opacity = "0"; arriba = -1; pendiente = false; }
+      estabaAbierto = abierto;
+    }).observe(lat, { attributes: true, attributeFilter: ["class"] });
   }
 } catch (e) { /* solo estilo: si falla, la app queda como estaba */ }
 // FIN LÍQUIDO-JS
+})();
+</script>
+<script>
+(function () {
+// ATRIBUCIÓN-JS (29-dic-2026): con la hoja hasta la barra, el texto obligatorio de Google («Datos del mapa», «Condiciones») queda tapado; se sube justo sobre la hoja. Si no se encuentra, no hace nada.
+try {
+  if (!document.documentElement.classList.contains("app-nativa")) return;
+  function subir(cont) {
+    [].forEach.call(cont.querySelectorAll('.gm-style .gm-style-cc, .gm-style a[href*="maps.google.com/maps"] img'), function (cc) {
+      var el = cc;
+      while (el && el !== cont && !(getComputedStyle(el).position === "absolute" && getComputedStyle(el).bottom === "0px")) el = el.parentElement;   // la tira del pie más cercana (medido en el mapa real)
+      if (!el || el === cont || el.classList.contains("gm-style") || el.getBoundingClientRect().height > 60) return;
+      el.classList.add("atr-sube");
+    });
+  }
+  [].forEach.call(document.querySelectorAll("#mapaCotizar, #mapaConductor"), function (cont) {
+    var espera = 0;
+    new MutationObserver(function () { if (!espera) espera = setTimeout(function () { espera = 0; subir(cont); }, 200); }).observe(cont, { childList: true, subtree: true });
+    subir(cont);
+  });
+} catch (e) { /* solo estilo */ }
+// FIN ATRIBUCIÓN-JS
 })();
 </script>
 </body>

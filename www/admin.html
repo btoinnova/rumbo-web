@@ -1319,7 +1319,7 @@
   .tv-act-punto { position: absolute; top: 4px; right: 12px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--naranja); color: #fff; font-size: 12px; font-weight: 700; font-style: normal; line-height: 18px; text-align: center; }
   .tv-act-punto[hidden] { display: none; }
   /* El chat ya está en la fila: la burbuja flotante se oculta mientras hay tarjeta de viaje. */
-  body.con-tarjeta .burbuja-chat { display: none !important; }
+  /* 29-dic (Alberto): la burbuja del chat también con la tarjeta de viaje, como en el pasajero. */
   .opcion-viaje { display: block; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: inherit; font-size: 16px; font-weight: 500; color: var(--text); text-align: left; cursor: pointer; }
   .opcion-viaje:disabled { opacity: .55; }
   .opcion-viaje.peligro { color: var(--danger); }
@@ -2742,6 +2742,8 @@
   .adm-sheet-fila .chev { color: #5FD3DB; font-size: 22px; }
   .adm-sheet-fila .bdg { min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 6px; border-radius: 11px; background: #E8590C; color: #fff; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
   /* FIN ADMIN OPCIÓN B */
+  @keyframes liqEstira { 0% { scale: 1 1; } 14% { scale: 1.08 .78; } 55% { scale: 1 1.07; } 78% { scale: 1.03 .94; } 100% { scale: 1 1; } }   /* LÍQUIDO: la píldora se aplasta al salir y rebota al llegar */
+  @keyframes liqSalto { 0% { transform: none; } 25% { transform: translateY(3px) scale(.9); } 55% { transform: translateY(-8px) scale(1.2); } 80% { transform: translateY(1px) scale(.98); } 100% { transform: none; } }   /* LÍQUIDO: el ícono activo salta */
   /* ESTILO D3 PANEL (25-dic-2026, orden de Alberto: «todas en D3»): conductor y admin con los mismos colores del pasajero. SOLO colores: hoja y barra inferior en un bloque navy,
      botón principal naranja con letra blanca de 19 px negrita (3,58:1: texto grande), ítem activo en calipso, cajas en tono azul. «Desconectar» sigue rojo. Las ventanas y
      pantallas internas siguen claras y legibles. Último bloque: manda. Prueba: pruebas/t_estilo_d3_panel.js */
@@ -2823,14 +2825,98 @@
   html.app-nativa body.cond-pantalla #menuLateral :is(.menu-lateral-item, .menu-grupo) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .22) !important; }
   /* FIN MENÚS */
   /* SECUNDARIAS (28-dic-2026, Alberto: «las pantallas secundarias de los menús siguen siendo lo mismo de siempre»): Ganancias, Mensajes, Mi perfil, billetera y todas las pantallas del administrador (Operación, Dinero, Más y sus listas) con la identidad de la principal: página oscura de noche y celeste de día, tarjetas en vidrio azul 75 %, texto claro dentro del vidrio. Se cambian las variables de color de la ventana. */
-  html.app-nativa body.mapa-noche :is(.adm-pantalla, #panelAjustes) { --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --danger-soft: rgba(217, 65, 58, .26); --naranja-soft: rgba(239, 108, 26, .24); }
-  html.app-nativa body:not(.mapa-noche) :is(.adm-pantalla, #panelAjustes) { --bg: #CFE1EF; --bg-grad-1: #CFE1EF; --bg-grad-2: #CFE1EF; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #0A2236; --text-2: #1F3F57; --text-3: #2B4C66; --accent: #0B7A4B; --danger: #8E2A1F; --naranja-texto: #9A3412; --primary-soft-ink: #064E56; color: var(--text); --primary-soft: rgba(255, 255, 255, .12); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --danger-soft: rgba(217, 65, 58, .26); --naranja-soft: rgba(239, 108, 26, .24); }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) { --bg: #0A1D2E; --bg-grad-1: #0A1D2E; --bg-grad-2: #0A1D2E; --surface: rgba(17, 48, 74, .75); --surface-2: rgba(255, 255, 255, .10); --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; --primary-soft: rgba(255, 255, 255, .12); --primary-soft-ink: #E1EAF1; --accent-soft: rgba(23, 160, 108, .24); --danger-soft: rgba(217, 65, 58, .26); --naranja-soft: rgba(239, 108, 26, .24); }
+  /* 29-dic (Alberto): oscuro también de día, como el pasajero. */
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) { background: var(--bg); }
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30); border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #E1EAF1; --primary-soft-ink: #E1EAF1; --accent: #8FE6BB; --danger: #FFC2BA; --naranja-texto: #FFC49A; color: #fff; }
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) :is(span, em, small, div, p, li, td, th, label):not(.btn):not(.btn *):not(a):not([class*="pill"]):not(.chip) { color: #E1EAF1; }
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.card, .cond-card, .ct-caja, .ct-item, .liq, .vd-lista, .adm-ficha, .kpi, .adm-kpi, details.aj-solo-item, .menu-hero, .mv-item, .bol-fila, .ev-item, .inf-card, .inf-medio, .inf-pago, .pago-item, .gan-bloque, .gan-semanas-card, #ganSaldo, .v1-dia, .dp-cab, .dp-cara, .dp-pie, .opcion-viaje, .tv-otros, .tv-sec, .tv-info, .notif-item, .kpi-caja, .ctl-item, .ct-kpi, .inf-kpi, .adm-kpis > *, .vd-fila) :is(b, strong, h2, h3, h4) { color: #fff; }
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(.btn-secundario, .btn-medio, .btn-chico) { background: rgba(17, 48, 74, .75) !important; color: #fff !important; border: 1px solid rgba(210, 235, 255, .55) !important; box-shadow: none; }
   html.app-nativa body :is(.adm-pantalla, #panelAjustes) .btn-peligro { background: rgba(150, 34, 28, .88) !important; color: #fff !important; border: 1px solid rgba(255, 194, 186, .6) !important; }
+  /* 29-dic (prueba de contraste con datos): cajas claras que quedaban dentro de la página oscura. */
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .hist-caja { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20) !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .mem-saldo { background: rgba(255, 255, 255, .08) !important; border: 1px solid rgba(210, 235, 255, .30) !important; color: #E1EAF1 !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .ct-ed { color: #5FD3DB; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) #btnCerrarSesion.ct-salir { color: #FFC2BA !important; border-color: rgba(255, 194, 186, .6) !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .badge-verde { color: #8FE6BB !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .badge-ambar { color: #FFD58A !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .badge-rojo { color: #FFC2BA !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .badge-azul { color: #9FE3EE !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .badge-gris { color: #CFDDE8 !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .hist-caja :is(span, small, div):not(.badge) { color: #E1EAF1; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .hist-caja :is(b, strong) { color: #fff; }
+  html.app-nativa body.aj-solo:not(.modo-admin) { background: #0A1D2E !important; }   /* pantallas cortas (Mi QR, Navegación GPS): el resto quedaba blanco */
+  /* 29-dic: auditoría del administrador (contraste, controles de 48 px). */
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cl-item { background: rgba(17, 48, 74, .75) !important; border: 1px solid rgba(210, 235, 255, .30) !important; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cl-item :is(b, strong) { color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cl-item :is(span, small, div, p):not(.badge) { color: #E1EAF1; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cond-avatar { background: #1D4F73; color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .ev-estado { background: rgba(255, 255, 255, .16); color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .ev-estado.ahora { background: #B4440A; color: #fff; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .inf-chips button.on { background: rgba(95, 211, 219, .24) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(95, 211, 219, .7); }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(button, select, input:not([type=checkbox]):not([type=radio]):not([type=file])) { min-height: 48px; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) button { min-width: 48px; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cond-cab { flex-wrap: wrap; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .cond-cab .liq-saldo { flex-basis: 100%; }   /* Liquidaciones: el monto abajo, el nombre y detalle a todo el ancho */
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .mv-pto:has(> small) { flex-wrap: wrap; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .mv-pto small { width: auto; min-width: 56px; }   /* Rutas: «Conductor · pasajero» en una línea */
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .tarifa-dia.activo { color: #0A1D2E; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .ll, html.app-nativa body :is(.adm-pantalla, #panelAjustes) #evUbic, html.app-nativa body :is(.adm-pantalla, #panelAjustes) #evUbic * { color: #CFDDE8; }
+  html.app-nativa body #menuLateral .menu-lateral-seccion { color: #CFDDE8; }
+  html.app-nativa body #menuLateral .menu-punto.contador { background: #B4440A; color: #fff; }
+  html.app-nativa body.modo-admin #panelPedidos .flota-fila { background: rgba(10, 29, 46, .82) !important; }
+  html.app-nativa body.modo-admin .flota-detalle .flota-malo { color: #FFD0C8; }
+  html.app-nativa body.modo-admin :is(#admSheet, #panelPedidos) button { min-height: 48px; }
+  html.app-nativa body.modo-admin #menuLateral .menu-lateral-cerrar { width: 48px; height: 48px; }
+  html.app-nativa body.modo-admin .adm-sheet-fila .bdg { background: #B4440A; }
+  html.app-nativa body.modo-admin #panelPedidos [data-asa] { min-height: 48px; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) table { width: 100%; max-width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) .tyc-tabla :is(td, th) { padding: 6px 4px; font-size: 13px; }
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) :is(input, textarea)::placeholder { color: #4E5A6C !important; opacity: 1; }   /* campos blancos */
+  html.app-nativa body :is(.adm-pantalla, #panelAjustes) #acordeonReclamos textarea::placeholder { color: #B9CBDA !important; }   /* este campo es oscuro */
+  /* La barra de abajo del conductor NUNCA desaparece (Alberto, 26-dic): también en Perfil, QR, Membresía, GPS, Ayuda, T&C y Mi auto. */
+  html.app-nativa body.aj-solo:not(.modo-admin) .cond-nav { display: grid; background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); border-radius: 0; z-index: 90; }
+  html.app-nativa body.aj-solo:not(.modo-admin) .cond-nav button { color: #E1EAF1; }
+  html.app-nativa body.aj-solo:not(.modo-admin) .cond-nav button.on { color: #5FD3DB; }
+  html.app-nativa body .rombo-cond:not(.desconectar) { background: #B4440A; }   /* texto blanco legible (contraste ≥ 4,5) */
+  /* 29-dic: auditoría del conductor en viaje (espera, no presentación, cobro) y toques de 48 px. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .espera-panel :is(.espera-titulo, .espera-texto, .espera-reloj) { color: #0A3D27 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-nopres { color: #11304A !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago :is(.tv-dato, .tv-dato span) { color: #fff !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago .tv-dato b { color: #FFD0A8 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago button:has(> span), html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje.etapa-pago button > span { color: #E1EAF1 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje :is(.tv-mas, button) { min-height: 48px; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .tarjeta-viaje .tv-mas { min-width: 48px; }
+  html.app-nativa body .pin-flotante .pin-cancelar { min-height: 48px; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #tvNoPres { color: #8A2C20 !important; background: #fff !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #accionViaje { background: #11304A !important; border-top-color: rgba(210, 235, 255, .30) !important; }
+  html.app-nativa body #adm-reclamos textarea::placeholder { color: #B9CBDA !important; }   /* campo oscuro */
+  /* 29-dic: oferta, chat, seguridad y emergencia en la identidad oscura (auditoría del conductor). */
+  html.app-nativa body .pedido-emergente .pe-fila { color: #CFDDE8 !important; }
+  html.app-nativa body .pedido-emergente .pe-fila :is(b, span) { color: #fff !important; }
+  html.app-nativa body #peRechazar { width: 48px; height: 48px; }
+  html.app-nativa body .ventana-chat { --surface: #17405F; --surface-2: #0A1D2E; --border: rgba(210, 235, 255, .30); --border-strong: rgba(210, 235, 255, .45); --text: #fff; --text-2: #E1EAF1; --text-3: #CFDDE8; --primary: #1D4F73; --primary-ink: #fff; background: #11304A !important; color: #fff; }
+  html.app-nativa body .ventana-chat input { background: #fff !important; color: #0A2236 !important; }
+  html.app-nativa body .ventana-chat input::placeholder { color: #4E5A6C !important; }
+  html.app-nativa body .ventana-chat button { min-width: 48px; min-height: 48px; }
+  html.app-nativa body .emg-capa .emg-hoja { background: #11304A !important; color: #fff; }
+  html.app-nativa body .emg-capa .emg-hoja :is(h3, p, b, span, small, strong) { color: #fff !important; }
+  html.app-nativa body .emg-capa .emg-fila, html.app-nativa body .emg-capa .emg-hoja :is(button, a) { border-color: rgba(210, 235, 255, .30); color: #fff !important; }
+  html.app-nativa body .emg-capa .emg-hoja :is(button, a):not(.btn) { background: rgba(255, 255, 255, .08) !important; }
+  html.app-nativa body .emg-capa .emg-fila em { background: #B4440A !important; color: #fff !important; min-height: 48px; }
+  html.app-nativa body .emg-capa .emg-hoja button { min-width: 48px; min-height: 48px; }
+  html.app-nativa body #pantallaLogin :is(button, a) { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+  html.app-nativa body .ventana-chat :is(input, textarea)::placeholder { color: #CFDDE8 !important; }
+  html.app-nativa body .emg-capa button { min-width: 48px; min-height: 48px; }
+  html.app-nativa body #pantallaLogin .card .ayuda { color: #4E5A6C !important; text-shadow: none !important; }   /* texto claro sobre tarjeta blanca: no se leía */
+  html.app-nativa body #pantallaLogin #acordeonRegistro :is(a, .link-inline) { color: #08626A !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) .burbuja-chat { bottom: calc(min(var(--tv-h, 120px), 220px) + 72px); right: 16px; }   /* tope: al cobrar --tv-h es toda la pantalla y la burbuja se iba fuera */   /* sobre «Navegar», sin taparlo */
+  /* Lista de solicitudes de día (suite del Orquestador, 29-dic): tarjeta más oscura sobre el vidrio y ámbar legible. */
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #panelPedidos .pedido-card { background: rgba(10, 29, 46, .62) !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #panelPedidos .pedido-card :is(.pedido-programa strong, .faltan, .pedido-programa .faltan) { color: #7A4B00 !important; }
+  html.app-nativa body .pedido-emergente :is(.pedido-programa strong, .faltan) { color: #7A4B00 !important; }
+  html.app-nativa body.cond-pantalla:not(.modo-admin) #panelPedidos :is(.x-rechazar, [data-asa]) { min-width: 48px; min-height: 48px; }
+  html.app-nativa body #menuLateral .menu-lateral-cerrar { width: 48px; height: 48px; }   /* la × del menú del conductor medía 44 */
   /* FIN SECUNDARIAS */
   /* MARFIL (29-dic-2026, Alberto aprobó «me gusta» la lámina día y noche con el mismo vidrio en la hoja y en el menú; solo cambia el mapa): (1) la hoja de día usa el vidrio de la noche (ver VIDRIO); (2) el menú de abajo es vidrio del mismo azul (17,48,74 al 88 %, desenfoque 8 px), igual de día y de noche; (2b: medido en pantalla el 29-dic, detrás del menú hay fondo claro y el vidrio se aclaraba: color sólido #182E45 = base de la hoja) (3) el mapa de día se ve azul suave (el actual multiplicado por 0,80 / 0,88 / 0,95, sin tocar el estilo en Google Cloud); (4) detalles en marfil (#F3EBDD), íconos dorados (#E6C98A) y el calipso SOLO en lo activo (.on, .elegida, aria-pressed/current). */
   html:is(.app-nativa) body :is(.cond-nav, .admin-nav) { background: #182E45 !important; border-top: 1px solid rgba(210, 235, 255, .35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
@@ -2854,17 +2940,20 @@
   html.app-nativa body.cond-pantalla #menuLateral .menu-sub-item { color: #F3EBDD !important; }
   html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item { color: #F3EBDD !important; background: none !important; border: 0 !important; box-shadow: none !important; }
   html.app-nativa body.cond-pantalla #menuLateral .menu-pie-item::before { background: #F3EBDD !important; }
-  /* LÍQUIDO (29-dic-2026, Alberto eligió la animación A, «aprovecha de agregar en la próxima compilación»): menú de abajo con píldora líquida que se estira al viajar; menú lateral con borde elástico, filas escalonadas y marca líquida. Solo estilo; con «reducir movimiento» todo queda quieto (clase liq-quieto). */
-  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) .liq-ind { position: absolute; z-index: 0; pointer-events: none; border-radius: 16px; background: rgba(95, 211, 219, .18); box-shadow: inset 0 0 0 1px rgba(95, 211, 219, .38); opacity: 0; }
+  /* LÍQUIDO (29-dic-2026, Alberto eligió la animación A; 29-dic noche: «que se NOTE»): menú de abajo con píldora líquida que se estira al viajar, rebota y el ícono salta; menú lateral con entrada elástica, filas que saltan escalonadas y marca visible ANTES de navegar. Solo estilo; con «reducir movimiento» todo queda quieto (clase liq-quieto). */
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) .liq-ind { position: absolute; z-index: 0; pointer-events: none; border-radius: 18px; background: rgba(95, 211, 219, .34); box-shadow: inset 0 0 0 1.5px rgba(95, 211, 219, .85), 0 4px 14px rgba(95, 211, 219, .28); opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) .liq-ind.liq-viaja { animation: liqEstira .5s cubic-bezier(.3, 1.4, .5, 1) both; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) button { position: relative; z-index: 1; }
   html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) button.on { background: transparent !important; }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral { border-radius: 90px 0 0 90px / 50% 0 0 50%; transform: translateX(112%); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1), border-radius .6s cubic-bezier(.3, 1.2, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body :is(.cond-nav, .admin-nav) button.on :is(svg, .ico, .ap-ic) { animation: liqSalto .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral { border-radius: 120px 0 0 120px / 50% 0 0 50%; transform: translateX(112%); transition: transform .52s cubic-bezier(.25, 1.45, .4, 1), border-radius .52s cubic-bezier(.25, 1.45, .4, 1); }
   html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto { border-radius: 22px 0 0 22px; transform: none; }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 0; transform: translateX(14px) scaleX(1.12); transform-origin: 100% 50%; transition: opacity .25s, transform .55s cubic-bezier(.3, 1.35, .5, 1); }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item):not(:active) { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 55ms + 180ms); }
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-cab { transform: none; }   /* la cabecera llega de borde a borde: sin desplazarla, para no abrir desplazamiento lateral */
-  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .liq-marca { position: absolute; z-index: 3; left: 8px; right: 8px; top: 0; height: 0; border-radius: 12px; background: rgba(95, 211, 219, .2); box-shadow: inset 0 0 0 1px #5FD3DB; pointer-events: none; opacity: 0; }
-  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body :is(.cond-nav, .admin-nav) .liq-ind { transition: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 0; transform: translateY(22px); transform-origin: 50% 100%; transition: opacity .2s, transform .42s cubic-bezier(.3, 1.7, .5, 1); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .menu-lateral-cab { transform: none; }   /* la cabecera llega de borde a borde y solo aparece */
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral.abierto :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item):not(:active) { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 40ms + 100ms); }
+  html:is(.app-nativa, :not(.app-nativa)) body #menuLateral .liq-marca { position: absolute; z-index: 3; left: 6px; right: 6px; top: 0; height: 0; border-radius: 12px; background: rgba(95, 211, 219, .34); box-shadow: inset 0 0 0 2px #5FD3DB, 0 4px 14px rgba(95, 211, 219, .3); pointer-events: none; opacity: 0; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body :is(.cond-nav, .admin-nav) .liq-ind { transition: none !important; animation: none !important; }
+  html:is(.app-nativa, :not(.app-nativa)).liq-quieto body :is(.cond-nav, .admin-nav) button.on :is(svg, .ico, .ap-ic) { animation: none !important; }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral { transition: none !important; border-radius: 22px 0 0 22px; }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral:not(.abierto) { transform: translateX(105%); }
   html:is(.app-nativa, :not(.app-nativa)).liq-quieto body #menuLateral :is(.menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item) { opacity: 1; transform: none; transition: none !important; }
@@ -4428,7 +4517,7 @@
     }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   })();
 
-  var APP_VERSION = 120;
+  var APP_VERSION = 121;
   function revisarActualizacion(versionServidor) {
     // Solo tiene sentido dentro de la app instalada (Capacitor): la web
     // en el navegador siempre sirve el HTML más nuevo, no hay ningun .apk
@@ -4656,7 +4745,7 @@
       return fetch(API_URL, conTimeout({ method: "POST", body: JSON.stringify(body) }, body.accion)).then(function (r) { return r.json(); });
     }
     var p = una();
-    if (ACCIONES_REINTENTABLES[body.accion]) {
+    if (ACCIONES_REINTENTABLES[body.accion] && !body.pin) {   // con PIN no se reintenta solo: cada envío gasta un intento
       p = p.catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(una); });
     }
     return p.then(verificarSesionValida).then(function (r) { return /^mis_documentos/.test(body.accion) && typeof observadoComoRechazado === "function" ? observadoComoRechazado(r) : r; });
@@ -5428,7 +5517,7 @@
     var cuerpoH = hijosDe("#acordeonHistorial > .acordeon-cuerpo");   // cabecera, resumen, tabla
     envolver(pp, "adm-kpis", [kpiDe("kpiFacturado")]);
     envolver(pp, "adm-fijo", [cuerpoH[0], cuerpoH[1]]);
-    envolver(pp, "adm-scroll", [cuerpoH[2]]);
+    envolver(pp, "adm-scroll", cuerpoH.slice(2));   // lista y tabla
     // Liquidaciones: saldo de cada conductor (lo calcula el servidor) y el botón de transferido.
     var pl = crearPantallaAdmin("liquidaciones");
     var cuerpoL = hijosDe("#acordeonLiquidaciones > .acordeon-cuerpo");   // ayuda, lista
@@ -5704,6 +5793,25 @@
   function voCargarVeh() {
     return apiPost({ accion: "mis_vehiculos" }).then(function (r) { if (voBov && r && r.ok && Array.isArray(r.vehiculos)) { voBov.vehs = r.vehiculos; vehiculosCache = r.vehiculos; renderBovedaVO(); } }).catch(function () {});
   }
+  // 29-dic (auditoría): la lista de Documentos (validador, en Shadow DOM) con la identidad oscura de la app; la captura de fotos no se toca.
+  function voOscuro(m) {
+    try {
+      if (!document.documentElement.classList.contains("app-nativa") || !m.sh || m.sh.querySelector("#vo-oscuro")) return m;
+      var st = document.createElement("style"); st.id = "vo-oscuro";
+      st.textContent = ":host{--color-paper:#0A1D2E;--color-muted:#CFDDE8;--color-line:rgba(210,235,255,.28);color:#E1EAF1}" +
+        ".vo,.main-wrap,.workspace,.bg-paper{background:#0A1D2E!important;color:#E1EAF1!important}" +
+        ".bg-white,.panel,.doc-row,.doc-columns,.sheet,.popover,.segment,.vault-top,.bottom-nav,[class*='bg-[#f9fbfc]'],.btn-secondary,.btn-ghost{background:#11304A!important;color:#E1EAF1!important;border-color:rgba(210,235,255,.28)!important}" +
+        ".segment>*{color:#E1EAF1!important}.segment>[aria-pressed='true'],.segment>[aria-current='page']{background:#1D4F73!important;color:#fff!important}" +
+        "h1,h2,h3,strong,.page-title,.text-petrol,.text-petrol-950,.text-petrol-900,.text-ink,.doc-label{color:#fff!important}" +
+        ".doc-code,.text-muted,.valid-until{color:#CFDDE8!important}.btn{min-height:48px!important}" +
+        ".vault-top :is(button,.brand-name,.plate,span,strong,b),.brand-name,.plate{color:#fff!important}.avatar{color:#064E56!important}.vault-top .avatar,.vault-top .avatar *{color:#064E56!important}" +
+        ".bottom-nav button,.bottom-nav button *,.panel button:not(.btn),.bottom-nav a,.bottom-nav a *,.workspace button.flex:not(.btn),.workspace button.flex:not(.btn) *:not([class*='badge']){color:#CFDDE8!important}" +
+        ".bottom-nav [aria-current],.bottom-nav [aria-current] *,.panel button[aria-pressed='true'],.panel button[aria-selected='true']{color:#8FE3E9!important}" +
+        ".time-left.vencido{color:#FFC2BA!important}.time-left.pendiente{color:#CFDDE8!important}";
+      m.sh.appendChild(st);
+    } catch (e) {}
+    return m;
+  }
   function pintarBovedaVO(res, grupos) {
     var cuerpo = document.getElementById("docsCuerpo");
     var items = voDocsDe(grupos);
@@ -5711,7 +5819,7 @@
       cuerpo.innerHTML = ""; cuerpo.style.padding = "0";
       cuerpo.parentNode.classList.add("vo-bov");
       var host = document.createElement("div"); host.className = "vo-host"; cuerpo.appendChild(host);
-      voBov = { host: host, m: VO.montar(host, "validador/validador-original.css"), vista: "inicio", tab: "todos", estado: "todos", orden: "catalogo", texto: "", ftmp: null, elegido: "", aviso: "", filtroAl: "todos", textoVeh: "", vehs: [], items: items, pendiente: !!(res.resumen && res.resumen.pendiente_activacion), enfoque: "" };
+      voBov = { host: host, m: voOscuro(VO.montar(host, "validador/validador-original.css")), vista: "inicio", tab: "todos", estado: "todos", orden: "catalogo", texto: "", ftmp: null, elegido: "", aviso: "", filtroAl: "todos", textoVeh: "", vehs: [], items: items, pendiente: !!(res.resumen && res.resumen.pendiente_activacion), enfoque: "" };
       voBov.m.sh.addEventListener("click", clicBovedaVO);
       voBov.m.sh.addEventListener("input", inputBovedaVO);
       voBov.m.sh.addEventListener("change", inputBovedaVO);
@@ -6554,7 +6662,7 @@
         items.push({ id: d.documento_id, tipo: d.tipo, nombre: d.nombre, persona: c.nombre, rol: c.es_pasajero ? "pasajero" : "conductor", enviado: d.subido_en || "" });
       });
     });
-    var m = VO.montar(host, "validador/validador-original.css");
+    var m = voOscuro(VO.montar(host, "validador/validador-original.css"));
     m.set('<div class="vo"><div class="main-wrap"><main class="workspace compact" style="padding-bottom:0"><div class="page-heading"><div><h1 class="page-title">Por revisar</h1></div></div>' + VO.cola(items, new Date().toISOString()) + '</main></div></div>');
     m.sh.addEventListener("click", function (ev) {
       var r = ev.target.closest && ev.target.closest("[data-vo-abrir-rev]"); if (!r) return;
@@ -6817,7 +6925,7 @@
       capa.rumboCancelar = cerrar;
       var declarado = voDeclarado(b.dataset);
       var doc = { id: id, tipo: b.dataset.docTipo, nombre: b.dataset.docNombre, persona: b.dataset.docPersona, rol: b.dataset.docRol, enviado: b.dataset.docEnviado || "", imagen: res.data_url, bitacora: [] };
-      var vo = VO.montar(host, "validador/validador-original.css");
+      var vo = voOscuro(VO.montar(host, "validador/validador-original.css"));
       function guardar(d, aprobado) {
         var motivo = aprobado ? "" : (VD.textoMotivoUsuario(d.motivo_cod) + (String(d.nota || "").trim() ? ": " + String(d.nota).trim() : "")).slice(0, 300);
         return apiPost({ accion: "revisar_documento", documento_id: id, aprobado: aprobado, motivo: motivo }).then(function (r) {
@@ -12280,7 +12388,7 @@
     var q = function (id) { return document.getElementById(id); };
     var ir = q("tvIr"), ed = q("tvEditar"), sec = q("tvSec"), bur = q("burbujaChat"), n = q("burbujaChatN");
     q("tvActEditar").hidden = ed.hidden; q("tvActEditar").disabled = ed.disabled;
-    q("tvActChat").hidden = bur.hidden && !document.querySelector("#chatPaneles [data-panel]");   // con la tarjeta de viaje la burbuja flotante NUNCA se ve (body.con-tarjeta .burbuja-chat display none): esta fila es el único acceso al chat
+    q("tvActChat").hidden = true;   // el chat es la burbuja flotante (29-dic); el elemento se conserva por su lógica
     q("tvActPunto").hidden = n.hidden; q("tvActPunto").textContent = n.textContent;
     q("tvActMas").hidden = sec.hidden;
     q("tvAcciones").hidden = [].every.call(q("tvAcciones").children, function (b) { return b.hidden; });
@@ -12939,7 +13047,10 @@
       q.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: "translate(" + Math.cos(ang) * d + "px," + (Math.sin(ang) * d + 30) + "px)", opacity: 0 }], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = function () { if (this.effect && this.effect.target) this.effect.target.remove(); };
     }
   }
+  var pinVentanaAbierta = false;   // una sola ventana de PIN, aunque se toque dos veces «Iniciar viaje»
   function pedirPin(enviar) {
+    if (pinVentanaAbierta) return Promise.resolve(null);
+    pinVentanaAbierta = true;
     return new Promise(function (resolve) {
       var fondo = document.createElement("div");
       fondo.className = "pin-flotante"; fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-label", "PIN del pasajero");
@@ -12950,32 +13061,33 @@
         '<button class="btn btn-chico pin-cancelar" type="button" style="width:100%;margin-top:10px;">Cancelar</button>';
       document.body.appendChild(fondo);
       var cas = [].slice.call(fondo.querySelectorAll("input")), error = fondo.querySelector(".pin-error"), cancelar = fondo.querySelector(".pin-cancelar");
-      var enviando = false;
+      var enviando = false, cancelada = false;
       function valor() { return cas.map(function (c) { return c.value; }).join(""); }
-      function cerrar(v) { fondo.remove(); resolve(v); }
+      function cerrar(v) { fondo.remove(); pinVentanaAbierta = false; resolve(v); }
       function limpiar() { cas.forEach(function (c) { c.value = ""; }); cas[0].focus(); }
       function falla() { fondo.classList.add("mal"); setTimeout(function () { fondo.classList.remove("verificando"); fondo.classList.remove("mal"); }, 650); }   // líneas rojas y sacudida; luego las casillas vuelven a la fila para reintentar
       function celebrar() {   // SOLO se llama cuando el servidor confirmó el PIN
         fondo.classList.add("pin-listo"); error.hidden = true; cancelar.hidden = true;
         fondo.querySelector("h2").textContent = "Pasajero verificado"; fondo.querySelector(".nota").textContent = "El PIN es correcto.";
         confetiPin(fondo.querySelector(".pin-casillas"));
-        setTimeout(function () { fondo.remove(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 1900);
+        setTimeout(function () { fondo.remove(); pinVentanaAbierta = false; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 1900);
       }
       function mostrarError(texto) { error.textContent = texto; error.hidden = false; limpiar(); falla(); }
-      function soltarEnvio() { enviando = false; cancelar.disabled = false; cas.forEach(function (c) { c.disabled = false; }); }
+      function soltarEnvio() { enviando = false; cas.forEach(function (c) { c.disabled = false; }); }
       function intentar() {
         if (enviando || !/^\d{4}$/.test(valor())) return;
-        enviando = true; cancelar.disabled = true; error.hidden = true;
+        enviando = true; error.hidden = true;   // «Cancelar» sigue activo: el servidor puede tardar o no responder
         var pin = valor();
         cas.forEach(function (c) { c.disabled = true; });
         fondo.classList.add("verificando");
         Promise.resolve(enviar(pin)).then(function (r) {
+          if (cancelada) { if (r && r.tipo === "ok") refrescarViajes(); return; }   // canceló y el viaje igual partió: se muestra el estado real
           soltarEnvio();
           if (r && r.tipo === "ok") { resolve(r); celebrar(); return; }   // el viaje sale de inmediato; la animación corre encima
           if (r && r.tipo === "reintentar") { mostrarError(r.mensaje); return; }
           if (!r || r.tipo === "sin_conexion") { mostrarError(TEXTO_SIN_CONEXION); return; }
           cerrar(r);   // bloqueado u otro error: lo informa quien llamó
-        }).catch(function () { soltarEnvio(); mostrarError(TEXTO_SIN_CONEXION); });
+        }).catch(function () { if (cancelada) return; soltarEnvio(); mostrarError(TEXTO_SIN_CONEXION); });
       }
       cas.forEach(function (c, i) {
         c.addEventListener("input", function () {
@@ -12997,7 +13109,7 @@
           intentar();
         });
       });
-      cancelar.addEventListener("click", function () { if (!enviando) cerrar(null); });
+      cancelar.addEventListener("click", function () { cancelada = true; cerrar(null); });
       setTimeout(function () { cas[0].focus(); }, 50);
     });
   }
@@ -16025,7 +16137,7 @@
 </script>
 <script>
 (function () {
-// LÍQUIDO-JS (29-dic-2026): animación A. Solo estilo: no toca ninguna función de la app.
+// LÍQUIDO-JS (29-dic-2026): animación A. Solo estilo: no cambia ninguna función de la app; el toque en una fila del lateral se reenvía a los ~220 ms para que la marca se vea antes de navegar.
 try {
   var quieto = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function marcarQuieto() { document.documentElement.classList.toggle("liq-quieto", !!(quieto && quieto.matches)); }
@@ -16039,9 +16151,10 @@ try {
       [].forEach.call(nav.querySelectorAll("button"), function (b, k) { if (b.classList.contains("on")) { on = b; i = k; } });
       if (!on || !on.offsetWidth) { ind.style.opacity = "0"; prev = -1; return; }
       var L = on.offsetLeft, W = on.offsetWidth, der = prev < 0 || i >= prev;
-      var e1 = ".22s cubic-bezier(.3,0,.2,1)", e2 = ".5s cubic-bezier(.3,1.15,.5,1) .09s";
+      var e1 = ".16s cubic-bezier(.3,0,.2,1)", e2 = ".44s cubic-bezier(.3,1.3,.5,1) .06s";
       ind.style.transition = (sinAnim || prev < 0) ? "none" : "left " + (der ? e2 : e1) + ", right " + (der ? e1 : e2);
       ind.style.left = L + "px"; ind.style.right = (nav.clientWidth - L - W) + "px"; ind.style.top = on.offsetTop + "px"; ind.style.height = on.offsetHeight + "px"; ind.style.opacity = "1";
+      if (!sinAnim && prev >= 0 && prev !== i) { ind.classList.remove("liq-viaja"); void ind.offsetWidth; ind.classList.add("liq-viaja"); }
       prev = i;
     }
     new MutationObserver(function () { mover(false); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "disabled"] });
@@ -16054,19 +16167,38 @@ try {
   if (lat) {
     var marca = document.createElement("span"); marca.className = "liq-marca"; marca.setAttribute("aria-hidden", "true"); lat.appendChild(marca);
     var k = 0;
-    [].forEach.call(lat.querySelectorAll(".menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item"), function (x) { x.style.setProperty("--n", Math.min(k++, 7)); });
-    var arriba = -1, ini = true;
+    [].forEach.call(lat.querySelectorAll(".menu-lateral-cab, .menu-lateral-item, .menu-grupo, .menu-pie-item"), function (x) { x.style.setProperty("--n", Math.min(k++, 5)); });
+    var arriba = -1, pendiente = false;
+    function sitio(it) { var lr = lat.getBoundingClientRect(), r = it.getBoundingClientRect(); return { top: r.top - lr.top + lat.scrollTop - lat.clientTop, h: r.height }; }
+    function llevar(it) {
+      var s = sitio(it), sube = arriba >= 0 && s.top < arriba;
+      var e1 = ".16s cubic-bezier(.3,0,.2,1)", e2 = ".4s cubic-bezier(.3,1.3,.5,1) .04s";
+      marca.style.transition = "top " + (sube ? e1 : e2) + ", height " + (sube ? e2 : e1) + ", opacity .15s";
+      marca.style.top = s.top + "px"; marca.style.height = s.h + "px"; marca.style.opacity = "1";
+      arriba = s.top;
+    }
+    function colocarInicio() {
+      var f = [].filter.call(lat.querySelectorAll(".menu-lateral-item"), function (x) { return x.offsetHeight; })[0];
+      if (!f) return;
+      var s = sitio(f); marca.style.transition = "none"; marca.style.top = s.top + "px"; marca.style.height = s.h + "px"; marca.style.opacity = "0"; arriba = s.top; void marca.offsetWidth;
+    }
     lat.addEventListener("click", function (ev) {
       var it = ev.target.closest ? ev.target.closest(".menu-lateral-item, .menu-grupo") : null;
       if (!it || !it.offsetHeight) return;
-      var lr = lat.getBoundingClientRect(), r = it.getBoundingClientRect();
-      var top = r.top - lr.top + lat.scrollTop - lat.clientTop, h = r.height, sube = arriba >= 0 && top < arriba;
-      var e1 = ".2s cubic-bezier(.3,0,.2,1)", e2 = ".48s cubic-bezier(.3,1.2,.5,1) .06s";
-      marca.style.transition = ini ? "none" : "top " + (sube ? e1 : e2) + ", height " + (sube ? e2 : e1) + ", opacity .2s";
-      marca.style.top = top + "px"; marca.style.height = h + "px"; marca.style.opacity = "1";
-      arriba = top; ini = false;
-    });
-    new MutationObserver(function () { if (!lat.classList.contains("abierto")) { marca.style.transition = "opacity .25s"; marca.style.opacity = "0"; ini = true; arriba = -1; } }).observe(lat, { attributes: true, attributeFilter: ["class"] });
+      if (it._liqPase) { it._liqPase = false; return; }
+      if (pendiente) { ev.stopPropagation(); ev.preventDefault(); return; }
+      llevar(it);
+      if (!it.classList.contains("menu-lateral-item") || document.documentElement.classList.contains("liq-quieto")) return;
+      ev.stopPropagation(); ev.preventDefault(); pendiente = true;
+      setTimeout(function () { pendiente = false; it._liqPase = true; it.click(); }, 220);
+    }, true);
+    var estabaAbierto = false;
+    new MutationObserver(function () {
+      var abierto = lat.classList.contains("abierto");
+      if (abierto && !estabaAbierto) setTimeout(colocarInicio, 0);
+      if (!abierto && estabaAbierto) { marca.style.transition = "opacity .25s"; marca.style.opacity = "0"; arriba = -1; pendiente = false; }
+      estabaAbierto = abierto;
+    }).observe(lat, { attributes: true, attributeFilter: ["class"] });
   }
 } catch (e) { /* solo estilo: si falla, la app queda como estaba */ }
 // FIN LÍQUIDO-JS
